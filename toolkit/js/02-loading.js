@@ -18,12 +18,50 @@
   // 2026-10-19 (E35 J1, JavaScript) — THE LOOK BEFORE THE FIRST PICTURE. Nutzer 19.10.: after Run a
   // light minimal card stood on black, then the page turned digi. Measured v1.80 (Lab light, fresh):
   // for the whole run (≈ 12 s of installer + build) the body carried no style class and no `nbdark` —
-  // applySkin/applyTheme (15-rail-theme) run only in the panel's sync, and the panel is the cell's LAST
+  // applyStil/applyTheme (15-rail-theme) run only in the panel's sync, and the panel is the cell's LAST
   // output; the loading view drew in minimal's light colours over the notebook. This script is the
   // cell's FIRST output, so it now sets what the panel will set, the moment it runs: the style class,
-  // light/dark (`nbdark`, `nbforce-*`), and our mark on the panel (`data-digichem`, `nb-dc-active`,
-  // the contract with CSS). It reads the same keys with the same rules and writes nothing — the
-  // panel's applySkin/applyTheme stay the only writers, and come to the same answer.
+  // light/dark (`nbdark`; 29.11.: aus der Umgebung), and our mark on the panel (`data-digichem`, `nb-dc-active`,
+  // the contract with CSS). It reads the same environment with the same rules and writes nothing — the
+  // panel's applyStil/applyTheme stay the only writers, and come to the same answer.
+  // >>> umgebung — 29.11.2026 (Sase 04:48): HELL UND DUNKEL FOLGEN IMMER DER UMGEBUNG, das Notebook hat keinen eigenen
+  // Schalter. Derselbe Text steht in 02-loading.js, 15-rail-theme.js und 20-reader.js (tests/regress/kein_schalter.py
+  // vergleicht ihn und prüft ihn an nachgebauten Seiten). Reihenfolge: (1) JupyterLab, JupyterLite, Notebook 7:
+  // body[data-jp-theme-light]; (2) VS Code: body.vscode-dark/-light/-high-contrast(-light), sonst die Farbe
+  // --vscode-editor-background; (3) Colab: html[theme=dark|light], sonst die Farbe --colab-primary-surface-color
+  // (Colab nicht echt gemessen); (4) prefers-color-scheme. Gelesen wird das eigene Dokument, dann das der Elternseite
+  // (wo der Browser es erlaubt: Ausgabe-iframes in JupyterLab).
+  function nbUmgebung(W) {
+    var docs = [W.document], i, b, a, c, h;
+    try { if (W.parent && W.parent !== W && W.parent.document) docs.push(W.parent.document); } catch (e) {}
+    function hellDunkel(d, name) {
+      var v = '', m, x;
+      try { v = W.getComputedStyle(d.documentElement).getPropertyValue(name).trim(); } catch (e) {}
+      m = /^#([0-9a-f]{6})$/i.exec(v) || /^#([0-9a-f]{3})$/i.exec(v);
+      if (!m) return '';
+      x = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+      return 0.2126 * parseInt(x.slice(0, 2), 16) + 0.7152 * parseInt(x.slice(2, 4), 16) + 0.0722 * parseInt(x.slice(4, 6), 16) < 128 ? 'dark' : 'light';
+    }
+    for (i = 0; i < docs.length; i++) {
+      b = docs[i].body; a = b && b.getAttribute('data-jp-theme-light');
+      if (a === 'true') return 'light';
+      if (a === 'false') return 'dark';
+    }
+    for (i = 0; i < docs.length; i++) {
+      c = (docs[i].body && docs[i].body.className) || '';
+      if (typeof c !== 'string') c = '';
+      if (/\bvscode-(high-contrast-light|light)\b/.test(c)) return 'light';
+      if (/\bvscode-(dark|high-contrast)\b/.test(c)) return 'dark';
+      h = hellDunkel(docs[i], '--vscode-editor-background'); if (h) return h;
+    }
+    for (i = 0; i < docs.length; i++) {
+      h = docs[i].documentElement.getAttribute('theme');
+      if (h === 'dark' || h === 'light') return h;
+      h = hellDunkel(docs[i], '--colab-primary-surface-color'); if (h) return h;
+    }
+    try { return W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  // <<< umgebung
   // Only for the notebook in front, only for a panel of ours (cover, title or feed in it).
   function early(node){
     try {
@@ -31,34 +69,12 @@
       if (!p || p.classList.contains('lm-mod-hidden')) return false;
       // the panel of this script's own output is ours by construction (only our cell emits it)
       if (!(panelOf(node) || p.getAttribute('data-digichem') === '1' || p.querySelector('.nbfeed, .nbcover, .nbtitle-h, .nbstart'))) return false;
-      // the notebook's id as the panel will read it: the last feed (nbId0), else the cover's class
-      var id = '', fs = p.querySelectorAll('.nbfeed[data-progress]'), m;
-      try { id = JSON.parse(fs[fs.length - 1].getAttribute('data-progress')).id || ''; } catch (e) {}
-      id = String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-      // … else the id the build wrote into this script (the cold cell holds only the start line), else the cover's class
-      if (!id && !/^__NB/.test(IDE)) id = IDE;
-      if (!id) { var cv = p.querySelector('.nbcover'); m = cv && /\bnbid-([a-z0-9-]+)/.exec(cv.className || ''); id = m ? m[1] : ''; }
-      var get = function(k){ if (!id) return null; try { return localStorage.getItem('digichemjn.' + k + '.v1.' + id); } catch (e) { return null; } };
-      var DEF = W.__nbDEF || {skin: 'digi', theme: 'dark'};       // = NB_DEF (12-rail-series-role)
-      var SK = ['digi', 'cyber', 'fairy'], sk = get('skin');     // skinPref(): nothing stored → the standard
-      sk = sk == null || sk === '' ? DEF.skin : (sk === 'retro' ? 'minimal' : sk);
-      var b = D.body, i;
-      for (i = 0; i < SK.length; i++) b.classList.toggle('nbskin-' + SK[i], SK[i] === sk);
-      b.classList.remove('nbskin-retro');
-      // applyTheme(): the front end's state is news only if it differs from the one this notebook saw
-      var lab = b.getAttribute('data-jp-theme-light');
-      var labDark = lab === 'false' || /Dark/.test(b.getAttribute('data-jp-theme-name') || '');
-      var pref = get('theme'), seen = get('themeseen');
-      if (pref !== 'dark' && pref !== 'light') pref = '';
-      if (lab !== null) {
-        if (seen == null && !pref) pref = '';
-        else if (seen == null ? lab !== W.__nbThemeSeen : lab !== seen) pref = labDark ? 'dark' : 'light';
-      }
-      if (!pref) pref = DEF.theme === 'light' || DEF.theme === 'dark' ? DEF.theme : (labDark ? 'dark' : 'light');
-      var dark = pref === 'dark' && !W.__nbPrintSaved;
-      b.classList.toggle('nbdark', dark);
-      b.classList.toggle('nbforce-dark', dark && !labDark);
-      b.classList.toggle('nbforce-light', !dark && labDark);
+      // 29.11.2026 (Sase): keine Stile/Skins mehr — der eine Stil heißt .nbstil und ist immer an (wie applyStil, 15-rail-theme)
+      var b = D.body;
+      b.classList.add('nbstil');
+      // 29.11.2026 (Sase 04:48): hell/dunkel = die Umgebung (nbUmgebung, wie applyTheme in 15-rail-theme); nichts gespeichert
+      b.classList.toggle('nbdark', nbUmgebung(W) === 'dark' && !W.__nbPrintSaved);
+      b.classList.remove('nbforce-dark', 'nbforce-light');
       if (p.getAttribute('data-digichem') !== '1') p.setAttribute('data-digichem', '1');
       b.classList.add('nb-dc-active');
       return true;
@@ -79,20 +95,20 @@
       s.textContent =
         '#nbload{position:fixed;z-index:10050;display:flex;flex-direction:column;' +
         'align-items:center;justify-content:center;gap:18px;' +
-        'background:var(--nbskin-surf,#f8fafb);color:var(--nbskin-ink,#33475b);' +
-        'font-family:var(--nbskin-font,inherit);opacity:1;transition:opacity .55s ease;}' +
+        'background:var(--nbs-surf,#f8fafb);color:var(--nbs-ink,#33475b);' +
+        'font-family:var(--nbs-font,inherit);opacity:1;transition:opacity .55s ease;}' +
         'body.nbdark #nbload,body[data-jp-theme-light="false"] #nbload{' +
-        'background:var(--nbskin-surf,#1f252c);color:var(--nbskin-ink,#dbe2e9);}' +
+        'background:var(--nbs-surf,#1f252c);color:var(--nbs-ink,#dbe2e9);}' +
         '#nbload.nbload-out{opacity:0;pointer-events:none;}' +
         '#nbload .nbload-t{font-size:30px;font-weight:800;letter-spacing:.3px;}' +
         '#nbload .nbload-track{position:relative;width:min(360px,70%);height:8px;border-radius:8px;' +
         'background:color-mix(in srgb,currentColor 12%,transparent);overflow:visible;}' +
         '#nbload .nbload-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;' +
-        'background:linear-gradient(90deg,var(--nbskin-acc,#2c6e91),var(--nbskin-acc2,#3fa877));' +
+        'background:linear-gradient(90deg,var(--nbs-acc,#2c6e91),var(--nbs-acc2,#3fa877));' +
         'transition:width .35s ease;}' +
         '#nbload .nbload-spark{position:absolute;top:50%;right:-7px;width:14px;height:14px;' +
-        'margin-top:-7px;border-radius:50%;background:var(--nbskin-acc2,#3fa877);' +
-        'box-shadow:0 0 12px 3px color-mix(in srgb,var(--nbskin-acc2,#3fa877) 60%,transparent);' +
+        'margin-top:-7px;border-radius:50%;background:var(--nbs-acc2,#3fa877);' +
+        'box-shadow:0 0 12px 3px color-mix(in srgb,var(--nbs-acc2,#3fa877) 60%,transparent);' +
         'animation:nbload-hop .9s ease-in-out infinite;}' +
         '@keyframes nbload-hop{0%,100%{transform:translateY(0) scale(1);}' +
         '50%{transform:translateY(-9px) scale(.8);}}' +
@@ -100,20 +116,20 @@
         '#nbload .nbload-mk{width:10px;height:10px;border-radius:3px;opacity:.22;' +
         'background:currentColor;transition:opacity .3s ease,transform .3s ease,background .3s ease;}' +
         '#nbload .nbload-mk.x{transform:rotate(45deg) scale(.85);}' +
-        '#nbload .nbload-mk.on{opacity:1;background:var(--nbskin-acc,#2c6e91);transform:scale(1.35);}' +
+        '#nbload .nbload-mk.on{opacity:1;background:var(--nbs-acc,#2c6e91);transform:scale(1.35);}' +
         '#nbload .nbload-mk.x.on{transform:rotate(45deg) scale(1.2);}' +
         '#nbload .nbload-say{font-size:13px;letter-spacing:.4px;opacity:.72;min-height:1.3em;}' +
         '@media (prefers-reduced-motion:reduce){#nbload .nbload-spark{animation:none;}}' +
         // E35 J1: the view runs ≈ 12 s before the stylesheet exists, so under digi its own
-        // fall-backs are digi's (07-skins: surf/ink/acc/acc2); once the sheet is there, its tokens win
-        'body.nbskin-digi:not(.nbdark) #nbload{background:var(--nbskin-surf,#ffffff);color:var(--nbskin-ink,#141826);}' +
-        'body.nbdark.nbskin-digi #nbload{background:var(--nbskin-surf,#0b0e1c);color:var(--nbskin-ink,#e9ecf6);}' +
-        'body.nbskin-digi #nbload .nbload-fill{background:linear-gradient(90deg,var(--nbskin-acc,#ffd36b),var(--nbskin-acc2,#7fb4ff));}' +
-        'body.nbskin-digi #nbload .nbload-spark{background:var(--nbskin-acc2,#7fb4ff);' +
-        'box-shadow:0 0 12px 3px color-mix(in srgb,var(--nbskin-acc2,#7fb4ff) 60%,transparent);}' +
-        'body.nbskin-digi #nbload .nbload-mk.on{background:var(--nbskin-acc,#ffd36b);}' +
-        'body.nbskin-digi:not(.nbdark) #nbload .nbload-fill{background:linear-gradient(90deg,var(--nbskin-acc,#9a6b00),var(--nbskin-acc2,#2a5bc8));}' +
-        'body.nbskin-digi:not(.nbdark) #nbload .nbload-mk.on{background:var(--nbskin-acc,#9a6b00);}';
+        // fall-backs are the plain style's (07-stil: surf/ink/acc/acc2); once the sheet is there, its tokens win
+        'body.nbstil:not(.nbdark) #nbload{background:var(--nbs-surf,#ffffff);color:var(--nbs-ink,#141826);}' +
+        'body.nbdark.nbstil #nbload{background:var(--nbs-surf,#0b0e1c);color:var(--nbs-ink,#e9ecf6);}' +
+        'body.nbstil #nbload .nbload-fill{background:linear-gradient(90deg,var(--nbs-acc,#ffd36b),var(--nbs-acc2,#7fb4ff));}' +
+        'body.nbstil #nbload .nbload-spark{background:var(--nbs-acc2,#7fb4ff);' +
+        'box-shadow:0 0 12px 3px color-mix(in srgb,var(--nbs-acc2,#7fb4ff) 60%,transparent);}' +
+        'body.nbstil #nbload .nbload-mk.on{background:var(--nbs-acc,#ffd36b);}' +
+        'body.nbstil:not(.nbdark) #nbload .nbload-fill{background:linear-gradient(90deg,var(--nbs-acc,#9a6b00),var(--nbs-acc2,#2a5bc8));}' +
+        'body.nbstil:not(.nbdark) #nbload .nbload-mk.on{background:var(--nbs-acc,#9a6b00);}';
       if (!s.parentNode) D.head.appendChild(s);
     };
     // the reader's own panel: cover the notebook area under JupyterLab's

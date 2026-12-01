@@ -1,24 +1,11 @@
-info = note_box(
-  "<b>How it's built.</b> Each chapter is a <b>collapsible card</b>. Inside it, a pink <b>Visualisation</b> "
-  "fold lets you drag sliders and watch the plot update; a red <b>Practice</b> fold holds an editable "
-  "exercise with a yellow <b>Run &amp; self-check</b> button and a green <b>Solution</b>; a green "
-  "<b>Interpretation</b> takeaway stays visible below. Both inner folds open and close independently. "
-  "The grey cards (this one, the overview, glossary, summary, …) are un-numbered meta sections."
-  "<h3 style='margin:16px 0 6px;color:#3b444d'>How to read &amp; work through it</h3>"
-  "<ol style='margin:6px 0 0;padding-left:22px;line-height:1.7'>"
-  "<li>Run the <b>Setup</b> section once (it installs packages and loads the toolkit, data &amp; quiz).</li>"
-  "<li>Open a <b>chapter pill</b> (▾) and read its blue formula / info box.</li>"
-  "<li>Expand <b>Visualisation</b> and drag the sliders to see the effect live.</li>"
-  "<li>Expand <b>Practice</b>, complete the code, and press <b>Run &amp; self-check</b>. Open the green "
-  "<b>Solution</b> only after trying.</li>"
-  "<li>Read the green <b>Interpretation</b> to lock in the takeaway.</li>"
-  "</ol>"
-  "<h3 style='margin:16px 0 6px;color:#3b444d'>Colour guide</h3>"
-  "<span style='color:#2c6e91;font-weight:700'>Blue</span> = chapter / theory &amp; formula · "
-  "<span style='color:#c85fa0;font-weight:700'>pink</span> = visualisation · "
-  "<span style='color:#c0392b;font-weight:700'>red</span> = practice · "
-  "<span style='color:#7a5c00;font-weight:700'>yellow</span> = self-check · "
-  "<span style='color:#2f8f6f;font-weight:700'>green</span> = solution &amp; interpretation · "
-  "<span style='color:#3f2170;font-weight:700'>purple</span> = quiz · "
-  "<span style='color:#7b8792;font-weight:700'>grey</span> = meta section.", grey=True)
-build_chapter(None, "How this notebook works", info=info, icon="📘", anchor="howto")
+# R5 (22.11.2026, Werkstatt R5-Notebooks) — the old text described the Lab document (pink and red folds, a yellow
+# button, a Setup section to run first); the notebook is read in the reading window now (Vorlage, R4 reader).
+build_chapter(None, "How to use this notebook", icon="🧭", chapter_open=False,
+    info=note_box(
+      "<b>Every chapter:</b> an idea with its formula, often a <b>figure</b> with sliders, and a "
+      "<b>takeaway</b> at the end.<br><br>"
+      "<b>Move the sliders</b> and watch what changes; each figure says what to look for.<br><br>"
+      "<b>Six chapters have a small coding exercise.</b> Complete the function and run it: the check says "
+      "whether it is right and gives a tip if not. The solution is there when you want it. A solved exercise "
+      "counts towards your progress; nothing is graded, and every chapter is open from the start.",
+      grey=True))

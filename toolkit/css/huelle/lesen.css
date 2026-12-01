@@ -10,21 +10,13 @@
    oder .nbreading ein: nur die Seite um das Fenster — Rand 0 (wie der Rahmen eines Notebook-Viewers) und der Grund
    der Seite = der Grund des Fensters (sonst ein weißer Streifen unter einem dunklen Fenster). Die Werte sind die
    --rw-bg aus 15-reader.css (css_e36 H2 misst: Seite = Fenster, in jedem Stil × hell/dunkel).
-   digi (E38a C1): eigene Regeln im Lesefenster — Grund #f6f7fb / #04050b. */
+   29.11.2026 (Werkstatt N, ein Stil): die Regeln je Stil (cyber, fairy, digi am Lesefenster) sind entfernt — kein
+   Skript setzt das Attribut seit D3 (20.11.), sie griffen nie. */
 html,body{margin:0;padding:0}
 html{background:#ffffff;color-scheme:light}
 @media (prefers-color-scheme:dark){html{background:#1e2329;color-scheme:dark}}
 html:has(.nbrw[data-nbrw-theme=light]){background:#ffffff;color-scheme:light}
 html:has(.nbrw[data-nbrw-theme=dark]){background:#1e2329;color-scheme:dark}
-html:has(.nbrw[data-nbrw-skin=cyber]){background:#faf8ff;color-scheme:light}
-html:has(.nbrw[data-nbrw-skin=fairy]){background:#fffbff;color-scheme:light}
-html:has(.nbrw[data-nbrw-skin=digi]){background:#f6f7fb;color-scheme:light}
-html:has(.nbrw[data-nbrw-skin=cyber][data-nbrw-theme=dark]){background:#0d1120;color-scheme:dark}
-html:has(.nbrw[data-nbrw-skin=fairy][data-nbrw-theme=dark]){background:#1d1629;color-scheme:dark}
-html:has(.nbrw[data-nbrw-skin=digi][data-nbrw-theme=dark]){background:#04050b;color-scheme:dark}
 @media (prefers-color-scheme:dark){
   html:has(.nbrw:not([data-nbrw-theme=light])){background:#1e2329;color-scheme:dark}
-  html:has(.nbrw[data-nbrw-skin=cyber]:not([data-nbrw-theme=light])){background:#0d1120;color-scheme:dark}
-  html:has(.nbrw[data-nbrw-skin=fairy]:not([data-nbrw-theme=light])){background:#1d1629;color-scheme:dark}
-  html:has(.nbrw[data-nbrw-skin=digi]:not([data-nbrw-theme=light])){background:#04050b;color-scheme:dark}
 }

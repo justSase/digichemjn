@@ -79,10 +79,10 @@ def _read_c02(shift=0.55, op=0):
     op = int(op)
     d = float(shift)
     disj = "yes — A ∩ B = ∅" if d >= 0.72 else "no"
-    return readout([("filled", _OPNAME[op]),
-                    ("means", _OPSAY[op]),
+    return readout([(_nbL("filled", "gefärbt"), _OPNAME[op]),
+                    (_nbL("means", "heißt"), _OPSAY[op]),
                     ("disjoint?", disj),
-                    ("overlap", "%.0f %%" % (max(0.0, 1 - d / 0.72) * 100))])
+                    (_nbL("overlap", "Überlappung"), "%.0f %%" % (max(0.0, 1 - d / 0.72) * 100))])
 
 
 viz = [viz_intro_box("",
@@ -94,7 +94,7 @@ viz += slider_plot(_render_c02,
                    {"op": IntSlider(value=0, min=0, max=3, step=1, description="operation"),
                     "shift": FloatSlider(value=0.55, min=0.0, max=0.95, step=0.05,
                                          description="apart")},
-                   readout_fn=_read_c02)
+                   readout_fn=_read_c02, plan="mg2")
 
 _A, _B, _M = TV["A"], TV["B"], TV["M"]
 _inter = sorted(set(_A) & set(_B))
@@ -112,7 +112,13 @@ practice = [
         "the shared elements would otherwise be counted twice — a set has each element once, "
         "however many of the original sets it came from.</div>"),
   numeric_answer([("inter", "#(A ∩ B) ="), ("union", "#(A ∪ B) ="), ("diff", "#(A \\ B) =")],
-                 lambda v: _ans_t2(v), task="t2", columns=3),
+                 lambda v: _ans_t2(v), task="t2", columns=3,
+                 answer=lambda: {"inter": len(_inter), "union": len(_union), "diff": len(_diff)}),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t2", lambda: [
+    "A ∩ B holds what is in both sets, A ∪ B what is in at least one of them (each element once), and the third count what is in A but not in B. Go through A element by element and ask each time: is it also in B?",
+    "A has %d elements and B has %d. Mark the elements of A that also appear in B: they make A ∩ B, and the rest of A makes the third count. For the union use #(A ∪ B) = #A + #B − #(A ∩ B)." % (len(set(_A)), len(set(_B))),
+  ], forbid=lambda: (len(_inter), len(_union), len(_diff))),
   code_fold("def counts(A, B):\n"
             "    # return (#(A and B), #(A or B), #(A without B)) for the two lists\n"
             "    return (..., ..., ...)\n",
@@ -126,7 +132,7 @@ practice = [
 def _ans_t2(v):
     want = {"inter": len(_inter), "union": len(_union), "diff": len(_diff)}
     for k, lab in (("inter", "#(A ∩ B)"), ("union", "#(A ∪ B)"), ("diff", "#(A \\ B)")):
-        if abs(v[k] - want[k]) > tol() * max(1, want[k]):
+        if abs(v[k] - want[k]) > tol():
             if k == "union" and abs(v[k] - (len(_A) + len(_B))) < 0.5:
                 return False, ("That is #A + #B, which counts the %d shared element(s) twice. "
                                "Subtract #(A ∩ B) once." % len(_inter))
@@ -167,5 +173,5 @@ interp = interpretation_box(
   "B' into " + imath("P(A)+P(B)-P(A\\cap B)") + ", and the reason the naive sum is right only "
   "when the two things cannot happen together — when they are disjoint.")
 
-build_chapter(2, "Intersection, union, difference, complement",
+build_chapter(2, "Intersection, union, difference, complement", figure="Two sets and their overlap",
               info=info, viz=viz, practice=practice, interp=interp, locked_by="t1", task="t2")

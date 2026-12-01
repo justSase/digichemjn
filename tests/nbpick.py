@@ -11,7 +11,11 @@ import os, re, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NBS = {"vorlage":  ("vorlage",  "Vorlage_v*.ipynb",                    "cd vorlage && python3 build_vorlage.py"),
        "complex":  ("complex",  "Complex_Numbers_Step_by_Step_v*.ipynb", "cd complex && python3 build_complex.py"),
-       "modeling": ("modeling", "Introduction_to_Modeling_v*.ipynb",     "cd modeling && python3 build_modeling.py")}
+       "modeling": ("modeling", "Introduction_to_Modeling_v*.ipynb",     "cd modeling && python3 build_modeling.py"),
+       # R5 (22.11.2026): die drei nachgezogenen Notebooks
+       "sets":     ("sets",     "Sets_Step_by_Step_v*.ipynb",            "cd sets && python3 build_sets.py"),
+       "start":    ("start",    "Start_Here_How_These_Notebooks_Work_v*.ipynb", "cd start && python3 build_start.py"),
+       "ml":       ("ml",       "Machine_Learning_LLMs_AI_Step_by_Step_v*.ipynb", "cd ml && python3 build_main.py")}
 DEFAULT = "vorlage"
 
 def _ver(p):
@@ -23,7 +27,7 @@ def resolve(name=None):
     if name.endswith(".ipynb") or os.sep in name or "/" in name:
         return name
     if name not in NBS:
-        raise SystemExit("--nb %s: unknown (vorlage | complex | modeling | <file.ipynb>)" % name)
+        raise SystemExit("--nb %s: unknown (%s | <file.ipynb>)" % (name, " | ".join(NBS)))
     d, pat, how = NBS[name]
     hits = sorted(glob.glob(os.path.join(ROOT, d, pat)), key=_ver)
     if not hits:

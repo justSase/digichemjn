@@ -76,8 +76,8 @@ _SIDE = [["A ∪ B", "(A ∪ B)ᶜ"], ["Aᶜ", "Aᶜ ∩ Bᶜ"]]
 def _read_c04(which=0, step=0):
     which, step = int(which), int(step)
     same = "yes — the same region" if step == 1 else "keep going"
-    return readout([("side", "left" if which == 0 else "right"),
-                    ("showing", _SIDE[which][step]),
+    return readout([(_nbL("side", "Seite"), _nbL("left", "links") if which == 0 else _nbL("right", "rechts")),
+                    (_nbL("showing", "zeigt"), _SIDE[which][step]),
                     ("final region", "(A ∪ B)ᶜ" if which == 0 else "Aᶜ ∩ Bᶜ"),
                     ("equal?", same)])
 
@@ -91,7 +91,7 @@ viz = [viz_intro_box("",
 viz += slider_plot(_render_c04,
                    {"which": IntSlider(value=0, min=0, max=1, step=1, description="side"),
                     "step": IntSlider(value=0, min=0, max=1, step=1, description="step")},
-                   readout_fn=_read_c04)
+                   readout_fn=_read_c04, plan="mg4")
 
 _A, _B, _M = TV["A"], TV["B"], TV["M"]
 _lhs = sorted(set(_M) - (set(_A) | set(_B)))
@@ -108,7 +108,13 @@ practice = [
       + "<div style='margin-top:10px'>Then answer the second question: is "
         + imath(r"(A\cap B)^C") + " the same set? Enter <b>1</b> for yes, <b>0</b> for no.</div>"),
   numeric_answer([("n", "#(A ∪ B)ᶜ ="), ("same", "is (A ∩ B)ᶜ the same set? 1 / 0 =")],
-                 lambda v: _ans_t4(v), task="t4"),
+                 lambda v: _ans_t4(v), task="t4",
+                 answer=lambda: {"n": len(_lhs), "same": (1.0 if set(_lhs) == set(_wrong) else 0.0, 0.4)}),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t4", lambda: [
+    "Take the complement last: first build A ∪ B, then keep the elements of M that are not in it. De Morgan says the same set comes out as Aᶜ ∩ Bᶜ, the elements that are in neither set.",
+    "M has %d elements. Strike out every element that is in A or in B, and count what is left. For the second question build (A ∩ B)ᶜ, everything except the shared elements, and compare it with the first set element by element." % len(set(_M)),
+  ], forbid=lambda: (len(_lhs),)),
   code_fold("def de_morgan(M, A, B):\n"
             "    # return (#(A or B)^C, True/False: is (A and B)^C the same set?)\n"
             "    return (..., ...)\n",
@@ -123,7 +129,7 @@ practice = [
 
 def _ans_t4(v):
     want = len(_lhs)
-    if abs(v["n"] - want) > tol() * max(1, want):
+    if abs(v["n"] - want) > tol():
         if abs(v["n"] - len(_wrong)) < 0.5:
             return False, ("That is #(A ∩ B)ᶜ. The complement swaps the operator: (A ∪ B)ᶜ is "
                            "Aᶜ ∩ Bᶜ — outside <i>both</i>.")
@@ -167,5 +173,5 @@ interp = interpretation_box(
   "getting that backwards is one of the most common silent bugs in data selection. The picture "
   "above is worth keeping: it is the same region, reached from two sides.")
 
-build_chapter(4, "The rules, and De Morgan",
+build_chapter(4, "The rules, and De Morgan", figure="De Morgan in the picture",
               info=info, viz=viz, practice=practice, interp=interp, locked_by="t3", task="t4")

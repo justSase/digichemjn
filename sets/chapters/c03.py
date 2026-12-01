@@ -58,7 +58,7 @@ viz = [viz_intro_box("",
 viz += slider_plot(_render_c03,
                    {"m1": IntSlider(value=6, min=1, max=9, step=1, description="#M₁"),
                     "m2": IntSlider(value=2, min=1, max=5, step=1, description="#M₂")},
-                   readout_fn=_read_c03)
+                   readout_fn=_read_c03, plan="mg3")
 
 _d, _c = TV["dice"], TV["coin"]
 
@@ -70,7 +70,13 @@ practice = [
       + "<div style='margin-top:8px'>Give <b>#M</b>, and then <b>#(M₁ × M₁)</b> — the outcomes "
         "of rolling that same die <i>twice</i>, where (2,5) and (5,2) count separately.</div>"),
   numeric_answer([("prod", "#M ="), ("sq", "#(M₁ × M₁) =")],
-                 lambda v: _ans_t3(v), task="t3"),
+                 lambda v: _ans_t3(v), task="t3",
+                 answer=lambda: {"prod": _d * _c, "sq": _d * _d}),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t3", lambda: [
+    "Each outcome is a pair: first the die, then the marker. For every face of the die there is a full set of marker results, so the counts multiply. Rolling the same die twice works the same way, with the die in both places.",
+    "The die has %d faces and the marker %d sides. #M is the number of faces times the number of sides; for M₁ × M₁ multiply the number of faces by itself." % (_d, _c),
+  ], forbid=lambda: (_d * _c, _d * _d)),
   code_fold("import itertools\n\n"
             "def product_size(m1, m2):\n"
             "    # return (number of pairs from m1 and m2, number of pairs from m1 with itself)\n"
@@ -87,12 +93,12 @@ practice = [
 
 def _ans_t3(v):
     w1, w2 = _d * _c, _d * _d
-    if abs(v["prod"] - w1) > tol() * max(1, w1):
+    if abs(v["prod"] - w1) > tol():
         if abs(v["prod"] - (_d + _c)) < 0.5:
             return False, ("You added. Each of the %d faces can be paired with each of the %d "
                            "sides, so the counts multiply." % (_d, _c))
         return False, "#M = #M₁ · #M₂ — multiply the two counts."
-    if abs(v["sq"] - w2) > tol() * max(1, w2):
+    if abs(v["sq"] - w2) > tol():
         n_unord = _d * (_d + 1) // 2
         if abs(v["sq"] - n_unord) < 0.5:
             return False, ("That is the count with the order ignored. A product is ordered: "
@@ -128,5 +134,5 @@ interp = interpretation_box(
   "or parameter space exists because the Cartesian product is too large to write down — which "
   "makes this the most practically important line in the section.")
 
-build_chapter(3, "Counting: cardinality and the Cartesian product",
+build_chapter(3, "Counting: cardinality and the Cartesian product", figure="The grid of pairs",
               info=info, viz=viz, practice=practice, interp=interp, locked_by="t2", task="t3")

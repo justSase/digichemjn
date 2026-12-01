@@ -101,11 +101,26 @@
     });
     var js = man.js || {};
     if (!js.reader) throw new Error('manifest.json: js.reader');
+    // R9 (24.11.2026, Sase Punkt 10): Handy-Fassungen der breiten Abbildungen (handy.<lang>.json, nur wenn das Paket sie hat).
+    // Am Handy (≤ 760 px) gleich mit geladen; wird das Fenster später schmal, holt der Leser sie über NS.handyLaden().
+    var hd = 'handy.' + lang + '.json', hdDa = !!(meta.dateien && meta.dateien[hd]), hdP = null;
+    NS.handyLaden = function () {
+      if (!hdDa) return W.Promise.resolve(null);
+      if (!hdP) hdP = get(new W.URL(hd, pkg).href, 'json').then(function (j) {
+        if (!j || typeof j.z !== 'string' || !W.DecompressionStream) return null;
+        var bin = W.atob(j.z), u = new W.Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        return new W.Response(new W.Blob([u]).stream().pipeThrough(new W.DecompressionStream('deflate'))).text().then(JSON.parse);
+      }).then(function (m) { NS.handy = m && typeof m === 'object' ? m : null; return NS.handy; }, function () { return null; });
+      return hdP;
+    };
+    var handyJetzt = false; try { handyJetzt = W.matchMedia('(max-width: 760px)').matches; } catch (e) {}
     return W.Promise.all([
       get(new W.URL('lesefassung.' + lang + '.html', pkg).href, 'text'),
       get(new W.URL('daten.json', pkg).href, 'json').then(null, function () { return null; }),   // optional (VERTRAG)
       get(js.reader, 'text'),
-      W.Promise.all(css).then(function () { mark('css'); })
+      W.Promise.all(css).then(function () { mark('css'); }),
+      handyJetzt ? NS.handyLaden() : null
     ]);
   }).then(function (r) {
     if (!r) return;

@@ -20,3 +20,5 @@ b complex  build_complex.py
 b sets     build_sets.py
 b ml       build_main.py
 b modeling build_modeling.py
+b vorlage  build_vorlage.py   # R5 (22.11.2026): sechs — die Vorlage gehört dazu, alle aus build_vorlage.py abgeleitet
+# (werkstatt R5: werkzeuge/bauskripte.py). There are six. Count them.

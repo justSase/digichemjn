@@ -30,7 +30,7 @@ viz = [viz_intro_box("",
 viz += slider_plot(render, {"qx": FloatSlider(value=0.25, min=0, max=1, step=0.05, description="qx"),
                             "qy": FloatSlider(value=0.85, min=0, max=1, step=0.05, description="qy")})
 
-def check(ns):
+def _check_t5(ns):          # R5: own name (the reading window's check is found by its name)
     f = ns.get("my_softmax")
     if f is None: return False, "Define a function called <code>my_softmax</code>."
     out = np.asarray(f([1.0, 2.0, 3.0]), dtype=float)
@@ -46,24 +46,25 @@ def check(ns):
     return False, "The result must be ≥ 0 and sum to 1 (yours sums to %s). exp, then divide by the sum." % fnum(s)
 
 practice = [
-  exercise_box("",
-               taskline("Complete my_softmax(z) so that it turns a vector of scores into a probability "
-                        "distribution.") +
-               formula_line(r"$\mathrm{softmax}(z)_i=\dfrac{e^{z_i}}{\sum_j e^{z_j}}$", color="#7a4a4a") +
-               "In words: exponentiate every score with np.exp so all values become positive, then "
-               "divide each one by the sum of them all so the whole vector adds up to 1. One practical "
-               "tip for numerical stability is to subtract the largest score from every element first, "
-               "writing z - z.max(); this leaves the result unchanged but stops np.exp from overflowing "
-               "on large inputs."),
-  editable_exercise(
-    "def my_softmax(z):\n    z = np.asarray(z, dtype=float)\n    return z\n", check),
-  solution_box("Worked version:",
-    "def my_softmax(z):\n    z = np.asarray(z, dtype=float)\n    z = z - z.max()\n    e = np.exp(z)\n    return e / e.sum()")]
+  # R5 (23.11.2026): the exercise is a coding task of its own (t5) — checked in Lab, with pruefe("t5") and in the
+  # reading window (Pyodide, the same check); it counts on the coding lane and locks no chapter (was editable_exercise)
+  code_fold("def my_softmax(z):\n    z = np.asarray(z, dtype=float)\n    return z\n",
+            _check_t5, task="t5", title="💻  Write it in code",
+            task_text=(
+                 taskline("Complete my_softmax(z) so that it turns a vector of scores into a probability "
+                          "distribution.") +
+                 formula_line(r"$\mathrm{softmax}(z)_i=\dfrac{e^{z_i}}{\sum_j e^{z_j}}$", color="#7a4a4a") +
+                 "In words: exponentiate every score with np.exp so all values become positive, then "
+                 "divide each one by the sum of them all so the whole vector adds up to 1. One practical "
+                 "tip for numerical stability is to subtract the largest score from every element first, "
+                 "writing z - z.max(); this leaves the result unchanged but stops np.exp from overflowing "
+                 "on large inputs."),
+            solution="def my_softmax(z):\n    z = np.asarray(z, dtype=float)\n    z = z - z.max()\n    e = np.exp(z)\n    return e / e.sum()")]
 
 interp = interpretation_box(
     "The bars are the <b>attention weights</b>, showing how much the query 'looks at' each token. They always sum to "
     "1, because they come from the <b>softmax</b> you just implemented. A query near a token's key puts most "
     "weight there. Stacking many such attention operations is the core mechanism of every transformer/LLM.")
 
-build_chapter(10, "Attention: The heart of the transformer",
-              info=info, viz=viz, practice=practice, interp=interp)
+build_chapter(10, "Attention: The heart of the transformer", figure="Attention weights",
+              info=info, viz=viz, practice=practice, interp=interp, task="t5")   # R5: the chapter carries its coding task (timeline mark, reader)

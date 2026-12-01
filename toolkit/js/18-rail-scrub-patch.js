@@ -630,68 +630,60 @@
       }
       // 2026-10-02 (E17.2, Applikation + Struktur) — ONE WINDOW FOR THE PERSON.
       // 👤 opens it (page "code"); 📚 is gone from the corner (11-rail-layout)
-      // and its statistics are part of it. From the top: the ACCOUNT (person
-      // id or "not logged in", log in/out, code, QR, file — E19.5 form) ·
+      // and its statistics are part of it. From the top (19.11. P0: the
+      // ACCOUNT cell with its log-in is gone) ·
       // SETTINGS (favourite style, light/dark, language, role, default
       // content) · PROGRESS (per notebook and the sum, difficulty) · start
       // over. The toolkit's single-notebook code box stays in the page but
       // out of sight: the account field takes those codes and hands them to
       // it. Rebuilt panels lose the cells; every sync puts them back.
-      // Contract for the stylesheet: `.nbcell.nbacct-cell > .nbacct`,
-      // `.nbcell.nbprefs-cell` with `.nbpref-row > label + select.nbpref[data-k]`.
+      // Contract for the stylesheet: `.nbcell.nbprefs-cell` with `.nbpref-row > label + select.nbpref[data-k]`.
       var PREF_OPT = {
-        skin: [['digi', 'digi', 'digi'], ['minimal', 'minimal', 'minimal'], ['cyber', 'cyber', 'cyber'], ['fairy', 'fairy', 'fairy']],   // E34
-        theme: [['auto', 'as JupyterLab', 'wie JupyterLab'], ['light', 'light', 'hell'], ['dark', 'dark', 'dunkel']],
         lang: [['en', 'English', 'English'], ['de', 'Deutsch', 'Deutsch']],
         mode: [['', 'ask on the cover', 'auf dem Cover fragen'], ['both', 'calculate and code', 'rechnen und programmieren'],
                ['calc', 'only calculating', 'nur rechnen'], ['code', 'only coding', 'nur programmieren'],
                ['plain', 'text and figures', 'Text und Abbildungen']]};
-      var PREF_LAB = {skin: ['Favourite style', 'Lieblingsstil'], theme: ['Light / dark', 'Hell / dunkel'],
-                      lang: ['Language', 'Sprache'], mode: ['Default content', 'Standardinhalt']};
+      var PREF_LAB = {lang: ['Language', 'Sprache'], mode: ['Default content', 'Standardinhalt']};
       function acctPanel(host){
         var A = window.__nbAcct, grid = host.querySelector('.nbdrawer-grid');
         if (!A || !grid) return;
         var de = A.lang() === 'de', ix = de ? 2 : 1, L = function(en, dd){ return de ? dd : en; };
         var st = grid.querySelector('.nbcell.pg-stats');
         // rebase 03.10.: the cells by the stylesheet's contract (css-E17.2):
-        // pg-acct (1) · pg-code, the old single-notebook code (2) · pg-set (3)
-        // · pg-stats (4) · pg-code with the reset slot (5); the order is the
-        // stylesheet's, the DOM follows it as well
+        // pg-code, the old single-notebook code · pg-set · pg-stats · pg-code
+        // with the reset slot; the order is the stylesheet's, the DOM follows it.
+        // 19.11. P0 (Sase): no account cell (pg-acct, log-in) any more — an
+        // older one is taken off; accounts live in the digi app
         var acc = grid.querySelector(':scope > .nbcell.pg-acct'), pr = grid.querySelector(':scope > .nbcell.pg-set');
+        if (acc) { acc.parentNode.removeChild(acc); acc = null; }
         var oc = null;
         [].forEach.call(grid.querySelectorAll(':scope > .nbcell.pg-code'), function(c){
           if (!oc && c.querySelector('[data-slot="nbctl-code"]')) oc = c; });
-        if (!acc) {
-          acc = document.createElement('div'); acc.className = 'nbcell pg-acct';
-          acc.innerHTML = '<div class="nbcell-h"></div><div class="nbacct" data-where="panel"></div>';
-          grid.insertBefore(acc, grid.firstChild);
-        }
         if (!pr) {
           pr = document.createElement('div'); pr.className = 'nbcell pg-set';
           pr.innerHTML = '<div class="nbcell-h"></div><div class="nbprefs"></div>';
-          grid.insertBefore(pr, oc ? oc.nextSibling : acc.nextSibling);
+          grid.insertBefore(pr, oc ? oc.nextSibling : grid.firstChild);
           if (st) grid.insertBefore(st, pr.nextSibling);
         }
         // the role is a setting now (pg-set); its old row and the line about
         // 📚 (gone, E17.2) leave the code cell
         if (oc) [].forEach.call(oc.querySelectorAll(':scope > .nbrolerow, :scope > .nbcell-n'), function(e){
           if (e.style.display !== 'none') e.style.setProperty('display', 'none', 'important'); });
-        var hs = [[acc, L('Account', 'Konto')], [pr, L('Settings', 'Einstellungen')], [st, L('Progress', 'Fortschritt')]];
+        var hs = [[pr, L('Settings', 'Einstellungen')], [st, L('Progress', 'Fortschritt')]];
         hs.forEach(function(x){ var hh = x[0] && x[0].querySelector('.nbcell-h'); if (hh && hh.textContent !== x[1]) hh.textContent = x[1]; });
         var sn = st && st.querySelector('.nbcell-n');
         if (sn) { var t0 = L('Stays in this browser. No grade.', 'Bleibt in diesem Browser. Keine Note.'); if (sn.textContent !== t0) sn.textContent = t0; }
-        if (window.__nbAcctForm) window.__nbAcctForm(acc.querySelector('.nbacct'));
         var box = pr.querySelector('.nbprefs'), f = A.fav();
         var sig = de + JSON.stringify(f);
         if (box.__nbSig === sig || (document.activeElement && box.contains(document.activeElement))) return;
         box.__nbSig = sig;
-        box.innerHTML = ['skin', 'theme', 'lang', 'mode'].map(function(k){      // E38a J3: no role
+        box.innerHTML = ['lang', 'mode'].map(function(k){      // E38a J3: no role; 29.11.2026: kein Stil, kein hell/dunkel
           return '<div class="nbset-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0"><label>' + PREF_LAB[k][de ? 1 : 0] + '</label><select class="nbpref'
                + '" data-k="' + k + '">' + PREF_OPT[k].map(function(o){
                  return '<option value="' + o[0] + '"' + (String(f[k] || '') === o[0] ? ' selected' : '') + '>' + o[ix] + '</option>';
                }).join('') + '</select></div>';
-        }).join('') + '<div class="nbcell-n">' + L('Logged in, these follow you to every notebook and machine.',
-                    'Angemeldet folgen sie Ihnen in jedes Notebook und auf jeden Rechner.') + '</div>';
+        }).join('') + '<div class="nbcell-n">' + L('These stay in this browser and hold in every notebook.',
+                    'Sie bleiben in diesem Browser und gelten in jedem Notebook.') + '</div>';
       }
       window.__nbAcctPanel = acctPanel;                 // the 👤 window is here (test_js E17.2)
       if (window.__nbPrefOff) { try { window.__nbPrefOff(); } catch (e) {} }
@@ -700,13 +692,6 @@
         if (!t || !t.classList || !t.classList.contains('nbpref') || !window.__nbAcct) return;
         var k = t.getAttribute('data-k'), v = t.value, A = window.__nbAcct;
         A.setFav(k, v);
-        if (k === 'skin' && window.__nbApplySkin) { try { themeFade(); } catch (e) {} window.__nbApplySkin(); }
-        if (k === 'theme') {
-          // "as JupyterLab": the front end's state is the choice again (E15.3)
-          if (v === 'auto' && window.__nbStore) window.__nbStore.set('digichemjn.theme.v1',            // E25.o
-              document.body.getAttribute('data-jp-theme-light') === 'false' ? 'dark' : 'light');
-          if (window.__nbApplyTheme) window.__nbApplyTheme();
-        }
         if (k === 'lang' && window.__nbLangGo) window.__nbLangGo(v);                 // E17.1
         if (window.__nbCoverPaint) { try { window.__nbCoverPaint(); } catch (e) {} }
         var h = document.getElementById(HOST_ID);
@@ -754,7 +739,7 @@
                   // build that had none is rebuilt rather than patched. Without
                   // this line the circle count and the shape both matched and
                   // the new edge simply never appeared.
-                  '.nbgrip', '.nbmap-cursor', '.nbbtn.nbskin',
+                  '.nbgrip', '.nbmap-cursor',
                   '.nbcell.pg-stats', 'button.nbseries']
                  .map(function(sel){ return root.querySelector(sel) ? 1 : 0; }).join('');
         };

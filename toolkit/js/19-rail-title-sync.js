@@ -252,8 +252,8 @@
         sb.style.cssText = 'position:fixed;pointer-events:none;box-sizing:border-box;'
           + 'left:' + sbl + 'px;top:' + tTop + 'px;width:' + sbw + 'px;'
           + 'height:' + tH + 'px;border-radius:5px;' + (sbOn ? '' : 'visibility:hidden;')
-          + 'background:color-mix(in srgb,var(--nbskin-line,#c3ced8) 45%%,transparent);'
-          + 'box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nbskin-line,#c3ced8) 60%%,transparent);';
+          + 'background:color-mix(in srgb,var(--nbs-line,#c3ced8) 45%%,transparent);'
+          + 'box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nbs-line,#c3ced8) 60%%,transparent);';
         var sMin = Math.max(0, window.__nbTopAt || 0);
         var sSpan = scB ? Math.max(1, scB.scrollHeight - scB.clientHeight - sMin) : 1;
         var sFr = scB ? Math.max(0, Math.min(1, (scB.scrollTop - sMin) / sSpan)) : 0;
@@ -1021,40 +1021,14 @@
       // that rewrote the mailto (an older build's listener is switched off).
       if (window.__nbFbOff) { try { window.__nbFbOff(); } catch (e) {} window.__nbFbOff = null; }
       function fbClean(){
-        [].forEach.call(document.querySelectorAll('.nbfb-cover, .nbfb-tick'), function(e){ e.remove(); });
+        [].forEach.call(document.querySelectorAll('.nbfb-cover, .nbfb-tick, .nbfb'), function(e){ e.remove(); });   // 19.11. P0: no feedback line at all
       }
-      // 2026-10-02 (E17.3, Applikation + Struktur) — LOG IN ON THE COVER.
-      // Above Play, where the reader decides how to start: the same form as
-      // in 👤 (12-rail-series-role, E19.5) — code + password + "Log in",
-      // "New account", "Load file"; logged in it names the person id and
-      // offers "Log out". A log-in brings the favourites at once: the cards
-      // (content, language) stand on them, the cover's timeline wears the
-      // style. Before the first Play nothing of ours runs (the cover is the
-      // markdown cell alone), so the form appears once the page knows us —
-      // the cover beside a run notebook, a reload after a run, or any cover
-      // of a notebook opened after one ran. Contract: `.nbacct[data-where=
-      // "cover"]` with its heading `.nbacct-t` (py-E17.3, 13-stats.css).
+      // E17.3 (log in on the cover) is gone since 19.11. P0 (Sase): no account in the notebooks — accounts live
+      // in the digi app. An older cover's block (py-E17.3 `.nbacct`, its fold `details.nbacct-fold`) is taken off.
       function acctCover(){
-        if (!window.__nbAcctForm) return;
         [].forEach.call(allCls(document, 'nbcover'), function(cov){      // E22.1b
-          var play = cov.querySelector('.nbcover-play');
-          if (!play) return;
-          // rebase 03.10.: py-E17.3 puts THE block in the cover (`.nbacct`,
-          // inline display:none, its data-* stripped by the sanitiser) — it
-          // is adopted, no second one; a build without it gets one from here
-          var w = cov.querySelector('.nbacct');
-          if (!w) {
-            w = document.createElement('div');
-            w.className = 'nbacct';
-            w.style.cssText = 'max-width:640px;margin:0 auto 18px';
-          }
-          if (w.getAttribute('data-where') !== 'cover') w.setAttribute('data-where', 'cover');
-          // right above Play, under the language and the cards (they are put
-          // before Play as well); never moved while the reader types in it
-          var ae = document.activeElement;
-          // E25.k: in its fold ("Sign in ▸", py-E25.k `details.nbacct-fold`) it stays
-          if (!w.closest('.nbacct-fold') && w.nextElementSibling !== play && !(ae && w.contains(ae))) play.parentNode.insertBefore(w, play);
-          window.__nbAcctForm(w);
+          [].forEach.call(cov.querySelectorAll('details.nbacct-fold, .nbacct'), function(w){
+            if (w.parentNode) w.parentNode.removeChild(w); });
         });
       }
       // 2026-10-06 (E24.3, JavaScript) — THE COVER IS THE FIRST OUTPUT THE
@@ -1776,8 +1750,8 @@
         place(host, src);
         applyZoom(host, src);
         applyGui(host);
-        applyTheme();           // follow the front end, unless the reader said otherwise
-        applySkin();            // ...and the skin is the reader's alone
+        applyTheme();           // follow the environment (29.11.2026: always)
+        applyStil();            // ...der eine Stil (29.11.2026: keine Skins mehr)
         applyRole();            // ...and so is what they are shown of the series
         unlockCell(src);        // and keep the output out of a fold JupyterLab offers
         ownCells(host, src);    // R2 · H3 — a mark for each cell of the reader's
@@ -1991,18 +1965,8 @@
         // The front end's theme can change without us: the Settings menu, a
         // system preference, another extension.
         //
-        // 2026-09-25 — AND IT DOES NOT REACH INTO THE DOCUMENT ANY MORE.
-        // This observer used to answer a front-end theme change with
-        // `setThemePref('')` — it DELETED the reader's own choice, and
-        // applyTheme() then fell back to whatever JupyterLab had just decided.
-        // That is the whole of "the Jupyter theme still interferes with the
-        // design settings": every switch in the Settings menu silently wiped
-        // the notebook's own brightness. The line is gone. What stays is the
-        // re-run of applyTheme(), because `nbforce-dark` / `nbforce-light` are
-        // computed AGAINST the front end — they are how our choice paints over
-        // JupyterLab's chrome, so they have to be recomputed when that chrome
-        // changes. Our brightness is ours; the override that keeps the rest of
-        // the window agreeing with it is what follows.
+        // 29.11.2026 (Sase 04:48): hell/dunkel ist nur noch die Umgebung; applyTheme() folgt ihr (15-rail-theme beobachtet
+        // auch VS Code, Colab und das System). Hier bleibt das sanfte Überblenden beim Wechsel in JupyterLab.
         var tmo = new MutationObserver(function(){
           if (document.body.getAttribute('data-jp-theme-light') !== window.__nbrailLight) {
             window.__nbrailLight = document.body.getAttribute('data-jp-theme-light');
@@ -2295,51 +2259,7 @@
             }
             return;
           }
-          if (t.classList.contains('nbskin')) {           // 🎨 the style
-            themeFade();
-            nextSkin();
-            return;
-          }
-          if (t.classList.contains('nbtheme')) {          // ◐ light / dark
-            // 2026-09-24au — THE SWITCH READS THE DOCUMENT, NOT THE FRONT END.
-            // `|| labDark()` made the button one-way under a dark JupyterLab:
-            // the reader's light choice clears `nbdark`, but labDark() stays
-            // true, so the next press computed "we are dark" and asked for
-            // light again — measured, the document sat on nbforce-light and
-            // never came back. `applyTheme()` writes `nbdark` for the effective
-            // state, front end or reader whichever decided it, so that class
-            // alone is the truth here.
-            var dark = document.body.classList.contains('nbdark');
-            // One switch for the whole window, one duration: the fade is armed
-            // BEFORE anything changes, so the front end's surfaces and ours move
-            // together instead of ours snapping while JupyterLab's glides.
-            themeFade();
-            var want = dark ? 'light' : 'dark';
-            // The reader's choice is recorded first, so the document changes in
-            // this frame whatever the front end does about it.
-            setThemePref(want);
-            applyTheme();
-            // ...then ask the front end to come along. `commands.execute`
-            // returns a PROMISE: it does not throw when the command is missing,
-            // so silence must never be read as success. A moment later we LOOK:
-            // if the front end moved, its theme is the truth and our override is
-            // dropped again, so a later change from the Settings menu is not
-            // fighting a stale class. That is exactly how the light mode was
-            // lost — a class nothing ever took off.
-            window.__nbthemeSelf = Date.now();   // this mutation is ours
-            var app = window.jupyterapp || window.jupyterlab || null;
-            if (app && app.commands && app.commands.execute) {
-              var name = want === 'dark' ? 'JupyterLab Dark' : 'JupyterLab Light';
-              try { app.commands.execute('apply-theme:' + name); } catch (e) {}
-              // JupyterLab 4 takes the theme as an ARGUMENT, not as part of the id
-              try { app.commands.execute('apply-theme', {theme: name}); } catch (e) {}
-            }
-            // No "look again in 420 ms". The reader's choice stands until the
-            // reader changes it somewhere else; the front end coming along
-            // afterwards lands on the colours that are already on screen, so
-            // nothing moves twice.
-            return;
-          }
+          // 29.11.2026 (Sase 04:48): kein ◐ mehr — hell/dunkel bestimmt die Umgebung (applyTheme, 15-rail-theme)
         };
 
         // The two sliders. One control each: drag it, wheel over it, or

@@ -32,4 +32,4 @@ interp = interpretation_box(
     "<b>test MSE ↑</b> (overfitting). The best model is the simplest one that still fits, which is why we "
     "always keep a test set.")
 
-build_chapter(6, "Over- and underfitting", info=info, viz=viz, interp=interp)
+build_chapter(6, "Over- and underfitting", figure="Fitting a polynomial", info=info, viz=viz, interp=interp)

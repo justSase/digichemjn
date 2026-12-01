@@ -48,9 +48,13 @@ def _render_c06(n=6, m=1, mode=0):
     ax2.tick_params(colors=PAL["sum"], labelcolor=PAL["sum"], labelsize=9)
     for sp in ax2.spines.values():
         sp.set_color(PLOT_INK); sp.set_linewidth(1.0)
-    ax2.set_ylabel("running Σ" if mode == 0 else "running Π", color=PAL["sum"], fontsize=11)
-    ax2.set_ylim(0, max(220.0, float(run[-1]) * 1.12) if mode == 0
-                 else max(10.0, float(run[-1]) * 1.12))
+    # R5 (22.11.2026): FIXED AXES (tests/test_fixed.py) — the running total had a limit that followed the data, so the
+    # axis moved with every step. Σ: 0 … 320 (the largest sum, 1² + … + 9² = 285); Π on a log axis 1 … 10⁶ (9! = 362 880)
+    ax2.set_ylabel("running Σ" if mode == 0 else "running Π (log)", color=PAL["sum"], fontsize=11)
+    if mode == 0:
+        ax2.set_ylim(0, 320)
+    else:
+        ax2.set_yscale("log"); ax2.set_ylim(1, 1e6)
     return fig
 
 
@@ -61,39 +65,47 @@ def _read_c06(n=6, m=1, mode=0):
     js = np.arange(m, n + 1)
     terms = js.astype(float) ** 2 if mode == 0 else js.astype(float)
     total = float(terms.sum()) if mode == 0 else float(np.prod(terms))
-    return readout([("terms", "j = %d … %d" % (m, n)),
+    return readout([(_nbL("terms", "Glieder"), "j = %d … %d" % (m, n)),
                     ("how many", str(len(js))),
                     ("written out", " %s " % ("+" if mode == 0 else "·")
                      .join("%d" % t for t in terms)),
-                    ("total", "%d" % total)])
+                    (_nbL("total", "zusammen"), "%d" % total)])
 
 
 viz = [viz_intro_box("",
     "The bars are the individual terms; the green line is the running total. Move the lower "
     "limit and count the bars — <b>both limits are included</b>, so j from 3 to 7 is five terms. "
     "Then switch <b>mode</b> to the product and watch the right-hand axis: the same numbers, "
-    "multiplied instead of added, leave the picture almost at once. That is the factorial's "
+    "multiplied instead of added, grow so fast that the axis has to be logarithmic. That is the factorial's "
     "temperament, and the reason chapter 7 needs a way to cancel most of it.")]
 viz += slider_plot(_render_c06,
                    {"mode": IntSlider(value=0, min=0, max=1, step=1, description="Σ / Π"),
                     "m": IntSlider(value=1, min=1, max=9, step=1, description="from j ="),
                     "n": IntSlider(value=6, min=1, max=9, step=1, description="to j =")},
-                   readout_fn=_read_c06)
+                   readout_fn=_read_c06, plan="mg6", rahmen=("mode",))
 
-_m, _n, _f = TV["m_sum"], TV["n_sum"], TV["fact"]
-_sum_want = sum(j * j for j in range(_m, _n + 1))
+# R5 (23.11.2026): own names — c07 sets _n again (choose), and the Lab called hint and check of exercise 6 later with
+# that _n ("ends at 6, 5 terms" for a sum to 8: py_e38_p2 D1)
+_m6, _n6, _f6 = TV["m_sum"], TV["n_sum"], TV["fact"]
+_sum_want = sum(j * j for j in range(_m6, _n6 + 1))
 _fact_want = 1
-for _j in range(1, _f + 1):
+for _j in range(1, _f6 + 1):
     _fact_want *= _j
 
 practice = [
   exercise_box("", taskline("<b>Two values, both written out by hand.</b>")
-      + formula_line(r"$\sum_{j=%d}^{%d} j^2 \qquad\text{and}\qquad %d!$" % (_m, _n, _f))
+      + formula_line(r"$\sum_{j=%d}^{%d} j^2 \qquad\text{and}\qquad %d!$" % (_m6, _n6, _f6))
       + "<div>Write the first one out term by term before adding — the point of the exercise is "
         "the number of terms, not the arithmetic. Remember that <b>both</b> limits belong to "
         "the sum.</div>"),
-  numeric_answer([("s", "Σ j² ="), ("f", "%d! =" % _f)],
-                 lambda v: _ans_t6(v), task="t6"),
+  numeric_answer([("s", "Σ j² ="), ("f", "%d! =" % _f6)],
+                 lambda v: _ans_t6(v), task="t6",
+                 answer=lambda: {"s": _sum_want, "f": _fact_want}),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t6", lambda: [
+    "Write the sum out term by term: one square for every j from the lower to the upper limit, both limits included. The factorial is the product of all whole numbers from 1 up to the number.",
+    "The sum starts at %d and ends at %d, so it has %d terms: %d² + … + %d². The factorial %d! is the product 1 · 2 · … · %d." % (_m6, _n6, _n6 - _m6 + 1, _m6, _n6, _f6, _f6),
+  ], forbid=lambda: (_sum_want, _fact_want)),
   code_fold("def sigma_pi(m, n, k):\n"
             "    # return (sum of j*j for j from m to n inclusive, k factorial)\n"
             "    return (..., ...)\n",
@@ -109,36 +121,42 @@ practice = [
 
 
 def _ans_t6(v):
-    if abs(v["s"] - _sum_want) > tol() * max(1, _sum_want):
-        short = sum(j * j for j in range(_m, _n))
+    if abs(v["s"] - _sum_want) > tol():
+        short = sum(j * j for j in range(_m6, _n6))
         if abs(v["s"] - short) < 0.5:
             return False, ("You stopped one term early — j = %d belongs to the sum as well."
-                           % _n)
-        if abs(v["s"] - sum(range(_m, _n + 1))) < 0.5:
+                           % _n6)
+        if abs(v["s"] - sum(range(_m6, _n6 + 1))) < 0.5:
             return False, "You added the j, not the j². Each term is squared first."
         return False, ("Write it out: %s. There are %d terms."
-                       % (" + ".join("%d²" % j for j in range(_m, _n + 1)), _n - _m + 1))
-    if abs(v["f"] - _fact_want) > tol() * max(1, _fact_want):
-        if abs(v["f"] - sum(range(1, _f + 1))) < 0.5:
+                       % (" + ".join("%d²" % j for j in range(_m6, _n6 + 1)), _n6 - _m6 + 1))
+    if abs(v["f"] - _fact_want) > tol():
+        if abs(v["f"] - sum(range(1, _f6 + 1))) < 0.5:
             return False, "That is the sum 1+2+…+n. A factorial multiplies."
-        return False, ("%d! = %s." % (_f, " · ".join(str(j) for j in range(_f, 0, -1))))
+        return False, ("%d! = %s." % (_f6, " · ".join(str(j) for j in range(_f6, 0, -1))))
     return True, ("Correct: %d terms giving %d, and %d! = %d."
-                  % (_n - _m + 1, _sum_want, _f, _fact_want))
+                  % (_n6 - _m6 + 1, _sum_want, _f6, _fact_want))
 
 
 def _check_t6(g):
     f = g.get("sigma_pi")
     if not callable(f):
         return False, "Define a function called sigma_pi(m, n, k)."
-    import math
-    for m, n, k in ((_m, _n, _f), (3, 7, 5), (1, 1, 1), (2, 4, 0)):
+    for m, n, k in ((_m6, _n6, _f6), (3, 7, 5), (1, 1, 1), (2, 4, 0)):
         try:
             out = f(m, n, k)
         except Exception as e:
             return False, "sigma_pi(%d, %d, %d) raised %r." % (m, n, k, e)
         if not isinstance(out, (tuple, list)) or len(out) != 2:
             return False, "Return exactly two values."
-        want = (sum(j * j for j in range(m, n + 1)), math.factorial(k))
+        # R5 (23.11.2026): without `import math` inside the check — the reading window takes a check along only with
+        # names it can find in the notebook (_nbrw_pysrc: "math" was unknown, so Code 6 stayed open after a correct run)
+        s_want, f_want = 0, 1
+        for j in range(m, n + 1):
+            s_want += j * j
+        for j in range(1, k + 1):
+            f_want *= j
+        want = (s_want, f_want)
         if (int(out[0]), int(out[1])) != want:
             return False, ("For m=%d, n=%d, k=%d the answer is %r — note 0! = 1."
                            % (m, n, k, want))
@@ -152,5 +170,5 @@ interp = interpretation_box(
   "forward: <b>read off the limits first and count the terms</b>, before looking at what is "
   "being summed. Most Σ mistakes are off-by-one, not algebra.")
 
-build_chapter(6, "Σ, Π and the factorial",
+build_chapter(6, "Σ, Π and the factorial", figure="Terms and running total",
               info=info, viz=viz, practice=practice, interp=interp, locked_by="t5", task="t6")

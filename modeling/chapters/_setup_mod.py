@@ -35,6 +35,7 @@ set_metadata(
     audience="Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, "
              "Sustainable Materials — from the 7th semester",
     prerequisites="School algebra and the exponential function; no programming knowledge required",
+    prerequisites_de="Schulalgebra und die Exponentialfunktion; Programmierkenntnisse nicht nötig",   # R9: Vorwissen auf Deutsch (Startseite der App)
     keywords=["modeling", "pharmacokinetics", "calibration", "objective function",
               "gradient descent", "sensitivity analysis", "Monte-Carlo", "OER", "DigiChemJN"],
     source="Lecture 'Vertiefende Methoden der Bioinformatik — Introduction to Modeling' "
@@ -140,6 +141,11 @@ def _near(v, want):
     """The answer check's tolerance: the difficulty setting (tol()), plus half a
     unit in the third decimal so that a correctly ROUNDED answer always passes."""
     return abs(float(v) - want) <= tol() * max(1.0, abs(want)) + 5e-4
+
+def _tol_m(want):
+    """R4 (22.11.2026): dieselbe Toleranz wie _near, als Zahl für den Leser (numeric_answer(answer=…)). Ohne answer= gab es
+    die Rechenaufgaben von Modeling im Leser (lesen.html, Jupyter nach Run All) gar nicht — nur ihre Frage."""
+    return tol() * max(1.0, abs(float(want))) + 5e-4
 
 def _g3(x):
     """A number for a worked line: at most three decimals, no trailing zeros."""

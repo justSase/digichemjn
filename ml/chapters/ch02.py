@@ -1,10 +1,12 @@
+# R7 (23.11.2026): kurze Tabellen-/Regler-Wörter direkt mit _nbL (wie modeling/chapters/byod_m.py) — ein Paar in de.txt
+# würde auch gleichlautende Schlüssel ("answers" in _setup_extra.py, Regler-Namen) übersetzen. (behauptete bisher: Englisch)
 info = note_box(
   "In classical programming you write the <b>rules</b> and the computer applies them. "
   "<b>Machine learning</b> turns this around. You provide <b>examples</b> (the data), and the computer "
   "<i>learns the rule</i> by itself, adjusting its internal <b>parameters</b> until its predictions match "
   "those examples."
   "<div style='margin:14px 0'>" + make_table(["paradigm","you provide","the computer finds"],
-      [["programming","rules + data","answers"],
+      [[_nbL("programming", "Programmieren"),"rules + data",_nbL("answers", "Antworten")],
        ["<b>machine learning</b>","data + answers","<b>the rule (parameters)</b>"]], scheme="info") + "</div>"
   "In <b>supervised</b> learning the examples are labelled, so the model either predicts a number "
   "(regression) or assigns a category (classification). "

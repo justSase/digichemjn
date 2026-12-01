@@ -42,7 +42,7 @@ def _read_c02(a=3.0, b=2.0):
         1 if (a > 0 and b > 0) else 2 if (a < 0 and b > 0) else 3 if (a < 0 and b < 0) else 4)
     return readout([("z", zs(complex(a, b), 1)), ("|z|", "%.3f" % r),
                     ("φ", "%.3f rad" % phi), ("", "%.1f°" % np.degrees(phi)),
-                    ("quadrant", str(quad) if quad else "on an axis")])
+                    (_nbL("quadrant", "Quadrant"), str(quad) if quad else _nbL("on an axis", "auf einer Achse"))])
 
 viz = [viz_intro_box("",
     "Drag <b>a</b> and <b>b</b> and watch four things at once: the point, the arrow, its length "
@@ -52,7 +52,7 @@ viz = [viz_intro_box("",
     "and you are back to an ordinary real number. This is what “the reals sit inside ℂ” means "
     "in the picture (ℂ is the set of all complex numbers).")]
 viz += slider_plot(_render_c02, {"a": FloatSlider(value=3.0, min=-5, max=5, step=0.5, description="a = Re(z)"),
-                                 "b": FloatSlider(value=2.0, min=-5, max=5, step=0.5, description="b = Im(z)")}, readout_fn=_read_c02)
+                                 "b": FloatSlider(value=2.0, min=-5, max=5, step=0.5, description="b = Im(z)")}, readout_fn=_read_c02, plan="cx2")
 
 _zc = TV["z1"]
 _QOPTS = ["Quadrant I  (Re > 0, Im > 0)", "Quadrant II  (Re < 0, Im > 0)",

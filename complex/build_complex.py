@@ -1,4 +1,18 @@
 import json, re
+# R5 (22.11.2026, Werkstatt R5-Notebooks): generated from vorlage/build_vorlage.py by werkzeuge/bauskripte.py —
+# only names, the title card and the chapter lists differ (ANLEITUNG „Alle Notebooks bauen aus der Vorlage“).
+# E28.1 (2026-10-12, Python) — THE TEMPLATE ON THE STRUCTURE OF v1.74. This file
+# is build_complex.py with the template's own title, setup and chapter list
+# (same as modeling/build_modeling.py): start line (markdown, one line) · the
+# short code cell (toolkit/shortcell.py) · the cover as the cell's last output ·
+# the reading version first · the window's cover in both languages (E26.3).
+# It had stayed at v1.71 (long cell, no window cover). One more difference, a fix:
+# the cover's German loop in the CELL used `_a, _b` — the cell's own namespace, so
+# in a German run it overwrote k01's `_a` (exercise 1 then compared a string: "Diese
+# Eingabe ließ sich nicht prüfen", py_e22 E22.2b) → `_cva, _cvb` (Complex/Modeling:
+# same line, no chapter uses `_a` there — take it over when they are caught up).
+# Keep the builds in step:
+# a change to build_complex.py is a change here (diff shows only names).
 
 import sys as _sys; _sys.path.insert(0, "../toolkit"); _sys.dont_write_bytecode = True
 # 2026-09-28 (S) — the toolkit is assembled from chapter_template.py + css/ + js/
@@ -36,7 +50,14 @@ _LOCKED = {"editable": False, "deletable": False}
 def code(src, hide=True):
     meta = dict(_LOCKED)
     if hide:
-        meta.update({"jupyter": {"source_hidden": True}, "collapsed": True, "cellView": "form"})
+        # E31 W1 (2026-10-12, Python; PyCharm Video 1 zu v1.77: after a re-run
+        # the output came and went). nbformat's `collapsed` is the state of the
+        # cell's OUTPUT, not its code — PyCharm, VS Code and Notebook 6 follow
+        # it, and JupyterLab opening a saved file kept the outputs as a
+        # placeholder (py_e25_h). The code is hidden by `jupyter.source_hidden`
+        # and Colab's form; the output — the window — is never collapsed:
+        # collapsed false, jupyter.outputs_hidden false.
+        meta.update({"jupyter": {"source_hidden": True, "outputs_hidden": False}, "collapsed": False, "cellView": "form"})
         if not src.startswith("#@title"):
             src = "#@title " + src[1:].lstrip() if src.startswith("#") else src
     return {"cell_type": "code", "execution_count": None, "metadata": meta,
@@ -66,8 +87,7 @@ TITLE = (
   'Principles of Biophysics &amp; Computational methods &mdash; section 1.2</div>'
   '</div>'
   '<div class="nbtitle-lead" style="color:#5b6b7b;max-width:720px;margin:18px auto 0;'
-  'font-style:italic;font-size:1.06em">From one impossible equation to rotation in '
-  'the plane, built up by editing code yourself</div>'
+  'font-style:italic;font-size:1.06em">From one impossible equation to rotation in the plane, built up by editing code yourself</div>'
   # 2026-09-28 (R2 · Paket 15, Inhalt A) — goals, chapters and time budget,
   # filled below from the notebook itself (card_facts), in BOTH cards
   '<!--NBFACTS-->'
@@ -139,9 +159,27 @@ TITLE = (
 # on its own. Now a paragraph of ordinary Markdown — every front end puts it
 # in the flow, over the cell — with one inline <span> that carries the classes
 # the page and the tests know (.nbtitle: the title cell; .nbstart).
+# E31 C1 (2026-10-12, Python; Nutzer zu v1.77) — THE WARNING IS AS VISIBLE AS
+# THE RUN LINE. "Do not change … read it to build your own … Selbstbetrug"
+# stood only as a comment in the code cell (E29 P8). Now also here, under the
+# run line: bold, en and de, each a line with ⚠ (<br> — still ONE paragraph of
+# plain Markdown, E25.c; .nbstart stays the run line alone).
+# E33 D (2026-10-13, Python; VS Code K2: the outline/breadcrumb showed the line raw,
+# "&#9654;&ensp;Run the cell below …") — no HTML entities in the start line: the characters
+# themselves (▶ ▸ · ⚠ ü ä ö → —). Markdown renders them the same; an outline shows them as they are.
 START_LINE = (
-  '<span class="nbtitle nbstart">&#9654;&ensp;**Run the cell below** (or *Run &#9656; Run All Cells*)'
-  '&ensp;&middot;&ensp;&#9654;&ensp;**F&uuml;hren Sie die Zelle darunter aus** (oder *Run &#9656; Run All Cells*)</span>')
+  '<span class="nbtitle nbstart">▶ **Run the cell below** (or *Run ▸ Run All Cells*)'
+  ' · ▶ **Führe die Zelle darunter aus** (oder *Run ▸ Run All Cells*)</span><br>'
+  # E38a P4 (2026-10-26, Python; Befund zu v1.79): ONE short second line, a hint per program, en/de in one —
+  # PyCharm opens a lone file outside a project without a kernel ("Open in Project"); VS Code runs nothing
+  # in an untrusted folder (Restricted Mode) and has no kernel without the Jupyter extension.
+  '<span class="nbstart-env">PyCharm: *Open in Project* · VS Code: *Trust* + extension/Erweiterung *Jupyter*</span><br>'
+  '<span class="nbstart-warn">⚠ **Do not edit the cell below** — any change breaks the notebook. '
+  'Reading its code is fine: to build your own notebooks (→ Vorlage) — and yes, you could hack into the '
+  'solutions that way (cheating yourself).</span><br>'
+  '<span class="nbstart-warn">⚠ **Die Zelle darunter nicht ändern** — eine Änderung macht das '
+  'Notebook unbenutzbar. Der Code darf gelesen werden: zum Bauen eigener Notebooks/Inhalte (→ Vorlage) — '
+  'und ja, man könnte sich damit auch in die Lösungen hacken (Selbstbetrug).</span>')
 COVER_MARK = 'display(IHTML("<!--NBCOVER-->"))'
 
 # 2026-09-24bh — THE HEADING IS PART OF THE DOCUMENT ONCE THE NOTEBOOK RUNS.
@@ -310,8 +348,9 @@ _COVER_DE = _i18n.cover_map(FACTS["timeline"], FACTS_DE["timeline"], _desc_key,
 TITLE_CARD_DE = _i18n.title_de(TITLE_CARD, _DE_NB)
 _USED.update(k for k in _DE_NB if len(k) > 8 and k in TITLE_CARD)
 # the map for the page rides right under the card, in German runs only
-MEGA = MEGA.replace(_old_call, "title_card(_nbL(%r, %r))\n%s" % (
-    TITLE_CARD, TITLE_CARD_DE, _i18n.cover_map_call(_COVER_DE)))
+# E29 P1: no .nbcover-de map any more — the cover carries both languages
+# (card_facts.cover_two below); the page's map put German text over them
+MEGA = MEGA.replace(_old_call, "title_card(_nbL(%r, %r))" % (TITLE_CARD, TITLE_CARD_DE))
 _unused = sorted(k for k in _DE_NB if k not in _USED)
 print("German: %d + %d table entries used%s" % (
     len(_USED & set(_DE_NB)), len(_USED & set(_DE_TK)),
@@ -324,9 +363,10 @@ print("German: %d + %d table entries used%s" % (
 # block above Play), now an output of the cell; `nbcover-out` names it for
 # the page script and the stylesheet.
 # E25.k — tidied: card (+ language slot) · lead · "What you will learn" folded ·
-# timeline · (mode cards) · Play · "Sign in" folded · the series (card_facts.cover_order)
+# timeline · (mode cards) · Play · the series (card_facts.cover_order; 19.11. P0: no "Sign in" fold)
 from card_facts import cover_neutral, cover_order, COVER_WORDS
 COVER_OUT = cover_neutral(cover_order(TITLE)).replace('<div class="nbtitle"', '<div class="nbtitle nbcover-out"', 1)
+# E29 P5 (the feedback line at the foot of the cover) is gone since 19.11. P0 (Sase): feedback via the proposals
 assert MEGA.count(COVER_MARK) == 1 and "<!--NB" not in COVER_OUT
 # E24 Stufe 2 (2026-10-07, Python) — THE COVER SPEAKS THE LANGUAGE OF THE RUN.
 # The cover is the kernel's output now, so the kernel can write its words in
@@ -349,6 +389,12 @@ _COV_DE += [('>The series &middot; ', '>Die Reihe &middot; '), ('(this notebook)
 # only in German (the kernel knows the language; py_e23_1: 0 English segments)
 _COV_DE += [('<b>Not running yet</b> &mdash; this is a saved preview, its buttons do nothing. '
              'Run the cell below (or <i>Run &#9656; Run All Cells</i>).<br>', '')]
+# E29 P1: the heading of this notebook's own series in German (card_facts.SERIES)
+from card_facts import series_of as _series_of
+_sser = _series_of(_NB_ID_EARLY)[1]
+if _sser:
+    _COV_DE.insert(0, (">The series &middot; %s<" % __import__("html").escape(_sser["name"][0]),
+                       ">Die Reihe &middot; %s<" % __import__("html").escape(_sser["name"][1])))
 _COV_DE = [(a, b) for a, b in _COV_DE if a in COVER_OUT]
 # E26.3 (2026-10-11, Python) — THE WINDOW'S COVER IN BOTH LANGUAGES. Lab puts its
 # cover into German from the page (.nbcover-de map, E17.1); the reading window
@@ -367,16 +413,21 @@ _out, _last = [], 0
 for _m, _r in zip(_hits, _rows_en):
     _k = _desc_key(*_r)
     _c = _cards_de.get(_k, "") if _k else ""
-    _out += [_tl_de[_last:_m.end(2)], ("&#10;" + __import__("html").escape(_c, quote=True)) if _c and "&#10;" not in _m.group(2) else ""]
+    # E29 P1: the card is always the German one (the German run's own rows carried the
+    # English card where the key is the task's: t1, code_t1, end, cell)
+    _out += [_tl_de[_last:_m.start(2)], _m.group(2).split("&#10;")[0]
+             + (("&#10;" + __import__("html").escape(_c, quote=True)) if _c else "")]
     _last = _m.end(2)
 _tl_de = "".join(_out) + _tl_de[_last:]
+# E29 P1: a chapter's name as in English — the number bold, then the title
+_tl_de = re.sub(r"(<span class='nbtl-nm'[^>]*>)Kapitel (\d+): ", r"\1<b>\2</b>&ensp;", _tl_de)
 _tl_de = re.sub(r">Timeline &middot; (\d+) chapters &middot; (\d+) exercises &middot; (\d+) coding<",
                 r">Zeitleiste &middot; \1 Kapitel &middot; \2 Aufgaben &middot; \3 Code<", _tl_de)
 _cdt = _TITLE_T.replace("<!--NBFACTS-->", _FACTS_HTML_DE).replace("<!--NBTIMELINE-->", _tl_de)
-COVER_OUT_DE = cover_neutral(cover_order(_cdt)).replace('<div class="nbtitle"', '<div class="nbtitle nbcover-out"', 1)
+COVER_OUT_DE = cover_neutral(cover_order(_cdt)).replace('<div class="nbtitle"', '<div class="nbtitle nbcover-out"', 1)   # 19.11. P0: no feedback line
 for _a, _b in _COV_DE:
     COVER_OUT_DE = COVER_OUT_DE.replace(_a, _b)
-assert "<!--NB" not in COVER_OUT_DE and "Komplexe Zahlen" in COVER_OUT_DE
+assert "<!--NB" not in COVER_OUT_DE and "nbtitle-h" in COVER_OUT_DE
 from card_facts import cover_parts as _cover_parts
 _NBRW_COVER = {"en": _cover_parts(COVER_OUT), "de": _cover_parts(COVER_OUT_DE)}
 assert all(_NBRW_COVER[l]["card"] and _NBRW_COVER[l]["tl"] for l in ("en", "de")), _NBRW_COVER
@@ -386,8 +437,17 @@ _NBRW_TITLES = {l: [r[1].split(": ", 1)[-1] for r in f["timeline"] if r[0] == "c
                 for l, f in (("en", FACTS), ("de", FACTS_DE))}
 assert len(_NBRW_TITLES["en"]) == len(_NBRW_TITLES["de"]) > 0, _NBRW_TITLES
 assert len(_COV_DE) >= 4, _COV_DE
-MEGA = MEGA.replace(COVER_MARK, "_nbcv = %r\n_NBRW_COVER = %r\n_NBRW_TITLES = %r\nif _nbL(0, 1):\n    for _a, _b in %r:\n        _nbcv = _nbcv.replace(_a, _b)\ndisplay(IHTML(_nbcv))\n_nbread_end()"
-                    % (COVER_OUT, _NBRW_COVER, _NBRW_TITLES, _COV_DE))
+# E29 P1 (2026-10-12, Python) — ONE COVER, BOTH LANGUAGES (card_facts.cover_two):
+# EN|DE on the cover switches every text at once (COVER_LANG_CSS on the row the page
+# writes), the attributes carry both (data-nbl-en/-de, the page applies them); the
+# run's language is the visible one without script (COVER_LANG_RT). Replaces the
+# German pairs at run time (_COV_DE) and the page's map (.nbcover-de).
+from card_facts import cover_two as _cover_two, COVER_LANG_CSS, COVER_LANG_RT
+COVER_TWO = _cover_two(COVER_OUT, COVER_OUT_DE)
+_i0 = COVER_TWO.index(">", COVER_TWO.index('<div class="nbtitle nbcover-out"')) + 1
+COVER_TWO = COVER_TWO[:_i0] + COVER_LANG_CSS + COVER_TWO[_i0:]
+MEGA = MEGA.replace(COVER_MARK, "_nbcv = %r\n_NBRW_COVER = %r\n_NBRW_TITLES = %r\n%sdisplay(IHTML(_nbcv))\n_nbread_end()"
+                    % (COVER_TWO, _NBRW_COVER, _NBRW_TITLES, COVER_LANG_RT))
 from slim import slim
 MEGA = slim(MEGA)
 # E20.1 (2026-10-02, Applikation) — CSS AND JS TRAVEL PACKED: zlib + base64 in
@@ -406,9 +466,28 @@ MEGA, _PACKED = _pack(MEGA)
 from shortcell import short as _short, expand as _expand, visible_lines as _vis
 _FULL = "#@title " + MEGA[1:].lstrip() if MEGA.startswith("#") and not MEGA.startswith("#@title") else MEGA
 _CHUNK = int(re.search(r"NB_CELL_CHUNK = (\d+)", TEMPLATE).group(1))
-CELL = _short(_FULL, _FULL.split("\n")[:2], chunk=_CHUNK)
-assert _expand(CELL) == _FULL and _vis(CELL) <= (15 if not _CHUNK else 17 + -(-len(CELL) // _CHUNK))
+# E29 P8: the run line as the warning, en + de (shortcell.NOTE_LINES), still ≤ 15 lines
+# E31 C1: the #@title line, then the comment block one sentence per line (shortcell.NOTE_BLOCK,
+# it replaces head line 2 and NOTE_LINES) — 23 lines, "darf auch die erste Seite ausfüllen"
+from shortcell import NOTE_BLOCK as _NOTE
+# E38a P3: the title line in ASCII (shortcell.TITLE_ASCII) — in the cargo too, so the cell runs what it shows;
+# short(ascii=True) stops the build if anything a reader sees is not ASCII (VS Code: boxes)
+from shortcell import TITLE_ASCII as _TA
+_FULL = _TA + _FULL[_FULL.index("\n"):]
+CELL = _short(_FULL, _FULL.split("\n")[:1], chunk=_CHUNK, note=_NOTE, ascii=True)
+assert _expand(CELL) == _FULL and _vis(CELL) <= (25 if not _CHUNK else 27 + -(-len(CELL) // _CHUNK))
 cells = [md(START_LINE), code(CELL, hide=True)]
+# E33 A2 (2026-10-13, Python) — THE FILE OPENS ON A PREVIEW. The code cell ships
+# with one saved output: the still preview (card_facts.still_preview — cover look,
+# EN, inline styles only, no button, "▶ Run this cell to start"). No front end
+# runs code on opening; this needs none. The first run clears it.
+from card_facts import still_preview as _still
+_STILL = _still(_NBRW_COVER["en"], _NBRW_TITLES["en"],
+                re.sub(r"<[^>]+>", "", __import__("html").unescape(_NBRW_COVER["en"]["tl"])).split(" · ", 1)[-1])
+assert "<button" not in _STILL and "<script" not in _STILL and "<style" not in _STILL and "var(" not in _STILL
+cells[1]["outputs"] = [{"output_type": "display_data", "metadata": {},
+                        "data": {"text/html": _STILL.splitlines(keepends=True) or [_STILL],
+                                 "text/plain": ["DigiChemJN — preview (not running yet). Run this cell to start."]}}]
 nb = {"cells": cells,
       "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                    "language_info": {"name": "python", "version": "3.8"}},
@@ -437,6 +516,9 @@ nb["metadata"]["digichemjn"] = {"id": _NB_ID_EARLY, "class": "nbid-" + _NB_ID_EA
 from katalog import notebook as _kat
 _KAT = _kat("chapters"); assert _KAT["id"] == _NB_ID_EARLY, "set_notebook-id ≠ Bau-id"
 nb["metadata"]["digichemjn"].update(thema=_KAT["thema"], kurse=_KAT["kurse"])
+# Runde 6 (29.11.2026, Sase): Lizenz CC BY-SA 4.0 für Texte, Abbildungen und Code — auch in den Metadaten der .ipynb (wie META im Toolkit)
+nb["metadata"]["license"] = {"name": "CC BY-SA 4.0", "spdx": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                             "scope": "text, figures and code of this notebook"}
 OUT = "Complex_Numbers_Step_by_Step_v" + NBV + ".ipynb"
 json.dump(nb, open(OUT, "w"), ensure_ascii=False, indent=1)
 print("formulas: %d typeset by the build, %d at run time (seed-dependent)" % (_n_pre, _n_rt))
@@ -450,3 +532,13 @@ print("built", OUT, "with", len(cells), "cells;", len(MEGA), "chars in the mega-
 # dist/ ist Bau-Ausgang, nie im Bündel (pack_bundle.py). DIGICHEM_DIST=0 lässt es weg.
 from paket import ausgaenge as _ausgaenge
 _ausgaenge(OUT, nb["metadata"]["digichemjn"])
+# E38 P3 (2026-10-27, Python) — DIE ZELLE ZEIGT DAS PAKET. Die eben geschriebene .ipynb läuft je Sprache einmal im
+# Kernel (Weg des Labs, Zeile für ein Notebook); ihre Lesefassung + Hülle + Schriften + daten.json gehen gepackt in
+# eine Zeile `_NBP` der Zelle, deren letzte Zeile sie zeigt statt das Dokument neu zu bauen (toolkit/paketzelle.py).
+# DIGICHEM_LAB=1 im Kernel: der bisherige Weg (die Ladung _NBZ bleibt). NB_CELL_PAKET = False: Zelle wie bis v1.84.
+# E40 P1 (2026-10-27, Python; Sase „Leser überall“): die Download-.ipynb trägt die Ladung _NBZ NICHT mehr (0,84 → ≈ 0,38 MB).
+# Das Lab-Dokument (B) nur aus einem Bau mit DIGICHEM_LAB=1 (die Lab-Suiten bauen so): dann bleibt _NBZ wie in v1.85.
+NB_CELL_PAKET = True
+if NB_CELL_PAKET:
+    from paketzelle import einbauen as _einbauen
+    _einbauen(OUT, nb["metadata"]["digichemjn"])

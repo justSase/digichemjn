@@ -302,51 +302,9 @@ def card_timeline_html(rows, desc=None):
             "</details>" % (head, "".join(out)))
 
 
-# E17.3 (2026-10-02, Struktur: Markup) — THE ACCOUNT ON THE COVER. Logging in
-# works where the mode choice works: on the cover, above Play. Python gives
-# the place and the parts; the page gives the behaviour (JS: account, store,
-# WebCrypto) and the look (CSS, contract of E19.5 in 13-stats.css / E17.3 in
-# 06-marks.css). Before Play nothing of ours runs, so the block is hidden
-# inline (a field that does nothing is worse than none, see Play in the
-# build); JS adopts THIS block (no second one) and lifts the inline
-# display:none once it is alive. Measured (JupyterLab 4.6 sanitiser): `hidden`,
-# `aria-*` and every `data-*` attribute are stripped from the cell — JS sets
-# data-in="0|1", aria-pressed and [hidden] itself.
-#   .nbacct                       the block (inline display:none)
-#     .nbacct-t                   its heading
-#     .nbacct-me                  logged in: .nbacct-id + button.nbacct-logout
-#     .nbacct-form                logged out:
-#       input.nbacct-code         the profile code
-#       .nbacct-pwbox > input.nbacct-pw[type=password] + button.nbacct-eye
-#       button.nbacct-btn.nbacct-login.nbprimary · button.nbacct-btn.nbacct-new
-#     .nbacct-msg                 one line of feedback
-#     .nbacct-note                "no reset" (E19.5: say it, do not hide it)
-# The words are English like the rest of the cell before Play; the page
-# translates them with everything else once a language is chosen.
-ACCOUNT_SLOT = (
-    '<div class="nbacct" style="display:none;max-width:640px;margin:0 auto 18px;text-align:center">'
-    '<div class="nbacct-t">Your account</div>'
-    '<div class="nbacct-me" style="display:none"><b class="nbacct-id"></b> '
-    '<button type="button" class="nbacct-btn nbacct-logout nbdanger">Log out</button></div>'
-    '<div class="nbacct-form">'
-    '<input class="nbacct-code" type="text" autocomplete="username" spellcheck="false" '
-    'placeholder="Profile code"> '
-    '<span class="nbacct-pwbox"><input class="nbacct-pw" type="password" '
-    'autocomplete="current-password" placeholder="Password">'
-    '<button type="button" class="nbacct-eye" title="show or hide the password">&#128065;</button></span> '
-    '<button type="button" class="nbacct-btn nbacct-login nbprimary">Log in</button> '
-    '<button type="button" class="nbacct-btn nbacct-new">New account</button></div>'
-    '<div class="nbacct-msg"></div>'
-    '<div class="nbacct-note">There is no password reset: without its password a profile '
-    'code cannot be opened again.</div>'
-    '</div>')
-
+# E17.3 (the account block on the cover, .nbacct) is gone since 19.11. P0 (Sase): no log-in in the
+# notebooks; accounts live in the digi app.
 _PLAY = '<button class="nbbtn nbrunall nbcover-play"'
-
-def account_slot(title):
-    """The cover with the account block right above Play."""
-    assert title.count(_PLAY) == 1, "the cover has no single Play button"
-    return title.replace(_PLAY, ACCOUNT_SLOT + _PLAY)
 
 
 # E25.k (2026-10-08, Python: Markup, Reihenfolge, Reihen-Daten) — THE PREVIEW,
@@ -359,8 +317,7 @@ def account_slot(title):
 #   3 .nbcover-map — the timeline of this notebook (before the mode choice)
 #   4 (the page inserts the mode cards .nbmode right before Play, as today)
 #   5 Play, its label and hint
-#   6 details.nbacct-fold > summary "Sign in" > .nbacct (the account block of
-#     E17.3, unchanged inside; JS lifts its display:none as before)
+#   6 (until 19.11.: details.nbacct-fold, the account block — gone, P0)
 #   7 .nbcover-series[data-series] — the notebooks of the series (before ·
 #     this · after), a plain list that reads without script; data-series is
 #     the JSON the page needs for progress per notebook and the links
@@ -436,8 +393,7 @@ def series_html(nb_id):
 
 
 def cover_order(title):
-    """The cover in the order of E25.k, with the account folded and the series
-    bar (replaces account_slot for a notebook built by E25.k)."""
+    """The cover in the order of E25.k with the series bar (19.11. P0: no account block)."""
     m = re.search(r'nbid-([a-z0-9-]+)', title)
     nb_id = m.group(1) if m else ""
     # 1 the language slot, last child of the card
@@ -463,10 +419,7 @@ def cover_order(title):
     play = title[p0:h1]
     mid = title[h1:m0]
     cmap = title[m0:len(title) - len(tail)]
-    acct = ('<details class="nbacct-fold" style="max-width:640px;margin:22px auto 0;text-align:center">'
-            '<summary class="nbacct-fold-h" style="cursor:pointer;font-size:.86em;font-weight:700;color:#8b98a5">'
-            'Sign in</summary>' + ACCOUNT_SLOT + '</details>')
-    return title[:p0] + cmap + play + mid + acct + series_html(nb_id) + tail
+    return title[:p0] + cmap + play + mid + series_html(nb_id) + tail
 
 
 # E26.3 (2026-10-11, Python) — THE COVER'S PARTS, FOR THE READING WINDOW.
@@ -598,13 +551,7 @@ def cover_one(two, lang):
     return re.sub(r" data-nbl-(?:en|de)='[^']*'", "", h)
 
 
-# E29 P5 — the cover's feedback line (the words of FEEDBACK in chapter_template.py,
-# handed in by the build): at the foot of the cover, after the series
-def feedback_note(fb, lang):
-    to = '<span class="nbfb-to">%s</span>' % _h.escape(fb["to"])
-    return ('<div class="nbfb nbfb-note" style="max-width:640px;margin:16px auto 0;text-align:center;'
-            'font-size:.8em;color:#8b98a5"><span class="nbfb-text">%s</span></div>'
-            % _h.escape(fb["text"][lang]).replace("{to}", to))
+# E29 P5 (feedback_note, the cover's feedback line) is gone since 19.11. P0 (Sase).
 
 
 COVER_LANG_CSS = (
@@ -644,7 +591,7 @@ if _nbL(0, 1):
 # cell's outputs). Replaces E24.3 "no preview before the run" (Nutzer 13.10.).
 # Class `nbstill` only (no class of the live cover: cold.py C2, lab_cover).
 # E35 P1 (Nutzer 19.10.: "Die Vorschau soll auch den digi-Stil haben"): the
-# colours of digi dark (07-skins.css, body.nbdark.nbskin-digi) — a dark card
+# colours of digi dark (07-stil.css, body.nbdark.nbstil) — a dark card
 # (its own background, so it reads the same on a white page — GitHub, nbviewer,
 # Lab light — and on a dark one), gold kicker, the title in Unbounded where the
 # reader has it, else the system stack (no font is loaded: no <style>, no net).

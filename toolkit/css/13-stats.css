@@ -12,7 +12,7 @@
   .nbseries-key .ps.done{color:#27784f;}
   .nbseries-key .ps.skip{color:#b8860b;}
   .nbseries-key .ps.fail{color:#b4432c;}
-  .nbseries-key .ps.open{color:var(--nbskin-quiet,#55636f);}
+  .nbseries-key .ps.open{color:var(--nbs-quiet,#55636f);}
   .nbseries-key .ps.c.done{color:#7a37e6;}
   body.nbdark .nbseries-key .ps.done{color:#5fe0a8;}
   body.nbdark .nbseries-key .ps.skip{color:#e8b95c;}
@@ -29,7 +29,7 @@
        wrong    red and a cross        skipped  amber and the skip arrow
        open     the route's ring on the panel's surface and the OPEN
                 padlock in the route's colour (the lane's is-current door)
-       locked   the lane's dark fill and the CLOSED padlock (--nbskin-lock)
+       locked   the lane's dark fill and the CLOSED padlock (--nbs-lock)
      The calc pip is a diamond (turned 45°); the sign and both padlock
      strokes turn back about the pip's middle, so they stand level — the
      same trick as the lane (28f). Size comes from E6.11 (--nbpp), 12 px
@@ -60,14 +60,13 @@
   html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps[data-st="skipped"]::after{content:'\\21B7';}
   /* open: the door — ring on the surface, the open padlock in the route's colour */
   html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps[data-st="open"]{
-      background:var(--nbpanel-surf,var(--nbskin-surf,#fff))!important;color:var(--kc)!important;}
+      background:var(--nbpanel-surf,var(--nbs-surf,#fff))!important;color:var(--kc)!important;}
   /* locked: the dark fill and the closed padlock */
   html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps[data-st="locked"]{
-      --kc:#6c7885!important;background:#46535f!important;color:var(--nbskin-lock,#eef2f6)!important;}
+      --kc:#6c7885!important;background:#46535f!important;color:var(--nbs-lock,#eef2f6)!important;}
   /* the padlock, drawn: the shackle (::before) and the body (::after),
      both placed about the pip's middle, both turned back about it */
-  html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps:is([data-st="open"],[data-st="locked"])::before,
-  html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps:is([data-st="open"],[data-st="locked"])::after{
+  html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps:is([data-st="open"],[data-st="locked"])::before,html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps:is([data-st="open"],[data-st="locked"])::after{
       content:'';position:absolute;left:50%%;top:50%%;box-sizing:border-box;}
   html body :is(#nbpanel-root#nbpanel-root .nbchapstat,.nbseries-chap) .ps:is([data-st="open"],[data-st="locked"])::before{
       width:calc(var(--lk) * .56);height:calc(var(--lk) * .56);
@@ -103,25 +102,25 @@
      Centred on the screen and one at a time: JS (placeDock, E8.8). */
   html body #nbpanel-root.open .nbdock::before{
       content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-      background:color-mix(in srgb,var(--nbskin-ink,#1f2933) 28%%,transparent);
+      background:color-mix(in srgb,var(--nbs-ink,#1f2933) 28%%,transparent);
       backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
       animation:nbveil8 .2s ease both;}
   @keyframes nbveil8{from{opacity:0;}to{opacity:1;}}
   html body #nbpanel-root .nbdrawer{
       z-index:2;
       filter:drop-shadow(0 18px 26px rgba(0,0,0,.16)) drop-shadow(0 2px 5px rgba(0,0,0,.08));
-      font-family:var(--nbskin-font,inherit);color:var(--nbskin-ink,#1f2933);}
+      font-family:var(--nbs-font,inherit);color:var(--nbs-ink,#1f2933);}
   html body #nbpanel-root .nbdrawer > .nbbuild{
       display:block;margin:-10px -14px 8px!important;padding:14px 18px 10px!important;
       text-align:left!important;font-weight:800!important;
       font-size:calc(17px * var(--nbk,1))!important;letter-spacing:.3px;
-      color:var(--nbskin-acc,#1d5c8a)!important;
-      border-bottom:1px solid var(--nbskin-line,#c3ced8);}
+      color:var(--nbs-acc,#1d5c8a)!important;
+      border-bottom:1px solid var(--nbs-line,#c3ced8);}
   html body #nbpanel-root .nbdrawer .nbcell{
-      padding:10px 4px!important;border-bottom:1px dashed var(--nbskin-line,#c3ced8);}
+      padding:10px 4px!important;border-bottom:1px dashed var(--nbs-line,#c3ced8);}
   html body #nbpanel-root .nbdrawer .nbcell:last-child{border-bottom:0;}
   html body #nbpanel-root .nbdrawer .nbcell-h{
-      color:var(--nbskin-quiet,#55636f)!important;letter-spacing:1.6px!important;}
+      color:var(--nbs-quiet,#55636f)!important;letter-spacing:1.6px!important;}
   body.nbdark #nbpanel-root .nbdrawer{
       filter:drop-shadow(0 18px 26px rgba(0,0,0,.45)) drop-shadow(0 2px 5px rgba(0,0,0,.3));}
   html body #nbpanel-root .nbdrawer > .nbbuild ~ *{border-top:0!important;}
@@ -173,7 +172,7 @@
        · Inhalt 18 px vom Rand wie Controls: Gitter ohne Höchstbreite und
          ohne Seitenrand über 4 px, Zellen ohne Seitenrand;
        · Abschnitts-Überschrift (.nbcell-h) = Controls' h4: fett,
-         Versalien, 1.6 px gesperrt, --nbskin-acc2;
+         Versalien, 1.6 px gesperrt, --nbs-acc2;
        · der Kopf (.nbbuild) bleibt beim Rollen stehen (sticky) und trägt
          die Fensterfläche;
        · × : ein `.nbhelp-x` (JS E11.7: `button.nbdrawer-x.nbhelp-x`, sticky,
@@ -183,24 +182,23 @@
   html body :is(.nbdrawer,.nbhelp){--nbk:1!important;}
   html body #nbpanel-root .nbdrawer > .nbbuild{
       font-size:17px!important;position:sticky;top:-10px;z-index:1;
-      background:var(--nbskin-surf,#fff);padding-right:52px!important;}
-  html body #nbpanel-root .nbdrawer .nbdrawer-grid,
-  html body #nbpanel-root[data-page] .nbdrawer .nbdrawer-grid{
+      background:var(--nbs-surf,#fff);padding-right:52px!important;}
+  html body #nbpanel-root .nbdrawer .nbdrawer-grid,html body #nbpanel-root[data-page] .nbdrawer .nbdrawer-grid{
       max-width:none!important;margin:0!important;padding:0 4px 4px!important;}
   html body #nbpanel-root .nbdrawer .nbcell{padding:10px 0!important;}
   html body #nbpanel-root .nbdrawer .nbcell-h{
       font-size:17px!important;font-weight:800!important;letter-spacing:1.6px!important;
       text-transform:uppercase;margin:0 0 4px!important;
-      color:var(--nbskin-acc2,#2c6e91)!important;}
+      color:var(--nbs-acc2,#2c6e91)!important;}
   html body #nbpanel-root .nbdrawer :is(.nbwin-x,.nbhelp-x){
       all:unset;position:absolute!important;top:14px!important;right:18px!important;z-index:4;cursor:pointer;
       box-sizing:border-box!important;width:28px!important;min-width:0!important;height:28px!important;
       padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;
       line-height:28px!important;text-align:center;
-      border-radius:var(--nbskin-pill-r,50%%)!important;font-size:18px!important;
-      background:transparent!important;color:var(--nbskin-quiet,#55636f)!important;}
+      border-radius:var(--nbs-pill-r,50%%)!important;font-size:18px!important;
+      background:transparent!important;color:var(--nbs-quiet,#55636f)!important;}
   html body #nbpanel-root .nbdrawer :is(.nbwin-x,.nbhelp-x):is(:hover,:focus-visible){
-      background:var(--nbskin-track,#d7dfe7)!important;color:var(--nbskin-ink,#1f2933)!important;}
+      background:var(--nbs-track,#d7dfe7)!important;color:var(--nbs-ink,#1f2933)!important;}
 
   /* ======================================================================
      2026-10-02 — EILAUFTRAG E18.1 (Oberfläche; ersetzt die Farben von
@@ -248,89 +246,11 @@
        button.nbacct-btn[data-do] (in/create/code = Hauptknopf, out =
        Ausloggen) · .nbacct-msg[data-tone="ok|bad"] · .nbacct-codebox >
        code.nbacct-codetext · .nbacct-qrbox > svg.nbacct-qr
-     Farben aus --nbacct-*: im Fenster aus dem Stil (--nbskin-*), auf dem
+     Farben aus --nbacct-*: im Fenster aus dem Stil (--nbs-*), auf dem
      Cover aus --nbcov-* (minimal, E15.2). Text ≥ 4,5 : 1 auf jeder Fläche. */
-  html body .nbacct{--nbacct-acc:var(--nbskin-acc,#1d5c8a);--nbacct-ink:var(--nbskin-ink,#1f2933);
-      --nbacct-face:var(--nbskin-surf,#fff);--nbacct-line:var(--nbskin-line,#c3ced8);
-      --nbacct-quiet:var(--nbskin-quiet,#55636f);--nbacct-red:#b42318;
-      display:block;text-align:left;color:var(--nbacct-ink);font-size:14px;line-height:1.45;}
-  html body.nbdark .nbacct{--nbacct-red:#ff8a7a;}
   /* :not(#nbz) — eine ID mehr als die Schubladen-Regeln (#nbpanel-root
      .nbdrawer button/input, 03/06/09), die sonst Größe und Farben setzen */
-  html body .nbacct:not(#nbz) [hidden]{display:none!important;}
-  html body .nbacct:not(#nbz) :is(.nbacct-me,.nbacct-form,.nbacct-row){display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;}
-  html body .nbacct:not(#nbz) :is(.nbacct-me,.nbacct-form) + .nbacct-form{margin-top:8px;}
-  html body .nbacct:not(#nbz) :is(input.nbacct-code,input.nbacct-pw){
-      all:unset;box-sizing:border-box!important;flex:1 1 180px;min-width:0;width:100%%!important;
-      height:36px!important;padding:0 12px!important;margin:0!important;
-      border:1.5px solid color-mix(in srgb,var(--nbacct-ink) 32%%,var(--nbacct-face))!important;
-      border-radius:10px!important;background:var(--nbacct-face)!important;
-      color:var(--nbacct-ink)!important;-webkit-text-fill-color:var(--nbacct-ink);
-      font-family:var(--jp-code-font-family,ui-monospace,monospace)!important;font-size:14px!important;
-      line-height:34px!important;letter-spacing:.04em;text-align:left!important;}
-  html body .nbacct:not(#nbz) input.nbacct-pw[type="password"]{letter-spacing:.18em;}
-  html body .nbacct:not(#nbz) :is(input.nbacct-code,input.nbacct-pw)::placeholder{
-      color:var(--nbacct-quiet);-webkit-text-fill-color:var(--nbacct-quiet);opacity:1;letter-spacing:.02em;
-      font-family:var(--nbskin-font,var(--jp-content-font-family,inherit));}
-  html body .nbacct:not(#nbz) :is(input.nbacct-code,input.nbacct-pw):focus{
-      border-color:var(--nbacct-acc)!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbacct-acc) 25%%,transparent)!important;}
-  html body .nbacct:not(#nbz) :is(input.nbacct-code,input.nbacct-pw)[aria-invalid="true"]{
-      border-color:var(--nbacct-red)!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbacct-red) 22%%,transparent)!important;}
-  html body .nbacct:not(#nbz) :is(input,button):disabled{opacity:.55!important;cursor:not-allowed;}
-  html body .nbacct:not(#nbz) .nbacct-pwbox{position:relative;flex:1 1 180px;min-width:0;display:flex!important;}
-  html body .nbacct:not(#nbz) .nbacct-pwbox input.nbacct-pw{padding-right:42px!important;}
-  html body .nbacct:not(#nbz) button.nbacct-eye{all:unset;position:absolute;right:4px;top:4px;
-      width:28px!important;height:28px!important;padding:0!important;border-radius:8px!important;
-      cursor:pointer;display:grid;place-items:center;font-size:15px!important;line-height:1!important;
-      background:transparent!important;border:0!important;color:var(--nbacct-quiet)!important;}
-  html body .nbacct:not(#nbz) button.nbacct-eye:is(:hover,:focus-visible,[aria-pressed="true"]){
-      color:var(--nbacct-ink)!important;background:color-mix(in srgb,var(--nbacct-ink) 10%%,transparent)!important;}
-  html body .nbacct:not(#nbz) button.nbacct-btn{all:unset;box-sizing:border-box!important;cursor:pointer;
-      height:36px!important;min-height:0!important;width:auto!important;padding:0 15px!important;margin:0!important;
-      border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;
-      font-family:inherit;font-size:13.5px!important;line-height:1!important;font-weight:700;white-space:nowrap;
-      border:1.5px solid color-mix(in srgb,var(--nbacct-ink) 30%%,var(--nbacct-face))!important;
-      background:var(--nbacct-face)!important;color:var(--nbacct-ink)!important;box-shadow:none!important;
-      transition:transform .15s ease,opacity .15s ease;}
-  html body .nbacct:not(#nbz) button.nbacct-btn:hover{transform:translateY(-1px);}
-  html body .nbacct:not(#nbz) :is(button.nbacct-btn,button.nbacct-eye):focus-visible{
-      outline:2px solid var(--nbacct-acc)!important;outline-offset:2px;}
-  html body .nbacct:not(#nbz) button.nbacct-btn:is(.nbprimary,[data-do="in"],[data-do="create"],[data-do="code"]){border-color:var(--nbacct-acc)!important;
-      background:var(--nbacct-acc)!important;color:var(--nbacct-face)!important;}
-  html body .nbacct:not(#nbz) button.nbacct-btn:is(.nbdanger,[data-do="out"]){color:var(--nbacct-red)!important;
-      border-color:color-mix(in srgb,var(--nbacct-red) 55%%,var(--nbacct-face))!important;}
-  html body .nbacct:not(#nbz) .nbacct-id{display:inline-block;padding:5px 11px;border-radius:8px;
-      font-family:var(--jp-code-font-family,ui-monospace,monospace)!important;font-size:14px!important;
-      font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--nbacct-ink)!important;
-      background:color-mix(in srgb,var(--nbacct-acc) 10%%,var(--nbacct-face));
-      border:1px solid color-mix(in srgb,var(--nbacct-acc) 45%%,var(--nbacct-face));}
-  html body .nbacct:is([data-in="0"],[data-state="out"],[data-state="new"]):not(#nbz) .nbacct-id{font-family:inherit!important;font-weight:600;letter-spacing:0;
-      color:var(--nbacct-quiet)!important;background:transparent;border-style:dashed;}
-  html body .nbacct:not(#nbz) .nbacct-msg{margin-top:6px;font-size:13px!important;font-weight:600;color:var(--nbacct-ink)!important;}
-  html body .nbacct:not(#nbz) .nbacct-msg:empty{display:none!important;}
-  html body .nbacct:not(#nbz) .nbacct-msg:is([data-kind="err"],[data-tone="bad"]){color:var(--nbacct-red)!important;}
-  html body .nbacct:not(#nbz) .nbacct-msg:is([data-kind="err"],[data-tone="bad"]):not(:empty)::before{content:"✗ ";}
-  html body .nbacct:not(#nbz) .nbacct-msg:is([data-kind="ok"],[data-tone="ok"]){color:var(--nbacct-ok,var(--nbacct-acc))!important;}
-  html body .nbacct:not(#nbz) .nbacct-msg:is([data-kind="ok"],[data-tone="ok"]):not(:empty)::before{content:"✓ ";}
-  html body .nbacct:not(#nbz) .nbacct-note{margin-top:8px;padding:6px 10px;font-size:12.5px!important;line-height:1.4!important;
-      color:var(--nbacct-ink)!important;border-left:3px solid var(--nbacct-red);border-radius:0 8px 8px 0;
-      background:color-mix(in srgb,var(--nbacct-red) 8%%,var(--nbacct-face));}
-  html body .nbacct:not(#nbz) .nbacct-note :is(b,strong){color:var(--nbacct-red)!important;font-size:inherit!important;}
-  html body .nbacct:not(#nbz) :is(.nbacct-qr:not(svg),.nbacct-qrbox){display:inline-block;margin-top:8px;padding:10px;background:#fff!important;
-      border-radius:8px;line-height:0!important;box-shadow:0 0 0 1px var(--nbacct-line);}
-  html body .nbacct:not(#nbz) :is(.nbacct-qr :is(svg,canvas,img),svg.nbacct-qr){display:block;width:168px;height:168px;
-      image-rendering:pixelated;image-rendering:crisp-edges;}
-  html body .nbacct:not(#nbz) code.nbacct-codetext{display:block;box-sizing:border-box;margin:8px 0 2px!important;
-      padding:8px 10px;border-radius:8px;font-family:var(--jp-code-font-family,ui-monospace,monospace)!important;
-      font-size:12.5px!important;line-height:1.45!important;letter-spacing:.02em;text-align:left;
-      color:var(--nbacct-ink)!important;user-select:all;
-      background:color-mix(in srgb,var(--nbacct-acc) 8%%,var(--nbacct-face))!important;
-      border:1px solid color-mix(in srgb,var(--nbacct-acc) 35%%,var(--nbacct-face));}
-  @media (prefers-reduced-motion:reduce){
-      html body .nbacct:not(#nbz) :is(button.nbacct-btn,input){transition:none!important;}
-      html body .nbacct:not(#nbz) button.nbacct-btn:hover{transform:none;}}
+  
 
   /* ======================================================================
      2026-10-03 — EILAUFTRAG E21 Rest PY-R7b (Oberfläche; Lage Python
@@ -361,5 +281,5 @@
   html body:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl .nbtl-row:is(.nbtl-figure,.nbtl-sub) .nbtl-mk{
       width:10px!important;height:10px!important;border:2px solid var(--nbtl-b)!important;
       background:var(--nbtl-b)!important;box-shadow:none!important;color:var(--nbtl-b)!important;}
-  html body:not(.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl .nbtl-row:is(.nbtl-figure,.nbtl-sub) .nbtl-mk{
+  html body.nbstil:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl .nbtl-row:is(.nbtl-figure,.nbtl-sub) .nbtl-mk{
       border-radius:50%%!important;}

@@ -66,7 +66,7 @@ viz += slider_plot(_render_c05, {
     "b1": FloatSlider(value=3.0, min=-7, max=7, step=0.5, description="b₁"),
     "a2": FloatSlider(value=-5.0, min=-7, max=7, step=0.5, description="a₂"),
     "b2": FloatSlider(value=6.0, min=-7, max=7, step=0.5, description="b₂")},
-                   readout_fn=_read_c05)
+                   readout_fn=_read_c05, plan="cx5")
 
 # 2026-09-28 (R1 · Paket 12) — the reader's own pair, whole quotient (see _setup_cx)
 _N5, _D5 = TV["n5"], TV["d5"]

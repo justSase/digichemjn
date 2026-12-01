@@ -10,7 +10,7 @@ src="\n".join(l for l in __import__("megasrc").expand("".join(max(nb["cells"], k
               if not l.strip().startswith("%pip"))
 G={"__name__":"__main__","display":lambda *a,**k:None}
 with contextlib.redirect_stdout(io.StringIO()): exec(compile(src,"m","exec"),G)
-np=G["np"]; TV=G["TV"]
+np=G["np"]; TV=G.get("TV", {})     # R5: ML has no TV (no personal values)
 strip=lambda t: re.sub("<[^>]+>","",str(t))
 fails=[]
 
@@ -59,6 +59,67 @@ if "Vorlage" in (sys.argv[1] if len(sys.argv) > 1 else ""):
     _WANT = {"t%d" % i for i in range(1, 6)}
     if set(T["order"]) != _WANT:
         fails.append("task list changed unexpectedly: %s" % sorted(set(T["order"]) ^ _WANT))
+    print("\n"+("ALL ANSWER ROUTES PASSED" if not fails else "FAILURES:\n- "+"\n- ".join(fails[:20])))
+    sys.exit(1 if fails else 0)
+
+# R5 (22.11.2026, Werkstatt R5-Notebooks) — SETS, START, ML nachgezogen (aus der Vorlage gebaut). Sets und Start ziehen
+# ihre Zahlen einmal je Lauf (kein personal_draw: ein neuer Seed braucht einen neuen Lauf), also: dieser Seed, drei
+# Stufen; die Antworten HIER aus TV neu gerechnet. ML hat keine bewerteten Aufgaben (editable_exercise prüft selbst).
+_arg = sys.argv[1] if len(sys.argv) > 1 else ""
+if "Sets_" in _arg or "Start_Here" in _arg or "Machine_Learning" in _arg:
+    import math as _m
+    def _cases():
+        if "Machine_Learning" in _arg:
+            return []
+        if "Start_Here" in _arg:
+            C, S_, K, F = TV["chapters"], TV["solved"], TV["skipped"], TV["failed"]
+            return [("t1 choice", "_ans_c01", (0, ""), (2, "")), ("t2 choice", "_ans_c02", (2, ""), (0, "")),
+                    ("t3 numbers", "_ans_c03", (dict(open=C - S_ - K - F, pct=round(100.0 * S_ / C, 2)),),
+                     (dict(open=C - S_, pct=round(100.0 * S_ / C, 2)),)),
+                    ("t3 pass rate", "_ans_c03", (dict(open=C - S_ - K - F, pct=100.0 * S_ / C),),
+                     (dict(open=C - S_ - K - F, pct=100.0 * (S_ + K) / C),)),
+                    ("t4 choice", "_ans_c04", (1, ""), (0, "")), ("t5 choice", "_ans_c05", (0, ""), (1, "")),
+                    ("t6 choice", "_ans_c06", (2, ""), (0, "")), ("t7 choice", "_ans_c07", (1, ""), (3, ""))]
+        A, B, M = set(TV["A"]), set(TV["B"]), set(TV["M"])
+        d, c = TV["dice"], TV["coin"]; mm, nn, f = TV["m_sum"], TV["n_sum"], TV["fact"]; n, k = TV["n_ch"], TV["k_ch"]
+        lhs, oth = M - (A | B), M - (A & B)
+        o7 = _m.factorial(n) // _m.factorial(n - k)
+        return [("t1 sets", "_ans_t1", (dict(card=len(A), subs=2 ** len(A)),), (dict(card=len(A), subs=2 ** len(A) - 1),)),
+                ("t2 counts", "_ans_t2", (dict(inter=len(A & B), union=len(A | B), diff=len(A - B)),),
+                 (dict(inter=len(A & B), union=len(A) + len(B), diff=len(A - B)),)),
+                ("t3 product", "_ans_t3", (dict(prod=d * c, sq=d * d),), (dict(prod=d + c, sq=d * d),)),
+                ("t4 De Morgan", "_ans_t4", (dict(n=len(lhs), same=1.0 if lhs == oth else 0.0),), (dict(n=len(oth), same=1.0),)),
+                ("t5 choice", "_ans_t5", (G["_WANT"], ""), ((G["_WANT"] + 1) % 4, "")),
+                ("t6 sum, n!", "_ans_t6", (dict(s=sum(j * j for j in range(mm, nn + 1)), f=_m.factorial(f)),),
+                 (dict(s=sum(j * j for j in range(mm + 1, nn + 1)), f=_m.factorial(f)),)),
+                ("t7 choose", "_ans_t7", (dict(ordered=o7, choose=_m.comb(n, k)),), (dict(ordered=o7, choose=o7),))]
+    for _lv in ("gentle", "standard", "strict"):
+        G["set_difficulty"](_lv)
+        for name, fn, good, bad in _cases():
+            ok, tip = G[fn](*good); ok2, tip2 = G[fn](*bad)
+            if _lv == "standard":
+                print("%-13s right->%-5s   wrong->%-5s  hint: %s" % (name, ok, ok2, strip(tip2)[:78]))
+            if not ok:  fails.append("%s (%s): the correct answer was rejected (%s)" % (name, _lv, strip(tip)))
+            if ok2:     fails.append("%s (%s): a wrong answer was accepted" % (name, _lv))
+    if "Machine_Learning" in _arg:
+        # R5 (23.11.2026): ML's six exercises are coding tasks (code_fold, no written part) — their route is the check:
+        # the solution from the registry passes, the stub fails (behauptete bisher: ML hat keine Aufgaben)
+        _code = [r for r in G["_NBRW"].values() if r.get("kind") == "code" and r.get("task")]
+        for r in sorted(_code, key=lambda r: r["task"]):
+            chk = G["_PRUEFE"][r["task"]]
+            res = []
+            for src in (r["solution"], r["stub"]):
+                ns = {"np": np, "softmax": G["softmax"]}
+                exec(src, ns); res.append(bool(chk(ns)[0]))
+            print("%-4s code   solution->%-5s stub->%-5s" % (r["task"], res[0], res[1]))
+            if not res[0]: fails.append("%s: the solution fails its own check" % r["task"])
+            if res[1]:     fails.append("%s: the stub passes the check" % r["task"])
+        if len(_code) != 6: fails.append("ML: %d coding tasks in the registry, want 6" % len(_code))
+    T = G["_TASKS"]
+    _WANT = {"t%d" % i for i in range(1, 7 if "Machine_Learning" in _arg else 8)}
+    if set(T["order"]) != _WANT:
+        fails.append("task list changed unexpectedly: %s" % sorted(set(T["order"]) ^ _WANT))
+    print("%d routes x 3 levels checked" % len(_cases()))
     print("\n"+("ALL ANSWER ROUTES PASSED" if not fails else "FAILURES:\n- "+"\n- ".join(fails[:20])))
     sys.exit(1 if fails else 0)
 

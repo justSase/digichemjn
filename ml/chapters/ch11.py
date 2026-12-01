@@ -1,3 +1,5 @@
+# R7 (23.11.2026): kurze Tabellen-/Regler-Wörter direkt mit _nbL (wie modeling/chapters/byod_m.py) — ein Paar in de.txt
+# würde auch gleichlautende Schlüssel ("answers" in _setup_extra.py, Regler-Namen) übersetzen. (behauptete bisher: Englisch)
 info = note_box(
   "The models so far worked on numbers, yet language models must read text. The bridge is to turn "
   "text into <b>tokens</b> (integer ids) and then into <b>embeddings</b> (vectors), so that similar "
@@ -29,9 +31,9 @@ viz = [viz_intro_box("",
         "place related words near one another.")]
 viz += slider_plot(render, {"sentence": Dropdown(
     options=["the cat sat on the mat", "a dog ran", "the dog on the mat", "a cat sat"],
-    value="the cat sat on the mat", description="sentence")})
+    value="the cat sat on the mat", description=_nbL("sentence", "Satz"))})
 
-def check(ns):
+def _check_t4(ns):          # R5: own name (the reading window's check is found by its name)
     f = ns.get("cosine")
     if f is None: return False, "Define a function called <code>cosine</code>."
     par  = float(f([1, 0], [1, 0]))   # 1
@@ -48,18 +50,19 @@ def check(ns):
     return False, "Parallel → 1, perpendicular → 0; you got %s and %s. Divide a·b by the product of the norms." % (fnum(par), fnum(perp))
 
 practice = [
-  exercise_box("",
-               taskline("Complete cosine(a, b) so that it returns the cosine of the angle between two vectors.") +
-               formula_line(r"$\cos\theta=\dfrac{a\cdot b}{\|a\|\,\|b\|}$", color="#7a4a4a") +
-               "Build it from three pieces: the dot product of the two vectors, written a @ b, in the "
-               "numerator, and each vector's length (its norm) via np.linalg.norm(...) multiplied "
-               "together in the denominator. The result is 1 when the vectors point the same way and 0 "
-               "when they are perpendicular, and it ignores their lengths, which is exactly why it "
-               "measures similarity of meaning rather than magnitude."),
-  editable_exercise(
-    "def cosine(a, b):\n    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)\n    return 0.0\n", check),
-  solution_box("Worked version:",
-    "def cosine(a, b):\n    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)\n"
+  # R5 (23.11.2026): the exercise is a coding task of its own (t4) — checked in Lab, with pruefe("t4") and in the
+  # reading window (Pyodide, the same check); it counts on the coding lane and locks no chapter (was editable_exercise)
+  code_fold("def cosine(a, b):\n    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)\n    return 0.0\n",
+            _check_t4, task="t4", title="💻  Write it in code",
+            task_text=(
+                 taskline("Complete cosine(a, b) so that it returns the cosine of the angle between two vectors.") +
+                 formula_line(r"$\cos\theta=\dfrac{a\cdot b}{\|a\|\,\|b\|}$", color="#7a4a4a") +
+                 "Build it from three pieces: the dot product of the two vectors, written a @ b, in the "
+                 "numerator, and each vector's length (its norm) via np.linalg.norm(...) multiplied "
+                 "together in the denominator. The result is 1 when the vectors point the same way and 0 "
+                 "when they are perpendicular, and it ignores their lengths, which is exactly why it "
+                 "measures similarity of meaning rather than magnitude."),
+            solution="def cosine(a, b):\n    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)\n"
     "    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))")]
 
 interp = interpretation_box(
@@ -67,5 +70,5 @@ interp = interpretation_box(
     "<b>the/a</b>). Red points are the tokens of your sentence. <b>Cosine similarity</b> (the exercise) is "
     "exactly how we measure that closeness. LLMs use the same idea with hundreds of learned dimensions.")
 
-build_chapter(9, "From words to vectors: Tokenisation & embeddings",
-              info=info, viz=viz, practice=practice, interp=interp)
+build_chapter(9, "From words to vectors: Tokenisation & embeddings", figure="Words as vectors",
+              info=info, viz=viz, practice=practice, interp=interp, task="t4")   # R5: the chapter carries its coding task (timeline mark, reader)

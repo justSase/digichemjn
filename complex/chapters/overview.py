@@ -1,7 +1,7 @@
 def _link(target, label):
     a = _aid(target)
     return ("<a class='nbjump' data-target='%s' href='#%s' "
-            "style='color:var(--nbskin-acc,#2c6e91);text-decoration:none;font-weight:600'>%s</a>" % (a, a, label))
+            "style='color:var(--nbs-acc,#2c6e91);text-decoration:none;font-weight:600'>%s</a>" % (a, a, label))
 
 _rows = "".join(
     "<div style='margin:5px 0'>%s</div>" % _link(t, l) for t, l in [

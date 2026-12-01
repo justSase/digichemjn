@@ -394,13 +394,50 @@ def _nbrw_values(w, n=5):
     labs = [_de_num(("%." + str(dec) + "f") % v) if dec else _de_num("%d" % int(round(v))) for v in vals]
     return vals, labs, vals.index(v0) if v0 in vals else 0
 
+# Stufe 3 (28.11.2026, Werkstatt N) — DIE TAFEL: der Browser zeichnet die Abbildung selbst (toolkit/js/21-tafel.js, ein Plan je
+# Abbildung in 22-plaene.js). Python liefert nur den RAHMEN, Pixel für Pixel wie bisher: das Bild der Startwerte, in dem jedes
+# Element des Autors eine gid "nbt-d<achse>-<n>" trägt (der Leser nimmt sie heraus und zeichnet sie neu) und jede Achse eine
+# unsichtbare Bezugslinie "nbt-a<achse>" von (xmin, ymin) nach (xmax, ymax): aus ihr liest der Leser, wo ein Datenpunkt im SVG
+# liegt — auch in der Handy-Fassung (dieselbe Abbildung, anders gelegt). Linien der Achsen (argand_axes) tragen _nb_rahmen und
+# bleiben. Ohne Plan, ohne Skript oder wenn der Plan scheitert, zeigt der Leser die Bilder des Baus wie bisher (data-z, Python).
+def _nbt_marken(fig):
+    lims = []
+    for i, ax in enumerate(fig.axes):
+        n = 0
+        for a in (list(ax.lines) + list(ax.patches) + list(ax.texts) + list(ax.collections)
+                  + list(ax.images) + list(ax.artists)):
+            if getattr(a, "_nb_rahmen", False) or a.get_gid():
+                continue
+            n += 1
+            a.set_gid("nbt-d%d-%d" % (i, n))
+        x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
+        ln, = ax.plot([x0, x1], [y0, y1], lw=0.5, alpha=0)
+        ln.set_gid("nbt-a%d" % i); ln._nb_rahmen = True
+        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+        lims.append([float(x0), float(x1), float(y0), float(y1), int(ax.get_xscale() == "log"), int(ax.get_yscale() == "log")])
+    return lims
+
+def _nbt_werte(w):
+    """Alle Werte eines Reglers mit Ganzzahl-Schritt (für Rahmen je Wert)."""
+    if isinstance(w, Dropdown):
+        return [o[1] if isinstance(o, tuple) else o for o in w.options]
+    lo, hi, st = float(w.min), float(w.max), float(w.step or 1)
+    n = int(round((hi - lo) / st)) + 1
+    vals = [lo + i * st for i in range(min(n, 12))]
+    return [int(round(v)) for v in vals] if isinstance(w, IntSlider) else vals
+
 def _nbrw_slider(r):
     sl, render, rd, dpi = r["sliders"], r["render"], r.get("readout"), r.get("dpi", 100)
     names = [k for k, w in sl.items() if isinstance(w, (FloatSlider, IntSlider, Dropdown))]
     base = {k: w.value for k, w in sl.items()}
-    def frame(vals):
+    plan = r.get("plan")
+    achsen = []
+    def frame(vals, marken=False):
         try:
-            h = fig_to_html(render(**vals), dpi=dpi, tight=False)
+            fig = render(**vals)
+            if marken:
+                achsen[:] = _nbt_marken(fig)
+            h = fig_to_html(fig, dpi=dpi, tight=False)
         except Exception:
             return None
         if rd is not None:
@@ -409,9 +446,25 @@ def _nbrw_slider(r):
         # rounded coordinates: the same picture, a third fewer bytes
         h = _re.sub(r'(\d\.\d\d)\d+', r'\1', h)
         return _nbread_ids(h)
-    f0 = frame(base)
+    f0 = frame(base, marken=bool(plan))
     if f0 is None:
         return ""
+    achsen0 = list(achsen)
+    tafel = ""
+    if plan:
+        # Rahmen je Wert der Regler, die den Rahmen ändern (z. B. Σ/Π mit Log-Achse): {"name=wert": Bild}
+        extra = {}
+        for k in r.get("rahmen") or ():
+            if k not in sl:
+                continue
+            for v in _nbt_werte(sl[k]):
+                if v == base[k]:
+                    continue
+                fx = frame(dict(base, **{k: v}), marken=True)
+                if fx is not None:
+                    extra["%s=%s" % (k, _nbrw_lit(v))] = {"h": fx, "a": list(achsen)}
+        tafel = " data-tafel='%s'" % _nbrw_b64({"p": plan, "s": _nbrw_spec(sl), "v": base, "r": list(r.get("rahmen") or ()),
+                                                   "a": list(achsen0), "f": extra, "lang": LANG.get("value")}, z=False)
     _NBRW_LIVE.append((r, f0))               # E38 P4: its render program, asked at the end (_nbrw_live_all)
     if _NBRW_CFG["t0"] is None:
         _NBRW_CFG["t0"] = _time.monotonic()
@@ -435,10 +488,17 @@ def _nbrw_slider(r):
                  " data-s='%d' aria-label='%s'><output class='nbrw-val' style='display:none' data-desc='%s'>%s = %s</output>"
                  % (len(vals) - 1, d, len(ctl) - 1, _nbrw_attr(desc), _nbrw_attr(desc), _esc_txt(desc), _esc_txt(labs[d])))
     data = _nbrw_b64({"c": ctl, "f": frames}, z=True) if len(frames) > 1 else ""
-    return ("<div class='nbrw-slider' data-kind='viz'%s>%s<div class='nbrw-fig'>%s</div></div>"
-            % ((" data-z='%s'" % data) if data else "", rows if data else "", f0))
+    return ("<div class='nbrw-slider' data-kind='viz'%s%s>%s<div class='nbrw-fig'>%s</div></div>"
+            % ((" data-z='%s'" % data) if data else "", tafel, rows if data else "", f0))
 
 def _nbrw_code(r):
+    # E40 P2 (2026-10-27, Python; Auftrag E40 „Leser überall“) — THE READER SAYS WHAT WORKS IN THE READER. The
+    # sentence of a coding exercise was the kernel's instruction ("Copy into a new cell … pruefe() checks it in the
+    # kernel"), in a window whose ▶ checks the solution itself (Pyodide, the same check, data-check). Now, where the
+    # check travels as text: "▶ Run in the window checks your solution and counts towards your progress." The
+    # kernel's instruction stays (a) for an exercise whose check cannot travel (no data-check — only pruefe() can
+    # check it) and (b) as the fallback the page already shows when Python in the window is not available
+    # (20-reader.js T.pyoff: copy into a cell, check with pruefe(…)).
     key = r.get("task")
     if not key:
         return ""
@@ -452,10 +512,12 @@ def _nbrw_code(r):
              + " id='nbr-rw-code-%s'><span class='nbrw-copytxt'>%s</span><code>%s</code>"
              "<button type='button' class='nbrw-copybtn'>%s</button><span class='nbrw-fb' role='status'></span></div>")
             % (_nbrw_attr(key), _nbrw_state(key, "code"), _nbrw_attr(g), _nbrw_attr(key),
-               _nbL("Copy into a new cell below, fill in, run it: <code>pruefe()</code> checks it in the kernel "
-                    "and keeps your progress.",
-                    "In eine neue Zelle darunter kopieren, ausfüllen, ausführen: <code>pruefe()</code> prüft im "
-                    "Kernel und speichert Ihren Fortschritt."),
+               (_nbL("<b>&#9654; Run in the window</b> checks your solution and counts towards your progress.",
+                     "<b>&#9654; Im Fenster ausführen</b> prüft deine Lösung und zählt im Fortschritt.") if py else
+                _nbL("Copy into a new cell below, fill in, run it: <code>pruefe()</code> checks it in the kernel "
+                     "and keeps your progress.",
+                     "In eine neue Zelle darunter kopieren, ausfüllen, ausführen: <code>pruefe()</code> prüft im "
+                     "Kernel und speichert deinen Fortschritt.")),
                _esc_txt(line), _nbL("Copy", "Kopieren")))
 
 # ======================================================================
@@ -685,6 +747,10 @@ def _nbrw_pysrc(key):
         _NBRW_PY[("bad", key)] = sorted(set(bad))
         return None
     lam = chk.__code__.co_name == "<lambda>"
+    # R5 (23.11.2026): a check whose name a later chapter reuses (ML had `def check` in six chapters) was not written
+    # into the text, so `_nbcheck = check` failed in Pyodide and every run ended in "Python cannot load here"
+    if not lam and not _re.search(r"^def %s\(" % _re.escape(chk.__name__), "\n".join(defs), _re.M):
+        defs.append(_dedent_src(top))
     imports = sorted(set(imports)) + (["import numpy as np"] if "np" not in seen and "np.array(" in "".join(values) else [])
     prog = "\n".join(["# DigiChemJN %s · check of coding exercise %s (%s, seed %s) · run: ok, tip = _nbrw_check(ns)"
                       % (NB_VERSION, key, LANG["value"], SEED.get("value"))]
@@ -776,6 +842,7 @@ def _nbrw_live(r, f0):
            # variables, fonts, size exactly as the preview (data-z); a menu's label → its value
            "_NBRW_MENU = %s" % _nbrw_lit({s["name"]: {str(o[0]): o[1] for o in s["options"]}
                                           for s in _nbrw_spec(r["sliders"]) if s["art"] == "menu"} or {}),
+           "_NBRW_HANDY_JETZT = False   # R9: der Leser setzt ihn am Handy (Handy-Fassung, toolkit fig_to_html)",
            "def _nbrw_svg(_f, _kw):",
            "    _kw = {k: _NBRW_MENU.get(k, {}).get(v, v) if isinstance(v, str) else v for k, v in _kw.items()}",
            "    _h = _nbrw_render(**_kw)",
@@ -853,23 +920,18 @@ def _nbrw_gate():
 # written here once: .nbrw-lang (EN|DE), an empty .nbrw-cv-tl (the window draws
 # the dots from the document: mode and progress), .nbrw-modes >
 # button.nbrw-mode-opt[data-mode] with the name in <b>, ▶ button[data-nbrw-act=
-# play] + .nbrw-play-lab, details.nbrw-acct. Hidden inline (shown by the window
+# play] + .nbrw-play-lab. Hidden inline (shown by the window
 # only); ids/classes of the parts with the nbr- prefix like the whole copy.
 # (f-strings: the build's German table must not turn the English half into _nbL)
-# E33 B3 (2026-10-13, Python markup; Nutzer: "Login im Fenster … sehr wichtig"):
-# details.nbrw-acct holds an EMPTY .nbacct[data-where=reader] as in Lab (JS fills
-# it with 12-rail's account logic: name + password, new account, log out; store
-# per notebook, E25 o) and one line under it. claude/VERTRAG-E33-py.md.
+# E33 B3 (details.nbrw-acct, the log-in in the window) is gone since 19.11. P0 (Sase): no account in the
+# notebooks — accounts live in the digi app. Settings and progress stay in this browser.
 _NBRW_MODES = (("plain", "¶", (f"Plain", "Nur lesen"), (f"text and figures only", "nur Text und Abbildungen")),
                ("calc", "✎", (f"Pen & paper", "Stift & Papier"),
                 (f"only the calculating exercises", "nur die Rechenaufgaben")),
                ("code", "⌨", (f"Code", "Code"), (f"only the coding exercises", "nur die Programmieraufgaben")),
                ("both", "✎⌨", (f"Both", "Beides"), (f"calculate and code", "rechnen und programmieren")))
-_NBRW_CV = {"mode": (f"What do you want to practise?", "Was möchten Sie üben?"),
-            "play": (f"Play", "Start"),
-            "acct": (f"Sign in · new account", "Anmelden · neues Konto"),
-            "acctT": (f"Your progress stays in this browser, per notebook — with or without an account.",
-                      "Ihr Fortschritt bleibt in diesem Browser, je Notebook — mit oder ohne Konto.")}
+_NBRW_CV = {"mode": (f"What do you want to practise?", "Was möchtest du üben?"),
+            "play": (f"Play", "Start")}
 
 # E38 P2 (2026-10-27, Python) — THE EXERCISES' RULES FOR THE PACKAGE (daten.json, toolkit/paket.py). What the
 # Lab does around an exercise, as data of THIS run (seed, language): hint steps (hint_steps, the same checked
@@ -898,12 +960,20 @@ def _nbrw_daten():
     for r in _NBRW.values():
         if r.get("kind") != "calc" or not r.get("task") or not r.get("fields"):
             continue
-        try:
-            ans = r["answer"]() if callable(r["answer"]) else r["answer"]
-        except Exception:
-            continue
         row = {}
+        _lvl0 = DIFFICULTY["level"]
         for lvl, d in _DIFF.items():
+            # R5 (23.11.2026): the answer per level — an own band that follows the level (Modeling: _tol_m = tol() · …)
+            # was taken once, at the build's level, so at "strict" the window accepted what the Lab rejects (py_e38_p2 D4)
+            DIFFICULTY["level"] = lvl
+            try:
+                ans = r["answer"]() if callable(r["answer"]) else r["answer"]
+            except Exception:
+                ans = None
+            finally:
+                DIFFICULTY["level"] = _lvl0
+            if ans is None:
+                break
             out = []
             for fk, _lab in r["fields"]:
                 a = ans.get(fk)
@@ -913,7 +983,8 @@ def _nbrw_daten():
                 own = len(a) > 1 and a[1] is not None
                 out.append([fk, float(a[1]) if own else float(d["tol"]), "eigen" if own else "stufe"])
             row[lvl] = out
-        tolx[str(r["task"])] = row
+        if row:
+            tolx[str(r["task"])] = row
     say = {"skip": {r: {st: _skip_say(st, r) for st in ("skip", "fail", "done")} for r in ("answer", "code")},
            "solution": {r: _sol_warn(r) for r in ("answer", "code")}}
     return {
@@ -934,6 +1005,18 @@ def _nbrw_daten():
                      "loesung_zeigen": "wrong", "loesung_zaehlt_nicht_wenn": ["solved", "wrong"]}},
         "pruef_code": {str(k): _nbrw_pysrc(k) for k in _PRUEFE},
         "sprache": LANG["value"]}
+
+# Runde 2 (22.11.2026, Werkstatt R2) — DIE FÄCHERGRUPPE, WENN DAS NOTEBOOK SIE KENNT. metadata thema = "bereich.thema";
+# nur Bereiche, die eindeutig in einer Fächergruppe (Destatis, wie der Katalog) liegen, bekommen einen Punkt:
+# Code, Farbton (OKLCH, DESIGN.md Runde 2), Name en|de. Andere Bereiche (bioinf, vorlage, start, ml …): kein Punkt.
+_FG_BEREICH = {"math": ("04", 190, "Mathematics, natural sciences", "Mathematik, Naturwissenschaften"),
+               "chem": ("04", 190, "Mathematics, natural sciences", "Mathematik, Naturwissenschaften"),
+               "phys": ("04", 190, "Mathematics, natural sciences", "Mathematik, Naturwissenschaften"),
+               "pharm": ("04", 190, "Mathematics, natural sciences", "Mathematik, Naturwissenschaften")}
+
+def _nbrw_fg():
+    f = _FG_BEREICH.get(str(META.get("thema") or "").split(".")[0])
+    return (" data-nbrw-fg='%s' data-nbrw-fgh='%d' data-nbrw-fgn='%s|%s'" % f) if f else ""
 
 def _nbrw_two(pair):
     return "".join("<span data-nbrw-l='%s'>%s</span>" % (l, _esc_txt(str(pair[k]))) for k, l in ((0, "en"), (1, "de")))
@@ -958,11 +1041,8 @@ def _nbrw_cover():
             "<div class='nbrw-cv-t nbrw-cv-h'>%s</div><div class='nbrw-cv-tl'></div>"
             "<div class='nbrw-cv-t nbrw-cv-h'>%s</div><div class='nbrw-modes' role='radiogroup'>%s</div>"
             "<div class='nbrw-cv-row'><button type='button' class='nbrw-play' data-nbrw-act='play'>▶</button>"
-            "<span class='nbrw-play-lab'>%s</span></div>"
-            "<details class='nbrw-acct'><summary>%s</summary><div><div class='nbacct' data-where='reader' data-in='0' "
-            "data-step='in'></div><div class='nbrw-acct-note'>%s</div></div></details>%s</div>"
-            % (LANG["value"], head, tlh, _nbrw_two(_NBRW_CV["mode"]), modes, _nbrw_two(_NBRW_CV["play"]),
-               _nbrw_two(_NBRW_CV["acct"]), _nbrw_two(_NBRW_CV["acctT"]), series))
+            "<span class='nbrw-play-lab'>%s</span></div>%s</div>"
+            % (LANG["value"], head, tlh, _nbrw_two(_NBRW_CV["mode"]), modes, _nbrw_two(_NBRW_CV["play"]), series))
 
 def _nbrw_html(r):
     return {"calc": _nbrw_calc, "choice": _nbrw_choice, "slider": _nbrw_slider,
@@ -1014,7 +1094,7 @@ def pruefe(key, *fns):
         ok, tip = _clocked(chk, g)
     except Exception as e:
         ok, tip = False, _nbL("Your function ran but crashed on the test inputs: %r" % (e,),
-                              "Ihre Funktion lief, brach aber bei den Testwerten ab: %r" % (e,))
+                              "Deine Funktion lief, brach aber bei den Testwerten ab: %r" % (e,))
     if ok:
         task_code_solved(key)
         say(True, _nbL("correct, well done!", "richtig, gut gemacht!") + (" " + str(tip) if tip else ""))
@@ -1036,12 +1116,13 @@ def _nbread_line():
     # in a notebook without the Lab document — exercises in the window, coding at ▶ Run (Python in this
     # browser) or copied into a cell below, where pruefe() checks it in the kernel.
     if _os38.environ.get("DIGICHEM_READ_PAGE") == "ipynb":
-        return _nbL("Notebook version: exercises are checked right here; a coding exercise runs at its "
-                    "<b>&#9654; Run</b> (Python in this browser) or in a cell below, where <code>pruefe()</code> "
-                    "checks it in the kernel.",
-                    "Notebook-Fassung: Aufgaben werden hier gepr&uuml;ft; eine Code-Aufgabe l&auml;uft beim "
-                    "<b>&#9654; Ausf&uuml;hren</b> (Python in diesem Browser) oder in einer Zelle darunter, wo "
-                    "<code>pruefe()</code> sie im Kernel pr&uuml;ft.")
+        # E40 P2: the reader's way first — the cell below is the fallback the window offers itself (T.pyoff)
+        # R7 (23.11.2026, py_e25_h): die gespeicherte Ausgabe steht da, bevor die Zelle je lief — der Satz sagt zuerst, was zu tun ist
+        # (behauptete bisher: „Aufgaben werden hier geprüft“, auch wenn nichts läuft; nach ▶ blendet der Leser die Zeile aus)
+        return _nbL("Notebook version: <b>run the cell (&#9654;)</b>, then exercises are checked right here; a coding exercise is "
+                    "checked by its <b>&#9654; Run in the window</b> (Python in this browser) and counts towards your progress.",
+                    "Notebook-Fassung: <b>F&uuml;hre die Zelle aus (&#9654;)</b>, dann werden die Aufgaben hier gepr&uuml;ft; eine "
+                    "Code-Aufgabe pr&uuml;ft <b>&#9654; Im Fenster ausf&uuml;hren</b> (Python in diesem Browser), sie z&auml;hlt im Fortschritt.")
     if _os38.environ.get("DIGICHEM_READ_PAGE") == "1":
         return _nbL("Web version: exercises are checked right here; a coding exercise starts Python in this "
                     "browser at its first <b>&#9654; Run</b>.",
@@ -1080,13 +1161,13 @@ _NBREAD_CSS = (
     "--nbr-bg:var(--jp-layout-color0,var(--vscode-editor-background,#ffffff));"
     "--nbr-q:var(--jp-content-font-color2,#46525e);--nbr-ln:rgba(120,132,145,.45);"
     "color:var(--nbr-fg);background:var(--nbr-bg);"
-    "--nbskin-ink:var(--nbr-fg);--nbskin-acc:#2f78b5;--nbskin-font:inherit;"
+    "--nbs-ink:var(--nbr-fg);--nbs-acc:#2f78b5;--nbs-font:inherit;"
     "max-width:860px;margin:0 auto;padding:18px 22px 28px;box-sizing:border-box;"
     "font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}"
     "@media (prefers-color-scheme:dark){.nbreading{"
     "--nbr-fg:var(--jp-content-font-color1,var(--vscode-editor-foreground,#e3e8ed));"
     "--nbr-bg:var(--jp-layout-color0,var(--vscode-editor-background,#1e2329));"
-    "--nbr-q:var(--jp-content-font-color2,#b9c3cc);--nbskin-acc:#6fb3e6}}"
+    "--nbr-q:var(--jp-content-font-color2,#b9c3cc);--nbs-acc:#6fb3e6}}"
     ".nbreading *:not(svg):not(svg *){color:inherit!important;background-color:transparent!important;"
     "background-image:none!important;box-shadow:none!important;position:static!important;opacity:1!important;"
     "max-width:100%!important;float:none!important}"
@@ -1127,9 +1208,10 @@ _NBREAD_CSS = (
 # script sets, so without script nothing changes. .nbreading resets every
 # descendant with !important (0,1,2); 15-reader's rules are (0,2,0) and carry
 # !important where that reset would win. Light/dark: [data-nbrw-theme], else
-# prefers-color-scheme; skins [data-nbrw-skin] minimal|cyber|fairy (07-skins).
+# prefers-color-scheme (29.11.2026: keine Stile mehr).
 _NBREAD_CSS = _NBREAD_CSS[:-len("</style>")] + r"""
 /*@include css/15-reader.css*/
+/*@include css/17-gestalt.css*/
 """ + "</style>"
 
 def _nbread_ids(h):
@@ -1464,6 +1546,7 @@ def _nbread_html():
         gate = " data-nbrw-mode='%s' data-rw-gate='%s'" % (_nbrw_attr(MODE["value"]), _nbrw_b64(_nbrw_gate()))
     except Exception:
         gate = ""
+    gate += _nbrw_fg()                      # Runde 2: Punkt der Fächergruppe im Kopf der Übersicht (wenn bekannt)
     try:
         cover = _nbrw_cover()
     except Exception:
@@ -1473,9 +1556,38 @@ def _nbread_html():
     if _NBRW_ENC:                           # E33 A1: readable without the stylesheet (restored by _NBRW_REHYD)
         card, toc, body = _nbrw_cols(card), _nbrw_cols(toc), [_nbrw_cols(body[0])]
         gate += " style='%s' data-nbrw-s=''" % _NBRW_PAGE
-    return ("<div class='nbreading' lang='%s' data-nbread='1'%s>%s%s<div class='nbread-line'>%s</div>%s%s%s%s</div>"
-            % (LANG["value"], gate, _NBREAD_CSS, _nbrw_put(cover), _nbread_line(), card,
-               toc, "".join(body), _nbrw_put(rail)))
+    return ("<div class='nbreading' lang='%s' data-nbread='1'%s>%s%s%s<div class='nbread-line'>%s</div>%s%s%s%s</div>"
+            % (LANG["value"], gate, _NBREAD_CSS, _nbread_fonts(), _nbrw_leser(), _nbread_line(), card,
+               toc, "".join(body), ""))
+
+# R4 (22.11.2026, Werkstatt R4-Leser) — DER LESER BRAUCHT DECKBLATT UND ZEITLEISTE NICHT MEHR (20-reader.js baut Kopf,
+# Inhaltsverzeichnis und Kapitel selbst). Statt der beiden Vorlagen (_nbrw_cover, _nbrw_rail: ≈ 52 KB je Lesefassung) trägt die
+# Lesefassung, was er aus dem Bau braucht und nicht aus dem Markup lesen kann: je Kapitel Titel der Abbildung (in der Sprache
+# des Laufs, über de.txt), Minuten nach TIME_RULE, Anker. Daten, kein Befehl: <script type=application/json data-nbrw-leser>.
+# (behauptete bisher: die Lesefassung trägt Deckblatt und Zeitleiste als data-nbrw-put)
+def _nbrw_leser():
+    try:
+        import json as _json
+        rows = []
+        for e in _STRUCT:
+            if e.get("kind") != "chapter":
+                continue
+            m = TIME_RULE["chapter"] + (TIME_RULE["task"] if e.get("has_practice") else 0) + (TIME_RULE["figure"] if e.get("has_viz") else 0)
+            rows.append({"nr": e.get("num"), "titel": str(e.get("title") or ""), "figur": str(e.get("figure") or ""),
+                         "anker": e.get("anchor") or "", "aufgabe": e.get("task") or "", "minuten": int(m),
+                         "code_minuten": TIME_RULE["coding"] if e.get("code_anchor") else 0})
+        d = {"format": "digichemjn-leser/1", "sprache": LANG["value"], "kapitel": rows}
+        return "<script type='application/json' data-nbrw-leser>%s</script>" % _json.dumps(
+            d, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e")
+    except Exception:
+        return ""
+
+def _nbread_fonts():
+    """20.11.2026 (D3) — digi's fonts for the reading version where it is a page of its own (VS Code, PyCharm, Colab):
+    the same data: URLs as the Lab stylesheet. lesen.html takes the hull's font files instead (paket.split_huelle drops
+    this <style>); the build's package for the notebook carries its own (paketzelle)."""
+    f = DESIGN.get("fonts") or ""
+    return "<style data-digichemjn-fonts>%s</style>" % f if f.startswith("@font-face") else ""
 
 # E33 A1 (2026-10-13, Python; Nutzer 13.10.: a saved output opened in Lab, Lite,
 # PyCharm "not trusted" showed the reading version IN BOTH LANGUAGES — "Notebook
@@ -1567,7 +1679,12 @@ def _nbread_js():
     version's output (a viewer that draws every output in a page of its own
     runs only the script of that output). It starts only where no notebook
     front end hosts the page and no widget of ours is drawn (20-reader.js)."""
+    # Stufe 3 (28.11.2026, Werkstatt N): Tafel (Abbildungen im Browser), Pläne je Abbildung und die Auswahl für
+    # „Vorschlag machen“ stehen VOR dem Leser — sie legen nur window.__nbTafel/__nbPlaene/__nbAuswahl an, der Leser ruft sie.
     js = r"""
+//@include js/21-tafel.js
+//@include js/22-plaene.js
+//@include js/23-auswahl.js
 //@include js/20-reader.js
 """
     return "<script>%s</script>" % (_NBRW_REHYD + js).replace("__NBREADV__", TOOLKIT_VERSION).replace(
@@ -1697,7 +1814,9 @@ _LANG_NS = "digichemjn.lang."
 # the notebooks look like the digi web site and the digi app, „Standardstil“).
 # Only the start for a reader with nothing stored: a stored style or light/
 # dark wins (JS, J1); light, „like the system“ and the other styles stay.
-NB_DEFAULTS = {"skin": "digi", "theme": "dark", "lang": "en", "mode": "both",
+# 20.11.2026 (D3, digi): no styles any more. 29.11.2026 (Sase 04:48): light/dark is the environment's only (JupyterLab, VS Code,
+# Colab, system; in the App the App's switch) — no theme key here any more; formerly: digi.thema, else JupyterLab's theme
+NB_DEFAULTS = {"lang": "en", "mode": "both",
                "zoom": 100, "panel": "default", "readline": "default"}
 
 def _lang_id():
@@ -1875,7 +1994,9 @@ def _de_num(v):
     if isinstance(v, (float, np.floating)):
         v = "%g" % v
     if isinstance(v, str) and "<" not in v:
-        return _de_dec(v)
+        # R9 (24.11.2026, Dirigent): dazu das echte Minus (U+2212) statt des Bindestrichs vor einer Zahl („3,0 − 2,0i“, „−0,5°“);
+        # „1,2e-05“ bleibt (Exponent). (behauptete bisher: deutsches Zahlformat = nur Dezimalkomma)
+        return _re22.sub(r"(?<![\w.,])-(?=\s?\d)", "\u2212", _de_dec(v))
     return v
 
 def _parse_num(s):
@@ -1944,6 +2065,16 @@ DESIGN = dict(
     pill_group   = "linear-gradient(90deg,#33475a,#527189)",   # top level: overview + section groups
 )
 _BOXCSS = "margin:12px auto;border-radius:%s;padding:16px 24px;" % DESIGN["radius"]
+
+# 20.11.2026 (Werkstatt D3, Gestaltung digi) — THE FONTS OF DIGI TRAVEL IN THE NOTEBOOK: Newsreader (titles and the
+# reading text), Instrument Sans (everything one operates), JetBrains Mono (code) as data: URLs, latin only (the build
+# writes them here from toolkit/fonts, assemble.py `/*@fonts*/`; SIL OFL 1.1, the licences are in toolkit/fonts). One
+# string, two readers: the Lab stylesheet (%(fonts)s in css/01-base.css) and the reading version in an IDE
+# (_nbread_html; lesen.html loads the same files from the hull instead). Offline in JupyterLab, VS Code, PyCharm, Lite.
+_NB_FONTS = r"""
+/*@fonts*/
+""".strip()
+DESIGN["fonts"] = _NB_FONTS
 
 # ======================================================================
 # core helpers
@@ -2046,7 +2177,7 @@ def _render_math_png(tex, fs, color):
 # is one ink: dark mode could only invert it (02-dark.css), the four styles
 # could not reach it at all (E6.13 rest). Now:
 #   • a formula is an inline <svg>, glyphs as paths, fill and stroke
-#     `currentColor`, colour var(--nbskin-ink) → it takes the style's ink in
+#     `currentColor`, colour var(--nbs-ink) → it takes the style's ink in
 #     every style, light and dark, with no kernel;
 #   • bold is the same 0.5 pt stroke as before, now an SVG stroke (the width is
 #     given per <use> in the glyph's own units, so it is 0.5 pt at any size);
@@ -2088,7 +2219,9 @@ def _math_svg(tex, fs):
     plt.close(fig)
     svg = buf.getvalue()
     W, H = _re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
-    for gid, d in _re.findall(r'<path id="([^"]+)" d="([^"]*)" transform="scale\(0\.015625\)"/>', svg):
+    # R5 (22.11.2026): a glyph without outline (the space of "Cmr10-20" in Sets: \\qquad between two formulas) has
+    # no d attribute — it was not taken, and _math_tag stopped with KeyError (the build of Sets broke here)
+    for gid, d in _re.findall(r'<path id="([^"]+)"(?: d="([^"]*)")? transform="scale\(0\.015625\)"/>', svg):
         _MATH_GLYPHS.setdefault(gid, _re.sub(r"-?\d+(?:\.\d+)?", lambda m: str(round(float(m.group()) / 8)),
                                              _re.sub(r"\s*([MLQCz])\s*", r"\1", d).strip()))
     body = []
@@ -2142,7 +2275,7 @@ def _math_tag(v, cls, em, style=""):
     defs = "".join('<path id="%s%s" d="%s" transform="scale(%s)"/>'
                    % (p, g, _MATH_GLYPHS[g], _GLS) for g in ids.split())
     return ('<svg class="%s" viewBox="0 0 %s %s" fill="currentColor" stroke="currentColor" '
-            'style="height:%sem;width:%sem;color:var(--nbskin-ink,%s);overflow:visible;%s">'
+            'style="height:%sem;width:%sem;color:var(--nbs-ink,%s);overflow:visible;%s">'
             '<defs>%s</defs>%s</svg>'
             % (cls, W, H, em, round(em * W / H, 3), MATH_INK, style, defs, body.replace("#@", "#" + p)))
 
@@ -2182,8 +2315,8 @@ def dmath(tex, color=None, fs=None):
 # A PNG is painted once, in the kernel, in one ink that has to read on every
 # page; a style switch in the browser could not reach it. The plots are now
 # SVG, written into the page, and their colours are CSS variables: the axes
-# ink is var(--nbskin-ink), the main curve var(--nbskin-acc), the lettering
-# var(--nbskin-font). The body carries those per style and per light/dark, so
+# ink is var(--nbs-ink), the main curve var(--nbs-acc), the lettering
+# var(--nbs-font). The body carries those per style and per light/dark, so
 # switching style or theme recolours every plot at once, with no kernel.
 # COUNTED FIRST (the card's rule): over the 38 figures Complex draws, the SVGs
 # are 0.92 × the PNGs (562 against 609 KB) — and one set serves 4 styles ×
@@ -2193,8 +2326,16 @@ def dmath(tex, color=None, fs=None):
 PLOT_FORMAT = "svg"
 # which drawn colour becomes which style variable; the old colour stays as the
 # fallback, so a page without our stylesheet shows exactly the old plot
-_PLOT_VARS = (("#8a94a0", "--nbskin-ink"),      # PLOT_INK: axes, ticks, labels, grid
-              ("#3f93d1", "--nbskin-acc"))      # PAL["z2"]: the main curve
+# 20.11.2026 (D3, digi): every colour of PAL is a variable now, with its old value as the fallback — the stylesheet
+# (07-stil.css, 15-reader.css) gives each one a value per dark/light that reads on --grund (>= 3 : 1 for a line,
+# axes and lettering --ink-2 >= 7 : 1). Figures keep a transparent ground in both: no light box in the dark.
+_PLOT_VARS = (("#8a94a0", "--nbplot-ink"),      # PLOT_INK: axes, ticks, labels, grid
+              ("#3f93d1", "--nbplot-acc"),      # PAL["z2"]: the main curve
+              ("#e0563f", "--nbplot-z"),        # PAL["z"]
+              ("#37a06a", "--nbplot-sum"),      # PAL["sum"]
+              ("#b06fd0", "--nbplot-aux"),      # PAL["aux"]
+              ("#d99b2b", "--nbplot-warn"),     # PAL["warn"]
+              ("#9aa4ae", "--nbplot-ghost"))    # PAL["ghost"]
 _SVG_FONT = _re.compile(r"font-family: [^;\"]*")
 
 def _svg_html(fig, tight, dpi=100):
@@ -2217,10 +2358,124 @@ def _svg_html(fig, tight, dpi=100):
                   svg, count=1)
     for hexc, var in _PLOT_VARS:
         svg = svg.replace(hexc, "var(%s, %s)" % (var, hexc))
-    svg = _SVG_FONT.sub("font-family: var(--nbskin-font, 'DejaVu Sans', sans-serif)", svg)
+    svg = _SVG_FONT.sub("font-family: var(--nbplot-font, 'DejaVu Sans', sans-serif)", svg)
     svg = svg.replace("<svg ", '<svg class="nbplot nbplot-svg" style="max-width:100%;'
                       'height:auto;stroke-linejoin:round;stroke-linecap:butt" ', 1)
-    return '<div style="text-align:center">%s</div>' % svg
+    # R9 (24.11.2026, Dirigent): im deutschen Lauf Zahlen der Achsen mit Komma („−2,5“ statt „−2.5“; das Minus setzt matplotlib schon echt)
+    if LANG.get("value") == "de":
+        svg = _re.sub(r"(<text\b[^>]*>)([\u2212\-]?\d+)\.(\d+)(</text>)", r"\1\2,\3\4", svg)
+    return '<div style="text-align:center">%s</div>' % _svg_kompakt(svg)
+
+# R5 (22.11.2026, Werkstatt R5-Notebooks, Python) — DIE ABBILDUNG KLEINER, OHNE SICHTBAREN UNTERSCHIED (Sase: Download
+# ≤ 800 000 B je Notebook). Gemessen an Complex/Modeling v1.87: die Bilder der Regler (data-z) 88 / 209 kB gepackt, fast
+# alles Pfadzahlen mit zwei Stellen, Einrückung, Namen der Gruppen und je Punkt eines Streudiagramms dieselbe lange
+# style-Angabe. Hier: (1) Koordinaten in Pfaden und x/y/Breite/Höhe auf 0,1 pt (die Abbildung steht mit ≈ 1,4 px je pt
+# da: 0,05 pt sind 0,07 px) — Pfade MIT id (Marken in <defs>, z. B. ein Punkt mit 1,1 pt Radius) bleiben genau;
+# (2) die Einrückung zwischen den Tags weg (matplotlib schreibt keinen Text mit Zeilenumbruch in ein <text>);
+# (3) <g id="…"> ohne id (niemand verweist auf sie: CSS, JS und Tests gesucht, 0 Treffer; ids mit Verweis — clipPath,
+# Marken — bleiben); (4) rotate(-0 …) weg; (5) ≥ 4 gleiche <use> nacheinander (Punkte eines Streudiagramms) tragen
+# ihre style-Angabe einmal an einer Gruppe — Füllung, Strich und ihre Deckkraft erben sich (ohne „opacity“, die
+# erbt nicht). Literal hier, weil diese Funktion mit fig_to_html in den Browser reist (_nbrw_live).
+def _svg_kompakt(svg):
+    def _n(t):
+        s = "%.1f" % float(t)
+        s = s[:-2] if s.endswith(".0") else s
+        return "0" if s == "-0" else s
+    def _d(m):
+        d = _re.sub(r"-?\d+\.\d+", lambda q: _n(q.group(0)), m.group(1))
+        d = _re.sub(r"\s*([MLCQZz])\s*", r"\1", d.strip())
+        return ' d="%s"' % _re.sub(r"\s+", " ", d)
+    def _p(m):
+        return m.group(1) + (m.group(2) if ' id="' in m.group(1) else _d(_re.match(r' d="([^"]*)"', m.group(2))))
+    svg = _re.sub(r'(<path\b[^>]*?)( d="[^"]*")', _p, svg)
+    svg = _re.sub(r'(<(?:use|text|rect|circle|line|image)\b[^>]*?) (x|y|x1|y1|x2|y2|cx|cy|r|width|height)="(-?\d+\.\d+)"',
+                  lambda m: '%s %s="%s"' % (m.group(1), m.group(2), _n(m.group(3))), svg)
+    for _ in range(3):                      # an element has up to four such attributes; each pass rounds one of each
+        svg = _re.sub(r'(<(?:use|text|rect|circle|line|image)\b[^>]*?) (x|y|x1|y1|x2|y2|cx|cy|r|width|height)="(-?\d+\.\d\d+)"',
+                      lambda m: '%s %s="%s"' % (m.group(1), m.group(2), _n(m.group(3))), svg)
+    svg = _re.sub(r' transform="rotate\(-0 [-\d. ]+\)"', "", svg)
+    svg = _re.sub(r'<g id="[A-Za-z][\w.]*">', "<g>", svg)
+    svg = _re.sub(r">\n\s*<", "><", svg)
+    def _g(m):
+        u = _re.findall(r'<use xlink:href="([^"]+)" x="([^"]+)" y="([^"]+)" style="([^"]+)"/>', m.group(0))
+        if len(u) < 4 or len({(a[0], a[3]) for a in u}) != 1 or _re.search(r"(^|;)\s*opacity\s*:", u[0][3]):
+            return m.group(0)
+        return ('<g style="%s">' % u[0][3] + "".join('<use xlink:href="%s" x="%s" y="%s"/>' % (u[0][0], a[1], a[2]) for a in u)
+                + "</g>")
+    return _re.sub(r'(?:<use xlink:href="[^"]+" x="[^"]+" y="[^"]+" style="[^"]+"/>){4,}', _g, svg)
+
+# R9 (24.11.2026, Sase Punkt 10) — ABBILDUNGEN AM HANDY, EIGENE FASSUNG. Am Handy steht eine Abbildung in der Spalte (iPhone 13:
+# ≈ 358 px); eine breite Abbildung (mehrere Felder nebeneinander, 9–14 Zoll) schrumpft dort auf ≈ 0,3–0,5 und ihre Beschriftung auf
+# 4–10 px. Darum zeichnet der Bau jede breite Abbildung ein zweites Mal: 4,0 Zoll breit (am iPhone 13 1 pt ≈ 1,24 px, 12,5 pt ≈ 15,5 px;
+# iPhone SE ≈ 12,4 px), die Felder untereinander, jedes in seinem Seitenverhältnis (2,4–4,2 Zoll hoch). Am Desktop bleibt alles gleich:
+# die Desktop-Fassung wird zuerst und unverändert gezeichnet; sie bekommt nur ihren Schlüssel data-hk (sha1 der Fassung, 10 Zeichen),
+# über den der Leser am Handy die zweite findet (dist/inhalt/<id>/<v>/handy.<sprache>.json, nur am Handy geladen). Im Bau sammelt
+# _NBRW_HANDY (nur mit DIGICHEM_HANDY=1, toolkit/paket.py), im Browser zeichnet ein Regler mit _NBRW_HANDY_JETZT gleich die
+# Handy-Fassung. Geht das Umlegen nicht (Achsen ohne Raster, verschachtelte Raster), gibt es keine zweite Fassung: dann wie bisher.
+_HANDY_B = 4.0
+_NBRW_HANDY = {} if __import__("os").environ.get("DIGICHEM_HANDY") == "1" else None
+
+def _fig_handy(fig, tight, dpi):
+    try:
+        import matplotlib.gridspec as _mgs
+        W, H = [float(x) for x in fig.get_size_inches()]
+        axs = [a for a in fig.axes if a.get_visible()]
+        if not axs or W <= _HANDY_B * 1.075:
+            return None
+        felder, gs0 = {}, None
+        for a in axs:
+            ss = a.get_subplotspec()
+            if ss is None:
+                return None
+            top = ss.get_topmost_subplotspec(); g = top.get_gridspec()
+            if gs0 is None:
+                gs0 = g
+            elif g is not gs0:
+                return None
+            felder.setdefault((top.rowspan.start, top.colspan.start, top.rowspan.stop, top.colspan.stop), []).append(a)
+        nr, nc = gs0.get_geometry()
+        ks = sorted(felder)
+        hs = [min(4.2, max(2.4, _HANDY_B * (H * (r1 - r0) / nr) / (W * (c1 - c0) / nc))) for r0, c0, r1, c1 in ks]
+        lr, rr, tt, bb, gap = 0.8, 0.2, 0.3, 0.6, 0.85
+        hh = sum(hs) + tt + bb + gap * (len(ks) - 1)
+        fig.set_size_inches(_HANDY_B, hh)
+        neu = _mgs.GridSpec(len(ks), 1, figure=fig, height_ratios=hs, left=lr / _HANDY_B, right=1 - rr / _HANDY_B,
+                            top=1 - tt / hh, bottom=bb / hh, hspace=gap / (sum(hs) / len(ks)))
+        for i, k in enumerate(ks):
+            for a in felder[k]:
+                ss = a.get_subplotspec()
+                if ss.get_gridspec() is not gs0:
+                    ss.get_gridspec()._subplot_spec = neu[i]
+                    a.set_subplotspec(ss)
+                else:
+                    a.set_subplotspec(neu[i])
+        for a in axs:
+            # lange Titel und Achsentexte: von Hand umbrechen (≈ 26 Zeichen je Zeile; der Umbruch von matplotlib zählt beim engen
+            # Zuschnitt nicht mit, dann wäre der Text rechts abgeschnitten); Zeilen gleich lang, kein einzelnes „C)“ in der letzten Zeile
+            for t in [a.title, a.xaxis.label, a.yaxis.label]:
+                try:
+                    tx = t.get_text()
+                    if len(tx) > 26 and "\n" not in tx and "$" not in tx:
+                        _zl = -(-len(tx) // 26); _br = min(26, -(-len(tx) // _zl) + 4)
+                        t.set_wrap(False); t.set_text(__import__("textwrap").fill(tx, _br))
+                except Exception:
+                    pass
+            # die Legende steht unter dem Feld, nicht im schmalen Feld (dort verdeckt sie Daten und ragt hinaus)
+            lg = a.get_legend()
+            if lg is not None and lg._bbox_to_anchor is None:
+                try:
+                    lg.set_loc("upper center"); lg.set_bbox_to_anchor((0.5, -0.24), transform=a.transAxes)
+                except Exception:
+                    pass
+        # Handy-Fassung immer eng gelegt und eng zugeschnitten (auch bei Reglern): sonst ragen Titel, Legenden und Beschriftungen
+        # aus dem schmalen Bild. Die Höhe kann dabei je Reglerstellung um wenige Punkte schwanken (Desktop: unverändert fest).
+        if fig.get_layout_engine() is None:
+            with _warnings.catch_warnings():
+                _warnings.simplefilter("ignore")
+                fig.tight_layout()
+        return _svg_html(fig, True, dpi)
+    except Exception:
+        return None
 
 def fig_to_html(fig, dpi=100, tight=True):
     """Serialise a matplotlib figure to a centred piece of HTML — an inline SVG
@@ -2233,9 +2488,50 @@ def fig_to_html(fig, dpi=100, tight=True):
     for _ax in fig.axes:
         if not getattr(_ax, "_nb_themed", False):
             theme_axes(_ax, grid=False)
+    # Runde 2 (22.11.2026, Werkstatt R2) — KEINE SCHRIFT UNTER 14 PX IN ABBILDUNGEN (Desktop). Eine Abbildung steht in der
+    # Lesefassung in ihrer natürlichen Größe oder etwas kleiner (gemessen 1 pt = 1,14 … 1,39 px: 9 pt = 10,3 … 12,5 px).
+    # Jede Beschriftung unter 12,5 pt (≥ 14,3 px; bei dpi 72: 14,5 pt) wird darauf gehoben — Achsen, Ticks, Legenden, Notizen. Literal hier, weil diese
+    # Funktion mit jedem Regler-Programm in den Browser reist (_nbrw_live). Am Handy wird die Abbildung mit der Spalte
+    # kleiner (Bericht: geschätzte Größe dort).
+    import matplotlib.text as _mtext
+    _mn = max(12.5, 14.5 * 72.0 / float(dpi or 100))   # eine Abbildung mit dpi 72 zeigt 1 pt als 1 px
+    for _ax in fig.axes:                    # Ticks entstehen erst beim Zeichnen neu: ihre Größe über tick_params
+        for _ax1, _nm in ((_ax.xaxis, "x"), (_ax.yaxis, "y")):
+            try:
+                _tk = _ax1.get_major_ticks()
+                if _tk and _tk[0].label1.get_fontsize() < _mn:
+                    _ax.tick_params(axis=_nm, which="both", labelsize=_mn)
+            except Exception:
+                pass
+    for _t in fig.findobj(_mtext.Text):
+        try:
+            if _t.get_text() and _t.get_fontsize() < _mn:
+                _t.set_fontsize(_mn)
+        except Exception:
+            pass
+    # lange Achsen-/Titeltexte brechen im Bild um, statt am Rand abgeschnitten zu werden (nicht in Legenden: dort
+    # zeichnet ein OffsetBox ohne eigenen Renderer, set_wrap bricht dann)
+    for _ax in fig.axes:
+        for _t in [_ax.xaxis.label, _ax.yaxis.label, _ax.title] + list(_ax.texts):
+            try:
+                if len(_t.get_text()) > 24:
+                    _t.set_wrap(True)
+            except Exception:
+                pass
     if PLOT_FORMAT == "svg":
         try:
-            return _svg_html(fig, tight, dpi)
+            h = _svg_html(fig, tight, dpi)
+            k = __import__("hashlib").sha1(h.encode("utf-8")).hexdigest()[:10]       # R9: Schlüssel zur Handy-Fassung
+            h = h.replace("<svg ", '<svg data-hk="%s" ' % k, 1)
+            jetzt, reg = globals().get("_NBRW_HANDY_JETZT"), globals().get("_NBRW_HANDY")
+            if jetzt or reg is not None:
+                hh = _fig_handy(fig, tight, dpi)
+                if hh:
+                    hh = hh.replace("<svg ", '<svg data-hk="%s" data-handy="1" ' % k, 1)
+                    if jetzt:
+                        return hh
+                    reg[k] = hh
+            return h
         finally:
             plt.close(fig)
     buf = io.BytesIO()
@@ -2270,8 +2566,11 @@ def fig_to_html(fig, dpi=100, tight=True):
 # a reader would notice. TOOLKIT_VERSION is the build — a date and a letter —
 # and it only matters when two notebooks from different days meet in one
 # JupyterLab window and their stylesheets have to agree which is newer.
-NB_VERSION = "1.85"
-TOOLKIT_VERSION = "2026-10-27b"
+NB_VERSION = "1.89"        # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
+                           # R9 (24.11.2026): 1.88 neu, weil sich der Inhalt ändert (Handy-Abbildungen, data-hk, Kopfwerte, Code-Vorlagen):
+                           # dist/inhalt/<id>/<v>/ liefert der Server „ewig“ (immutable) — unter 1.87 bliebe im Browser die alte Fassung.
+TOOLKIT_VERSION = "2026-11-28a"   # Stufe 3 (28.11.2026, Werkstatt N): 21-tafel.js, 22-plaene.js, 23-auswahl.js, 17-gestalt.css
+# vorher "2026-11-24a"   # R9 (24.11.2026): neue Hülle (Kapitel fertig = alle Aufgaben/gelesen, lesen.k<n>, Handy-Abbildungen)
 # E26.3 — the short cell (toolkit/shortcell.py): 0 = the cargo on ONE line;
 # > 0 = Variant B, the cargo in lines of that many characters (~4 000) for an
 # editor that cannot show one long line (PyCharm, to be measured). Read by the build.
@@ -2294,9 +2593,9 @@ def inject_style():
 /*@include css/04-timeline.css*/
 /*@include css/05-document.css*/
 /*@include css/06-marks.css*/
-/*@include css/07-skins.css*/
+/*@include css/07-stil.css*/
 /*@include css/08-print.css*/
-/*@include css/09-skin-controls.css*/
+/*@include css/09-bedien.css*/
 /*@include css/10-names.css*/
 /*@include css/11-k4-scale.css*/
 /*@include css/12-k3.css*/
@@ -2504,14 +2803,14 @@ def run_all_button():
     re-runs everything."""
     btn = Button(description="▶  Run all cells", layout=Layout(width="auto", height="46px"))
     btn.add_class("nb-runall")
-    msg = HTML(value='<div class="nb-runall-msg" style="color:var(--nbskin-quiet,#5b6b7b);font-size:.9em;'
+    msg = HTML(value='<div class="nb-runall-msg" style="color:var(--nbs-quiet,#5b6b7b);font-size:.9em;'
                      'text-align:center;margin-top:6px"></div>')
     display(VBox([center(btn), center(msg)], layout=Layout(width="100%")))
 
 # ======================================================================
 # box builders
 # ======================================================================
-_VAR_LABEL_COLOR = "var(--nbskin-quiet,#5b6b7b)"   # E6.13: the style's quiet ink
+_VAR_LABEL_COLOR = "var(--nbs-quiet,#5b6b7b)"   # E6.13: the style's quiet ink
 def _var_section(label, items, colon=True):
     """A two-column grid: symbols in the left column, meanings flush in the right, under
     a small uppercase label. Used for the variables / constants listing in the concept box."""
@@ -2542,9 +2841,9 @@ def concept_box(intro, tex=None, variables=None, constants=None, function=None,
     meaning) pairs; `constants` are (left, right) pairs already formatted (e.g.
     ("<b><i>e</i></b> ≈ 2.71828", "Euler's number" + cite(...))) so the value lines up
     under the variable symbols and the name under the variable meanings."""
-    d = (dict(bg="linear-gradient(180deg,#eef0f2,#f8fafb)", border="4px solid #b8c1c9", ink="var(--nbskin-ink,#1a1a1a)")
+    d = (dict(bg="linear-gradient(180deg,#eef0f2,#f8fafb)", border="4px solid #b8c1c9", ink="var(--nbs-ink,#1a1a1a)")
          if grey else dict(bg="linear-gradient(180deg,#f7fafc,#fdfeff)",
-                           border="1px solid #d6e2ec", ink="var(--nbskin-ink,#1a1a1a)"))
+                           border="1px solid #d6e2ec", ink="var(--nbs-ink,#1a1a1a)"))
     def _cap(s):
         return s[0].upper() + s[1:] if s and s[0].isalpha() else s
     inner = ""
@@ -2573,9 +2872,9 @@ def note_box(html, grey=False):
     """Concept box for prose-only chapters (no formula). Content left-aligned.
     grey=True → the neutral grey palette used for the meta sections;
     otherwise a light, thin-framed box (no heavy fill) like the solution box."""
-    d = (dict(bg="linear-gradient(180deg,#eef0f2,#f8fafb)", border="4px solid #b8c1c9", ink="var(--nbskin-ink,#1a1a1a)")
+    d = (dict(bg="linear-gradient(180deg,#eef0f2,#f8fafb)", border="4px solid #b8c1c9", ink="var(--nbs-ink,#1a1a1a)")
          if grey else dict(bg="linear-gradient(180deg,#f7fafc,#fdfeff)",
-                           border="1px solid #d6e2ec", ink="var(--nbskin-ink,#1a1a1a)"))
+                           border="1px solid #d6e2ec", ink="var(--nbs-ink,#1a1a1a)"))
     return HTML(layout=_w(), value=(
         '<div class="nbbox %s" style="background:%s;border:%s;%scolor:%s">'
         '<div style="max-width:800px;margin:0 auto;text-align:justify;line-height:1.6">%s</div></div>'
@@ -2614,7 +2913,7 @@ def intro_box(html):
     and no heavy border, so it stays visually quiet above the coloured formula box."""
     return HTML(layout=_w(), value=(
         '<div class="nbbox nbbox-concept" style="background:linear-gradient(180deg,#f7fafc,#fdfeff);'
-        'border:1px solid #d6e2ec;%scolor:var(--nbskin-ink,#1a1a1a)">'
+        'border:1px solid #d6e2ec;%scolor:var(--nbs-ink,#1a1a1a)">'
         '<div style="max-width:800px;margin:0 auto;text-align:justify;line-height:1.6">%s</div>'
         '</div>' % (_BOXCSS, html)))
 
@@ -2646,7 +2945,7 @@ def make_table(headers, rows, scheme="viz"):
     def _al(k):   # every cell left-aligned (the whole table is centred via margin:auto)
         return "left"
     th = "".join(
-        '<th style="padding:4px 16px 6px;color:var(--nbskin-ink,#1a1a1a);text-align:%s;border-bottom:2px solid %s%s">%s</th>'
+        '<th style="padding:4px 16px 6px;color:var(--nbs-ink,#1a1a1a);text-align:%s;border-bottom:2px solid %s%s">%s</th>'
         % (_al(k), d["hrule"], ("" if k == 0 else ";border-left:1px solid %s" % d["rule"]), h)
         for k, h in enumerate(headers))
     body = ""
@@ -2655,7 +2954,7 @@ def make_table(headers, rows, scheme="viz"):
         for k, cell in enumerate(r):
             fw  = "font-weight:700;" if k == 1 else ""
             bl  = "" if k == 0 else ";border-left:1px solid %s" % d["rule"]
-            tds += '<td style="padding:2px 16px;color:var(--nbskin-ink,#1a1a1a);text-align:%s;%s%s">%s</td>' % (_al(k), fw, bl, cell)
+            tds += '<td style="padding:2px 16px;color:var(--nbs-ink,#1a1a1a);text-align:%s;%s%s">%s</td>' % (_al(k), fw, bl, cell)
         body += "<tr>%s</tr>" % tds
     return ('<table style="border-collapse:collapse;font-size:0.96em;margin:0 auto">'
             '<tr>%s</tr>%s</table>' % (th, body))
@@ -2669,7 +2968,7 @@ def viz_intro_box(title, subtitle, table_html=""):
                   % (d["head"], title)) if title else ""
     return HTML(layout=_w(), value=(
         '<div class="nbbox nbbox-viz" style="background:%s;border:%s;text-align:center;%scolor:%s">'
-        '%s<div style="color:var(--nbskin-ink,#1a1a1a);margin:0 auto;max-width:640px;text-align:justify;line-height:1.55">%s</div>%s</div>'
+        '%s<div style="color:var(--nbs-ink,#1a1a1a);margin:0 auto;max-width:640px;text-align:justify;line-height:1.55">%s</div>%s</div>'
         % (d["bg"], d["border"], _BOXCSS, d["ink"], title_html, subtitle,
            ("<div style='margin-top:12px'>%s</div>" % table_html if table_html else ""))))
 
@@ -2680,7 +2979,7 @@ def exercise_box(title, prompt):
     d = DESIGN["ex"]
     return HTML(layout=_w(), value=(
         '<div class="nbbox nbbox-ex" style="background:%s;border:%s;%scolor:%s">'
-        '<div style="width:%s;max-width:100%%;margin:0 auto;text-align:justify;line-height:1.6;color:var(--nbskin-ink,#1a1a1a)">%s</div></div>'
+        '<div style="width:%s;max-width:100%%;margin:0 auto;text-align:justify;line-height:1.6;color:var(--nbs-ink,#1a1a1a)">%s</div></div>'
         % (d["bg"], d["border"], _BOXCSS, d["ink"], DESIGN["text_w"], prompt)))
 
 # ---- theme-aware syntax highlighting (stdlib tokenizer, no dependency) --------
@@ -2932,7 +3231,7 @@ def interpretation_box(html, title=None):
     d = DESIGN["sol"]
     return HTML(layout=_w(), value=(
         '<div class="nbbox nbbox-interp nbkey" style="background:%s;border:%s;%sline-height:1.6;">'
-        '<div style="width:%s;max-width:100%%;margin:0 auto;color:var(--nbskin-ink,#1a1a1a);'
+        '<div style="width:%s;max-width:100%%;margin:0 auto;color:var(--nbs-ink,#1a1a1a);'
         'text-align:justify">%s</div></div>'
         % (d["bg"], d["border"], _BOXCSS, DESIGN["text_w"], html)))
 
@@ -2947,7 +3246,7 @@ def warn_box(html):
     d = DESIGN["warn"]
     return HTML(layout=_w(), value=(
         '<div class="nbbox nbbox-warn" role="note" style="background:%s;border:%s;%sline-height:1.6;">'
-        '<div style="width:%s;max-width:100%%;margin:0 auto;color:var(--nbskin-ink,#1a1a1a);'
+        '<div style="width:%s;max-width:100%%;margin:0 auto;color:var(--nbs-ink,#1a1a1a);'
         'text-align:justify">%s</div></div>'
         % (d["bg"], d["border"], _BOXCSS, DESIGN["text_w"], html)))
 
@@ -2983,7 +3282,7 @@ def _lazy_run(jobs):
         try: job()
         except Exception: pass   # a picture that cannot be drawn must not keep a chapter shut
 
-def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", frames=True):
+def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", frames=True, plan=None, rahmen=()):
     """
     sliders    : dict name -> widget (already constructed, e.g. FloatSlider(...)).
     render_fn  : render_fn(**values) must RETURN a matplotlib Figure built with
@@ -2991,6 +3290,11 @@ def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", fr
     readout_fn : optional readout_fn(**values) -> html. All the numbers that change
                  with the sliders belong HERE, not in the plot title: text inside the
                  figure changes the layout and makes the picture shift on every move.
+
+    plan       : Stufe 3 (28.11.2026) — name of the browser plan (toolkit/js/22-plaene.js) that draws this figure in the
+                 reader without Python (drag the point, values at once). None: the reader keeps the Python pictures.
+    rahmen     : names of controls that change the FRAME (axes, ticks, labels), e.g. a Σ/Π switch with a log axis:
+                 the build draws one frame per value of them.
 
     Returns centred widgets: [sliders…, readout, plot].
     """
@@ -3004,7 +3308,7 @@ def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", fr
             if read is not None:
                 read.value = readout_fn(**vals)
         except Exception as e:   # a plot error must never blank the rest of the notebook
-            plot.value = ('<div class="nberr" style="text-align:center;color:var(--nbskin-bad,#a3352b);font-weight:600">'
+            plot.value = ('<div class="nberr" style="text-align:center;color:var(--nbs-bad,#a3352b);font-weight:600">'
                           '⚠ this plot could not be drawn: %r</div>' % (e,))
     for w in sliders.values():
         w.layout = Layout(width="440px")
@@ -3013,7 +3317,7 @@ def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", fr
     # E26 Teil 2: the reading window gets this figure with its pictures drawn
     # in advance (_nbrw_slider); frames=False: the start picture only
     if frames:
-        _nbrw_reg(plot, "slider", sliders=sliders, render=render_fn, readout=readout_fn, dpi=dpi,
+        _nbrw_reg(plot, "slider", sliders=sliders, render=render_fn, readout=readout_fn, dpi=dpi, plan=plan, rahmen=tuple(rahmen),
                   fallback=([read] if read is not None else []) + [plot])
         if read is not None:
             _nbrw_reg(read, "skip")
@@ -3167,7 +3471,7 @@ def editable_runner(code, run_label="Run ▶", height="220px"):
                 _exec_user(ta.value, g)
             except Exception as e:
                 _keep_user(g)
-                display(IHTML('<div class="nberr" style="text-align:center;color:var(--nbskin-bad,#a3352b);font-weight:600">⚠ %r</div>' % (e,)))
+                display(IHTML('<div class="nberr" style="text-align:center;color:var(--nbs-bad,#a3352b);font-weight:600">⚠ %r</div>' % (e,)))
                 return
             _keep_user(g)
             for num in plt.get_fignums():            # render any figures the code made, centred
@@ -3481,6 +3785,15 @@ def build_chapter(num, title, info=None, viz=None, practice=None, interp=None,
             _TASKS["noanswer"].add(task)
         for _cw in _code_kids:
             kids.append(_cw)
+    elif practice and _code_kids and not _prac_kids:
+        # R5 (23.11.2026) — A CHAPTER WHOSE ONLY EXERCISE IS A CODING ONE (ML: my_mse, gd_step, …). There is no
+        # written part, so no practice fold (it used to wrap the coding fold a second time) and no answer route:
+        # the task counts on the coding lane only, as in mode "code", and locks no chapter.
+        for _cw in _code_kids:
+            _k = getattr(_cw, "_nbtask", None)
+            if _k:
+                _TASKS["noanswer"].add(_k)
+            kids.append(_cw)
     elif practice:
         prac_anchor = "prac_%s" % (anchor or ("ch%s" % num) or title[:8])
         kids.append(HTML(layout=_w(), value=_anchor_html(prac_anchor)))
@@ -3631,8 +3944,8 @@ def argand_axes(ax, lim=6, lim_y=None):
     ly = lim_y or lim
     theme_axes(ax, grid=True, equal=True)
     ax.set_xlim(-lim, lim); ax.set_ylim(-ly, ly)
-    ax.axhline(0, color=PLOT_INK, lw=1.2, zorder=1)
-    ax.axvline(0, color=PLOT_INK, lw=1.2, zorder=1)
+    for _ln in (ax.axhline(0, color=PLOT_INK, lw=1.2, zorder=1), ax.axvline(0, color=PLOT_INK, lw=1.2, zorder=1)):
+        _ln._nb_rahmen = True                # Stufe 3: gehört zum Rahmen der Tafel (der Browser zeichnet nur den Rest)
     ax.set_xlabel("Re", color=PLOT_INK, fontsize=11)
     ax.set_ylabel("Im", color=PLOT_INK, fontsize=11)
     for sp in ax.spines.values():
@@ -3723,6 +4036,7 @@ META = {
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "version": "", "date": "", "doi": "", "repo": "", "keywords": [],
     "audience": "", "prerequisites": "", "duration": "", "source": "",
+    "prerequisites_de": "",   # R9: Vorwissen auf Deutsch (Startseite der App; „prerequisites“ bleibt für English)
     "objectives": [],
     # E39a K1 — the catalogue: thema = "bereich.thema" (one per notebook, no duplicates),
     # kurse = [("<HS> · <Vorlesung>", "<platz>"), …] (toolkit/katalog.py reads them from the source)
@@ -4782,21 +5096,8 @@ def _map_html(nodes, done, tot, cdone=0, ctot=0, wide=False):
             % (' style="margin:10px 0"' if wide else "", pct, done, tot,
                cpct, cdone, ctot, nodes))
 
-# E29 P5 (2026-10-12, Python: Text; Nutzer zu v1.75) — FEEDBACK IS ONE LINE OF TEXT.
-# Replaces E25.n (the prefilled mailto: link, the tick for the page's error
-# list and its JSON for the page's button): no form, no mailto:, nothing sent
-# from the page — only a short text, en and de: feedback, errors and contact
-# by e-mail to the contact address (E21.13). The address is plain text (the
-# reader copies it). In the ⚙ drawer this cell; on the cover the same words
-# (card_facts.feedback_note, build time, both languages).
-#   FEEDBACK                  the address, the heading and the line, en and de
-#   .nbfb > .nbfb-text > .nbfb-to     contract for CSS (small) and JS (nothing to wire)
-FEEDBACK = {
-    "to": "samuel.wiese@gmx.de",
-    "label": {"en": "Feedback", "de": "Feedback"},
-    "text": {"en": "Feedback, errors and contact: by e-mail to {to}",
-             "de": "Feedback, Fehler und Kontakt: per E-Mail an {to}"},
-}
+# E29 P5 (FEEDBACK, the feedback line in the ⚙ drawer and on the cover) is gone since 19.11. P0 (Sase):
+# no contact line in the notebooks — feedback goes through the proposals in the digi app.
 
 # E29 D7 (2026-10-12, Python: Texte) — THE FONT SIZE, A CONTROL OF ITS OWN.
 # Nutzer zu v1.75: "bei 100 % noch zu klein"; the size of the document's text,
@@ -4816,14 +5117,6 @@ def _font_cell():
                _nbL("The size of the text, independent of the zoom (\U0001f50d). Kept for this notebook.",
                     "Die Gr\u00f6\u00dfe der Schrift, unabh\u00e4ngig von der Lupe (\U0001f50d). F\u00fcr dieses "
                     "Notebook gemerkt.")))
-
-def _feedback_cell():
-    import html as _h
-    lg = LANG["value"] if LANG["value"] in ("en", "de") else "en"
-    to = "<span class=\"nbfb-to\">%s</span>" % _h.escape(FEEDBACK["to"])
-    return ('<div class="nbcell pg-fb nbfb"><div class="nbcell-h">%s</div>'
-            '<div class="nbfb-text">%s</div></div>'
-            % (_h.escape(FEEDBACK["label"][lg]), _h.escape(FEEDBACK["text"][lg]).replace("{to}", to)))
 
 def _prog_html():
     """The control panel: the notebook's own accordion structure as a timeline,
@@ -5052,13 +5345,8 @@ def _prog_html():
             '<button class="nbbtn nbgear" title="difficulty — how close an answer '
             'has to be, and how much a hint says">\u2699</button>'
             '<button class="nbbtn nbfull"  title="full screen">⛶</button>'
-            '<button class="nbbtn nbtheme" title="switch this notebook between light and dark">◐</button>'
-            # 2026-09-24bg — light/dark is BRIGHTNESS; this is MATERIAL. Two
-            # buttons side by side, because they are two independent choices:
-            # every skin works on a light page and on a dark one.
-            '<button class="nbbtn nbskin" title="the notebook\'s style — '
-            'digi, minimal, cyberpunk, retro or fairy. It works with light and dark, '
-            'not instead of them.">\U0001F3A8</button>'
+            # 20.11.2026 (D3, digi): the style button (🎨) is gone; 29.11.2026 (Sase 04:48): the ◐ button too — dark and
+            # light follow the environment (JupyterLab, VS Code, Colab, system), the notebook has no switch of its own
             # 2026-09-25f — the keyboard. A list of shortcuts nobody can find
             # is a list nobody uses, so it gets a key of its own.
             # 2026-09-25h: Alt+. enters the keyboard mode, ? opens this list.
@@ -5134,7 +5422,7 @@ def _prog_html():
               'Same seed, same exercises \u2014 for anyone.</div></div>'
               '<div class="nbcell pg-code"><div class="nbcell-h">Start over</div>'
               '<div class="nbslot" data-slot="nbctl-reset"></div></div>'
-              + _font_cell() + _feedback_cell() +       # E29 D7 · E29 P5
+              + _font_cell() +       # E29 D7 (E29 P5, the feedback cell: gone, 19.11. P0)
               '</div></div>')
     # Two separate things now: the RAIL is only the timeline, and the DOCK holds
     # every control. The dock is pinned to one corner of the document at a fixed
@@ -5241,11 +5529,7 @@ def _run_finalizers():
 # two are the places it does not reach)
 # The drawings travel ONCE, as <symbol>s in a hidden sprite under the title
 # card; each place is a tiny <svg><use href="#nbo-…"/></svg>. A symbol holds
-# one <g class="nbo-<style>"> per style; minimal shows without any stylesheet,
-# the other three carry display="none" (a presentation attribute). The sprite
-# brings the four rules that pick the group for body.nbskin-<s> itself (its
-# own classes only), so it is right in every style before CSS knows it; CSS
-# may move them into its files. .nborn / .nborn-rule are the
+# one <g class="nbo-minimal"> (29.11.2026: der einzige Stil; früher je Stil eine Gruppe und vier Regeln zur Auswahl). .nborn / .nborn-rule are the
 # handles to place and colour them (ink = currentColor, accent = --nbmark).
 # Rules from the document reach into <use> (SVG 2, measured in Chromium).
 _ORN_ACC = 'style="fill:var(--nbmark,currentColor)"'
@@ -5253,31 +5537,11 @@ _ORN_LINE = 'fill="none" stroke="currentColor"'
 _ORN = {
   "rule": ("0 0 240 16", {
     "minimal": '<path d="M24 8H108M132 8H216" %s stroke-width="1" opacity=".55"/>'
-               '<path d="M120 3l5 5-5 5-5-5z" %s/>' % (_ORN_LINE, _ORN_ACC),
-    "cyber":   '<path d="M6 8H64l6-5h30M140 3h30l6 5h58" fill="none" '
-               'style="stroke:var(--nbmark,currentColor)" stroke-width="1.4"/>'
-               '<path d="M110 8l4-6h12l4 6-4 6h-12z" %s stroke-width="1.4"/>'
-               '<circle cx="6" cy="8" r="2" %s/><circle cx="234" cy="8" r="2" %s/>'
-               '<circle cx="120" cy="8" r="2" %s/>' % (_ORN_LINE, _ORN_ACC, _ORN_ACC, _ORN_ACC),
-    "fairy":   '<path d="M14 8c14-7 26 7 40 0s26 7 40 0M146 8c14-7 26 7 40 0s26 7 40 0" '
-               '%s stroke-width="1.2" opacity=".7"/>'
-               '<path d="M120 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" %s/>'
-               '<circle cx="102" cy="8" r="1.6" %s/><circle cx="138" cy="8" r="1.6" %s/>'
-               % (_ORN_LINE, _ORN_ACC, _ORN_ACC, _ORN_ACC),
-    "retro":   '<path d="M12 6H100M12 10H100M140 6H228M140 10H228" %s stroke-width="1" opacity=".7"/>'
-               '<path d="M106 13a14 14 0 0 1 28 0z" %s/>'
-               '<path d="M120 13V2M120 13l-8-8M120 13l8-8" %s stroke-width="1"/>'
-               % (_ORN_LINE, _ORN_ACC, _ORN_LINE),
-    # E34 P1: digi — a hairline, the gold pill of the web site and the app in the
-    # middle (radius = half the height), two small dots beside it
-    "digi":    '<path d="M18 8H98M142 8H222" %s stroke-width="1" opacity=".45"/>'
-               '<rect x="106" y="4" width="28" height="8" rx="4" %s/>'
-               '<circle cx="101" cy="8" r="1.4" %s/><circle cx="139" cy="8" r="1.4" %s/>'
-               % (_ORN_LINE, _ORN_ACC, _ORN_ACC, _ORN_ACC)}),
+               '<path d="M120 3l5 5-5 5-5-5z" %s/>' % (_ORN_LINE, _ORN_ACC),}),
 }
-# E34 P1: digi is the fifth style (and the standard, NB_DEFAULTS); minimal stays
-# first — it is the one group shown without any stylesheet
-_ORN_SKINS = ("minimal", "cyber", "retro", "fairy", "digi")
+# 20.11.2026 (D3, digi): no styles any more — the sprite carries the one quiet set (minimal: hairlines).
+# 29.11.2026 (Sase, Werkstatt N): die Motive der früheren Stile (cyber, fairy, retro, digi) sind auch aus der Quelle entfernt.
+_ORN_STILE = ("minimal",)
 
 def ornament_sprite():
     """The hidden sprite: one <symbol> per motif, one group per style."""
@@ -5285,18 +5549,17 @@ def ornament_sprite():
     for kind, (vb, art) in _ORN.items():
         out.append('<symbol id="nbo-%s" viewBox="%s">%s</symbol>' % (kind, vb, "".join(
             '<g class="nbo-%s"%s>%s</g>' % (k, "" if k == "minimal" else ' display="none"', art[k])
-            for k in _ORN_SKINS)))
-    pick = ",".join("body.nbskin-%s .nbo-%s" % (k, k) for k in _ORN_SKINS[1:])
-    hide = ",".join("body.nbskin-%s .nbo-minimal" % k for k in _ORN_SKINS[1:])
+            for k in _ORN_STILE)))
+    rule = ""
     return ('<svg class="nbo-sprite" aria-hidden="true" width="0" height="0" '
             'style="position:absolute;width:0;height:0;overflow:hidden">'
-            '<style>%s{display:inline}%s{display:none}</style>%s</svg>' % (pick, hide, "".join(out)))
+            '%s%s</svg>' % (rule, "".join(out)))
 
 def ornament(kind):
     """One ornament in place (needs the sprite on the page)."""
     vb = _ORN[kind][0].split()
     return ('<svg class="nborn nborn-%s" aria-hidden="true" width="%s" height="%s" viewBox="%s" '
-            'style="display:block;margin:6px auto;color:#8b98a5;overflow:visible">'
+            'style="display:block;margin:6px auto;color:var(--linie-stark,#8b98a5);overflow:visible">'
             '<use href="#nbo-%s"/></svg>' % (kind, vb[2], vb[3], _ORN[kind][0], kind))
 
 def title_card(html):
@@ -6265,6 +6528,7 @@ def code_fold(stub, check_fn, task=None, solution=None,
                       acc], layout=Layout(width="100%"))
         # build_chapter looks for this to lift the fold out of the practice list
         _wrap.add_class("nbcodefold")
+        _wrap._nbtask = task                 # R5: build_chapter knows the task of a coding-only chapter
         return _wrap
     try: acc.add_class("nbcodefold")
     except Exception: pass

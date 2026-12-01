@@ -64,8 +64,7 @@
         // keyboard is on (the `.nbhint-btn` of the Inhalt patches, v1.19)
         {k: 'H',         g: 'do',    t: 'hint',                 d: 'next step', key: 'h', a: 'hint'},
         {k: 'Esc',       g: 'do',    t: 'leave keyboard mode',  key: 'Escape', a: 'leave'},
-        {k: 'D',         g: 'view',  t: 'light / dark',         key: 'd', a: 'theme'},
-        {k: 'S',         g: 'view',  t: 'next style',           key: 's', a: 'skin'},
+        // 29.11.2026 (Sase): keine Taste D mehr — hell/dunkel bestimmt die Umgebung
         {k: 'P',         g: 'view',  t: 'panel wide / narrow',  key: 'p', a: 'panel'},
         {k: 'F',         g: 'view',  t: 'full screen',          key: 'f', a: 'full'},
         {k: '?',         g: 'view',  t: 'this window',          d: 'open / close', key: '?', a: 'help'}
@@ -338,7 +337,7 @@
       // one table the handler dispatches from, so it cannot drift.
       // E6.4 — the corner signs in one or two words each
       var HELP_CORNER = [
-        ['\u26f6', 'full screen'], ['\u25d0', 'light / dark'], ['\ud83c\udfa8', 'style'],
+        ['\u26f6', 'full screen'],      // 29.11.2026: ◐ und 🎨 gibt es nicht mehr
         ['\ud83d\udd0d', 'text size'], ['\ud83d\udcda', 'your statistics'],
         ['\ud83d\udc64', 'progress code'], ['\u2699', 'difficulty'], ['\u2328', 'this window']];
       function helpEsc(t){ return String(t).replace(/[&<>]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; }); }
@@ -354,7 +353,7 @@
         'next open exercise': 'nächste offene Aufgabe', 'bookmark': 'Lesezeichen', 'where you stopped': 'wo Sie aufgehört haben',
         'go in': 'hinein', 'into the answer field': 'ins Antwortfeld', 'send the answer': 'Antwort abschicken',
         'hint': 'Hinweis', 'next step': 'nächster Schritt', 'leave keyboard mode': 'Tastaturmodus verlassen',
-        'light / dark': 'hell / dunkel', 'next style': 'nächster Stil', 'panel wide / narrow': 'Panel breit / schmal',
+        'panel wide / narrow': 'Panel breit / schmal',
         'full screen': 'Vollbild', 'this window': 'dieses Fenster', 'open / close': 'öffnen / schließen',
         'style': 'Stil', 'text size': 'Textgröße', 'your statistics': 'Ihre Statistik', 'progress code': 'Fortschrittscode',
         'difficulty': 'Schwierigkeit', 'Controls': 'Bedienung', 'close': 'schließen', 'close (Esc)': 'schließen (Esc)',
@@ -560,8 +559,6 @@
         next: function(){ hop(1); },  prev: function(){ hop(-1); },
         open: hopOpen,                go: goIn,
         send: sendIt,                 leave: kbdLeave,
-        theme: function(){ press('.nbbtn.nbtheme'); },
-        skin:  function(){ press('.nbbtn.nbskin'); },
         panel: panelToggle,
         full:  function(){ press('.nbbtn.nbfull'); },
         help:  function(){ helpWin(); },            // R3 · 19: the window, not the drawer

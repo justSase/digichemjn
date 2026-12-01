@@ -1,0 +1,1245 @@
+# R5 (22.11.2026, Werkstatt R5-Notebooks): Deutsch für sets — die Paare des Fundaments aus vorlage/complex/modeling
+# chapters/de.txt (werkzeuge/de_texte.py) und eigene Übersetzungen (Titel, Kapitel, Abbildungen, Aufgaben, Karten).
+# Format und Regeln: vorlage/chapters/de.txt (du-Form; Zahlen, %-Platzhalter und Tags gleich). Was fehlt, bleibt Englisch.
+
+en: ⎵= 3 200 000 possibilities
+de: ⎵= 3 200 000 Möglichkeiten
+
+en: ⎵It is the last piece of notation in this section and the one that does the most work later, because almost every counting argument in statistics reduces to it.
+de: ⎵Er ist die letzte Schreibweise dieses Abschnitts und die, die später am meisten leistet, weil sich fast jedes Zählargument der Statistik auf ihn zurückführen lässt.
+
+en: ⎵and B =⎵
+de: ⎵und B =⎵
+
+en: ⎵and count what is left over in M, or build⎵
+de: ⎵und zähl, was in M übrig bleibt, oder bilde⎵
+
+en: ⎵and not somehow excluded from it. Everyday German <i>oder</i> and English <i>or</i> often mean the exclusive one; the symbol never does.</div>
+de: ⎵und nicht etwa davon ausgeschlossen. Das deutsche <i>oder</i> und das englische <i>or</i> meinen im Alltag oft das ausschließende; das Zeichen nie.</div>
+
+en: ⎵and then⎵
+de: ⎵und dann⎵
+
+en: ⎵appears exactly as often as there are ways of choosing which j brackets contributed the a — which is⎵
+de: ⎵kommt genau so oft vor, wie es Möglichkeiten gibt, die j Klammern auszuwählen, die das a beigesteuert haben – also⎵
+
+en: ⎵compact — both ends belong<br><br>Restrictions are written the same way:⎵
+de: ⎵kompakt – beide Enden gehören dazu<br><br>Einschränkungen schreibt man genauso:⎵
+
+en: ⎵faces and, independently, spin a marker with⎵
+de: ⎵Seiten und drehst unabhängig davon eine Scheibe mit⎵
+
+en: ⎵factors. Then the <b>unordered</b> count⎵
+de: ⎵Faktoren. Dann die <b>ungeordnete</b> Anzahl⎵
+
+en: ⎵first appear?</b>
+de: ⎵zum ersten Mal auf?</b>
+
+en: ⎵first entries can be followed by any of the⎵
+de: ⎵ersten Einträge kann jeder der⎵
+
+en: ⎵half-open<br>
+de: ⎵halboffen<br>
+
+en: ⎵has five terms, not four. (Python's <code>range(3, 8)</code> is where that bites — the stop value is excluded there, so the translation always costs a +1.)<br><br>The <b>factorial</b> is a product with nothing extra in it:⎵
+de: ⎵hat fünf Glieder, nicht vier. (Pythons <code>range(3, 8)</code> ist die Stelle, an der das beißt – dort gehört der Endwert nicht dazu, die Übersetzung kostet also immer ein +1.)<br><br>Die <b>Fakultät</b> ist ein Produkt ohne jeden Zusatz:⎵
+
+en: ⎵is part of⎵
+de: ⎵ein Teil von⎵
+
+en: ⎵is the first appearance of a habit that runs through the whole of the statistics later in this course: <b>count, then remove what you counted twice</b>. It is the same correction that turns 'probability of A or B' into⎵
+de: ⎵ist das erste Auftreten einer Gewohnheit, die sich durch die ganze Statistik später in der Vorlesung zieht: <b>zählen, dann abziehen, was doppelt gezählt wurde</b>. Es ist dieselbe Korrektur, mit der „Wahrscheinlichkeit von A oder B“ zu⎵
+
+en: ⎵is true when x is in both, which is why⎵
+de: ⎵ist wahr, wenn x in beiden liegt, und darum ist⎵
+
+en: ⎵items out of⎵
+de: ⎵Dinge aus⎵
+
+en: ⎵means picking, from each of the n brackets, either a or b; the term⎵
+de: ⎵wählt man aus jeder der n Klammern entweder a oder b; das Glied⎵
+
+en: ⎵open — neither end belongs<br>
+de: ⎵offen – kein Ende gehört dazu<br>
+
+en: ⎵orders. So divide:<br><br>
+de: ⎵Reihenfolgen dastehen können. Also teilst du:<br><br>
+
+en: ⎵second ones, and none of those combinations coincide.</div>
+de: ⎵zweiten folgen, und keine dieser Kombinationen fällt zusammen.</div>
+
+en: ⎵separately and intersect them. Both must give the same number.</div>
+de: ⎵einzeln und schneide sie. Beide Wege müssen dieselbe Zahl ergeben.</div>
+
+en: ⎵sides.</b>
+de: ⎵Feldern.</b>
+
+en: ⎵the pairs (2,5) and (5,2) are two elements, not one. That is exactly the opposite of a set, where order never counts — and the difference is what chapter 7 is about.<br><br>The counts multiply for the reason you would guess: every one of the⎵
+de: ⎵sind die Paare (2,5) und (5,2) zwei Elemente, nicht eines. Das ist genau das Gegenteil einer Menge, bei der die Reihenfolge nie zählt – und um diesen Unterschied geht es in Kapitel 7.<br><br>Die Anzahlen multiplizieren sich aus dem Grund, den du vermutest: Auf jeden der⎵
+
+en: ⎵the same set? Enter <b>1</b> for yes, <b>0</b> for no.</div>
+de: ⎵dieselbe Menge? Gib <b>1</b> für ja und <b>0</b> für nein ein.</div>
+
+en: ⎵— the empty product, the same way an empty sum is 0.</div>
+de: ⎵– das leere Produkt, so wie eine leere Summe 0 ist.</div>
+
+en: ⎵≈ 10¹³. No experiment enumerates that. Every method you will meet for searching sequence or parameter space exists because the Cartesian product is too large to write down — which makes this the most practically important line in the section.
+de: ⎵≈ 10¹³. Kein Experiment zählt das ab. Jede Methode zum Durchsuchen von Sequenz- oder Parameterräumen, die dir begegnen wird, gibt es, weil das kartesische Produkt zu groß zum Aufschreiben ist – darum ist das die praktisch wichtigste Zeile des Abschnitts.
+
+en: ! — and checking that your two numbers really stand in that ratio is the fastest way to catch a slip.</div>
+de: ! – und zu prüfen, ob deine beiden Zahlen wirklich in diesem Verhältnis stehen, ist der schnellste Weg, einen Fehler zu finden.</div>
+
+en: #A is the number of elements you can count in⎵
+de: #A ist die Zahl der Elemente, die du zählen kannst in⎵
+
+en: #M = #M₁ · #M₂ — multiply the two counts.
+de: #M = #M₁ · #M₂ – multipliziere die beiden Anzahlen.
+
+en: %s is not right yet — count the elements one at a time.
+de: %s stimmt noch nicht – zähl die Elemente einzeln.
+
+en: (A∪B)ᶜ = Aᶜ ∩ Bᶜ  and  (A∩B)ᶜ = Aᶜ ∪ Bᶜ — a complement swaps ∪ and ∩
+de: (A∪B)ᶜ = Aᶜ ∩ Bᶜ  und  (A∩B)ᶜ = Aᶜ ∪ Bᶜ – ein Komplement vertauscht ∪ und ∩
+
+en: (A∪B)ᶜ = Aᶜ∩Bᶜ and (A∩B)ᶜ = Aᶜ∪Bᶜ
+de: (A∪B)ᶜ = Aᶜ∩Bᶜ und (A∩B)ᶜ = Aᶜ∪Bᶜ
+
+en: (a, b) ≠ (b, a); the opposite of how a set behaves
+de: (a, b) ≠ (b, a); das Gegenteil davon, wie sich eine Menge verhält
+
+en: (a,b) vs [a,b]
+de: (a,b) oder [a,b]
+
+en: , and length 10 gives⎵
+de: , und Länge 10 ergibt⎵
+
+en: , and saying so is a modelling decision, not pedantry.</div>
+de: , und das zu sagen ist eine Modellentscheidung, keine Pedanterie.</div>
+
+en: , and the reason the naive sum is right only when the two things cannot happen together — when they are disjoint.
+de: , wird, und der Grund, warum die einfache Summe nur stimmt, wenn beides nicht zugleich passieren kann – wenn die Ereignisse disjunkt sind.
+
+en: , e and π are not fractions.
+de: , e und π sind keine Brüche.
+
+en: , how many elements are in⎵
+de: , wie viele Elemente liegen in⎵
+
+en: , inside M =⎵
+de: , in M =⎵
+
+en: , not in⎵
+de: , nicht in⎵
+
+en: , so⎵
+de: , also⎵
+
+en: , so a negative result is not a small number, it is a signal. And the bracket in an interval decides whether an endpoint is allowed at all — which is the difference between a constraint you can reach and one you can only approach.
+de: , ein negatives Ergebnis ist also keine kleine Zahl, sondern ein Warnsignal. Und die Klammer eines Intervalls entscheidet, ob ein Randpunkt überhaupt erlaubt ist – der Unterschied zwischen einer Grenze, die man erreichen kann, und einer, der man sich nur nähern kann.
+
+en: , then everything outside it. Now switch to the right side and step through⎵
+de: , dann alles außerhalb davon. Jetzt schalt auf die rechte Seite und geh durch⎵
+
+en: , where only the set of chosen items matters.</div>
+de: , bei der nur zählt, welche Dinge gewählt sind.</div>
+
+en: , which does not combine two sets into a bigger collection of the same kind of thing: it builds the set of all <b>ordered pairs</b>, one entry from each. That is what a pair of dice, a die and a coin, or a position and a time is.
+de: , das zwei Mengen nicht zu einer größeren Sammlung derselben Art von Dingen zusammenfasst: Es bildet die Menge aller <b>geordneten Paare</b>, ein Eintrag aus jeder Menge. Genau das ist ein Würfelpaar, ein Würfel mit einer Münze oder ein Ort mit einer Zeit.
+
+en: , with⎵
+de: , mit⎵
+
+en: . A concentration lives in⎵
+de: . Eine Konzentration liegt in⎵
+
+en: . A statement about sets is a statement about <b>and</b>/<b>or</b>, so the rules above are the rules of logic wearing different symbols.</div>
+de: . Eine Aussage über Mengen ist eine Aussage über <b>und</b>/<b>oder</b>, also sind die Regeln oben die Regeln der Logik in anderen Zeichen.</div>
+
+en: . At step 1 both sides fill <b>exactly the same region</b> — that is the proof, and it is worth doing with your own eyes rather than taking the formula on trust.
+de: . Bei Schritt 1 füllen beide Seiten <b>genau dasselbe Gebiet</b> – das ist der Beweis, und es lohnt sich, ihn mit eigenen Augen zu sehen, statt der Formel einfach zu glauben.
+
+en: . But a ticket does not care in which order you wrote them, and those same six numbers could have been written in⎵
+de: . Einem Lottoschein ist aber egal, in welcher Reihenfolge du sie geschrieben hast, und dieselben sechs Zahlen hätten in⎵
+
+en: . By convention⎵
+de: . Nach Konvention gilt⎵
+
+en: . Each of them is worth reading as a sentence rather than a formula.<br><br>And the reason all of this can be <i>proved</i> rather than believed:⎵
+de: . Jede davon liest man am besten als Satz, nicht als Formel.<br><br>Und der Grund, warum sich das alles <i>beweisen</i> lässt, statt dass man es glauben muss:⎵
+
+en: . Each one says: take the index j, run it from the bottom number to the top number, and add (or multiply) whatever stands to the right. Everything you will meet later that looks intimidating in Σ notation is a long sum someone did not want to write out.
+de: . Jede sagt: Nimm den Index j, lass ihn von der unteren bis zur oberen Zahl laufen, und addiere (oder multipliziere), was rechts davon steht. Alles, was dir später in Σ-Schreibweise einschüchternd vorkommt, ist eine lange Summe, die jemand nicht ausschreiben wollte.
+
+en: . Similarly, 'uncountable' is stated here and not proved — the diagonal argument belongs to a mathematics course.
+de: . Ebenso wird „überabzählbar“ hier nur behauptet, nicht bewiesen – das Diagonalargument gehört in eine Mathematikvorlesung.
+
+en: . The <b>intersection</b> asks <i>in both?</i>, the <b>union</b> asks <i>in either?</i>, the <b>difference</b> asks <i>in A but not in B?</i>, and the <b>complement</b> asks <i>not in A?</i> — which only makes sense once you have said what the surrounding set is.
+de: . Der <b>Schnitt</b> fragt <i>in beiden?</i>, die <b>Vereinigung</b> fragt <i>in einer von beiden?</i>, die <b>Differenz</b> fragt <i>in A, aber nicht in B?</i>, und das <b>Komplement</b> fragt <i>nicht in A?</i> – was erst Sinn ergibt, wenn du gesagt hast, was die Grundmenge ist.
+
+en: . The interesting operation is the <b>Cartesian product</b>⎵
+de: . Die spannende Verknüpfung ist das <b>kartesische Produkt</b>⎵
+
+en: . The subtraction is there because the shared elements would otherwise be counted twice — a set has each element once, however many of the original sets it came from.</div>
+de: . Das Abziehen ist nötig, weil die gemeinsamen Elemente sonst doppelt gezählt würden – eine Menge enthält jedes Element nur einmal, egal aus wie vielen Ausgangsmengen es stammt.</div>
+
+en: . Two things are worth seeing. The triangle is <b>symmetric</b> — choosing k to keep is the same as choosing n−k to leave. And each entry is the sum of the two above it, which is the whole of Pascal's rule: either the new element is in your choice, or it is not.
+de: . Zwei Dinge lohnen den Blick. Das Dreieck ist <b>symmetrisch</b> – k zum Behalten zu wählen ist dasselbe, wie n−k zum Weglassen zu wählen. Und jeder Eintrag ist die Summe der zwei darüber, und das ist schon die ganze Regel von Pascal: Entweder ist das neue Element in deiner Auswahl, oder es ist es nicht.
+
+en: . What makes the idea useful is that it says nothing about what the elements <i>are</i>: the six faces of a die, the twenty natural amino acids, the names of everyone in a city and the real numbers are all sets, and every rule in this notebook applies to all of them equally. The only question a set answers is <b>is this thing in it, yes or no</b>.
+de: . Nützlich wird die Idee dadurch, dass sie nichts darüber sagt, was die Elemente <i>sind</i>: die sechs Seiten eines Würfels, die zwanzig natürlichen Aminosäuren, die Namen aller Menschen einer Stadt und die reellen Zahlen sind alles Mengen, und jede Regel in diesem Notebook gilt für alle gleichermaßen. Die einzige Frage, die eine Menge beantwortet, ist <b>gehört dieses Ding dazu, ja oder nein</b>.
+
+en: . ℕ counts. ℤ adds subtraction — every element gets an inverse, so 3 + (−3) = 0. ℚ adds division, so 2 · ½ = 1. And ℝ closes the gaps ℚ still leaves:⎵
+de: . ℕ zählt. ℤ bringt die Subtraktion – jedes Element bekommt ein Inverses, also 3 + (−3) = 0. ℚ bringt die Division, also 2 · ½ = 1. Und ℝ schließt die Lücken, die ℚ noch lässt:⎵
+
+en: . ∩ and ∪ are both <b>commutative</b> and <b>associative</b>, like + and ·. They are also <b>distributive</b> — but unlike arithmetic, in <i>both</i> directions. The pair worth learning properly is <b>De Morgan</b>: a complement turns ∪ into ∩ and back.
+de: . ∩ und ∪ sind beide <b>kommutativ</b> und <b>assoziativ</b>, wie + und ·. Sie sind auch <b>distributiv</b> – aber anders als beim Rechnen in <i>beide</i> Richtungen. Das Paar, das man richtig lernen sollte, ist <b>De Morgan</b>: Ein Komplement macht aus ∪ ein ∩ und umgekehrt.
+
+en: .<br><b>Infinite and countable</b> — you cannot stop, but you can put the elements in a list so that every one of them is reached eventually. The natural numbers,⎵
+de: .<br><b>Unendlich und abzählbar</b> – du wirst nie fertig, kannst die Elemente aber so in eine Liste schreiben, dass jedes irgendwann erreicht wird. Die natürlichen Zahlen,⎵
+
+en: .<br><b>Infinite and uncountable</b> — no such list exists, however clever. The real numbers⎵
+de: .<br><b>Unendlich und überabzählbar</b> – so eine Liste gibt es nicht, so geschickt man es auch anstellt. Die reellen Zahlen⎵
+
+en: .<br><br>Note the third one is a genuinely stronger statement than the second, not just a bigger number: between any two real numbers there are more reals than there are natural numbers altogether.</div>
+de: .<br><br>Beachte, dass die dritte Aussage wirklich stärker ist als die zweite, nicht nur eine größere Zahl: Zwischen zwei reellen Zahlen liegen mehr reelle Zahlen, als es natürliche Zahlen überhaupt gibt.</div>
+
+en: 1 · what a set is
+de: 1 · was eine Menge ist
+
+en: 2 · ∩ ∪ and \
+de: 2 · ∩ ∪ und \
+
+en: 3 · how many
+de: 3 · wie viele
+
+en: 4 · De Morgan
+de: 4 · De Morgan
+
+en: 5 · number sets
+de: 5 · Zahlenmengen
+
+en: 6 · Σ and Π
+de: 6 · Σ und Π
+
+en: 7 · choose
+de: 7 · auswählen
+
+en: ; a great many other texts, and essentially all of computer science, start at 0. Neither is wrong. When a formula involving ℕ is quoted, the convention has to be quoted with it.<br><br><b>A set has no order and no repeats</b> — which means a Python <code>list</code> is not a set. <code>[2, 2, 5]</code> has three entries and a first element; <code>{2, 5}</code> has two and neither. Most of the counting mistakes in the exercises above come from treating one as the other, and that is exactly the distinction chapters 3 and 7 turn on: a Cartesian product is ordered, a choice is not.<br><br><b>This notebook stops short of the subtleties.</b> Naive set theory, which is what is used here and throughout the course, runs into trouble with sets that contain themselves; avoiding that takes an axiom system nobody needs for biophysics
+de: ; sehr viele andere Texte und praktisch die ganze Informatik beginnen bei 0. Keines ist falsch. Wer eine Formel mit ℕ zitiert, muss die Konvention mitzitieren.<br><br><b>Eine Menge hat keine Reihenfolge und keine Wiederholungen</b> – und darum ist eine Python-<code>list</code> keine Menge. <code>[2, 2, 5]</code> hat drei Einträge und ein erstes Element; <code>{2, 5}</code> hat zwei und keines von beiden. Die meisten Zählfehler in den Aufgaben oben kommen daher, das eine wie das andere zu behandeln, und genau um diesen Unterschied drehen sich Kapitel 3 und 7: Ein kartesisches Produkt ist geordnet, eine Auswahl nicht.<br><br><b>Dieses Notebook hört vor den Feinheiten auf.</b> Die naive Mengenlehre, die hier und in der ganzen Vorlesung benutzt wird, gerät bei Mengen, die sich selbst enthalten, in Schwierigkeiten; das zu vermeiden braucht ein Axiomensystem, das für die Biophysik niemand braucht
+
+en: <b>Glossary</b>
+de: <b>Glossar</b>
+
+en: <b>Two values, both written out by hand.</b>
+de: <b>Zwei Werte, beide von Hand ausgeschrieben.</b>
+
+en: <b>Where does⎵
+de: <b>Wo taucht⎵
+
+en: <b>With M =⎵
+de: <b>Mit M =⎵
+
+en: <b>You choose⎵
+de: <b>Du wählst⎵
+
+en: <b>You roll a die with⎵
+de: <b>Du würfelst mit einem Würfel mit⎵
+
+en: <b>Your personal set is A =⎵
+de: <b>Deine persönliche Menge ist A =⎵
+
+en: <b>Your personal sets are A =⎵
+de: <b>Deine persönlichen Mengen sind A =⎵
+
+en: <b>ℕ with or without 0 is a convention, not a fact.</b> This script uses ℕ = {1, 2, 3, …} and writes ℕ₀ when zero is wanted
+de: <b>ℕ mit oder ohne 0 ist eine Konvention, keine Tatsache.</b> Dieses Skript verwendet ℕ = {1, 2, 3, …} und schreibt ℕ₀, wenn die Null gemeint ist
+
+en: <br><br>That division by k! <i>is</i> the difference between this chapter and chapter 3. A Cartesian product is ordered and multiplies; a choice is unordered and therefore divides by the number of orders. Everything else follows.<br><br>The second formula is the same coefficient wearing different clothes. Expanding⎵
+de: <br><br>Diese Division durch k! <i>ist</i> der Unterschied zwischen diesem Kapitel und Kapitel 3. Ein kartesisches Produkt ist geordnet und multipliziert; eine Auswahl ist ungeordnet und teilt darum durch die Zahl der Reihenfolgen. Alles andere folgt daraus.<br><br>Die zweite Formel ist derselbe Koeffizient in anderem Gewand. Beim Ausmultiplizieren von⎵
+
+en: <div style='margin-top:10px'>A check worth doing before you press the button:⎵
+de: <div style='margin-top:10px'>Eine Probe, die sich lohnt, bevor du auf Prüfen drückst:⎵
+
+en: <div style='margin-top:10px'>The second is the first divided by⎵
+de: <div style='margin-top:10px'>Die zweite ist die erste geteilt durch⎵
+
+en: <div style='margin-top:10px'>The second one is the interesting question. A subset is made by going through the elements one at a time and deciding, for each one independently, in or out.</div>
+de: <div style='margin-top:10px'>Die zweite Frage ist die spannende. Eine Teilmenge entsteht, indem man die Elemente einzeln durchgeht und für jedes unabhängig entscheidet: dabei oder nicht.</div>
+
+en: <div style='margin-top:10px'>Then answer the second question: is⎵
+de: <div style='margin-top:10px'>Dann beantworte die zweite Frage: Ist⎵
+
+en: <div style='margin-top:12px'>All content follows section 1.1 of the lecture script
+de: <div style='margin-top:12px'>Alle Inhalte folgen Abschnitt 1.1 des Vorlesungsskripts
+
+en: <div style='margin-top:8px'><b>#(A ∩ B)</b>, <b>#(A ∪ B)</b> and <b>#(A \ B)</b>.</div>
+de: <div style='margin-top:8px'><b>#(A ∩ B)</b>, <b>#(A ∪ B)</b> und <b>#(A \ B)</b>.</div>
+
+en: <div style='margin-top:8px'>Give <b>#M</b>, and then <b>#(M₁ × M₁)</b> — the outcomes of rolling that same die <i>twice</i>, where (2,5) and (5,2) count separately.</div>
+de: <div style='margin-top:8px'>Gib <b>#M</b> an und dann <b>#(M₁ × M₁)</b> – die Ergebnisse, wenn du denselben Würfel <i>zweimal</i> wirfst, wobei (2,5) und (5,2) getrennt zählen.</div>
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'><b>Ordered</b> is the load-bearing word. (heads, 3) and (3, heads) are different elements of different products, and inside⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'><b>Geordnet</b> ist das tragende Wort. (Kopf, 3) und (3, Kopf) sind verschiedene Elemente verschiedener Produkte, und in⎵
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>All four have an <b>order relation</b>: given two of them you can always say which is smaller. What each step adds is an <i>operation</i>, not more numbers for their own sake. The script's word for the last step is worth keeping: ℝ is defined so that every Cauchy sequence converges — the gaps where a sequence obviously heads somewhere but that somewhere is not in the set are filled in.<br><br><b>Intervals are sets too</b>, and the bracket is the entire difference:<br>
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Alle vier haben eine <b>Ordnungsrelation</b>: Von zwei Elementen kannst du immer sagen, welches kleiner ist. Was jeder Schritt hinzufügt, ist eine <i>Rechenart</i>, nicht mehr Zahlen um ihrer selbst willen. Das Wort des Skripts für den letzten Schritt lohnt sich zu merken: ℝ ist so definiert, dass jede Cauchy-Folge konvergiert – die Lücken, auf die eine Folge sichtbar zuläuft, die aber nicht in der Menge liegen, werden gefüllt.<br><br><b>Auch Intervalle sind Mengen</b>, und die Klammer macht den ganzen Unterschied:<br>
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Both limits are <b>inclusive</b>, which is the single most common slip:⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Beide Grenzen gehören <b>dazu</b>, und das ist der häufigste Ausrutscher:⎵
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Read De Morgan in words and it stops being a formula to memorise: <i>not (in A or in B)</i> means <i>not in A, and also not in B</i>. Said aloud it is obvious; written in symbols it is the rule that people most often get backwards, because they carry the complement inwards and leave the ∪ alone.<br><br>A few more that fall out immediately:⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Lies De Morgan in Worten, und es hört auf, eine Formel zum Auswendiglernen zu sein: <i>nicht (in A oder in B)</i> heißt <i>nicht in A und auch nicht in B</i>. Laut gesagt ist das selbstverständlich; in Zeichen geschrieben ist es die Regel, die am häufigsten verdreht wird, weil man das Komplement nach innen zieht und das ∪ stehen lässt.<br><br>Ein paar weitere folgen sofort:⎵
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Sets come in three sizes, and the difference matters later in the course:<br><br><b>Finite</b> — you can count the elements and stop. The faces of a die,⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Mengen gibt es in drei Größen, und der Unterschied wird später in der Vorlesung wichtig:<br><br><b>Endlich</b> – du kannst die Elemente zählen und bist irgendwann fertig. Die Seiten eines Würfels,⎵
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>The script's lottery example is the clearest way in. Six numbers from 49: there are 49 choices for the first, 48 for the second, and so on down to 44 —⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Das Lotto-Beispiel des Skripts ist der klarste Einstieg. Sechs Zahlen aus 49: 49 Möglichkeiten für die erste, 48 für die zweite und so weiter bis 44 –⎵
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>The two logical operators in the formula are the whole definition: <b>∧</b> is <i>and</i>, <b>∨</b> is <i>or</i>. That is worth noticing rather than skipping, because it is the reason every rule in chapter 4 can be <i>proved</i> instead of memorised — a statement about sets is a statement about and/or, and those you already know.<br><br>One caution about ∨: in mathematics it is the <b>inclusive</b> or.⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Die zwei logischen Zeichen in der Formel sind die ganze Definition: <b>∧</b> heißt <i>und</i>, <b>∨</b> heißt <i>oder</i>. Es lohnt sich, das zu bemerken, statt darüber hinwegzulesen, denn es ist der Grund, warum jede Regel in Kapitel 4 <i>bewiesen</i> werden kann, statt auswendig gelernt zu werden – eine Aussage über Mengen ist eine Aussage über und/oder, und die kennst du schon.<br><br>Eine Warnung zu ∨: In der Mathematik ist es das <b>einschließende</b> Oder.⎵
+
+en: <div>Answer two questions about it. <b>How many elements</b> does A have — that is written <b>#A</b> (some books write |A|). And <b>how many different subsets</b> does A have, counting the empty set ∅ and A itself?</div>
+de: <div>Beantworte zwei Fragen dazu. <b>Wie viele Elemente</b> hat A – geschrieben <b>#A</b> (manche Bücher schreiben |A|)? Und <b>wie viele verschiedene Teilmengen</b> hat A, die leere Menge ∅ und A selbst mitgezählt?</div>
+
+en: <div>Every one of these numbers is in ℝ — the question is the <i>smallest</i> of the four sets that already contains it. Pick the step at which it arrives.</div>
+de: <div>Jede dieser Zahlen liegt in ℝ – gefragt ist die <i>kleinste</i> der vier Mengen, die sie schon enthält. Wähle den Schritt, bei dem sie dazukommt.</div>
+
+en: <div>Give two numbers. First the <b>ordered</b> count — how many ways if it matters which you picked first:⎵
+de: <div>Gib zwei Zahlen an. Zuerst die <b>geordnete</b> Anzahl – wie viele Möglichkeiten, wenn zählt, welches du zuerst gewählt hast:⎵
+
+en: <div>The set of outcomes is the Cartesian product⎵
+de: <div>Die Menge der Ergebnisse ist das kartesische Produkt⎵
+
+en: <div>Work out three counts — not the sets themselves, just how many elements each one has:</div>
+de: <div>Bestimme drei Anzahlen – nicht die Mengen selbst, nur wie viele Elemente jede hat:</div>
+
+en: <div>Write the first one out term by term before adding — the point of the exercise is the number of terms, not the arithmetic. Remember that <b>both</b> limits belong to the sum.</div>
+de: <div>Schreib den ersten Glied für Glied aus, bevor du addierst – es geht um die Zahl der Glieder, nicht ums Rechnen. Denk daran, dass <b>beide</b> Grenzen zur Summe gehören.</div>
+
+en: <div>You can work it out either way round — that is the point of the rule. Build⎵
+de: <div>Du kannst es auf beiden Wegen ausrechnen – genau darum geht es bei der Regel. Bilde⎵
+
+en: = #A + #B − #(A∩B): count, then remove what was counted twice
+de: = #A + #B − #(A∩B): zählen, dann abziehen, was doppelt gezählt wurde
+
+en: = Σⱼ C(n,j) aʲ bⁿ⁻ʲ — the same coefficient, counting which brackets gave a
+de: = Σⱼ C(n,j) aʲ bⁿ⁻ʲ – derselbe Koeffizient, er zählt, welche Klammern das a beigesteuert haben
+
+en: A <b>set</b> is an amount of elements — nothing more
+de: Eine <b>Menge</b> ist eine Zusammenfassung von Elementen – mehr nicht
+
+en: A and B are called disjoint
+de: A und B heißen disjunkt
+
+en: A complement by De Morgan
+de: Ein Komplement mit De Morgan
+
+en: A has %d elements and B has %d. Mark the elements of A that also appear in B: they make A ∩ B, and the rest of A makes the third count. For the union use #(A ∪ B) = #A + #B − #(A ∩ B).
+de: A hat %d Elemente und B hat %d. Markiere die Elemente von A, die auch in B vorkommen: Sie bilden A ∩ B, und der Rest von A ergibt die dritte Anzahl. Für die Vereinigung nimm #(A ∪ B) = #A + #B − #(A ∩ B).
+
+en: A set as a boundary
+de: Eine Menge als Rand
+
+en: A set is a <b>boundary</b> and nothing else: the dots inside are its elements, the red dot outside is not. Drag the number of elements and watch what the picture does <i>not</i> change — the order of the dots, their spacing, what they stand for. None of that is part of the set. The readout counts the subsets, which is the number that grows alarmingly fast.
+de: Eine Menge ist ein <b>Rand</b> und sonst nichts: Die Punkte innen sind ihre Elemente, der rote Punkt außen ist keines. Zieh an der Zahl der Elemente und achte darauf, was sich im Bild <i>nicht</i> ändert – die Reihenfolge der Punkte, ihr Abstand, wofür sie stehen. Nichts davon gehört zur Menge. Die Anzeige zählt die Teilmengen, und diese Zahl wächst erschreckend schnell.
+
+en: A sum and a factorial
+de: Eine Summe und eine Fakultät
+
+en: A ∩ B = ∅; the two sets share nothing
+de: A ∩ B = ∅; die beiden Mengen haben nichts gemeinsam
+
+en: A ∩ B holds what is in both sets, A ∪ B what is in at least one of them (each element once), and the third count what is in A but not in B. Go through A element by element and ask each time: is it also in B?
+de: In A ∩ B steht, was in beiden Mengen ist, in A ∪ B, was in mindestens einer ist (jedes Element einmal), und die dritte Anzahl zählt, was in A, aber nicht in B ist. Geh A Element für Element durch und frag jedes Mal: Ist es auch in B?
+
+en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. So you can check every one of them yourself.<br><br><b>No programming is required.</b> This is a <i>%s</i> notebook. In this standard, the objectives are the concepts, the reasoning and the critical check, not the implementation. You solve every exercise by entering numbers or choosing an option. Each exercise also has a clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to write the rule in Python. It unlocks the same step, and you never need it to get through.</div>
+de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So kannst du jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> Dies ist ein <i>%s</i>-Notebook. In diesem Standard sind die Lernziele die Begriffe, das Begründen und die kritische Prüfung, nicht die Umsetzung in Code. Jede Aufgabe löst du, indem du Zahlen eingibst oder eine Antwort wählst. Jede Aufgabe hat außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die die Regel in Python schreiben möchten. Er schaltet denselben Schritt frei, und du brauchst ihn nie, um durchzukommen.</div>
+
+en: Ask three questions about %s, in this order. Is it a whole number of at least 1? Is it a whole number at all? Can it be written as a fraction of two whole numbers? The first yes tells you the step; if all three are no, it is irrational.
+de: Stell zu %s drei Fragen, in dieser Reihenfolge. Ist es eine ganze Zahl, mindestens 1? Ist es überhaupt eine ganze Zahl? Lässt es sich als Bruch zweier ganzer Zahlen schreiben? Das erste Ja nennt dir die Stufe; sind alle drei Nein, ist die Zahl irrational.
+
+en: Aᶜ = {x | x ∉ A} — everything outside A
+de: Aᶜ = {x | x ∉ A} – alles außerhalb von A
+
+en: C(%d,%d) = ordered / %d! = %d / %d.
+de: C(%d,%d) = geordnet / %d! = %d / %d.
+
+en: C(n,k) — the number of unordered choices of k from n
+de: C(n,k) – die Zahl der ungeordneten Auswahlen von k aus n
+
+en: Cancel
+de: Abbrechen
+
+en: Cartesian product
+de: kartesisches Produkt
+
+en: Cartesian product ×
+de: kartesisches Produkt ×
+
+en: Choosing without order: the binomial coefficient
+de: Auswählen ohne Reihenfolge: der Binomialkoeffizient
+
+en: Close — but nothing forbids rolling the same face twice, so the pairs (k,k) count as well.
+de: Fast – aber nichts verbietet, zweimal dieselbe Seite zu werfen, also zählen auch die Paare (k,k).
+
+en: Close — but ∅ counts as a subset too, so nothing is subtracted.
+de: Fast – aber ∅ zählt auch als Teilmenge, also wird nichts abgezogen.
+
+en: Compare the two sets element by element — De Morgan says (A ∩ B)ᶜ is Aᶜ ∪ Bᶜ, which is a <i>larger</i> region whenever A ∩ B ≠ ∅.
+de: Vergleiche die beiden Mengen Element für Element – nach De Morgan ist (A ∩ B)ᶜ gleich Aᶜ ∪ Bᶜ, ein <i>größeres</i> Gebiet, sobald A ∩ B ≠ ∅.
+
+en: Conclusion
+de: Fazit
+
+en: Content:
+de: Inhalt:
+
+en: Correct on all six, including 0 and the two irrationals.
+de: Richtig für alle sechs, auch für 0 und die beiden irrationalen Zahlen.
+
+en: Correct on the overlapping, identical, disjoint and empty cases.
+de: Richtig für überlappende, gleiche, disjunkte und leere Mengen.
+
+en: Correct — %s.
+de: Richtig – %s.
+
+en: Correct, including 49 choose 6 and both edge cases.
+de: Richtig, auch für 49 über 6 und beide Randfälle.
+
+en: Correct, including the disjoint case and A = B.
+de: Richtig, auch für den disjunkten Fall und A = B.
+
+en: Correct, including the one-element case.
+de: Richtig, auch für den Fall mit einem Element.
+
+en: Correct, including the repeated element and the empty list.
+de: Richtig, auch mit dem doppelten Element und der leeren Liste.
+
+en: Correct, including the single-term sum and 0! = 1.
+de: Richtig, auch für die Summe mit einem Glied und 0! = 1.
+
+en: Correct: #(A ∪ B)ᶜ = %d, and the two complements %s.
+de: Richtig: #(A ∪ B)ᶜ = %d, und die beiden Komplemente %s.
+
+en: Correct: #A = %d and 2^%d = %d subsets.
+de: Richtig: #A = %d und 2^%d = %d Teilmengen.
+
+en: Correct: %d in both, %d in the union, %d in A alone — and %d + %d − %d = %d checks out.
+de: Richtig: %d in beiden, %d in der Vereinigung, %d nur in A – und %d + %d − %d = %d passt.
+
+en: Correct: %d ordered, and %d / %d! = %d unordered.
+de: Richtig: %d geordnet und %d / %d! = %d ungeordnet.
+
+en: Correct: %d terms giving %d, and %d! = %d.
+de: Richtig: %d Glieder ergeben %d, und %d! = %d.
+
+en: Correct: %d · %d = %d, and %d² = %d.
+de: Richtig: %d · %d = %d und %d² = %d.
+
+en: Count each element of A once: a set has no repeats. For the subsets, go through the elements one at a time and decide for each: in or out. The decisions are independent, so the numbers of choices multiply.
+de: Zähle jedes Element von A einmal: Eine Menge hat keine Wiederholungen. Für die Teilmengen gehst du die Elemente einzeln durch und entscheidest bei jedem: drin oder draußen. Die Entscheidungen hängen nicht voneinander ab, also multiplizieren sich die Anzahlen der Möglichkeiten.
+
+en: Count the elements in the list above, each one once. With n elements there are n decisions with two choices each: 2 · 2 · … · 2, with n factors. Check the rule on a small set: {a, b} has the subsets ∅, {a}, {b} and {a, b}.
+de: Zähle die Elemente in der Liste oben, jedes einmal. Bei n Elementen gibt es n Entscheidungen mit je zwei Möglichkeiten: 2 · 2 · … · 2, mit n Faktoren. Prüfe die Regel an einer kleinen Menge: {a, b} hat die Teilmengen ∅, {a}, {b} und {a, b}.
+
+en: Count the elements of M that are in neither A nor B. There are %d elements in M altogether.
+de: Zähl die Elemente von M, die weder in A noch in B liegen. M hat insgesamt %d Elemente.
+
+en: Counting ∩, ∪ and \
+de: Zählen: ∩, ∪ und \
+
+en: Counting: cardinality and the Cartesian product
+de: Zählen: Mächtigkeit und kartesisches Produkt
+
+en: De Morgan in the picture
+de: De Morgan im Bild
+
+en: De Morgan in two moves per side. Set <b>side</b> to the left and step through: first⎵
+de: De Morgan in zwei Schritten je Seite. Stell <b>Seite</b> auf links und geh die Schritte durch: zuerst⎵
+
+en: De Morgan is the rule you will use without noticing, every time a condition is negated. A filter that keeps everything <i>except</i> the samples that are noisy <b>or</b> unlabelled keeps the samples that are clean <b>and</b> labelled — one <i>or</i> became an <i>and</i>, and getting that backwards is one of the most common silent bugs in data selection. The picture above is worth keeping: it is the same region, reached from two sides.
+de: De Morgan ist die Regel, die du benutzen wirst, ohne es zu merken, jedes Mal, wenn eine Bedingung verneint wird. Ein Filter, der alles <i>außer</i> den Proben behält, die verrauscht <b>oder</b> unbeschriftet sind, behält die Proben, die sauber <b>und</b> beschriftet sind – aus einem <i>oder</i> wurde ein <i>und</i>, und das zu verdrehen ist einer der häufigsten stillen Fehler bei der Datenauswahl. Das Bild oben lohnt sich zu merken: dasselbe Gebiet, von zwei Seiten erreicht.
+
+en: De Morgan rules
+de: Regeln von De Morgan
+
+en: Define a function called about(A) that returns a tuple.
+de: Definiere eine Funktion about(A), die ein Tupel zurückgibt.
+
+en: Define a function called choose(n, k).
+de: Definiere eine Funktion choose(n, k).
+
+en: Define a function called counts(A, B) that returns a tuple.
+de: Definiere eine Funktion counts(A, B), die ein Tupel zurückgibt.
+
+en: Define a function called de_morgan(M, A, B).
+de: Definiere eine Funktion de_morgan(M, A, B).
+
+en: Define a function called product_size(m1, m2).
+de: Definiere eine Funktion product_size(m1, m2).
+
+en: Define a function called sigma_pi(m, n, k).
+de: Definiere eine Funktion sigma_pi(m, n, k).
+
+en: Define a function called smallest_home(x).
+de: Definiere eine Funktion smallest_home(x).
+
+en: Difficulty:
+de: Schwierigkeit:
+
+en: Each dot is one <b>pair</b>, and the grid is the whole product. Change either factor and the dots do not grow by that amount, they grow by that <i>multiple</i> — one new column is a whole column of new pairs. The two rows of squares along the axes are the original sets, which is the comparison worth making: adding one element to M₁ adds #M₂ elements to the product.
+de: Jeder Punkt ist ein <b>Paar</b>, und das Gitter ist das ganze Produkt. Ändere einen Faktor, und die Punkte wachsen nicht um diesen Betrag, sondern um dieses <i>Vielfache</i> – eine neue Spalte ist eine ganze Spalte neuer Paare. Die zwei Reihen Quadrate an den Achsen sind die Ausgangsmengen, und der Vergleich lohnt sich: Ein Element mehr in M₁ bringt #M₂ Elemente mehr ins Produkt.
+
+en: Each of the %d elements is independently in or out, so the count is a power of two.
+de: Jedes der %d Elemente ist unabhängig dabei oder nicht, also ist die Anzahl eine Zweierpotenz.
+
+en: Each outcome is a pair: first the die, then the marker. For every face of the die there is a full set of marker results, so the counts multiply. Rolling the same die twice works the same way, with the die in both places.
+de: Jedes Ergebnis ist ein Paar: zuerst der Würfel, dann der Zeiger. Zu jeder Seite des Würfels gibt es alle Ergebnisse des Zeigers, also multiplizieren sich die Anzahlen. Zweimal denselben Würfel werfen geht genauso, nur steht der Würfel an beiden Stellen.
+
+en: Elements and subsets of A
+de: Elemente und Teilmengen von A
+
+en: Every number here is a binomial coefficient, and the row you pick is the row of⎵
+de: Jede Zahl hier ist ein Binomialkoeffizient, und die Zeile, die du wählst, ist die Zeile von⎵
+
+en: Everything in this notebook rests on the one question a set answers: <b>in, or not in</b>. That is why the same rules serve for dice faces, amino acids and the real numbers — none of the rules ever look at what the elements are. The subset count is the first sign of how fast this gets big: twenty amino acids give 2²⁰ ≈ a million possible subsets, which is why counting arguments, not lists, are what you will reach for later in the course.
+de: Alles in diesem Notebook beruht auf der einen Frage, die eine Menge beantwortet: <b>dabei oder nicht dabei</b>. Darum gelten dieselben Regeln für Würfelseiten, Aminosäuren und reelle Zahlen – keine Regel schaut jemals darauf, was die Elemente sind. Die Zahl der Teilmengen ist das erste Zeichen dafür, wie schnell das groß wird: Zwanzig Aminosäuren ergeben 2²⁰ ≈ eine Million mögliche Teilmengen, und darum greifst du später in der Vorlesung zu Zählargumenten, nicht zu Listen.
+
+en: Everything on one screen:
+de: Alles auf einen Blick:
+
+en: For %r the count should be %d — a set has no repeated elements.
+de: Für %r sollte die Anzahl %d sein – eine Menge hat keine doppelten Elemente.
+
+en: For A=%r, B=%r the answer is %r — check the disjoint and the identical case too.
+de: Für A=%r, B=%r ist die Antwort %r – prüfe auch den disjunkten und den gleichen Fall.
+
+en: For M=%r, A=%r, B=%r the answer is (%d, %s).
+de: Für M=%r, A=%r, B=%r ist die Antwort (%d, %s).
+
+en: For m1=%d, m2=%d the answer is (%d, %d).
+de: Für m1=%d, m2=%d ist die Antwort (%d, %d).
+
+en: For m=%d, n=%d, k=%d the answer is %r — note 0! = 1.
+de: Für m=%d, n=%d, k=%d ist die Antwort %r – beachte 0! = 1.
+
+en: For n=%d, k=%d the answer is %r — check k = 0 and k = n too.
+de: Für n=%d, k=%d ist die Antwort %r – prüfe auch k = 0 und k = n.
+
+en: Four sets carry the whole course, and each one exists because the previous one ran out of answers
+de: Vier Mengen tragen die ganze Vorlesung, und jede gibt es, weil der vorigen die Antworten ausgingen
+
+en: Go through A element by element and keep only those also in B.
+de: Geh A Element für Element durch und behalte nur die, die auch in B liegen.
+
+en: Go up the ladder ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ and stop at the first set that contains the number. ℕ counts things (1, 2, 3, …), ℤ adds zero and the negatives, ℚ adds every fraction p/q, and ℝ adds the numbers that are no fraction at all.
+de: Steig die Leiter ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ hinauf und halte bei der ersten Menge an, die die Zahl enthält. ℕ zählt Dinge (1, 2, 3, …), ℤ nimmt die Null und die negativen Zahlen dazu, ℚ jeden Bruch p/q, und ℝ die Zahlen, die gar kein Bruch sind.
+
+en: Here n is %d and k is %d. The ordered count is %d · %d · … with %d factors, and C(%d, %d) is that product divided by %d!.
+de: Hier ist n gleich %d und k gleich %d. Die Anzahl mit Reihenfolge ist %d · %d · … mit %d Faktoren, und C(%d, %d) ist dieses Produkt geteilt durch %d!.
+
+en: Intersection, union, difference, complement
+de: Schnitt, Vereinigung, Differenz, Komplement
+
+en: M \ A — in M but not in A
+de: M \ A – in M, aber nicht in A
+
+en: M has %d elements. Strike out every element that is in A or in B, and count what is left. For the second question build (A ∩ B)ᶜ, everything except the shared elements, and compare it with the first set element by element.
+de: M hat %d Elemente. Streiche jedes Element, das in A oder in B ist, und zähle, was übrig bleibt. Für die zweite Frage bildest du (A ∩ B)ᶜ, also alles außer den gemeinsamen Elementen, und vergleichst sie Element für Element mit der ersten Menge.
+
+en: Multiply %d factors, starting at %d and counting down: %s.
+de: Multipliziere %d Faktoren, beginnend bei %d und abwärts: %s.
+
+en: Naming the set a quantity lives in is a modelling statement, and it is the cheapest error check you have. A particle count is in ℕ, so a fitted value of 3.4 means the model is wrong or the fit is. A concentration is in⎵
+de: Die Menge zu benennen, in der eine Größe lebt, ist eine Modellaussage, und sie ist die billigste Fehlerprüfung, die du hast. Eine Teilchenzahl liegt in ℕ, ein angepasster Wert von 3.4 heißt also, dass das Modell oder die Anpassung falsch ist. Eine Konzentration liegt in⎵
+
+en: Not quite: it is not a fraction. No pair of integers p, q gives it, which is exactly what makes it irrational.
+de: Noch nicht ganz: Sie ist kein Bruch. Kein Paar ganzer Zahlen p, q ergibt sie, und genau das macht sie irrational.
+
+en: One division separates this chapter from chapter 3, and it is the division by <b>k!</b> — the number of orders you decided not to care about. Almost every counting mistake in statistics is that factor: present when it should not be, or absent when it should. The habit worth taking from here is to ask, before counting anything, <i>does the order of these count as a different outcome?</i> The lottery says no, so 14 million and not 10 billion; a peptide sequence says yes, so 20ⁿ and no division at all.
+de: Eine Division trennt dieses Kapitel von Kapitel 3, und es ist die Division durch <b>k!</b> – die Zahl der Reihenfolgen, die dir egal sein sollen. Fast jeder Zählfehler in der Statistik ist dieser Faktor: da, wo er nicht hingehört, oder weg, wo er fehlt. Die Gewohnheit, die du von hier mitnehmen solltest: Frag, bevor du irgendetwas zählst, <i>zählt eine andere Reihenfolge als anderes Ergebnis?</i> Beim Lotto nein, also 14 Millionen und nicht 10 Milliarden; bei einer Peptidsequenz ja, also 20ⁿ und gar keine Division.
+
+en: Ordered and unordered choices
+de: Geordnet und ungeordnet auswählen
+
+en: Ordered: for the first pick there are n items, for the second one fewer, and so on, one factor per pick. Unordered: every choice of k items was counted once for each of its k! orders, so divide by k!.
+de: Mit Reihenfolge: Für die erste Wahl gibt es n Dinge, für die zweite eines weniger und so weiter, ein Faktor je Wahl. Ohne Reihenfolge: Jede Auswahl von k Dingen wurde einmal für jede ihrer k! Reihenfolgen gezählt, also teilst du durch k!.
+
+en: Pascal's triangle
+de: Das Pascalsche Dreieck
+
+en: Pick the operation, then pull the two sets apart. Two things are worth watching. The <b>union</b> never loses the overlap — that is the inclusive <i>or</i> from the box above. And once the discs separate completely the intersection is <b>∅</b>, which is the definition of <i>disjoint</i>: not 'barely touching', but sharing nothing at all.
+de: Wähle die Verknüpfung und zieh dann die beiden Mengen auseinander. Zwei Dinge lohnen den Blick. Die <b>Vereinigung</b> verliert den Überlapp nie – das ist das einschließende <i>Oder</i> aus dem Kasten oben. Und sobald sich die Kreise ganz trennen, ist der Schnitt <b>∅</b>, und genau das heißt <i>disjunkt</i>: nicht „berühren sich kaum“, sondern „haben gar nichts gemeinsam“.
+
+en: Principles of Biophysics & Computational methods, section 1.1
+de: Grundlagen der Biophysik & computergestützte Methoden, Abschnitt 1.1
+
+en: Return exactly three values.
+de: Gib genau drei Werte zurück.
+
+en: Return exactly two values.
+de: Gib genau zwei Werte zurück.
+
+en: Return exactly two values: (count, same?).
+de: Gib genau zwei Werte zurück: (Anzahl, gleich?).
+
+en: Return exactly two values: (count, subsets).
+de: Gib genau zwei Werte zurück: (Anzahl, Teilmengen).
+
+en: Rolling the same die twice gives #M₁ · #M₁ pairs.
+de: Zweimal mit demselben Würfel ergibt #M₁ · #M₁ Paare.
+
+en: School algebra; no programming knowledge required
+de: Schulalgebra; keine Programmierkenntnisse nötig
+
+en: Sets
+de: Mengen
+
+en: Size of a Cartesian product
+de: Größe eines kartesischen Produkts
+
+en: Step through the four sets. ℚ is the one to linger on: turn the <b>zoom</b> up and the points crowd together until the line looks solid — yet <b>√2 and π are never among them</b>, however far you go. That is the difference between <i>dense</i> and <i>complete</i>, and it is precisely the gap ℝ is defined to fill.
+de: Geh die vier Mengen durch. Bei ℚ lohnt es sich zu verweilen: Dreh den <b>Zoom</b> hoch, und die Punkte rücken zusammen, bis die Gerade lückenlos aussieht – und doch sind <b>√2 und π nie darunter</b>, so weit du auch gehst. Das ist der Unterschied zwischen <i>dicht</i> und <i>vollständig</i>, und genau diese Lücke soll ℝ füllen.
+
+en: Take the complement last: first build A ∪ B, then keep the elements of M that are not in it. De Morgan says the same set comes out as Aᶜ ∩ Bᶜ, the elements that are in neither set.
+de: Bilde das Komplement zuletzt: zuerst A ∪ B, dann behältst du die Elemente von M, die nicht darin sind. De Morgan sagt: Dieselbe Menge kommt als Aᶜ ∩ Bᶜ heraus, also die Elemente, die in keiner der beiden Mengen sind.
+
+en: Terms and running total
+de: Glieder und laufende Summe
+
+en: That is #(A ∩ B)ᶜ. The complement swaps the operator: (A ∪ B)ᶜ is Aᶜ ∩ Bᶜ — outside <i>both</i>.
+de: Das ist #(A ∩ B)ᶜ. Das Komplement vertauscht das Zeichen: (A ∪ B)ᶜ ist Aᶜ ∩ Bᶜ – außerhalb von <i>beiden</i>.
+
+en: That is #(A ∪ B) itself. The complement is what is left in M.
+de: Das ist #(A ∪ B) selbst. Das Komplement ist das, was in M übrig bleibt.
+
+en: That is #A + #B, which counts the %d shared element(s) twice. Subtract #(A ∩ B) once.
+de: Das ist #A + #B, und das zählt die %d gemeinsamen Elemente doppelt. Zieh #(A ∩ B) einmal ab.
+
+en: That is %d^%d — which would allow the same item to be chosen twice. Here each pick removes one, so the factors fall: %d · %d · …
+de: Das ist %d^%d – damit dürfte dasselbe Ding zweimal gewählt werden. Hier nimmt jede Wahl eines weg, also werden die Faktoren kleiner: %d · %d · …
+
+en: That is B \ A. The order matters: A \ B keeps A's own elements.
+de: Das ist B \ A. Die Reihenfolge zählt: A \ B behält die eigenen Elemente von A.
+
+en: That is already the unordered count — this box wants the ordered one.
+de: Das ist schon die ungeordnete Anzahl – dieses Feld will die geordnete.
+
+en: That is the count with the order ignored. A product is ordered: (2,5) and (5,2) are two different pairs.
+de: Das ist die Anzahl ohne Reihenfolge. Ein Produkt ist geordnet: (2,5) und (5,2) sind zwei verschiedene Paare.
+
+en: That is the number of elements, not of subsets. Each element is decided independently: in or out.
+de: Das ist die Zahl der Elemente, nicht der Teilmengen. Über jedes Element wird unabhängig entschieden: dabei oder nicht.
+
+en: That is the sum 1+2+…+n. A factorial multiplies.
+de: Das ist die Summe 1+2+…+n. Eine Fakultät multipliziert.
+
+en: The <b>cardinality</b> #A is simply the number of elements of A — finite or ∞
+de: Die <b>Mächtigkeit</b> #A ist einfach die Zahl der Elemente von A – endlich oder ∞
+
+en: The bars are the individual terms; the green line is the running total. Move the lower limit and count the bars — <b>both limits are included</b>, so j from 3 to 7 is five terms. Then switch <b>mode</b> to the product and watch the right-hand axis: the same numbers, multiplied instead of added, grow so fast that the axis has to be logarithmic. That is the factorial's temperament, and the reason chapter 7 needs a way to cancel most of it.
+de: Die Balken sind die einzelnen Glieder; die grüne Linie ist die laufende Summe. Verschiebe die untere Grenze und zähl die Balken – <b>beide Grenzen gehören dazu</b>, j von 3 bis 7 sind also fünf Glieder. Dann schalt den <b>Modus</b> auf das Produkt und sieh auf die rechte Achse: Dieselben Zahlen, multipliziert statt addiert, wachsen so schnell, dass die Achse logarithmisch sein muss. Das ist das Temperament der Fakultät und der Grund, warum Kapitel 7 einen Weg braucht, das meiste davon wegzukürzen.
+
+en: The binomial coefficient answers one question: <b>how many ways can k things be chosen from n, when the order of choosing does not matter?</b>
+de: Der Binomialkoeffizient beantwortet eine Frage: <b>Auf wie viele Arten kann man k Dinge aus n auswählen, wenn die Reihenfolge der Auswahl egal ist?</b>
+
+en: The die has %d faces and the marker %d sides. #M is the number of faces times the number of sides; for M₁ × M₁ multiply the number of faces by itself.
+de: Der Würfel hat %d Seiten und der Zeiger %d Felder. #M ist die Zahl der Würfelseiten mal die Zahl der Felder; für M₁ × M₁ multiplizierst du die Zahl der Würfelseiten mit sich selbst.
+
+en: The grid of pairs
+de: Das Gitter der Paare
+
+en: The number of subsets of an n-element set is 2ⁿ.
+de: Eine Menge mit n Elementen hat 2ⁿ Teilmengen.
+
+en: The number sets on the line
+de: Die Zahlenmengen auf der Geraden
+
+en: The product is where combinatorial explosion starts, and it is worth feeling it once: a peptide of length 5 built from the 20 amino acids lives in⎵
+de: Beim Produkt beginnt die kombinatorische Explosion, und man sollte sie einmal spüren: Ein Peptid der Länge 5 aus den 20 Aminosäuren lebt in⎵
+
+en: The rules, and De Morgan
+de: Die Regeln und De Morgan
+
+en: The set operations obey rules that look like the rules of arithmetic, and one pair that does not
+de: Die Mengenverknüpfungen folgen Regeln, die wie Rechenregeln aussehen, und einem Paar, das es nicht tut
+
+en: The smallest number set
+de: Die kleinste Zahlenmenge
+
+en: The subtraction in⎵
+de: Das Abziehen in⎵
+
+en: The sum starts at %d and ends at %d, so it has %d terms: %d² + … + %d². The factorial %d! is the product 1 · 2 · … · %d.
+de: Die Summe beginnt bei %d und endet bei %d, sie hat also %d Glieder: %d² + … + %d². Die Fakultät %d! ist das Produkt 1 · 2 · … · %d.
+
+en: This is the first section of the mathematical basics, and it is the one everything else is written in: <b>a set is just a collection of things</b>, and once you can say which things are in it, you can say everything else. Chapter 1 fixes what a set is and how big it can be — finite, countable, uncountable. Chapter 2 does the four operations that <i>combine</i> sets: ∩, ∪, \ and the complement. Chapter 3 counts: how many elements a set has, and why the Cartesian product multiplies those counts. Chapter 4 collects the rules the operations obey, De Morgan above all — the one that is worth checking rather than believing.<br><br>Chapter 5 then names the sets we will use for the rest of the course, <b>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</b>, and says what each step buys; intervals are sets too, and the bracket is the whole difference. Chapters 6 and 7 are notation with teeth: Σ, Π and n! write down long products in one line, and the binomial coefficient answers the question 'how many ways, if the order does not matter' — the question behind the lottery, behind (a+b)ⁿ, and behind most of the statistics later in the course.<br><br>The next notebook in the series, <b>Complex Numbers</b> (section 1.2), begins exactly where chapter 5 here stops: with an equation the real numbers cannot solve.
+de: Dies ist der erste Abschnitt der mathematischen Grundlagen, und in ihm ist alles andere geschrieben: <b>Eine Menge ist einfach eine Zusammenfassung von Dingen</b>, und sobald du sagen kannst, welche Dinge dazugehören, kannst du alles andere sagen. Kapitel 1 legt fest, was eine Menge ist und wie groß sie sein kann – endlich, abzählbar, überabzählbar. Kapitel 2 behandelt die vier Verknüpfungen, die Mengen <i>kombinieren</i>: ∩, ∪, \ und das Komplement. Kapitel 3 zählt: wie viele Elemente eine Menge hat und warum das kartesische Produkt diese Anzahlen multipliziert. Kapitel 4 sammelt die Regeln der Verknüpfungen, vor allem De Morgan – die Regel, die man besser prüft, als ihr zu glauben.<br><br>Kapitel 5 benennt dann die Mengen, die wir im Rest der Vorlesung benutzen, <b>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</b>, und sagt, was jeder Schritt bringt; auch Intervalle sind Mengen, und die Klammer macht den ganzen Unterschied. Kapitel 6 und 7 sind Schreibweisen mit Biss: Σ, Π und n! schreiben lange Produkte in eine Zeile, und der Binomialkoeffizient beantwortet die Frage „wie viele Möglichkeiten, wenn die Reihenfolge egal ist“ – die Frage hinter dem Lotto, hinter (a+b)ⁿ und hinter fast aller Statistik später in der Vorlesung.<br><br>Das nächste Notebook der Reihe, <b>Komplexe Zahlen</b> (Abschnitt 1.2), beginnt genau dort, wo Kapitel 5 hier aufhört: bei einer Gleichung, die die reellen Zahlen nicht lösen können.
+
+en: Two sets and their overlap
+de: Zwei Mengen und ihr Schnitt
+
+en: Two sets can be combined in four ways, and each one is a different question about membership
+de: Zwei Mengen lassen sich auf vier Arten verknüpfen, und jede ist eine andere Frage nach der Zugehörigkeit
+
+en: What a set is
+de: Was eine Menge ist
+
+en: Work up from ℕ and stop at the first set that already contains it.
+de: Arbeite dich von ℕ aufwärts und hör bei der ersten Menge auf, die sie schon enthält.
+
+en: Write it out: %s. There are %d terms.
+de: Schreib es aus: %s. Das sind %d Glieder.
+
+en: Write the sum out term by term: one square for every j from the lower to the upper limit, both limits included. The factorial is the product of all whole numbers from 1 up to the number.
+de: Schreib die Summe Glied für Glied aus: ein Quadrat für jedes j von der unteren bis zur oberen Grenze, beide Grenzen eingeschlossen. Die Fakultät ist das Produkt aller ganzen Zahlen von 1 bis zu der Zahl.
+
+en: You added the j, not the j². Each term is squared first.
+de: Du hast die j addiert, nicht die j². Jedes Glied wird zuerst quadriert.
+
+en: You added. Each of the %d faces can be paired with each of the %d sides, so the counts multiply.
+de: Du hast addiert. Jede der %d Seiten lässt sich mit jedem der %d Felder kombinieren, also multiplizieren sich die Anzahlen.
+
+en: You gave the ordered count again. Divide it by %d! = %d, the number of orders the same %d items could have been picked in.
+de: Du hast wieder die geordnete Anzahl angegeben. Teil sie durch %d! = %d, die Zahl der Reihenfolgen, in denen dieselben %d Dinge hätten gewählt werden können.
+
+en: You stopped one term early — j = %d belongs to the sum as well.
+de: Du hast ein Glied zu früh aufgehört – j = %d gehört auch zur Summe.
+
+en: a complement swaps ∪ and ∩
+de: ein Komplement vertauscht ∪ und ∩
+
+en: a set
+de: eine Menge
+
+en: a set of reals; the bracket says whether the endpoint belongs
+de: eine Menge reeller Zahlen; die Klammer sagt, ob der Randpunkt dazugehört
+
+en: a thing that is in a set; x ∈ M
+de: ein Ding, das in einer Menge liegt; x ∈ M
+
+en: abbreviations; both limits are inclusive — count the terms first
+de: Abkürzungen; beide Grenzen gehören dazu – zuerst die Glieder zählen
+
+en: about(%r) raised %r.
+de: about(%r) brach mit %r ab.
+
+en: absolute complement ᶜ
+de: absolutes Komplement ᶜ
+
+en: absolute complement, Aᶜ = {x | x ∉ A} — everything outside A
+de: absolutes Komplement, Aᶜ = {x | x ∉ A} – alles außerhalb von A
+
+en: all ordered pairs (a, b);  #M = #M₁ · #M₂
+de: alle geordneten Paare (a, b);  #M = #M₁ · #M₂
+
+en: an amount of elements, finite or infinite
+de: eine Zusammenfassung von Elementen, endlich oder unendlich
+
+en: an amount of elements; the only question it answers is in / not in
+de: eine Zusammenfassung von Elementen; die einzige Frage, die sie beantwortet, ist dabei / nicht dabei
+
+en: apply the commutative, associative, distributive and De Morgan rules, and verify one of them on an example rather than trusting it
+de: Kommutativ-, Assoziativ- und Distributivgesetz und die Regeln von De Morgan anwenden und eine davon an einem Beispiel prüfen, statt ihr nur zu glauben
+
+en: are different sets
+de: sind verschiedene Mengen
+
+en: binomial coefficient
+de: Binomialkoeffizient
+
+en: cardinality # A
+de: Mächtigkeit # A
+
+en: cardinality — how many elements (also written |A|)
+de: Mächtigkeit – wie viele Elemente (auch |A| geschrieben)
+
+en: cardinality — the number of elements of A (also written |A|)
+de: Mächtigkeit – die Zahl der Elemente von A (auch |A| geschrieben)
+
+en: choose(%d, %d) raised %r.
+de: choose(%d, %d) brach mit %r ab.
+
+en: compute intersection, union, difference and complement of concrete sets and say which of them are disjoint
+de: Schnitt, Vereinigung, Differenz und Komplement konkreter Mengen bilden und sagen, welche disjunkt sind
+
+en: count the elements of a Cartesian product and explain why the counts multiply
+de: die Elemente eines kartesischen Produkts zählen und erklären, warum sich die Anzahlen multiplizieren
+
+en: countable?
+de: abzählbar?
+
+en: counting → subtraction → division → no gaps
+de: Zählen → Subtraktion → Division → keine Lücken
+
+en: counts(%r, %r) raised %r.
+de: counts(%r, %r) brach mit %r ab.
+
+en: de_morgan raised %r.
+de: de_morgan brach mit %r ab.
+
+en: disjoint?
+de: disjunkt?
+
+en: do coincide here
+de: stimmen hier überein
+
+en: element / member
+de: Element
+
+en: empty set ∅
+de: leere Menge ∅
+
+en: equal?
+de: gleich?
+
+en: evaluate Σ, Π, n! and the binomial coefficient, and explain why '6 from 49' divides by 6! — that is, when order does not count
+de: Σ, Π, n! und den Binomialkoeffizienten ausrechnen und erklären, warum „6 aus 49“ durch 6! teilt, also wann die Reihenfolge nicht zählt
+
+en: every element of the first set is also in the second
+de: jedes Element der ersten Menge liegt auch in der zweiten
+
+en: everything in M outside A
+de: alles in M außerhalb von A
+
+en: factorial n!
+de: Fakultät n!
+
+en: final region
+de: Endgebiet
+
+en: for all, there exists (at least one), there exists exactly one
+de: für alle, es gibt (mindestens ein), es gibt genau ein
+
+en: for any two elements you can say which is smaller
+de: von zwei Elementen kann man immer sagen, welches kleiner ist
+
+en: for finite sets: the product m₁ · m₂ · … · mₙ
+de: für endliche Mengen: das Produkt m₁ · m₂ · … · mₙ
+
+en: from j =
+de: von j =
+
+en: how many
+de: wie viele
+
+en: how many are chosen
+de: wie viele gewählt werden
+
+en: how many there are to choose from
+de: aus wie vielen gewählt wird
+
+en: implies, is implied by, is equivalent to
+de: folgt, wird gefolgert aus, ist äquivalent zu
+
+en: in A but not in B
+de: in A, aber nicht in B
+
+en: in M but not in A;  Aᶜ = {x | x ∉ A}
+de: in M, aber nicht in A;  Aᶜ = {x | x ∉ A}
+
+en: in at least one
+de: in mindestens einer
+
+en: in at least one — the inclusive or, so the overlap is kept
+de: in mindestens einer – das einschließende Oder, der Überlapp bleibt also
+
+en: in both
+de: in beiden
+
+en: in both;  A ∩ B = ∅ means A and B are disjoint
+de: in beiden;  A ∩ B = ∅ heißt, A und B sind disjunkt
+
+en: infinite and no such list exists: ℝ
+de: unendlich, und so eine Liste gibt es nicht: ℝ
+
+en: infinite, but the elements can be listed so each is reached: ℕ, ℤ, ℚ
+de: unendlich, aber die Elemente lassen sich so auflisten, dass jedes erreicht wird: ℕ, ℤ, ℚ
+
+en: integers {…, −2, −1, 0, 1, 2, …} — addition has inverses
+de: ganze Zahlen {…, −2, −1, 0, 1, 2, …} – die Addition hat Inverse
+
+en: intersection — the elements in both
+de: Schnitt – die Elemente in beiden
+
+en: intersection ∩
+de: Schnitt ∩
+
+en: is (A ∩ B)ᶜ the same set? 1 / 0 =
+de: ist (A ∩ B)ᶜ dieselbe Menge? 1 / 0 =
+
+en: is x in M?
+de: ist x in M?
+
+en: is √2 in it?
+de: ist √2 dabei?
+
+en: it counts, so ℕ already has it
+de: sie zählt, also hat ℕ sie schon
+
+en: it is a ratio of integers but not a whole number
+de: sie ist ein Verhältnis ganzer Zahlen, aber keine ganze Zahl
+
+en: it is not a ratio of integers at all
+de: sie ist überhaupt kein Verhältnis ganzer Zahlen
+
+en: keep going
+de: weiter
+
+en: logical and, or, not
+de: logisches und, oder, nicht
+
+en: member, not a member, subset, the empty set
+de: Element, kein Element, Teilmenge, leere Menge
+
+en: n choose k
+de: n über k
+
+en: n!/((n−k)!k!) — the ordered count, divided by the k! orders you ignore
+de: n!/((n−k)!k!) – die geordnete Anzahl, geteilt durch die k! Reihenfolgen, die du nicht beachtest
+
+en: natural numbers {1, 2, 3, …}; ℕ₀ includes 0
+de: natürliche Zahlen {1, 2, 3, …}; ℕ₀ enthält die 0
+
+en: no gaps
+de: keine Lücken
+
+en: no — uncountable
+de: nein – überabzählbar
+
+en: no — x ∉ M
+de: nein – x ∉ M
+
+en: number of subsets =
+de: Zahl der Teilmengen =
+
+en: number sets
+de: Zahlenmengen
+
+en: order relation
+de: Ordnungsrelation
+
+en: ordered =
+de: geordnet =
+
+en: ordered first
+de: geordnet zuerst
+
+en: orders of k
+de: Reihenfolgen von k
+
+en: place a number in ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ and name what each step adds, and write an interval as a set with the right kind of bracket
+de: eine Zahl in ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ einordnen, sagen, was jeder Schritt hinzufügt, und ein Intervall mit der richtigen Klammer als Menge schreiben
+
+en: product_size(%d, %d) raised %r.
+de: product_size(%d, %d) brach mit %r ab.
+
+en: rationals {p/q | p, q ∈ ℤ} — multiplication has inverses
+de: rationale Zahlen {p/q | p, q ∈ ℤ} – die Multiplikation hat Inverse
+
+en: reals — every Cauchy sequence converges; no gaps left
+de: reelle Zahlen – jede Cauchy-Folge konvergiert; keine Lücken mehr
+
+en: relative complement \
+de: relatives Komplement \
+
+en: relative complement — in M but not in A
+de: relatives Komplement – in M, aber nicht in A
+
+en: running Π (log)
+de: laufendes Π (log)
+
+en: running Σ
+de: laufende Σ
+
+en: set operations
+de: Mengenoperationen
+
+en: sigma_pi(%d, %d, %d) raised %r.
+de: sigma_pi(%d, %d, %d) brach mit %r ab.
+
+en: smallest_home(%r) raised %r.
+de: smallest_home(%r) brach mit %r ab.
+
+en: smallest_home(%r) should be %r, got %r.
+de: smallest_home(%r) sollte %r sein, ergab aber %r.
+
+en: state what a set is and decide whether a given set is finite, countably infinite or uncountable
+de: sagen, was eine Menge ist, und entscheiden, ob eine Menge endlich, abzählbar unendlich oder überabzählbar ist
+
+en: subset ⊂
+de: Teilmenge ⊂
+
+en: subsets of M
+de: Teilmengen von M
+
+en: sum and product over an index, both limits inclusive
+de: Summe und Produkt über einen Index, beide Grenzen einschließlich
+
+en: the bracket says whether the endpoint belongs to the set
+de: die Klammer sagt, ob der Randpunkt zur Menge gehört
+
+en: the elements in at least one — the inclusive or
+de: die Elemente in mindestens einer – das einschließende Oder
+
+en: the elements in both sets
+de: die Elemente in beiden Mengen
+
+en: the empty set — the set with no elements at all
+de: die leere Menge – die Menge ganz ohne Elemente
+
+en: the index — a name, not a quantity; it disappears in the answer
+de: der Index – ein Name, keine Größe; er verschwindet im Ergebnis
+
+en: the number of elements of A; also written |A|
+de: die Zahl der Elemente von A; auch |A| geschrieben
+
+en: the number of orders of the k chosen things — divided out
+de: die Zahl der Reihenfolgen der k gewählten Dinge – herausgeteilt
+
+en: the number of subsets of an n-element set: in or out, independently
+de: die Zahl der Teilmengen einer Menge mit n Elementen: dabei oder nicht, unabhängig
+
+en: the ordered count — n · (n−1) · … · (n−k+1)
+de: die geordnete Anzahl – n · (n−1) · … · (n−k+1)
+
+en: the product 1·2·…·n; 0! = 1 by convention
+de: das Produkt 1·2·…·n; 0! = 1 nach Konvention
+
+en: the product of n identical copies, M × M × … × M
+de: das Produkt aus n gleichen Kopien, M × M × … × M
+
+en: the set of all ordered pairs (a, b)
+de: die Menge aller geordneten Paare (a, b)
+
+en: the set of ordered pairs (a, b), one entry from each set
+de: die Menge der geordneten Paare (a, b), ein Eintrag aus jeder Menge
+
+en: the set with no elements; a subset of every set
+de: die Menge ohne Elemente; Teilmenge jeder Menge
+
+en: the term — anything at all that depends on j
+de: das Glied – alles, was von j abhängt
+
+en: to j =
+de: bis j =
+
+en: union — the elements in at least one
+de: Vereinigung – die Elemente in mindestens einer
+
+en: union ∪
+de: Vereinigung ∪
+
+en: where it stops (inclusive)
+de: wo er endet (einschließlich)
+
+en: where the index starts (inclusive)
+de: wo der Index beginnt (einschließlich)
+
+en: written out
+de: ausgeschrieben
+
+en: x is an element (a member) of M
+de: x ist ein Element von M
+
+en: x is not an element of M
+de: x ist kein Element von M
+
+en: yes — A ∩ B = ∅
+de: ja – A ∩ B = ∅
+
+en: yes — the same region
+de: ja – dasselbe Gebiet
+
+en: Σ and Π are not operations — they are <b>abbreviations</b>
+de: Σ und Π sind keine Rechenarten – sie sind <b>Abkürzungen</b>
+
+en: Σ is the notation nearly every formula in the rest of the course is written in — a mean, a variance, a least-squares residual, a Fourier series are all one Σ with a different term inside. Getting fluent here costs an hour and saves the whole term. The one thing to carry forward: <b>read off the limits first and count the terms</b>, before looking at what is being summed. Most Σ mistakes are off-by-one, not algebra.
+de: Σ ist die Schreibweise, in der fast jede Formel im Rest der Vorlesung steht – ein Mittelwert, eine Varianz, ein Residuum der kleinsten Quadrate, eine Fourierreihe sind alle ein Σ mit einem anderen Glied darin. Hier sicher zu werden kostet eine Stunde und spart das ganze Semester. Das eine, was du mitnehmen solltest: <b>lies zuerst die Grenzen ab und zähl die Glieder</b>, bevor du darauf schaust, was summiert wird. Die meisten Σ-Fehler sind um eins daneben, nicht Algebra.
+
+en: Σ, Π and the factorial
+de: Σ, Π und die Fakultät
+
+en: ℕ = {1, 2, 3, …} in this script — no negatives, and 0 only in ℕ₀.
+de: ℕ = {1, 2, 3, …} in diesem Skript – keine negativen Zahlen, und die 0 nur in ℕ₀.
+
+en: ℕ has no negatives and (by the script's convention) no 0
+de: ℕ hat keine negativen Zahlen und (nach der Konvention des Skripts) keine 0
+
+en: ℕ — the natural numbers
+de: ℕ – die natürlichen Zahlen
+
+en: ℕ, ℤ, ℚ, ℝ — and intervals
+de: ℕ, ℤ, ℚ, ℝ und Intervalle
+
+en: ℚ but not ℤ — a genuine fraction
+de: ℚ, aber nicht ℤ – ein echter Bruch
+
+en: ℚ — dense, but still full of holes
+de: ℚ – dicht, aber noch voller Löcher
+
+en: ℝ but not ℚ — irrational
+de: ℝ, aber nicht ℚ – irrational
+
+en: ℝ — no gaps left
+de: ℝ – keine Lücken mehr
+
+en: ℤ but not ℕ — an integer that does not count things
+de: ℤ, aber nicht ℕ – eine ganze Zahl, die nichts zählt
+
+en: ℤ holds whole numbers only; this one has a denominator.
+de: ℤ enthält nur ganze Zahlen; diese hier hat einen Nenner.
+
+en: ℤ — the negatives arrive
+de: ℤ – die negativen Zahlen kommen dazu
+
+en: ∏ⱼ₌₁ⁿ j, and 0! = 1
+de: ∏ⱼ₌₁ⁿ j, und 0! = 1
+
+en: <b>Every chapter:</b> an idea with its formula, a <b>Visualisation</b>, one <b>Practice</b> exercise.<br><br><b>No programming needed.</b> Type a number, pick an option or move the sliders, then press <i>Check</i>. A wrong answer gets a hint, never the answer.<br><br><b>Coding is optional.</b> The fold <i>write it in code</i> unlocks the same step. If you skip it, you lose nothing.<br><br><b>Chapters open one by one.</b> Answer, or press <i>Skip for now</i>. The timeline shows what you skipped. The lock only sets your pace; it is not a grade.
+de: <b>Jedes Kapitel:</b> eine Idee mit ihrer Formel, eine <b>Visualisierung</b> und eine <b>Übungsaufgabe</b>.<br><br><b>Programmieren ist nicht nötig.</b> Tippe eine Zahl ein, wähle eine Antwort oder bewege die Schieberegler und drücke dann <i>Prüfen</i>. Eine falsche Antwort bekommt einen Hinweis, nie die Lösung.<br><br><b>Programmieren ist freiwillig.</b> Der Abschnitt <i>in Code schreiben</i> schaltet denselben Schritt frei. Wenn du ihn auslässt, verpasst du nichts.<br><br><b>Die Kapitel öffnen sich nacheinander.</b> Antworte oder drücke <i>Vorerst überspringen</i>. Die Zeitleiste zeigt, was du übersprungen hast. Die Sperre gibt nur dein Tempo vor; sie ist keine Note.
+
+en: <b>The locks in this notebook set your pace; they are not an assessment.</b> The checks travel with the notebook, and the <b>Skip</b> button is there on purpose. Treat the skipped exercises as a note to yourself about what to revisit.
+de: <b>Die Sperren in diesem Notebook geben dein Tempo vor; sie sind keine Bewertung.</b> Die Prüfungen reisen mit dem Notebook, und der Knopf <b>Überspringen</b> ist mit Absicht da. Nimm die übersprungenen Aufgaben als Notiz an dich selbst, was du dir noch einmal ansehen willst.
+
+en: <b>Your numbers are not your neighbour's.</b> The exercise values are drawn from your seed. This makes copying pointless. It also means that your numbers differ from those on your neighbour's screen, so quote the seed when you ask someone about a result
+de: <b>Deine Zahlen sind nicht die der Person neben dir.</b> Die Werte in den Aufgaben werden aus deinem Seed gezogen. Abschreiben lohnt sich deshalb nicht. Es heißt aber auch, dass sich deine Zahlen von denen auf dem Bildschirm neben dir unterscheiden. Nenne also den Seed, wenn du jemanden nach einem Ergebnis fragst
+
+en: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b> — %s.</div>
+de: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b>: %s.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em'>Nothing was reset.</div>
+de: <div class='nbink' style='text-align:center;font-size:.9em'>Es wurde nichts zurückgesetzt.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Keep this code. Paste it back to restore:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+de: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Bewahre diesen Code auf. Füge ihn wieder ein, um den Stand herzustellen:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>New numbers from seed %d. Progress kept.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Neue Zahlen aus Seed %d. Der Fortschritt bleibt.</div>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>Reset: %d exercises open again.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Zurückgesetzt: %d Aufgaben sind wieder offen.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sure?</b> Clears answers and statistics of <b>this notebook</b> and locks the chapters. Seed, style and settings stay.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sicher?</b> Löscht Antworten und Statistik <b>dieses Notebooks</b> und sperrt die Kapitel wieder. Seed, Stil und Einstellungen bleiben.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>A whole number, 0 to 99999999.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Eine ganze Zahl von 0 bis 99999999.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>Could not save this seed here. Nothing changed.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Dieser Seed ließ sich hier nicht speichern. Es hat sich nichts geändert.</div>
+
+en: <div style='text-align:center;font-size:.85em;opacity:.8'>Now: <b>%s</b>. Each choice keeps its own progress.</div>
+de: <div style='text-align:center;font-size:.85em;opacity:.8'>Jetzt: <b>%s</b>. Jede Wahl behält ihren eigenen Fortschritt.</div>
+
+en: Both — calculate and code
+de: Beides: rechnen und programmieren
+
+en: Could not save this choice here.
+de: Diese Wahl ließ sich hier nicht speichern.
+
+en: Gentle — wide tolerance, full hints
+de: Behutsam: große Toleranz, ausführliche Hinweise
+
+en: How to use this notebook
+de: So benutzt du dieses Notebook
+
+en: Language · Sprache:
+de: Sprache:
+
+en: Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, Sustainable Materials — from the 7th semester
+de: Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, Sustainable Materials, ab dem 7. Semester
+
+en: Only calculating
+de: Nur rechnen
+
+en: Only coding
+de: Nur programmieren
+
+en: Plain — text and figures only
+de: Nur lesen: Text und Abbildungen
+
+en: References and licence
+de: Quellen und Lizenz
+
+en: Restore from code
+de: Aus Code wiederherstellen
+
+en: Saved: %s from the next run.
+de: Gespeichert: ab dem nächsten Lauf %s.
+
+en: Show my progress code
+de: Meinen Fortschrittscode zeigen
+
+en: Strict — tight tolerance, minimal hints
+de: Streng: enge Toleranz, knappe Hinweise
+
+en: The route through this notebook
+de: Der Weg durch dieses Notebook
+
+en: Use this seed
+de: Diesen Seed verwenden
+
+en: What you will be able to do
+de: Was du danach kannst
+
+en: Yes, reset
+de: Ja, zurücksetzen
+
+en: not pinned: new numbers next run
+de: nicht festgehalten, im nächsten Lauf neue Zahlen
+
+en: paste a progress code here
+de: Fortschrittscode hier einfügen
+
+en: pinned: same numbers next run
+de: festgehalten, im nächsten Lauf dieselben Zahlen
+
+en: “%s” saved — it applies from the next run. ▶ rebuilds now.
+de: „%s“ gespeichert, gilt ab dem nächsten Lauf. ▶ baut jetzt neu auf.
+
+en: ↺  Reset this notebook
+de: ↺  Dieses Notebook zurücksetzen
+
+en: ▶  Rebuild now with this content
+de: ▶  Jetzt mit diesem Inhalt neu aufbauen
+
+en: ▶  Rebuild now · Jetzt neu aufbauen
+de: ▶  Jetzt neu aufbauen
+
+en: 🎲  New random seed
+de: 🎲  Neuer Zufalls-Seed
+
+# R9 (24.11.2026, Dirigent): Code-Vorlagen der Programmieraufgaben mit deutschen Kommentaren
+# c01.py (R9: Kommentar der Code-Vorlage)
+en: def about(A):\n    # return (number of elements, number of subsets) for the list A\n    n = ...\n    return (..., ...)\n
+de: def about(A):\n    # gib (Anzahl der Elemente, Anzahl der Teilmengen) für die Liste A zurück\n    n = ...\n    return (..., ...)\n
+
+# c02.py (R9: Kommentar der Code-Vorlage)
+en: def counts(A, B):\n    # return (#(A and B), #(A or B), #(A without B)) for the two lists\n    return (..., ..., ...)\n
+de: def counts(A, B):\n    # gib (#(A und B), #(A oder B), #(A ohne B)) für die zwei Listen zurück\n    return (..., ..., ...)\n
+
+# c03.py (R9: Kommentar der Code-Vorlage)
+en: import itertools\n\ndef product_size(m1, m2):\n    # return (number of pairs from m1 and m2, number of pairs from m1 with itself)\n    return (..., ...)\n
+de: import itertools\n\ndef product_size(m1, m2):\n    # gib (Zahl der Paare aus m1 und m2, Zahl der Paare aus m1 mit sich selbst) zurück\n    return (..., ...)\n
+
+# c04.py (R9: Kommentar der Code-Vorlage)
+en: def de_morgan(M, A, B):\n    # return (#(A or B)^C, True/False: is (A and B)^C the same set?)\n    return (..., ...)\n
+de: def de_morgan(M, A, B):\n    # gib (#(A oder B)^C, True/False: ist (A und B)^C dieselbe Menge?) zurück\n    return (..., ...)\n
+
+# c05.py (R9: Kommentar der Code-Vorlage)
+en: from fractions import Fraction\n\ndef smallest_home(x):\n    # x is a Fraction or a float; return one of 'N', 'Z', 'Q', 'R'\n    return ...\n
+de: from fractions import Fraction\n\ndef smallest_home(x):\n    # x ist ein Fraction oder ein float; gib eins von 'N', 'Z', 'Q', 'R' zurück\n    return ...\n
+
+# c06.py (R9: Kommentar der Code-Vorlage)
+en: def sigma_pi(m, n, k):\n    # return (sum of j*j for j from m to n inclusive, k factorial)\n    return (..., ...)\n
+de: def sigma_pi(m, n, k):\n    # gib (Summe von j*j für j von m bis n einschließlich, k Fakultät) zurück\n    return (..., ...)\n
+
+# c07.py (R9: Kommentar der Code-Vorlage)
+en: def choose(n, k):\n    # return (ordered count, unordered count) — do NOT use math.comb here\n    return (..., ...)\n
+de: def choose(n, k):\n    # gib (Anzahl geordnet, Anzahl ungeordnet) zurück — math.comb hier NICHT benutzen\n    return (..., ...)\n
+
+# R9 (24.11.2026, Sase): Startseite der App auf Deutsch
+en: read and write the symbols ∈, ∉, ⊂, ∩, ∪, \, ᶜ, ∅ and # correctly
+de: die Symbole ∈, ∉, ⊂, ∩, ∪, \, ᶜ, ∅ und # richtig lesen und schreiben

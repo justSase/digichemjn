@@ -1,0 +1,29 @@
+# E16.5 — die Karten der Vorschau auf Deutsch. Maschinelles Lernen, Sprachmodelle und KI — R5 (22.11.2026)
+sub_how_to_use_this_notebook: Eine kurze Anleitung, wie das Notebook aufgebaut ist: in jedem Kapitel eine Idee, oft eine Abbildung mit Reglern, sechs kleine Programmieraufgaben, die sich selbst prüfen, und keine Sperren.
+sub_what_you_will_be_able_to_do: Die Lernziele dieses Notebooks in einer Tabelle.
+sub_topic_roadmap: Wo dieses Notebook in einer geplanten Reihe steht: was davor kommt und welche Themen folgen.
+ch1: Was maschinelles Lernen ist: Ein Modell lernt seine Parameter aus Daten, statt Regel für Regel programmiert zu werden. Das Kapitel ordnet überwachtes und unüberwachtes Lernen und zeigt, wo Sprachmodelle stehen.
+ch2: Das einfachste Modell ist eine Gerade mit Steigung und Achsenabschnitt. Jedes größere Modell ist aus diesem Baustein gebaut.
+fig2: Eine Gerade, die du mit zwei Reglern formst, auf festen Achsen.
+ch3: Der Verlust ist eine Zahl, die sagt, wie falsch das Modell liegt. Der mittlere quadratische Fehler ist der häufigste.
+fig3: Daten, deine Gerade und ihr Verlust. Du verschiebst die Gerade und siehst den Fehler.
+ch4: Der Gradientenabstieg findet die besten Parameter, indem er auf dem Verlust bergab geht. Die Lernrate legt die Schrittgröße fest.
+fig4: Training Schritt für Schritt: Die Gerade legt sich auf die Daten, während der Verlust sinkt.
+ch5: Die Sigmoidfunktion macht aus einem Wert eine Wahrscheinlichkeit. Eine Gerade mit Sigmoid ist die logistische Regression, der einfachste Klassifikator.
+fig5: Die Sigmoidkurve, mit zwei Reglern gestreckt und verschoben.
+ch6: Ein zu einfaches Modell übersieht das Muster, ein zu flexibles lernt das Rauschen auswendig. Zurückgehaltene Testdaten zeigen den Unterschied.
+fig6: Ein Polynom wachsenden Grades, an Trainingsdaten angepasst und an Testdaten beurteilt.
+ch7: Neuronen mit einer nichtlinearen Aktivierung, in Schichten gestapelt, bilden ein neuronales Netz, das sich komplexen Mustern anpassen kann.
+fig7: Die drei häufigsten Aktivierungsfunktionen.
+ch8: Unüberwachtes Lernen findet Struktur ohne Beschriftung. k-Means teilt Punkte in k Gruppen.
+fig8: k-Means auf unbeschrifteten Punkten, mit markierten Gruppenzentren.
+ch9: Text wird zu Zahlen: Tokens und Einbettungen, die ähnliche Bedeutungen nah beieinander platzieren.
+fig9: Die Wörter eines Satzes als Vektoren in einem kleinen zweidimensionalen Raum.
+ch10: Mit Attention gewichtet jedes Token, wie wichtig die anderen sind. Sie ist der Kern des Transformers.
+fig10: Attention-Gewichte für vier Tokens, gesteuert über eine Anfrage, die du verschiebst.
+ch11: Ein Sprachmodell sagt das nächste Token voraus. Die Temperatur tauscht beim Ziehen Sicherheit gegen Vielfalt.
+fig11: Ein winziges Bigramm-Modell zieht das nächste Wort bei einer Temperatur, die du wählst.
+ch12: Was Sprachmodelle können und was nicht: flüssiger Text ist nicht dasselbe wie richtige Fakten.
+ch13: Wie man ein Modell gut bewertet: zurückgehaltene Daten, passende Kennzahlen und nachvollziehbare Arbeit.
+sub_conclusion: Eine Zusammenfassung des ganzen Notebooks in vier Absätzen, das Glossar und die Bemerkungen zu den Grenzen von maschinellem Lernen und Sprachmodellen.
+sub_references_and_licence: Die in den Kapiteln zitierten Quellen und die Lizenz dieses Notebooks.

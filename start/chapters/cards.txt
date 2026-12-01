@@ -1,0 +1,28 @@
+# E16.5 — the cover's cards (format: vorlage/chapters/cards.txt). Start here — R5 (22.11.2026, Werkstatt R5-Notebooks)
+sub_how_to_use_this_notebook: A short guide to how the notebook is built. Every chapter has an idea, a figure and one exercise, and the coding part is optional. You also learn how hints work and why the chapters open one after another.
+sub_what_you_will_be_able_to_do: The learning goals of this notebook in one table. Each goal belongs to an exercise, so you can check every one of them yourself.
+sub_the_route_through_this_notebook: An overview of the seven chapters: the two cells, the parts of a chapter, the exercises, the locks, the controls of the reading window, your progress, and how to make a notebook your own.
+ch1: The file of a notebook has only two cells: a start line and one code cell. Running the cell opens the reading window, and your progress is kept by the browser, not by the file.
+fig1: What happens, step by step, when you run the cell. The file itself never changes.
+t1: You decide what happens to your answers after a reload.
+code_t1: You write a function that returns the number of cells in the file.
+ch2: Every chapter has the same five parts in the same order: key message, idea, figure, exercise and takeaway. Once you know them, you find your way in any notebook.
+fig2: The five parts of a chapter, marked one after another.
+t2: You explain why the axes of a figure stay fixed while you drag.
+ch3: How an exercise answers back: a line under each box, a sentence on the kind of mistake, hints in steps, Skip and Show solution. The accuracy setting decides how close a number has to be.
+fig3: Three tolerance bands around the same result. You move your answer and see which settings still accept it.
+t3: You count the exercises still open and work out a pass rate.
+code_t3: You write a function that returns both numbers for any tallies.
+ch4: Chapters open one after another, but a lock sets the pace and is no grade. A locked chapter tells you what opens it and offers two ways on.
+fig4: Eight chapters and the open one moving along with your answers.
+t4: You decide what happens after you skip an exercise.
+ch5: The reading window has three controls: Contents, Search and Display. On a phone they move into a bar at the bottom.
+fig5: The same page at different widths, from a laptop down to a phone.
+t5: You find out where the controls are on a phone.
+ch6: Your progress lives in this browser. The progress code takes it to another device, and a digi account keeps it for you.
+fig6: An invented term, week by week, with solved, skipped and not yet solved exercises kept apart.
+t6: You decide what the progress code is.
+ch7: The licence lets you reuse and change every notebook. You can add your own cells, and a chapter is one function call.
+t7: You name the two conditions of the licence.
+sub_conclusion: The rules of the format on one page, the terms of the notebook and the limits of the format. Two notes close it: the locks set your pace, and your numbers come from your own seed.
+sub_references_and_licence: The sources cited in the chapters, together with the licence of this notebook. The licence allows you to use, share and change the notebook.

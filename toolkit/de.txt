@@ -36,8 +36,8 @@ de: <a class="nbjump nbmap-node task%s"%s data-task="%s"%s title="%s · Aufgabe 
 en: <a class="nbjump nbmap-node codetask" data-target="%s" href="#%s" data-task="%s"%s title="%s · exercise %s — %s"><span class="nbmap-lab">%s</span><span class="nbcodemark %s"><i class="nbdotg">%s</i></span></a>
 de: <a class="nbjump nbmap-node codetask" data-target="%s" href="#%s" data-task="%s"%s title="%s · Aufgabe %s: %s"><span class="nbmap-lab">%s</span><span class="nbcodemark %s"><i class="nbdotg">%s</i></span></a>
 
-en: <span class="nbctrl"><span class="nbdock-l"><button class="nbbtn nbgear" title="difficulty — how close an answer has to be, and how much a hint says">⚙</button><button class="nbbtn nbfull"  title="full screen">⛶</button><button class="nbbtn nbtheme" title="switch this notebook between light and dark">◐</button><button class="nbbtn nbskin" title="the notebook's style — digi, minimal, cyberpunk, retro or fairy. It works with light and dark, not instead of them.">🎨</button><button class="nbbtn nbkeys" title="keyboard — Alt+. to steer the panel, then ? for the keys">⌨</button></span><span class="nbdock-c"><button class="nbbtn nbprofile" title="your progress code — the part of this that is yours. Click to open it.">👤 <span class="nbpid">—</span></button><button class="nbbtn nbseries" title="progress across the whole series — click for the notebook-by-notebook list">📚 —</button></span><span class="nbdock-r"><span class="nbzoomgrp nbz-doc" title="the size of the DOCUMENT — drag, turn the wheel over it, or double-click to go back to 100%"><input type="range" class="nbslider nbzoom-lab" min="0" max="100" step="5" value="100" aria-label="document size"><span class="nbslval">🔍</span></span></span></span>
-de: <span class="nbctrl"><span class="nbdock-l"><button class="nbbtn nbgear" title="Schwierigkeit: wie genau eine Antwort sein muss und wie viel ein Hinweis verrät">⚙</button><button class="nbbtn nbfull"  title="Vollbild">⛶</button><button class="nbbtn nbtheme" title="dieses Notebook zwischen hell und dunkel umschalten">◐</button><button class="nbbtn nbskin" title="der Stil des Notebooks: digi, minimal, cyberpunk, retro oder fairy. Er wirkt zusammen mit hell und dunkel, nicht an ihrer Stelle.">🎨</button><button class="nbbtn nbkeys" title="Tastatur: Alt+. steuert das Panel, dann ? für die Tasten">⌨</button></span><span class="nbdock-c"><button class="nbbtn nbprofile" title="Ihr Fortschrittscode, der Teil davon, der Ihnen gehört. Zum Öffnen klicken.">👤 <span class="nbpid">—</span></button><button class="nbbtn nbseries" title="Fortschritt über die ganze Reihe: klicken für die Liste je Notebook">📚 —</button></span><span class="nbdock-r"><span class="nbzoomgrp nbz-doc" title="die Größe des DOKUMENTS: ziehen, darüber das Mausrad drehen oder doppelklicken für 100%"><input type="range" class="nbslider nbzoom-lab" min="0" max="100" step="5" value="100" aria-label="Dokumentgröße"><span class="nbslval">🔍</span></span></span></span>
+en: <span class="nbctrl"><span class="nbdock-l"><button class="nbbtn nbgear" title="difficulty — how close an answer has to be, and how much a hint says">⚙</button><button class="nbbtn nbfull"  title="full screen">⛶</button><button class="nbbtn nbkeys" title="keyboard — Alt+. to steer the panel, then ? for the keys">⌨</button></span><span class="nbdock-c"><button class="nbbtn nbprofile" title="your progress code — the part of this that is yours. Click to open it.">👤 <span class="nbpid">—</span></button><button class="nbbtn nbseries" title="progress across the whole series — click for the notebook-by-notebook list">📚 —</button></span><span class="nbdock-r"><span class="nbzoomgrp nbz-doc" title="the size of the DOCUMENT — drag, turn the wheel over it, or double-click to go back to 100%"><input type="range" class="nbslider nbzoom-lab" min="0" max="100" step="5" value="100" aria-label="document size"><span class="nbslval">🔍</span></span></span></span>
+de: <span class="nbctrl"><span class="nbdock-l"><button class="nbbtn nbgear" title="Schwierigkeit: wie genau eine Antwort sein muss und wie viel ein Hinweis verrät">⚙</button><button class="nbbtn nbfull"  title="Vollbild">⛶</button><button class="nbbtn nbkeys" title="Tastatur: Alt+. steuert das Panel, dann ? für die Tasten">⌨</button></span><span class="nbdock-c"><button class="nbbtn nbprofile" title="Ihr Fortschrittscode, der Teil davon, der Ihnen gehört. Zum Öffnen klicken.">👤 <span class="nbpid">—</span></button><button class="nbbtn nbseries" title="Fortschritt über die ganze Reihe: klicken für die Liste je Notebook">📚 —</button></span><span class="nbdock-r"><span class="nbzoomgrp nbz-doc" title="die Größe des DOKUMENTS: ziehen, darüber das Mausrad drehen oder doppelklicken für 100%"><input type="range" class="nbslider nbzoom-lab" min="0" max="100" step="5" value="100" aria-label="Dokumentgröße"><span class="nbslval">🔍</span></span></span></span>
 
 en: <button class="nbgrip" type="button" tabindex="-1" title="drag up or down to move the reading height, left or right to widen or narrow the timeline"><span></span></button><div class="nbmap-cursor" title="drag to move through the notebook"></div><div class="nbrail"><div class="nbrail-row">%s</div></div><div class="nbdock">%s%s</div>
 de: <button class="nbgrip" type="button" tabindex="-1" title="nach oben oder unten ziehen verschiebt die Lesehöhe, nach links oder rechts macht die Zeitleiste breiter oder schmaler"><span></span></button><div class="nbmap-cursor" title="ziehen, um durch das Notebook zu wandern"></div><div class="nbrail"><div class="nbrail-row">%s</div></div><div class="nbdock">%s%s</div>
@@ -93,8 +93,8 @@ de: 💬  Hinweise verbergen
 en: 💬  Show hints
 de: 💬  Hinweise zeigen
 
-en: <div class="nberr" style="text-align:center;color:var(--nbskin-bad,#a3352b);font-weight:600">⚠ this plot could not be drawn: %r</div>
-de: <div class="nberr" style="text-align:center;color:var(--nbskin-bad,#a3352b);font-weight:600">⚠ diese Abbildung ließ sich nicht zeichnen: %r</div>
+en: <div class="nberr" style="text-align:center;color:var(--nbs-bad,#a3352b);font-weight:600">⚠ this plot could not be drawn: %r</div>
+de: <div class="nberr" style="text-align:center;color:var(--nbs-bad,#a3352b);font-weight:600">⚠ diese Abbildung ließ sich nicht zeichnen: %r</div>
 
 en: stopped after %d seconds — is there a loop that never ends?
 de: nach %d Sekunden angehalten: Gibt es eine Schleife, die nie endet?
@@ -199,7 +199,7 @@ en: Cite as
 de: Zitieren als
 
 en: <div style='display:table;margin:0 auto;text-align:left;max-width:820px'>%s</div><div style='max-width:820px;margin:14px auto 0;text-align:center;font-size:.9em;opacity:.85'>This notebook is an Open Educational Resource. You may share and adapt it, including commercially, as long as you credit the authors and pass it on under the same licence.</div>
-de: <div style='display:table;margin:0 auto;text-align:left;max-width:820px'>%s</div><div style='max-width:820px;margin:14px auto 0;text-align:center;font-size:.9em;opacity:.85'>Dieses Notebook ist eine offene Bildungsressource (OER). Sie dürfen es teilen und bearbeiten, auch kommerziell, solange Sie die Autor:innen nennen und es unter derselben Lizenz weitergeben.</div>
+de: <div style='display:table;margin:0 auto;text-align:left;max-width:820px'>%s</div><div style='max-width:820px;margin:14px auto 0;text-align:center;font-size:.9em;opacity:.85'>Dieses Notebook ist eine offene Bildungsressource (OER). Du darfst es teilen und bearbeiten, auch kommerziell, solange du die Autor:innen nennst und es unter derselben Lizenz weitergeben.</div>
 
 en: not restored:⎵
 de: nicht wiederhergestellt:⎵
@@ -358,16 +358,16 @@ en: ⤼  Skip for now
 de: ⤼  Vorerst überspringen
 
 en: Skipped — the next coding exercise is open. This one stays amber until you come back and get it right.
-de: Übersprungen: Die nächste Programmieraufgabe ist offen. Diese hier bleibt gelb, bis Sie zurückkommen und sie richtig lösen.
+de: Übersprungen: Die nächste Programmieraufgabe ist offen. Diese hier bleibt gelb, bis du zurückkommst und sie richtig löst.
 
 en: Skipped — the next chapter and its exercise are open. This one stays amber until you come back and get it right.
-de: Übersprungen: Das nächste Kapitel und seine Aufgabe sind offen. Diese hier bleibt gelb, bis Sie zurückkommen und sie richtig lösen.
+de: Übersprungen: Das nächste Kapitel und seine Aufgabe sind offen. Diese hier bleibt gelb, bis du zurückkommst und sie richtig löst.
 
 en: This one is marked wrong, and the next coding exercise is open already. Get it right and it turns green.
-de: Diese hier ist als falsch markiert, und die nächste Programmieraufgabe ist schon offen. Lösen Sie sie richtig, dann wird sie grün.
+de: Diese hier ist als falsch markiert, und die nächste Programmieraufgabe ist schon offen. Löse sie richtig, dann wird sie grün.
 
 en: This one is marked wrong, and the next chapter and its exercise are open already. Get it right and it turns green.
-de: Diese hier ist als falsch markiert, und das nächste Kapitel mit seiner Aufgabe ist schon offen. Lösen Sie sie richtig, dann wird sie grün.
+de: Diese hier ist als falsch markiert, und das nächste Kapitel mit seiner Aufgabe ist schon offen. Löse sie richtig, dann wird sie grün.
 
 en: Already solved — nothing to skip.
 de: Schon gelöst, es gibt nichts zu überspringen.

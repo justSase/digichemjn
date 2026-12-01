@@ -1,0 +1,28 @@
+# E16.5 — die Karten der Vorschau auf Deutsch. Hier beginnen — R5 (22.11.2026)
+sub_how_to_use_this_notebook: Eine kurze Anleitung, wie das Notebook aufgebaut ist. Jedes Kapitel hat eine Idee, eine Abbildung und eine Aufgabe; der Programmierteil ist freiwillig. Du erfährst auch, wie die Hinweise funktionieren und warum sich die Kapitel nacheinander öffnen.
+sub_what_you_will_be_able_to_do: Die Lernziele dieses Notebooks in einer Tabelle. Jedes Ziel gehört zu einer Aufgabe, so kannst du jedes davon selbst überprüfen.
+sub_the_route_through_this_notebook: Ein Überblick über die sieben Kapitel: die zwei Zellen, die Teile eines Kapitels, die Aufgaben, die Sperren, die Bedienung des Lesefensters, dein Fortschritt und wie du ein Notebook zu deinem machst.
+ch1: Die Datei eines Notebooks hat nur zwei Zellen: eine Startzeile und eine Code-Zelle. Wenn du die Zelle ausführst, öffnet sich das Lesefenster, und deinen Fortschritt bewahrt der Browser auf, nicht die Datei.
+fig1: Was Schritt für Schritt passiert, wenn du die Zelle ausführst. Die Datei selbst ändert sich nie.
+t1: Du entscheidest, was nach dem Neuladen mit deinen Antworten passiert.
+code_t1: Du schreibst eine Funktion, die die Zahl der Zellen in der Datei zurückgibt.
+ch2: Jedes Kapitel hat dieselben fünf Teile in derselben Reihenfolge: Kernaussage, Idee, Abbildung, Aufgabe und Fazit. Wenn du sie kennst, findest du dich in jedem Notebook zurecht.
+fig2: Die fünf Teile eines Kapitels, einer nach dem anderen markiert.
+t2: Du erklärst, warum die Achsen einer Abbildung beim Ziehen fest bleiben.
+ch3: Wie eine Aufgabe antwortet: eine Zeile unter jedem Feld, ein Satz zur Art des Fehlers, Hinweise in Stufen, Überspringen und Lösung zeigen. Die Genauigkeit legt fest, wie nah eine Zahl sein muss.
+fig3: Drei Toleranzbänder um dasselbe Ergebnis. Du verschiebst deine Antwort und siehst, welche Stufen sie noch annehmen.
+t3: Du zählst die noch offenen Aufgaben und berechnest eine Quote.
+code_t3: Du schreibst eine Funktion, die beide Zahlen für beliebige Werte zurückgibt.
+ch4: Die Kapitel öffnen sich nacheinander, aber eine Sperre gibt nur das Tempo vor und ist keine Note. Ein gesperrtes Kapitel sagt dir, was es öffnet, und bietet zwei Wege weiter.
+fig4: Acht Kapitel, und das offene wandert mit deinen Antworten mit.
+t4: Du entscheidest, was nach dem Überspringen einer Aufgabe passiert.
+ch5: Das Lesefenster hat drei Bedienelemente: Inhalt, Suchen und Darstellung. Am Handy wandern sie in eine Leiste unten.
+fig5: Dieselbe Seite in verschiedenen Breiten, vom Laptop bis zum Handy.
+t5: Du findest heraus, wo die Bedienung am Handy ist.
+ch6: Dein Fortschritt lebt in diesem Browser. Der Fortschrittscode nimmt ihn auf ein anderes Gerät mit, und ein digi-Konto bewahrt ihn für dich auf.
+fig6: Ein ausgedachtes Semester, Woche für Woche, mit gelösten, übersprungenen und noch nicht gelösten Aufgaben getrennt.
+t6: Du entscheidest, was der Fortschrittscode ist.
+ch7: Die Lizenz erlaubt dir, jedes Notebook weiterzunutzen und zu ändern. Du kannst eigene Zellen anlegen, und ein Kapitel ist ein Funktionsaufruf.
+t7: Du nennst die zwei Bedingungen der Lizenz.
+sub_conclusion: Die Regeln des Formats auf einer Seite, die Begriffe des Notebooks und die Grenzen des Formats. Zwei Hinweise schließen es ab: Die Sperren geben dein Tempo vor, und deine Zahlen kommen aus deinem eigenen Seed.
+sub_references_and_licence: Die in den Kapiteln zitierten Quellen und die Lizenz dieses Notebooks. Die Lizenz erlaubt dir, das Notebook zu nutzen, weiterzugeben und zu verändern.

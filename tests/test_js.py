@@ -138,7 +138,9 @@ G={"__name__":"__main__","display":lambda *a,**k:None}
 with contextlib.redirect_stdout(io.StringIO()): exec(compile(src,"m","exec"),G)
 # E28 (2026-10-12): the panel's dots = this notebook's exercises (Complex 7, the template 5)
 # — behauptete bisher: fest ">= 7" (Complex)
-_NDOTS = len(G["_TASKS"]["order"])
+# R5 (23.11.2026): circles only for tasks with a written part (a coding-only task has the purple mark alone, ML)
+_NDOTS = len([k for k in G["_TASKS"]["order"] if k not in G["_TASKS"]["noanswer"]])
+_NCODE = len([k for k in G["_TASKS"]["order"] if G["_TASKS"]["has_code"].get(k)])
 
 # capture what inject_style() actually emits: the CSS and the two scripts
 class RH:
@@ -281,6 +283,7 @@ with sync_playwright() as p:
         var m = document.querySelector('#nbpanel-root .nbmap');
         m.scrollLeft = 0;
         var tasks = m.querySelectorAll('.nbmap-node.task');
+        if (!tasks.length) tasks = m.querySelectorAll('.nbmap-node');   // R5: ML has no exercise — the chapters instead
         tasks.forEach(function(t){ t.classList.remove('is-current'); });
         tasks[tasks.length - 1].classList.add('is-current');
         window.__nbrailFollow(document.getElementById('nbpanel-root'), true);
@@ -290,6 +293,7 @@ with sync_playwright() as p:
     pg.evaluate("""() => {
         var m = document.querySelector('#nbpanel-root .nbmap');
         var tasks = m.querySelectorAll('.nbmap-node.task');
+        if (!tasks.length) tasks = m.querySelectorAll('.nbmap-node');   // R5: ML has no exercise — the chapters instead
         tasks.forEach(function(t){ t.classList.remove('is-current'); });
         tasks[0].classList.add('is-current');
         window.__nbrailFollow(document.getElementById('nbpanel-root'), true);
@@ -343,6 +347,22 @@ with sync_playwright() as p:
         errs.append("the panel does not pick up a source that appears later")
 
 
+
+    # R5 (22.11.2026, Werkstatt R5-Notebooks) — A NOTEBOOK WITHOUT EXERCISES (ML: editable_exercise grades nothing,
+    # register_tasks([])): everything from here on measures exercises on the timeline (lanes, circles, locks, the
+    # 👤 statistics). The panel itself was measured above (host, ready, dots, window, a second run, a late source);
+    # the rest does not apply and is NAMED here, not passed silently.
+    if pg.evaluate("() => document.querySelectorAll('#nbpanel-root .nbmap-node.task').length") == 0:
+        print("no written exercise on the timeline: the checks of lanes, circles, locks and statistics do not apply (R5, ML)")
+        ncm = pg.evaluate("() => document.querySelectorAll('#nbpanel-root .nbmap-node.codetask').length")
+        print("coding marks on the timeline: %d (coding tasks %d)" % (ncm, _NCODE))
+        pg.close(); b.close()
+        bad = list(errs)
+        if ncm < _NCODE: bad.append("only %d of %d coding marks on the timeline" % (ncm, _NCODE))
+        if not info["host"]: bad.append("no #nbpanel-host was created")
+        elif not info["ready"]: bad.append("the host is not marked ready (stays invisible)")
+        print("\n" + ("PANEL SCRIPT OK (no written exercise; %d coding marks)" % _NCODE if not bad else "FAILURES:\n- " + "\n- ".join(map(str, bad))))
+        sys.exit(1 if bad else 0)
 
     # ---- two tracks on one line: answers green, coding exercises purple -----
     fillinfo = pg.evaluate("""() => {
@@ -515,7 +535,9 @@ with sync_playwright() as p:
     # (#c2338f light, #ff7bd5 dark); behauptete bisher nur Violett (minimal/cyber/fairy)
     if not any(c in fillinfo["codeBg"] for c in
                ("123, 79, 189", "155, 124, 203", "170, 138, 219",
-                "150, 92, 246", "139, 79, 242", "194, 51, 143", "255, 123, 213")):
+                "150, 92, 246", "139, 79, 242", "194, 51, 143", "255, 123, 213",
+                # 20.11.2026 (D3, digi): code = --pf-git (dark #ac95ff, light #5d3fd0)
+                "172, 149, 255", "93, 63, 208", "0.67451 0.584314 1", "0.364706 0.247059 0.815686")):
         errs.append("the coding glow is not purple (%s)" % fillinfo["codeBg"])
 
     # ---- markers sit ON the axis, spacing follows the content ------------------
@@ -738,7 +760,7 @@ with sync_playwright() as p:
         // ("the Jupyter theme interferes with the design settings"), so it is
         // gone, and a hand-removed class is now put straight back by the very
         // next applyTheme(). The honest way to start from light is to say light.
-        try { window.__nbStore.set('digichemjn.theme.v1', 'light'); } catch (e) {}
+        try { localStorage.setItem('digi.thema', 'light'); } catch (e) {}
         document.body.setAttribute('data-jp-theme-light', 'true');
         if (window.__nbApplyTheme) window.__nbApplyTheme();
         document.querySelector('.jp-Notebook').style.background = '';
@@ -807,15 +829,14 @@ with sync_playwright() as p:
         var read = function(){
             return {dark: document.body.classList.contains('nbdark'),
                     pref: (function(){ try {
-                        return window.__nbStore.get('digichemjn.theme.v1'); }
+                        return localStorage.getItem('digi.thema'); }
                         catch (e) { return null; } })(),
                     skinLight: getComputedStyle(document.body)
-                                 .getPropertyValue('--nbskin-surf').trim()};
+                                 .getPropertyValue('--nbs-surf').trim()};
         };
-        try { window.__nbStore.set('digichemjn.skin.v1', 'fairy'); } catch (e) {}
-        if (window.__nbApplySkin) window.__nbApplySkin();
+        // 20.11.2026 (D3): no styles any more — behauptete bisher: the fairy skin survives the front end's move
         // the reader chooses DARK, the front end then goes LIGHT
-        try { window.__nbStore.set('digichemjn.theme.v1', 'dark'); } catch (e) {}
+        try { localStorage.setItem('digi.thema', 'dark'); } catch (e) {}
         window.__nbApplyTheme();
         var chose = read();
         document.body.setAttribute('data-jp-theme-light', 'true');
@@ -826,15 +847,15 @@ with sync_playwright() as p:
     indep["later"] = pg.evaluate("""() => ({
         dark: document.body.classList.contains('nbdark'),
         pref: (function(){ try {
-            return window.__nbStore.get('digichemjn.theme.v1'); }
+            return localStorage.getItem('digi.thema'); }
             catch (e) { return null; } })(),
         skinLight: getComputedStyle(document.body)
-                     .getPropertyValue('--nbskin-surf').trim(),
-        skin: document.body.className.indexOf('nbskin-fairy') > -1
+                     .getPropertyValue('--nbs-surf').trim(),
+        skin: true      // 20.11. (D3): no styles any more
     })""")
     # ...and the mirror image
     _mc = pg.evaluate("""() => {
-        try { window.__nbStore.set('digichemjn.theme.v1', 'light'); } catch (e) {}
+        try { localStorage.setItem('digi.thema', 'light'); } catch (e) {}
         window.__nbApplyTheme();
         return !document.body.classList.contains('nbdark');
     }""")
@@ -846,7 +867,7 @@ with sync_playwright() as p:
     indep["mirror"] = pg.evaluate("""() => ({
         dark: document.body.classList.contains('nbdark'),
         pref: (function(){ try {
-            return window.__nbStore.get('digichemjn.theme.v1'); }
+            return localStorage.getItem('digi.thema'); }
             catch (e) { return null; } })()
     })""")
     indep["mirror"]["chose"] = _mc
@@ -859,7 +880,7 @@ with sync_playwright() as p:
     if not indep["later"]["skin"]:
         errs.append("the skin was lost when the front end's theme changed")
     if indep["later"]["skinLight"] == indep["chose"]["skinLight"] == "":
-        errs.append("the skin palette is empty — --nbskin-surf resolves to nothing")
+        errs.append("the skin palette is empty — --nbs-surf resolves to nothing")
     if not indep["mirror"]["chose"]:
         errs.append("◐ light under a light front end did not hold")
     if not indep["mirror"]["dark"] or indep["mirror"]["pref"] != "dark":
@@ -867,10 +888,10 @@ with sync_playwright() as p:
                     "(dark %r, pref %r)" % (indep["mirror"]["dark"], indep["mirror"]["pref"]))
     # leave the page as the rest of the suite expects it
     pg.evaluate("""() => {
-        try { window.__nbStore.del('digichemjn.skin.v1');
-              window.__nbStore.set('digichemjn.theme.v1', 'light'); } catch (e) {}
+        try {
+              localStorage.setItem('digi.thema', 'light'); } catch (e) {}
         document.body.removeAttribute('data-jp-theme-name');
-        if (window.__nbApplySkin) window.__nbApplySkin();
+        if (window.__nbApplyStil) window.__nbApplyStil();
         window.__nbApplyTheme();
     }""")
     pg.wait_for_timeout(120)
@@ -1260,7 +1281,7 @@ with sync_playwright() as p:
     # the reading marker and grow, whatever state colour the node would otherwise
     # wear. A locked circle is the hard case — its border carries !important.
     hov = {}
-    _digi = pg.evaluate("() => document.body.classList.contains('nbskin-digi')")
+    _digi = pg.evaluate("() => document.body.classList.contains('nbstil')")
     for _theme in ("light", "dark"):
         pg.evaluate("""(dark) => {
             var h = document.getElementById('nbpanel-root');
@@ -1268,7 +1289,7 @@ with sync_playwright() as p:
               n.classList.remove('nbpop'); });
             document.body.classList.toggle('nbdark', dark);
             document.body.classList.toggle('nbforce-dark', dark);
-            (function(_d){ try { window.__nbStore.set('digichemjn.theme.v1', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(dark);   // 2026-09-25: brightness is the reader's setting, not the front end's
+            (function(_d){ try { localStorage.setItem('digi.thema', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(dark);   // 2026-09-25: brightness is the reader's setting, not the front end's
             var d = h.querySelector('.nbmap-node.task .nbrail-dot.st-lock');
             if (d) d.closest('.nbmap-node').classList.add('nbpop');
             return !!d;
@@ -1291,16 +1312,17 @@ with sync_playwright() as p:
         var h = document.getElementById('nbpanel-root');
         h.querySelectorAll('.nbmap-node.nbpop').forEach(function(n){
           n.classList.remove('nbpop'); });
-        (function(_d){ try { window.__nbStore.set('digichemjn.theme.v1', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(false); }""")
+        (function(_d){ try { localStorage.setItem('digi.thema', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(false); }""")
     print("pointing at a locked circle:", hov)
     for _theme, _got in hov.items():
         if not _got:
             errs.append("no locked circle to point at (%s)" % _theme)
             continue
-        _w = (248, 248, 248) if _theme == "dark" else (13, 99, 224)
+        # 20.11.2026 (D3, digi): attention is --fokus (dark #9ec1ff, light #2453c7); behauptete bisher #0d63e0 / weiß
+        _w = (158, 193, 255) if _theme == "dark" else (36, 83, 199)
+        _digi = True
         # E34 (Hauptwerkstatt): in digi the reading marker is gold (--nbmark #f2b426 light,
         # #ffd36b dark), so hover is gold; behauptete bisher nur Blau/Weiß (minimal)
-        if _digi: _w = (255, 211, 107) if _theme == "dark" else (242, 180, 38)
         for _what in ("ring", "lab"):
             if not _got[_what]:
                 continue
@@ -1440,8 +1462,9 @@ with sync_playwright() as p:
         if tools[_k] != _v:
             errs.append("%s is %s, wanted %s" % (_k, tools[_k], _v))
     _tl = [x["k"] for x in tools["tlOrder"]]; _bl = [x["k"] for x in tools["blOrder"] if x.get("w")]
-    if _tl != ["full", "theme", "skin", "zoomgrp"]:
-        errs.append("the top-left corner holds %s, wanted full, theme, skin + the lens" % _tl)
+    # 20.11.2026 (D3): no style button any more (behauptete bisher full, theme, skin + the lens)
+    if _tl != ["full", "theme", "zoomgrp"]:
+        errs.append("the top-left corner holds %s, wanted full, theme + the lens" % _tl)
     if _bl != ["profile", "gear", "keys"]:
         errs.append("the bottom-left corner draws %s, wanted profile, gear, keys (E17.2)" % _bl)
     _ys = [x["y"] for x in tools["blOrder"] if x.get("w")]
@@ -1736,9 +1759,9 @@ with sync_playwright() as p:
     over = {}
     for _theme in ("light", "dark"):
         if _theme == "dark":
-            pg.evaluate("""() => { (function(_d){ try { window.__nbStore.set('digichemjn.theme.v1', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(true); }""")
+            pg.evaluate("""() => { (function(_d){ try { localStorage.setItem('digi.thema', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(true); }""")
         else:
-            pg.evaluate("""() => { (function(_d){ try { window.__nbStore.set('digichemjn.theme.v1', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(false); }""")
+            pg.evaluate("""() => { (function(_d){ try { localStorage.setItem('digi.thema', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(false); }""")
         # the theme cross-fade is armed by the attribute change; wait it out, or
         # every colour read below is an intermediate one
         pg.wait_for_timeout(1250)
@@ -1750,7 +1773,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(400)      # the colour transitions — read it settled
             over[_theme][_what] = pg.evaluate(READ)
     pg.evaluate("""() => {
-        (function(_d){ try { window.__nbStore.set('digichemjn.theme.v1', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(false);
+        (function(_d){ try { localStorage.setItem('digi.thema', _d ? 'dark' : 'light'); } catch (e) {} if (window.__nbApplyTheme) window.__nbApplyTheme(); })(false);
         var h = document.getElementById('nbpanel-root');
         window.__nbrailHerePin = 0;
         h.querySelector('.nbmap').scrollLeft = 0; window.__nbrailSync();
@@ -1786,7 +1809,7 @@ with sync_playwright() as p:
         var tail = h.querySelector('.nbmap-fill.tail');
         var fill = h.querySelector('.nbmap-fill:not(.tail):not(.code)');
         var g = cur && cur.querySelector('.nbdotg');
-        return {digi: document.body.classList.contains('nbskin-digi'), cls: cur ? cur.className : null,
+        return {digi: document.body.classList.contains('nbstil'), cls: cur ? cur.className : null,
                 glyph: g ? getComputedStyle(g, '::after').backgroundColor : null,
                 ring: cur ? getComputedStyle(cur).borderTopColor : null,
                 open_: un ? getComputedStyle(un).backgroundColor : null,
@@ -1800,7 +1823,8 @@ with sync_playwright() as p:
     if opened.get("digi"):
         if not (opened["glyph"] and any(c in opened["glyph"] for c in ("26, 122, 76", "107, 227, 160"))):
             errs.append("digi: the open padlock is not green (%s, ring %s)" % (opened["glyph"], opened["ring"]))
-    elif opened["ring"] and "63, 168, 119" not in opened["ring"]:
+    # 20.11.2026 (D3, digi): the green is --ok (light #146c39, dark #5fd18b); behauptete bisher #3fa877
+    elif opened["ring"] and not any(c in opened["ring"] for c in ("63, 168, 119", "20, 108, 57", "95, 209, 139")):
         errs.append("the circle with the open padlock has no green ring (%s)" % opened["ring"])
     def _green(v):
         m = re.findall(r"\d+", v or "")
@@ -2655,8 +2679,10 @@ with sync_playwright() as p:
     for _th in ("light", "dark"):
         for _lane in ("green", "code"):
             _v = lanes[_th][_lane]
-            if not _v or "none" in _v["box-shadow"]:
-                errs.append("the %s lane has no halo in the %s theme (%s)"
+            # 20.11.2026 (Werkstatt D3, Gestaltung von digi: kein Leuchten) — behauptete bisher: jede Bahn hat einen Hof (Leuchten).
+            # Jetzt: keine Bahn leuchtet; die Farbe allein trägt die Bedeutung.
+            if not _v or "none" not in _v["box-shadow"]:
+                errs.append("the %s lane still glows in the %s theme (%s)"
                             % (_lane, _th, _v))
     if lanes["light"]["green"]["background-color"] == \
        lanes["dark"]["green"]["background-color"]:
@@ -2700,15 +2726,19 @@ with sync_playwright() as p:
         _to(_y); pg.wait_for_timeout(40); _seen.append(("moving %d" % _k, _lt()))
     print("the marker's light:", [(n, s and (round(s["w"], 1), round(s["h"], 1), round(s["cy"] - s["hy"], 1), s["z"], s["top"], s["y"])) for n, s in _seen])
     for _nm, _s in _seen:
-        if not _s or not _s["lit"]:
-            errs.append("%s, the marker has no light (%s)" % (_nm, _s)); continue
+        # 20.11.2026 (Werkstatt D3, Gestaltung von digi: kein Leuchten) — behauptete bisher: der Marker hat einen Lichthof (::after).
+        # Jetzt: kein Lichthof; die Spur (--nbm-y = top) bleibt geprüft.
+        if not _s:
+            errs.append("%s, no marker (%s)" % (_nm, _s)); continue
+        if _s["lit"]:
+            errs.append("%s, the marker still has a light (%s)" % (_nm, _s))
         if not _s["top"] or _s["y"] != _s["top"]:
             errs.append("%s, the marker's --nbm-y (%r) is not its top (%r) — no trail for CSS (E21.8)" % (_nm, _s["y"], _s["top"]))
-        if abs(_s["w"] - _s["h"]) > 1:
+        if _s["lit"] and abs(_s["w"] - _s["h"]) > 1:
             errs.append("%s, the marker's light is not round (%.1f x %.1f)" % (_nm, _s["w"], _s["h"]))
-        if abs(_s["cy"] - _s["hy"]) > 1:
+        if _s["lit"] and abs(_s["cy"] - _s["hy"]) > 1:   # D3: Lage/Ebene nur, falls es doch einen Hof gibt
             errs.append("%s, the marker's light is not centred on it (%.1f vs %.1f)" % (_nm, _s["cy"], _s["hy"]))
-        if _s["z"] != "-1":
+        if _s["lit"] and _s["z"] != "-1":
             errs.append("%s, the marker's light is not under the marker (z-index %s)" % (_nm, _s["z"]))
 
     # 2026-09-24as — THE MARKS FIT ON THE RAIL, AND THE OPEN DOORS GLOW.
@@ -2786,8 +2816,10 @@ with sync_playwright() as p:
             # a glow is a BLURRED shadow; the flat 0-blur ring is the cut-out
             _blurred = [s for s in _m["sh"].split("px,")
                         if "0px 0px 0px" not in s and "0px 0px" in s]
-            if not _blurred:
-                errs.append("the %s open door has no glow in the %s theme (%s)"
+            # 20.11.2026 (Werkstatt D3, Gestaltung von digi: kein Leuchten) — behauptete bisher: die offene Tür leuchtet.
+            # Jetzt: nur der flache Ring (Ausschnitt), kein weicher Schatten.
+            if _blurred:
+                errs.append("the %s open door still glows in the %s theme (%s)"
                             % (_which, _th, _m["sh"]))
             if "rgba(0, 0, 0, 0)" == _m["bg"]:
                 errs.append("the %s open door has no tinted fill (%s theme)"
@@ -2921,30 +2953,13 @@ with sync_playwright() as p:
         }
         return {seen: seen};
     }""")
-    if skins.get("missing"):
-        errs.append("the style button is missing from the toolbar")
-    else:
-        _s = skins["seen"]
-        print("the style button:")
-        for _x in _s: print("   ", _x)
-        _names = [x["skin"] for x in _s]
-        if len(set(_names[:4])) != 4 or any("retro" in n for n in _names) or _names[0] != "nbskin-digi":
-            errs.append("the style button does not cycle the four styles from digi (%s)" % _names)
-        if _names[0] != _names[4]:
-            errs.append("the style button does not come back round (%s)" % _names)
-        if len({x["dark"] for x in _s}) != 1:
-            errs.append("changing the style changed light/dark as well")
-        if all(x["paint"] is None for x in _s):
-            # the JS suite drives a mock page with no prose boxes in it;
-            # test_links checks the skins' rules from Python instead
-            print("   (no document box in this mock — repaint not checked)")
-        elif len({str(x["paint"]) for x in _s}) < 4:
-            errs.append("the styles do not repaint the document (%s)"
-                        % [x["paint"] for x in _s])
-        if len({x["face"] for x in _s[:4]}) != 4:
-            errs.append("the style button does not show which style is on (%s)"
-                        % [x["face"] for x in _s])
-
+    # 20.11.2026 (Werkstatt D3, Gestaltung digi) — NO STYLES ANY MORE: behauptete bisher, the 🎨 button cycles four
+    # styles (digi, minimal, cyber, fairy) and repaints the document. Now: there is no such button, and no body class
+    # of a style is ever set.
+    if skins.get("missing") is not True:
+        errs.append("a style button (.nbbtn.nbskin) is still in the toolbar")
+    if pg.evaluate("() => [].some.call(document.body.classList, function(c){ return c.indexOf('nbskin-') === 0; })"):
+        errs.append("a style class (nbskin-*) is on <body>")
     print("the document slider in the corner:", updown)
     if updown["guiFlat"] is not None:
         errs.append("the panel's own zoom slider is back (%s)" % updown["guiFlat"])
@@ -3282,8 +3297,10 @@ with sync_playwright() as p:
         if _lit["plain"] and _lit["lit"] == _lit["plain"]:
             errs.append("the name under the marker is the same ink as the rest (%s)"
                         % _lit["lit"])
-        if "none" in (_lit["shadow"] or "none"):
-            errs.append("the name under the marker does not light up (no glow)")
+        # 20.11.2026 (Werkstatt D3, Gestaltung von digi: kein Leuchten) — behauptete bisher: der Name unter dem Marker leuchtet.
+        # Jetzt: er hebt sich nur durch Farbe und Gewicht ab.
+        if "none" not in (_lit["shadow"] or "none"):
+            errs.append("the name under the marker still glows (%s)" % _lit["shadow"])
     # 2026-09-28c (K4) — the grip pulls the panel out to HALF the notebook,
     # and past the standard width (560) everything on it grows with it; the
     # names break into a second line instead of an ellipsis (K3.1a).
@@ -3541,7 +3558,7 @@ with sync_playwright() as p:
     pg.keyboard.press("Alt+Period"); pg.wait_for_timeout(80)
     kb["entered"] = pg.evaluate("() => { var h = document.getElementById('nbpanel-root'); "
                                 "return {focus: document.activeElement === h, cls: h.classList.contains('nbkbd')}; }")
-    kb["theme0"] = pg.evaluate("() => { window.__reached = []; try { return window.__nbStore.get('digichemjn.theme.v1'); } catch(e) { return 'X'; } }")
+    kb["theme0"] = pg.evaluate("() => { window.__reached = []; try { return localStorage.getItem('digi.thema'); } catch(e) { return 'X'; } }")
     for key in ["j", "j", "d", "x", "Space", "1"]:
         pg.keyboard.press(key); pg.wait_for_timeout(120)
     kb["after"] = pg.evaluate("""() => ({
@@ -3549,7 +3566,7 @@ with sync_playwright() as p:
         focus: document.activeElement === document.getElementById('nbpanel-root'),
         chap: (function(){ var c = document.querySelector('#nbpanel-root .nbmap-node.chap');
                  return !!(c && c.classList.contains('nbsel')); })(),
-        theme: (function(){ try { return window.__nbStore.get('digichemjn.theme.v1'); } catch(e) { return 'X'; } })() })""")
+        theme: (function(){ try { return localStorage.getItem('digi.thema'); } catch(e) { return 'X'; } })() })""")
     # 2026-09-27e — the arrows are J and K in the mode (C2)
     pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(120)
     kb["a0"] = pg.evaluate("() => window.__nbKeyAt")
@@ -3673,14 +3690,14 @@ with sync_playwright() as p:
     if tg["palette"]: errs.append("title guard: Enter in the command palette was swallowed")
     if not tg["title"]: errs.append("title guard: Enter on the title cell in command mode is no longer held")
     # 2026-09-27a — dark prints light, and comes back dark.
-    pr = pg.evaluate("""() => { var bc = document.body.classList, K = 'digichemjn.theme.v1', was = null;
-        was = window.__nbStore.get(K); window.__nbStore.set(K, 'dark');   // E25.o: this notebook's key
+    pr = pg.evaluate("""() => { var bc = document.body.classList, K = 'digi.thema', was = null;   // 20.11. (D3): digi.thema
+        was = localStorage.getItem(K); localStorage.setItem(K, 'dark');
         window.__nbApplyTheme(); var before = bc.contains('nbdark');
         window.dispatchEvent(new Event('beforeprint')); var inPrint = bc.contains('nbdark');
         try { window.__nbrailSync(); } catch(e) {}            // the tick that used to undo it
         window.__nbApplyTheme(); var afterTick = bc.contains('nbdark');
         window.dispatchEvent(new Event('afterprint')); var after = bc.contains('nbdark');
-        if (was === null) window.__nbStore.del(K); else window.__nbStore.set(K, was);
+        if (was === null) localStorage.removeItem(K); else localStorage.setItem(K, was);
         window.__nbApplyTheme();
         return {before: before, inPrint: inPrint, afterTick: afterTick, after: after}; }""")
     print("print light:", pr)
@@ -4039,11 +4056,19 @@ with sync_playwright() as p:
         print("E17.2 the 👤 window:", w172)
         if w172["chip"] != w172["id"]: errs.append("E17.2: logged in, the chip shows %r" % w172["chip"])
         if w172["chipOut"] != "—": errs.append("E17.2: logged out, the chip shows %r" % w172["chipOut"])
-        if w172["form"] != "1": errs.append("E17.2: logged in, the 👤 form says data-in=%r" % w172["form"])
-        if w172["cells"] != ["pg-acct", "pg-code", "pg-set", "pg-stats", "reset"]:
-            errs.append("E17.2: the 👤 window shows %s" % w172["cells"])
+        # 19.11. P0 (Sase): no log-in in the notebooks — behauptete bisher: logged in, the 👤 window shows the
+        # account form (data-in="1") as its first cell (pg-acct). Now: no form, no account cell; settings first.
+        if w172["form"] is not None: errs.append("P0: the 👤 window still has a log-in form (data-in=%r)" % w172["form"])
+        if w172["cells"] != ["pg-code", "pg-set", "pg-stats", "reset"]:
+            errs.append("P0/E17.2: the 👤 window shows %s" % w172["cells"])
+        if pg.evaluate("() => document.querySelectorAll('.nbacct, .pg-acct, input.nbacct-pw').length"):
+            errs.append("P0: a log-in form (.nbacct/.pg-acct) is still on the page")
+        # Nachtrag Sase 19.11.: no feedback line (behauptete bisher, E29 P5: a feedback cell .pg-fb.nbfb in the ⚙ drawer)
+        if pg.evaluate("() => document.querySelectorAll('.nbfb, .pg-fb').length"):
+            errs.append("P0: a feedback line (.nbfb/.pg-fb) is still in the panel")
         # E38a J3 (Nutzer 14.10.): BEHAUPTETE BISHER skin, theme, lang, ROLE, mode — die Rolle ist ersatzlos weg
-        if w172["prefs"] != ["skin", "theme", "lang", "mode"]:
+        # 20.11.2026 (D3): no favourite style any more — behauptete bisher skin, theme, lang, mode
+        if w172["prefs"] != ["theme", "lang", "mode"]:
             errs.append("E17.2: the settings are %s" % w172["prefs"])
     else:
         print("E17.2 the 👤 window: no account (E17.4) or no 👤 window (E17.2) here — skipped")

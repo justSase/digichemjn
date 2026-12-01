@@ -212,10 +212,25 @@ FALLBACK = ('_nbL = lambda en, de: de if __import__("os").environ.get("DIGICHEM_
 
 def title_de(card, table):
     """The warm title card in German: every phrase of the table found in it
-    (longer than eight characters, longest first) replaced."""
-    for en in sorted((k for k in table if len(k) > 8 and k in card), key=len, reverse=True):
-        card = card.replace(en, table[en])
-    return card
+    (longer than eight characters, longest first) replaced.
+    R5 (23.11.2026): also in its HTML form (ML: "LLMs &amp; AI" — the table holds "&"), and the title itself
+    (class nbtitle-h) whatever its length (Sets → Mengen: four letters stayed English, and so did title_de)."""
+    import html as _h
+    pairs = {}
+    for k, v in table.items():
+        if len(k) <= 8:
+            continue
+        if k in card:
+            pairs[k] = v
+        ek = _h.escape(k, quote=False)
+        if ek != k and ek in card:
+            pairs[ek] = _h.escape(v, quote=False)
+    for en in sorted(pairs, key=len, reverse=True):
+        card = card.replace(en, pairs[en])
+    def _t(m):
+        en = _h.unescape(m.group(2)).strip()
+        return m.group(1) + (_h.escape(table[en], quote=False) if en in table else m.group(2)) + m.group(3)
+    return re.sub(r'(class="nbtitle-h"[^>]*>)([^<]+)(<)', _t, card)
 
 def cover_map(rows_en, rows_de, desc_key, cards_de, facts_de_html, extra):
     """What the page needs to put the cold cover into German after Play (the

@@ -164,7 +164,7 @@
      name and in line with the rest of the Introduction block. */
   .nbmap-node.sect.first{margin-left:0;min-width:112px;}
   .nbmap-node.chap{min-width:164px;}                /* a numbered chapter, named  */
-  .nbmap-node.sub {min-width:22px;}                 /* setup, glossary, quiz, …   */
+  .nbmap-node.sub{min-width:22px;}                 /* setup, glossary, quiz, …   */
   .nbmap-node.task{min-width:56px;}                 /* the fillable exercise      */
   .nbmap-node.sect:first-child{margin-left:0;}
   /* The gap between the three top-level sections. It is a bar of its own, placed
@@ -196,8 +196,7 @@
       transform-origin:50%% 0;font-size:calc(.58em * var(--nbthick,1));font-weight:700;letter-spacing:.2px;
       color:#46535f;white-space:nowrap;
       transition:transform .18s cubic-bezier(.34,.9,.35,1),color .2s ease;}
-  .nbmap-node:hover .nbtasklab,.nbmap-node:focus .nbtasklab,
-  .nbmap-node.nbpop .nbtasklab{
+  .nbmap-node:hover .nbtasklab,.nbmap-node:focus .nbtasklab,.nbmap-node.nbpop .nbtasklab{
       transform:translate(-50%%,7px) scale(1.20);}
   body[data-jp-theme-light="false"] .nbtasklab{color:#a8b6c2;}
   .nbmap-node.sect .nbmap-lab{bottom:calc(64px * var(--nbthick,1));white-space:nowrap;max-width:none;
@@ -206,22 +205,17 @@
      marker AND its name together: the name rises with the dot instead of being
      covered by it, and grows a little so it reads as the one you are on. */
   .nbmap-node:hover,.nbmap-node:focus,.nbmap-node.nbpop{z-index:7;}
-  .nbmap-node:hover .nbmap-lab,.nbmap-node:focus .nbmap-lab,
-  .nbmap-node.nbpop .nbmap-lab{
+  .nbmap-node:hover .nbmap-lab,.nbmap-node:focus .nbmap-lab,.nbmap-node.nbpop .nbmap-lab{
       transform:translate(-50%%,-8px) scale(1.20);}
-  .nbmap-node:hover .nbrail-dot,.nbmap-node:focus .nbrail-dot,
-  .nbmap-node.nbpop .nbrail-dot{transform:translate(-50%%,-50%%) scale(1.24);}
-  .nbmap-node:hover .nbchapdot,.nbmap-node:focus .nbchapdot,.nbmap-node.nbpop .nbchapdot,
-  .nbmap-node:hover .nbsubdot,.nbmap-node:focus .nbsubdot,.nbmap-node.nbpop .nbsubdot{
+  .nbmap-node:hover .nbrail-dot,.nbmap-node:focus .nbrail-dot,.nbmap-node.nbpop .nbrail-dot{transform:translate(-50%%,-50%%) scale(1.24);}
+  .nbmap-node:hover .nbchapdot,.nbmap-node:focus .nbchapdot,.nbmap-node.nbpop .nbchapdot,.nbmap-node:hover .nbsubdot,.nbmap-node:focus .nbsubdot,.nbmap-node.nbpop .nbsubdot{
       transform:translate(-50%%,-50%%) scale(1.35);}
   .nbmap-node:hover .nbsect,.nbmap-node:focus .nbsect,.nbmap-node.nbpop .nbsect{
       transform:translate(-50%%,-50%%) scale(1.24);}
   /* blue is the "this is a link" colour — but only where it does not paint over
      the two lanes a marker already carries */
-  .nbmap-node:not(.passed):not(.passed-code):hover .nbchapdot,
-  .nbmap-node:not(.passed):not(.passed-code):hover .nbsubdot{background:#2c6e91;}
-  .nbmap-node .nbsect,.nbmap-node .nbchapdot,
-  .nbmap-node .nbsubdot,.nbmap-node .nbrail-dot{position:absolute;top:calc(62px * var(--nbthick,1));left:50%%;
+  .nbmap-node:not(.passed):not(.passed-code):hover .nbchapdot,.nbmap-node:not(.passed):not(.passed-code):hover .nbsubdot{background:#2c6e91;}
+  .nbmap-node .nbsect,.nbmap-node .nbchapdot,.nbmap-node .nbsubdot,.nbmap-node .nbrail-dot{position:absolute;top:calc(62px * var(--nbthick,1));left:50%%;
       transform:translate(-50%%,-50%%);margin:0;}
   /* the size ladder makes the structure readable at a glance:
      section bar (30px) > chapter dot (22px) > meta dot of intro/appendix (15px).
@@ -257,8 +251,7 @@
      node — which is why the fills used to paint straight over the dots and over
      the numbers inside the circles. Inside a node: gap block (1) < marker (2). */
   .nbmap-node{z-index:3;}
-  .nbmap-node .nbrail-dot,.nbmap-node .nbchapdot,
-  .nbmap-node .nbsubdot,.nbmap-node .nbsect{z-index:2;}
+  .nbmap-node .nbrail-dot,.nbmap-node .nbchapdot,.nbmap-node .nbsubdot,.nbmap-node .nbsect{z-index:2;}
   body[data-jp-theme-light="false"] .nbmap-lab{color:#a8b6c2;}
   body[data-jp-theme-light="false"] .nbmap-node.sect .nbmap-lab{color:#8fc7e8;}
   body[data-jp-theme-light="false"] .nbmap-node:hover .nbmap-lab{color:#8fc7e8;}
@@ -341,8 +334,7 @@
   .nbmap-node .nbrail-dot.st-both,.nbmap-node .nbrail-dot.st-code{
       box-shadow:0 0 12px 5px rgba(123,79,189,.62);}
   .nbrail-dot.st-code{border-color:#cfd8e0;}
-  body[data-jp-theme-light="false"] .nbmap-node .nbrail-dot.st-both,
-  body[data-jp-theme-light="false"] .nbmap-node .nbrail-dot.st-code{
+  body[data-jp-theme-light="false"] .nbmap-node .nbrail-dot.st-both,body[data-jp-theme-light="false"] .nbmap-node .nbrail-dot.st-code{
       box-shadow:0 0 13px 6px rgba(139,79,242,.85);}
   .nbrail-dot .ck{font-weight:900;font-size:1.26em;line-height:1;}
   :where([data-digichem],.nbrail-own) .ck.ok{color:#2f8f63;} :where([data-digichem],.nbrail-own) .ck.co{color:#7b4fbd;}
@@ -363,8 +355,7 @@
   .nbrail-dot.st-fail{background-color:#fbe0dd;background-image:none;color:#a5291b;
       border-color:#c0392b!important;}
   body[data-jp-theme-light="false"] .nbrail-dot{background-color:#262c33;color:#9aa7b3;border-color:#3b444d;}
-  body[data-jp-theme-light="false"] .nbrail-dot.st-ans,
-  body[data-jp-theme-light="false"] .nbrail-dot.st-both{
+  body[data-jp-theme-light="false"] .nbrail-dot.st-ans,body[data-jp-theme-light="false"] .nbrail-dot.st-both{
       background-color:#16271f!important;background-image:none!important;
       border-color:#4fbf8b;}
   body[data-jp-theme-light="false"] .nbrail-dot.st-code{
@@ -400,9 +391,7 @@
       --jp-toolbar-background:#161d26; --jp-toolbar-border-color:#2f3845;
       --jp-rendermime-error-background:#3a1f1f;
       background:#111820;}
-  body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-Notebook,body.nbforce-dark .jp-NotebookPanel:where([data-digichem],.nbrail-own),
-  body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-Cell,
-  body.nbforce-dark:where(.nb-dc-active) #main,body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-MainAreaWidget{
+  body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-Notebook,body.nbforce-dark .jp-NotebookPanel:where([data-digichem],.nbrail-own),body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-Cell,body.nbforce-dark:where(.nb-dc-active) #main,body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-MainAreaWidget{
       background-color:#111820!important;}
   body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-OutputArea-output{background:transparent!important;color:#d4dde6;}
 
@@ -427,17 +416,14 @@
       --jp-toolbar-background:#ffffff; --jp-toolbar-border-color:#dde5ec;
       --jp-rendermime-error-background:#fdf0ef;
       background:#ffffff;}
-  body.nbforce-light :where([data-digichem],.nbrail-own) .jp-Notebook,body.nbforce-light .jp-NotebookPanel:where([data-digichem],.nbrail-own),
-  body.nbforce-light :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,body.nbforce-light :where([data-digichem],.nbrail-own) .jp-Cell,
-  body.nbforce-light:where(.nb-dc-active) #main,body.nbforce-light :where([data-digichem],.nbrail-own) .jp-MainAreaWidget{
+  body.nbforce-light :where([data-digichem],.nbrail-own) .jp-Notebook,body.nbforce-light .jp-NotebookPanel:where([data-digichem],.nbrail-own),body.nbforce-light :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,body.nbforce-light :where([data-digichem],.nbrail-own) .jp-Cell,body.nbforce-light:where(.nb-dc-active) #main,body.nbforce-light :where([data-digichem],.nbrail-own) .jp-MainAreaWidget{
       background-color:#ffffff!important;}
   body.nbforce-light :where([data-digichem],.nbrail-own) .jp-OutputArea-output{background:transparent!important;color:#33475b;}
 
   /* FULL SCREEN: the notebook gets the whole window — no notebook toolbar, no
      side padding, and nothing inside may be wider than the window, which is what
      pushed the scrollbar off the right edge. */
-  body.nbfs .jp-NotebookPanel:where([data-digichem],.nbrail-own) > .jp-Toolbar,
-  body.nbfs .jp-NotebookPanel-toolbar:where([data-digichem],.nbrail-own){display:none!important;}
+  body.nbfs .jp-NotebookPanel:where([data-digichem],.nbrail-own) > .jp-Toolbar,body.nbfs .jp-NotebookPanel-toolbar:where([data-digichem],.nbrail-own){display:none!important;}
   /* Full screen should USE the screen. Every rule here only RAISES a cap — the
      column is allowed to grow, nothing is forced narrower. (Forcing widths on
      JupyterLab's own containers, and a global max-width:100%%, is what collapsed
@@ -446,17 +432,11 @@
      so capping it at 1560px inside a 3000px window left it hanging off centre
      while the boxes beside it stayed centred. Cap and centre always travel
      together. */
-  body.nbfs :where([data-digichem],.nbrail-own) .widget-html,body.nbfs :where([data-digichem],.nbrail-own) .jupyter-widget-html,
-  body.nbfs :where([data-digichem],.nbrail-own) .widget-vbox,body.nbfs :where([data-digichem],.nbrail-own) .jupyter-widget-vbox,
-  body.nbfs :where([data-digichem],.nbrail-own) .widget-output,body.nbfs :where([data-digichem],.nbrail-own) .jupyter-widgets-output-area{
+  body.nbfs :where([data-digichem],.nbrail-own) .widget-html,body.nbfs :where([data-digichem],.nbrail-own) .jupyter-widget-html,body.nbfs :where([data-digichem],.nbrail-own) .widget-vbox,body.nbfs :where([data-digichem],.nbrail-own) .jupyter-widget-vbox,body.nbfs :where([data-digichem],.nbrail-own) .widget-output,body.nbfs :where([data-digichem],.nbrail-own) .jupyter-widgets-output-area{
       max-width:1560px!important;margin-left:auto!important;margin-right:auto!important;}
-  body.nbfs .nbbox,body.nbfs .nbbox>div,body.nbfs .nblock,body.nbfs .nbprog,
-  body.nbfs :where([data-digichem],.nbrail-own) .Quiz,body.nbfs :where([data-digichem],.nbrail-own) .MultipleChoiceQn,body.nbfs :where([data-digichem],.nbrail-own) .ManyChoiceQn,
-  body.nbfs :where([data-digichem],.nbrail-own) .NumericQn,body.nbfs :where([data-digichem],.nbrail-own) .StringQn{
+  body.nbfs .nbbox,body.nbfs .nbbox>div,body.nbfs .nblock,body.nbfs .nbprog,body.nbfs :where([data-digichem],.nbrail-own) .Quiz,body.nbfs :where([data-digichem],.nbrail-own) .MultipleChoiceQn,body.nbfs :where([data-digichem],.nbrail-own) .ManyChoiceQn,body.nbfs :where([data-digichem],.nbrail-own) .NumericQn,body.nbfs :where([data-digichem],.nbrail-own) .StringQn{
       margin-left:auto!important;margin-right:auto!important;}
-  body.nbfs .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbfs .acc-group>.p-Collapse>.p-Collapse-header,
-  body.nbfs .acc-group>.lm-Collapse>.lm-Collapse-header{
+  body.nbfs .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbfs .acc-group>.p-Collapse>.p-Collapse-header,body.nbfs .acc-group>.lm-Collapse>.lm-Collapse-header{
       margin-left:auto!important;margin-right:auto!important;}
   /* 2026-09-28b (K2.1) — the caps that stood here (.nbbox 1560px, .nbbox>div,
      .nblock, the quiz 1400px, the group pills width:1400px) are gone: full
@@ -471,13 +451,12 @@
      secondary ink: #84909c on white, 3.3:1, and 2.8:1 on the skinned pages.
      Now two tokens instead of a dimmer — the value in ink, the label quiet —
      so the readout follows the skin and the brightness like every other text. */
-  .nbread{color:var(--nbskin-ink)!important;}
-  .nbread .nbread-k{color:var(--nbskin-quiet)!important;}
+  .nbread{color:var(--nbs-ink)!important;}
+  .nbread .nbread-k{color:var(--nbs-quiet)!important;}
 
   /* a panel host from an older build of these notebooks, still pinned by a
      stale kernel in another tab — hidden even before the script removes it */
-  body > #nbrail-host,body > .nbrail-host,body > #nbprog-host,
-  body > .nbprog-host,body > .nbrail-fixed{display:none!important;}
+  body > #nbrail-host,body > .nbrail-host,body > #nbprog-host,body > .nbprog-host,body > .nbrail-fixed{display:none!important;}
   /* the settings drawer: the notebook's own controls are MOVED in here, so the
      panel operates the real widgets instead of a copy of them */
   .nbdrawer{max-height:0;overflow:hidden;opacity:0;
@@ -506,33 +485,20 @@
   .nbslot .widget-button,.nbslot button{margin:2px 4px 2px 0;}
   /* inside the drawer everything is compact — these are settings, not calls to
      action, and the panel must stay small */
-  .nbdrawer .sc-btn,.nbdrawer .nbunlock,.nbdrawer .nbgiveup,.nbdrawer button,
-  .nbdrawer .widget-button button{font-size:.78em!important;padding:5px 12px!important;
+  .nbdrawer .sc-btn,.nbdrawer .nbunlock,.nbdrawer .nbgiveup,.nbdrawer button,.nbdrawer .widget-button button{font-size:.78em!important;padding:5px 12px!important;
       height:auto!important;min-height:0!important;line-height:1.3!important;
       box-shadow:none!important;border-radius:8px!important;width:auto!important;}
   .nbdrawer .widget-label,.nbdrawer label{font-size:.8em!important;}
-  .nbdrawer .widget-dropdown,.nbdrawer .widget-text,
-  .nbdrawer .jupyter-widget-dropdown,.nbdrawer .jupyter-widget-text{width:100%%!important;}
+  .nbdrawer .widget-dropdown,.nbdrawer .widget-text,.nbdrawer .jupyter-widget-dropdown,.nbdrawer .jupyter-widget-text{width:100%%!important;}
   .nbdrawer pre{font-size:.72em!important;max-height:70px;overflow:auto;}
   /* the drawer has its own ink, so nothing in it depends on JupyterLab's theme
      variables — that is what made the series list and the dropdown disappear */
-  .nbdrawer,.nbdrawer .nbcell,.nbdrawer .widget-label,.nbdrawer label,
-  .nbdrawer .nbink,.nbdrawer p,.nbdrawer div{color:#33475b;}
-  body[data-jp-theme-light="false"] .nbdrawer,
-  body[data-jp-theme-light="false"] .nbdrawer .nbcell,
-  body[data-jp-theme-light="false"] .nbdrawer .widget-label,
-  body[data-jp-theme-light="false"] .nbdrawer label,
-  body[data-jp-theme-light="false"] .nbdrawer .nbink,
-  body[data-jp-theme-light="false"] .nbdrawer div{color:#d4dde6;}
-  .nbdrawer select,.nbdrawer input[type="text"],.nbdrawer input[type="number"],
-  .nbdrawer .widget-dropdown select,.nbdrawer .widget-text input{
+  .nbdrawer,.nbdrawer .nbcell,.nbdrawer .widget-label,.nbdrawer label,.nbdrawer .nbink,.nbdrawer p,.nbdrawer div{color:#33475b;}
+  body[data-jp-theme-light="false"] .nbdrawer,body[data-jp-theme-light="false"] .nbdrawer .nbcell,body[data-jp-theme-light="false"] .nbdrawer .widget-label,body[data-jp-theme-light="false"] .nbdrawer label,body[data-jp-theme-light="false"] .nbdrawer .nbink,body[data-jp-theme-light="false"] .nbdrawer div{color:#d4dde6;}
+  .nbdrawer select,.nbdrawer input[type="text"],.nbdrawer input[type="number"],.nbdrawer .widget-dropdown select,.nbdrawer .widget-text input{
       background:#ffffff!important;color:#243b53!important;
       border:1px solid #c3ccd4!important;border-radius:8px!important;}
-  body[data-jp-theme-light="false"] .nbdrawer select,
-  body[data-jp-theme-light="false"] .nbdrawer input[type="text"],
-  body[data-jp-theme-light="false"] .nbdrawer input[type="number"],
-  body[data-jp-theme-light="false"] .nbdrawer .widget-dropdown select,
-  body[data-jp-theme-light="false"] .nbdrawer .widget-text input{
+  body[data-jp-theme-light="false"] .nbdrawer select,body[data-jp-theme-light="false"] .nbdrawer input[type="text"],body[data-jp-theme-light="false"] .nbdrawer input[type="number"],body[data-jp-theme-light="false"] .nbdrawer .widget-dropdown select,body[data-jp-theme-light="false"] .nbdrawer .widget-text input{
       background:#222a33!important;color:#dbe5ee!important;
       border-color:#3b444d!important;}
   .nbdrawer pre{background:#f3f6f9;color:#243b53;border:1px solid #dde4ea;}
@@ -585,8 +551,7 @@
       width:640px!important;height:1px!important;overflow:hidden!important;
       opacity:0!important;pointer-events:none!important;}
   /* …but once a slot has adopted it, it is a normal, visible control again */
-  .nbslot>.nbctl-difficulty,.nbslot>.nbctl-code,.nbslot>.nbctl-reset,
-  .nbslot>.nbctl-seed{
+  .nbslot>.nbctl-difficulty,.nbslot>.nbctl-code,.nbslot>.nbctl-reset,.nbslot>.nbctl-seed{
       position:static!important;left:auto!important;top:auto!important;
       width:100%%!important;height:auto!important;overflow:visible!important;
       opacity:1!important;pointer-events:auto!important;}
@@ -605,33 +570,17 @@
      below, so every tile opened the whole drawer: 📚 showed difficulty,
      progress code and keyboard first and the statistics a screen further
      down (measured 28a: all six cells display:block on page "stats"). */
-  .nbpanel-host[data-page="diff"] .nbdrawer .nbcell:not(.pg-diff),
-  .nbpanel-host[data-page="code"] .nbdrawer .nbcell:not(.pg-code),
-  .nbpanel-host[data-page="stats"] .nbdrawer .nbcell:not(.pg-stats),
-  .nbpanel-host[data-page="keys"] .nbdrawer .nbcell:not(.pg-keys){display:none!important;}
-  .nbpanel-host[data-page="diff"] .nbdrawer-grid,
-  .nbpanel-host[data-page="keys"] .nbdrawer-grid,
-  .nbpanel-host[data-page="lock"] .nbdrawer-grid,
-  .nbpanel-host[data-page="stats"] .nbdrawer-grid{
+  .nbpanel-host[data-page="diff"] .nbdrawer .nbcell:not(.pg-diff),.nbpanel-host[data-page="code"] .nbdrawer .nbcell:not(.pg-code),.nbpanel-host[data-page="stats"] .nbdrawer .nbcell:not(.pg-stats),.nbpanel-host[data-page="keys"] .nbdrawer .nbcell:not(.pg-keys){display:none!important;}
+  .nbpanel-host[data-page="diff"] .nbdrawer-grid,.nbpanel-host[data-page="keys"] .nbdrawer-grid,.nbpanel-host[data-page="lock"] .nbdrawer-grid,.nbpanel-host[data-page="stats"] .nbdrawer-grid{
       grid-template-columns:minmax(0,1fr)!important;max-width:560px;margin:0 auto;}
   .nbcell-n{font-size:.82em;line-height:1.4;color:#6b7a88;margin-top:6px;}
   body[data-jp-theme-light="false"] .nbcell-n{color:#9aa8b4;}
-  .nbpanel-host[data-page="diff"].open .nbgear,
-  .nbpanel-host[data-page="stats"].open .nbseries,
-  .nbpanel-host[data-page="keys"].open .nbkeys,
-  .nbpanel-host[data-page="code"].open .nbprofile,.nbpanel-host.fs .nbfull{
+  .nbpanel-host[data-page="diff"].open .nbgear,.nbpanel-host[data-page="stats"].open .nbseries,.nbpanel-host[data-page="keys"].open .nbkeys,.nbpanel-host[data-page="code"].open .nbprofile,.nbpanel-host.fs .nbfull{
       border-color:#4a9fd5!important;color:#2c6e91!important;
       box-shadow:0 0 0 2px rgba(74,159,213,.30),0 0 8px rgba(74,159,213,.35)!important;
       background:#e8f2f9!important;}
-  body[data-jp-theme-light="false"] .nbpanel-host[data-page="diff"].open .nbgear,
-  body[data-jp-theme-light="false"] .nbpanel-host[data-page="stats"].open .nbseries,
-  body[data-jp-theme-light="false"] .nbpanel-host[data-page="code"].open .nbprofile,
-  body[data-jp-theme-light="false"] .nbpanel-host.fs .nbfull{
+  body[data-jp-theme-light="false"] .nbpanel-host[data-page="diff"].open .nbgear,body[data-jp-theme-light="false"] .nbpanel-host[data-page="stats"].open .nbseries,body[data-jp-theme-light="false"] .nbpanel-host[data-page="code"].open .nbprofile,body[data-jp-theme-light="false"] .nbpanel-host.fs .nbfull{
       color:#8fc7e8!important;background:#1d2b35!important;}
-  .nbbtn.nbtheme{box-shadow:inset -3px 0 0 0 #d9a53a;}      /* light is on  */
-  body.nbdark .nbbtn.nbtheme,
-  body[data-jp-theme-light="false"] .nbbtn.nbtheme{
-      box-shadow:inset 3px 0 0 0 #6fb6de;}                   /* dark is on   */
   /* A marker the line has reached is filled SOLID green — no half-and-half. The
      coding route keeps its own slim rail running along under the track, so the
      markers stay one clear colour and the second progress reads as a background
@@ -669,8 +618,7 @@
   /* It runs BEHIND the markers (z-index 2 against the nodes' 3), and whatever it
      is passing turns white with it — the piece of bar you are reading. */
   .nbmap-node.here .nbrail-dot{border-color:#ffffff!important;}
-  .nbmap-node.here .nbchapdot,.nbmap-node.here .nbsubdot,
-  .nbmap-node.here .nbsect{background:#ffffff!important;}
+  .nbmap-node.here .nbchapdot,.nbmap-node.here .nbsubdot,.nbmap-node.here .nbsect{background:#ffffff!important;}
   /* the stretch a skip or a give-up opened: same colour as that circle's ring */
   /* The green bar is the XP: it fills through to where you stand, whatever you
      did on the way. A stretch you only skipped or gave up on is marked by a thin
@@ -685,27 +633,16 @@
                  rgba(123,79,189,.62);}
   /* the marker the coding route has reached is wrapped by the same glow, so the
      lane ends AROUND a dot instead of stopping short of it */
-  .nbmap-node.code-end .nbrail-dot,.nbmap-node.code-end .nbchapdot,
-  .nbmap-node.code-end .nbsubdot,.nbmap-node.code-end .nbsect{
+  .nbmap-node.code-end .nbrail-dot,.nbmap-node.code-end .nbchapdot,.nbmap-node.code-end .nbsubdot,.nbmap-node.code-end .nbsect{
       box-shadow:0 0 calc(11px * var(--nbthick,1)) calc(5px * var(--nbthick,1))
                  rgba(123,79,189,.62);
       transition:box-shadow .18s ease,transform .18s ease,background .18s ease;}
   /* the glow grows with the marker you point at, exactly like the marker itself */
-  .nbmap-node.code-end:hover .nbrail-dot,.nbmap-node.code-end:focus .nbrail-dot,
-  .nbmap-node.code-end.nbpop .nbrail-dot,
-  .nbmap-node.code-end:hover .nbchapdot,.nbmap-node.code-end:focus .nbchapdot,
-  .nbmap-node.code-end.nbpop .nbchapdot,
-  .nbmap-node.code-end:hover .nbsubdot,.nbmap-node.code-end:focus .nbsubdot,
-  .nbmap-node.code-end.nbpop .nbsubdot{
+  .nbmap-node.code-end:hover .nbrail-dot,.nbmap-node.code-end:focus .nbrail-dot,.nbmap-node.code-end.nbpop .nbrail-dot,.nbmap-node.code-end:hover .nbchapdot,.nbmap-node.code-end:focus .nbchapdot,.nbmap-node.code-end.nbpop .nbchapdot,.nbmap-node.code-end:hover .nbsubdot,.nbmap-node.code-end:focus .nbsubdot,.nbmap-node.code-end.nbpop .nbsubdot{
       box-shadow:0 0 16px 8px rgba(123,79,189,.72);}
-  body[data-jp-theme-light="false"] .nbmap-node.code-end .nbrail-dot,
-  body[data-jp-theme-light="false"] .nbmap-node.code-end .nbchapdot,
-  body[data-jp-theme-light="false"] .nbmap-node.code-end .nbsubdot,
-  body[data-jp-theme-light="false"] .nbmap-node.code-end .nbsect{
+  body[data-jp-theme-light="false"] .nbmap-node.code-end .nbrail-dot,body[data-jp-theme-light="false"] .nbmap-node.code-end .nbchapdot,body[data-jp-theme-light="false"] .nbmap-node.code-end .nbsubdot,body[data-jp-theme-light="false"] .nbmap-node.code-end .nbsect{
       box-shadow:0 0 13px 6px rgba(139,79,242,.85);}
-  body[data-jp-theme-light="false"] .nbmap-node.code-end:hover .nbrail-dot,
-  body[data-jp-theme-light="false"] .nbmap-node.code-end:hover .nbchapdot,
-  body[data-jp-theme-light="false"] .nbmap-node.code-end:hover .nbsubdot{
+  body[data-jp-theme-light="false"] .nbmap-node.code-end:hover .nbrail-dot,body[data-jp-theme-light="false"] .nbmap-node.code-end:hover .nbchapdot,body[data-jp-theme-light="false"] .nbmap-node.code-end:hover .nbsubdot{
       box-shadow:0 0 18px 9px rgba(139,79,242,.95);}
   body[data-jp-theme-light="false"] .nbmap-fill{
       background:linear-gradient(90deg,#2f8f63,#63c396);}
@@ -719,13 +656,13 @@
       background:rgba(138,148,160,.26);overflow:hidden;}
   .nbbar>span{display:block;height:100%%;border-radius:999px;width:0;
       transition:width .55s cubic-bezier(.34,.9,.35,1);}
-  :where([data-digichem],.nbrail-own) .fill-green {background:linear-gradient(90deg,#3fa877,#6ed7a6);}
+  :where([data-digichem],.nbrail-own) .fill-green{background:linear-gradient(90deg,#3fa877,#6ed7a6);}
   :where([data-digichem],.nbrail-own) .fill-purple{background:linear-gradient(90deg,#7b4fbd,#b08fe0);}
   .nbchip-fail{background:#fbe0dd;color:#9c2f22;border-color:#eca79c;}
   /* 2026-09-25h — the keyboard mode focuses the LAYER (tabindex -1). A focus
      ring on it would be drawn round the whole window. The ring belongs to
      the mark the keyboard is on (Oberfläche, C), never to the layer. */
-  #nbpanel-root:focus, #nbpanel-root:focus-visible{outline:none!important;}
+  #nbpanel-root:focus,#nbpanel-root:focus-visible{outline:none!important;}
   /* 2026-09-26c — C2 · …but the PANEL shows that the keyboard is in it. Until
      26c nothing did: `.nbkbd` had no rule at all, and in the user's video
      (retro, dark) there was no way to tell whether the mode was on. A 2px line
@@ -740,15 +677,13 @@
      painted an opaque #1d2228 rectangle over the entire application — menu bar,
      file browser, notebook and all — leaving only its own children visible.
      Every surface that should be dark carries its own background below. */
-  body[data-jp-theme-light="false"] .nbrail,
-  body[data-jp-theme-name*="Dark"]  .nbrail{
+  body[data-jp-theme-light="false"] .nbrail,body[data-jp-theme-name*="Dark"]  .nbrail{
       --nbrail-bg:#1d2228;
       background:#1d2228!important;border-color:#33414f!important;
       box-shadow:0 6px 22px rgba(0,0,0,.75)!important;}
   body[data-jp-theme-light="false"] .nbbar-num{color:#aebdc9!important;}
   body[data-jp-theme-light="false"] .nbrail-dot{background-color:#262c33;color:#9aa7b3;border-color:#3b444d;}
-  body[data-jp-theme-light="false"] .nbrail-dot.st-ans,
-  body[data-jp-theme-light="false"] .nbrail-dot.st-both{
+  body[data-jp-theme-light="false"] .nbrail-dot.st-ans,body[data-jp-theme-light="false"] .nbrail-dot.st-both{
       background-color:#16271f!important;background-image:none!important;
       border-color:#4fbf8b;}
   body[data-jp-theme-light="false"] .nbrail-dot.st-code{
@@ -779,28 +714,18 @@
           transition:none!important;animation:none!important;}}
   /* readout line under an interactive plot */
   .nbread{color:#5b6b7b;}
-  body[data-jp-theme-light="false"] .nbread,
-  body[data-jp-theme-name*="Dark"]  .nbread{color:#aebdc9!important;}
+  body[data-jp-theme-light="false"] .nbread,body[data-jp-theme-name*="Dark"]  .nbread{color:#aebdc9!important;}
 
   /* ---- widgets inside a chapter, readable in the dark ------------------
      Sliders, dropdowns and their readouts take their colour from JupyterLab's
      own variables, which a notebook-level dark mode does not change — the slider
      label and the value next to it came out dark grey on a dark card. */
-  body[data-jp-theme-light="false"] .acc-chapter .widget-label,
-  body[data-jp-theme-light="false"] .acc-chapter label,
-  body[data-jp-theme-light="false"] .acc-chapter .widget-readout,
-  body[data-jp-theme-light="false"] .acc-chapter .widget-html-content,
-  body[data-jp-theme-light="false"] .acc-group .widget-label,
-  body[data-jp-theme-light="false"] .acc-group label,
-  body[data-jp-theme-light="false"] .acc-group .widget-readout{color:#c3d0da!important;}
+  body[data-jp-theme-light="false"] .acc-chapter .widget-label,body[data-jp-theme-light="false"] .acc-chapter label,body[data-jp-theme-light="false"] .acc-chapter .widget-readout,body[data-jp-theme-light="false"] .acc-chapter .widget-html-content,body[data-jp-theme-light="false"] .acc-group .widget-label,body[data-jp-theme-light="false"] .acc-group label,body[data-jp-theme-light="false"] .acc-group .widget-readout{color:#c3d0da!important;}
   body[data-jp-theme-light="false"] .acc-chapter .widget-readout{
       background:transparent!important;border-color:#3a444e!important;}
-  body[data-jp-theme-light="false"] .acc-chapter input,
-  body[data-jp-theme-light="false"] .acc-chapter textarea,
-  body[data-jp-theme-light="false"] .acc-chapter select{
+  body[data-jp-theme-light="false"] .acc-chapter input,body[data-jp-theme-light="false"] .acc-chapter textarea,body[data-jp-theme-light="false"] .acc-chapter select{
       background:#1f252b!important;color:#dbe4ec!important;border-color:#3a444e!important;}
-  body[data-jp-theme-light="false"] .acc-chapter .widget-slider .ui-slider,
-  body[data-jp-theme-light="false"] .acc-chapter .slider-container .ui-slider{
+  body[data-jp-theme-light="false"] .acc-chapter .widget-slider .ui-slider,body[data-jp-theme-light="false"] .acc-chapter .slider-container .ui-slider{
       background:#39424d!important;border-color:#4b5763!important;}
 
   /* ---- the title page, in the same language as everything else ----------
@@ -858,9 +783,7 @@
   body.nbquiet .nbbox table th,body.nbquiet .nbbox table td{
       border-left-color:#e6ebf0!important;}
   /* every pill becomes a quiet header on a hairline, like the section headers */
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,
-  body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-header,
-  body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-header{
+  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-header,body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-header{
       background:transparent!important;color:#33475b!important;
       box-shadow:none!important;border-radius:0!important;border-bottom:0!important;
       /* 2026-09-24bi — THE PILL IS THE WIDTH OF ITS NAME.
@@ -873,19 +796,12 @@
       width:fit-content!important;max-width:94%%!important;
       margin:16px auto 6px!important;padding:8px 0 6px!important;
       font-size:1.16em!important;letter-spacing:.3px!important;}
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header *,
-  body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-header *,
-  body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-header *{color:#33475b!important;}
+  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header *,body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-header *,body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-header *{color:#33475b!important;}
   /* the two folds inside a chapter are captions, not headings */
   /* The three folds inside a chapter are the only things here you have to OPEN,
      so they say so: an outlined chip with a triangle that turns when it is open.
      Quiet, but unmistakably a control rather than a heading. */
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-viz .p-Collapse-header,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-practice .p-Collapse-header,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-code .p-Collapse-header{
+  body.nbquiet .acc-viz .jupyter-widget-Collapse-header,body.nbquiet .acc-viz .p-Collapse-header,body.nbquiet .acc-practice .jupyter-widget-Collapse-header,body.nbquiet .acc-practice .p-Collapse-header,body.nbquiet .acc-code .jupyter-widget-Collapse-header,body.nbquiet .acc-code .p-Collapse-header{
       font-size:.76em!important;letter-spacing:1.7px!important;
       text-transform:uppercase!important;color:#6b7a88!important;
       width:fit-content!important;max-width:94%%!important;
@@ -893,22 +809,10 @@
       padding:6px 20px!important;margin:14px auto 8px!important;
       background:#f8fafb!important;cursor:pointer!important;
       transition:background .18s ease,border-color .18s ease,color .18s ease;}
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-header:hover,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-header:hover,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-header:hover{
+  body.nbquiet .acc-viz .jupyter-widget-Collapse-header:hover,body.nbquiet .acc-practice .jupyter-widget-Collapse-header:hover,body.nbquiet .acc-code .jupyter-widget-Collapse-header:hover{
       background:#eef3f7!important;border-color:#c3d0da!important;color:#33475b!important;}
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-viz .p-Collapse-header *,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-practice .p-Collapse-header *,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-code .p-Collapse-header *{color:inherit!important;}
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-viz .p-Collapse-header::before,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-practice .p-Collapse-header::before,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-code .p-Collapse-header::before{
+  body.nbquiet .acc-viz .jupyter-widget-Collapse-header *,body.nbquiet .acc-viz .p-Collapse-header *,body.nbquiet .acc-practice .jupyter-widget-Collapse-header *,body.nbquiet .acc-practice .p-Collapse-header *,body.nbquiet .acc-code .jupyter-widget-Collapse-header *,body.nbquiet .acc-code .p-Collapse-header *{color:inherit!important;}
+  body.nbquiet .acc-viz .jupyter-widget-Collapse-header::before,body.nbquiet .acc-viz .p-Collapse-header::before,body.nbquiet .acc-practice .jupyter-widget-Collapse-header::before,body.nbquiet .acc-practice .p-Collapse-header::before,body.nbquiet .acc-code .jupyter-widget-Collapse-header::before,body.nbquiet .acc-code .p-Collapse-header::before{
       content:""!important;display:inline-block!important;
       width:0!important;height:0!important;
       border-left:6px solid currentColor;border-top:4.5px solid transparent;
@@ -916,40 +820,24 @@
       margin-right:11px!important;vertical-align:middle;
       transform-origin:30%% 50%%;
       transition:transform .2s cubic-bezier(.34,.9,.35,1);}
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-open>.jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-viz .p-Collapse-open>.p-Collapse-header::before,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-open>.jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-practice .p-Collapse-open>.p-Collapse-header::before,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-open>.jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-code .p-Collapse-open>.p-Collapse-header::before{
+  body.nbquiet .acc-viz .jupyter-widget-Collapse-open>.jupyter-widget-Collapse-header::before,body.nbquiet .acc-viz .p-Collapse-open>.p-Collapse-header::before,body.nbquiet .acc-practice .jupyter-widget-Collapse-open>.jupyter-widget-Collapse-header::before,body.nbquiet .acc-practice .p-Collapse-open>.p-Collapse-header::before,body.nbquiet .acc-code .jupyter-widget-Collapse-open>.jupyter-widget-Collapse-header::before,body.nbquiet .acc-code .p-Collapse-open>.p-Collapse-header::before{
       transform:rotate(90deg);}
-  body[data-jp-theme-light="false"].nbquiet .acc-viz .jupyter-widget-Collapse-header,
-  body[data-jp-theme-light="false"].nbquiet .acc-practice .jupyter-widget-Collapse-header,
-  body[data-jp-theme-light="false"].nbquiet .acc-code .jupyter-widget-Collapse-header{
+  body[data-jp-theme-light="false"].nbquiet .acc-viz .jupyter-widget-Collapse-header,body[data-jp-theme-light="false"].nbquiet .acc-practice .jupyter-widget-Collapse-header,body[data-jp-theme-light="false"].nbquiet .acc-code .jupyter-widget-Collapse-header{
       background:#242b32!important;border-color:#3a444e!important;color:#9fb0bf!important;}
-  body[data-jp-theme-light="false"].nbquiet .acc-viz .jupyter-widget-Collapse-header:hover,
-  body[data-jp-theme-light="false"].nbquiet .acc-practice .jupyter-widget-Collapse-header:hover,
-  body[data-jp-theme-light="false"].nbquiet .acc-code .jupyter-widget-Collapse-header:hover{
+  body[data-jp-theme-light="false"].nbquiet .acc-viz .jupyter-widget-Collapse-header:hover,body[data-jp-theme-light="false"].nbquiet .acc-practice .jupyter-widget-Collapse-header:hover,body[data-jp-theme-light="false"].nbquiet .acc-code .jupyter-widget-Collapse-header:hover{
       background:#2d353d!important;border-color:#4b5763!important;color:#d4e0ea!important;}
-  body.nbquiet .acc-plain .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-plain .p-Collapse-header{color:#6f7d8a!important;}
-  body.nbquiet .acc-plain .jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-plain .p-Collapse-header *{color:#6f7d8a!important;}
+  body.nbquiet .acc-plain .jupyter-widget-Collapse-header,body.nbquiet .acc-plain .p-Collapse-header{color:#6f7d8a!important;}
+  body.nbquiet .acc-plain .jupyter-widget-Collapse-header *,body.nbquiet .acc-plain .p-Collapse-header *{color:#6f7d8a!important;}
   /* the group headers keep their "— text —" rules, only quieter */
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
       border-bottom:0!important;font-size:1.02em!important;
       text-transform:uppercase!important;letter-spacing:2px!important;
       color:#7a8794!important;}
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header *,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header *{color:#7a8794!important;}
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header *,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header *{color:#7a8794!important;}
   body[data-jp-theme-light="false"].nbquiet .nbbox{
       background:#20262c!important;border-color:#333d47!important;}
   body[data-jp-theme-light="false"].nbquiet .nbbox-grey{background:#1c2127!important;}
-  body[data-jp-theme-light="false"].nbquiet .nbbox-interp,
-  body[data-jp-theme-light="false"].nbquiet .nbbox-sol{
+  body[data-jp-theme-light="false"].nbquiet .nbbox-interp,body[data-jp-theme-light="false"].nbquiet .nbbox-sol{
       background:#1a2621!important;border-color:#2f4a3c!important;}
   /* 2026-09-30 (E10.M1) — these two rules were dropped by the browser until
      now (the build's _dedupe cut `:where(a,b)` apart). Revived, they must not
@@ -980,57 +868,47 @@
   html body .nbcorner > :is(.nbbtn,.nbzoomgrp,.nbprofile,.nbwid){
       box-sizing:border-box;min-width:34px;height:34px;padding:0 8px;
       display:inline-flex;align-items:center;justify-content:center;gap:4px;
-      background:color-mix(in srgb,var(--nbskin-surf,#ffffff) 92%%,transparent)!important;
+      background:color-mix(in srgb,var(--nbs-surf,#ffffff) 92%%,transparent)!important;
       -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-      color:var(--nbskin-ink,#1f2933)!important;
-      border:1px solid var(--nbskin-line,#c3ced8)!important;
-      border-radius:min(var(--nbskin-pill-r,10px),17px)!important;
-      font-family:var(--nbskin-font,inherit);font-size:15px;font-weight:700;
+      color:var(--nbs-ink,#1f2933)!important;
+      border:1px solid var(--nbs-line,#c3ced8)!important;
+      border-radius:min(var(--nbs-pill-r,10px),17px)!important;
+      font-family:var(--nbs-font,inherit);font-size:15px;font-weight:700;
       box-shadow:0 2px 10px rgba(20,30,40,.16);
       transition:transform var(--nbm-grow-dur,.18s) var(--nbm-spin-ease,ease),
                  box-shadow .18s ease,border-color .18s ease;}
   html body .nbcorner > .nbzoomgrp .nbbtn{background:transparent!important;border:0!important;
       height:28px;color:inherit!important;}
-  html body .nbcorner > :is(.nbbtn,.nbwid):hover,
-  html body .nbcorner > :is(.nbbtn,.nbwid):focus-visible{
+  html body .nbcorner > :is(.nbbtn,.nbwid):hover,html body .nbcorner > :is(.nbbtn,.nbwid):focus-visible{
       transform:translateX(2px);
-      border-color:var(--nbskin-acc2,#2c6e91)!important;
-      box-shadow:0 3px 14px rgba(20,30,40,.22),0 0 0 1px var(--nbskin-acc2,#2c6e91);
+      border-color:var(--nbs-acc2,#2c6e91)!important;
+      box-shadow:0 3px 14px rgba(20,30,40,.22),0 0 0 1px var(--nbs-acc2,#2c6e91);
       outline:none;}
-  html body .nbcorner > :is(.nbbtn,.nbwid).on,
-  html body .nbcorner > :is(.nbbtn,.nbwid)[aria-pressed="true"]{
-      border-color:var(--nbskin-acc,#1d5c8a)!important;
-      color:var(--nbskin-acc,#1d5c8a)!important;}
+  html body .nbcorner > :is(.nbbtn,.nbwid).on,html body .nbcorner > :is(.nbbtn,.nbwid)[aria-pressed="true"]{
+      border-color:var(--nbs-acc,#1d5c8a)!important;
+      color:var(--nbs-acc,#1d5c8a)!important;}
   html body.nbdark .nbcorner > :is(.nbbtn,.nbzoomgrp,.nbprofile,.nbwid){
       box-shadow:0 2px 12px rgba(0,0,0,.45);}
-  html body.nbskin-retro .nbcorner > :is(.nbbtn,.nbzoomgrp,.nbprofile,.nbwid){
-      border-radius:0!important;box-shadow:3px 3px 0 var(--nbskin-line,#c8a878);
-      -webkit-backdrop-filter:none;backdrop-filter:none;
-      background:var(--nbskin-surf)!important;}
-  html body.nbskin-retro .nbcorner > :is(.nbbtn,.nbwid):hover{
-      transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--nbskin-acc,#a8460f);}
-  html body.nbskin-cyber .nbcorner > :is(.nbbtn,.nbzoomgrp,.nbprofile,.nbwid){
-      box-shadow:0 0 0 1px color-mix(in srgb,var(--nbskin-acc) 35%%,transparent),
-                 0 0 12px color-mix(in srgb,var(--nbskin-acc) 18%%,transparent);}
-  html body.nbskin-fairy .nbcorner > :is(.nbbtn,.nbzoomgrp,.nbprofile,.nbwid){
-      box-shadow:0 4px 16px color-mix(in srgb,var(--nbmark,#b06cff) 22%%,transparent);}
+  
+  
+  
+  
   /* the tooltip bubble (Paket 7, needs the script: title → data-nbtip, one
      `.nbtip` element it moves and fills). Skin surface and ink, small,
      never over the pointer; `data-side` = where it sits of its anchor. */
   .nbtip{position:fixed;z-index:1500;pointer-events:none;max-width:260px;
       padding:5px 9px;font-size:.8em;line-height:1.35;font-weight:600;
-      font-family:var(--nbskin-font,inherit);
-      background:var(--nbskin-ink,#1f2933);color:var(--nbskin-surf,#ffffff);
-      border:1px solid var(--nbskin-line,#c3ced8);
-      border-radius:min(var(--nbskin-r,6px),8px);
+      font-family:var(--nbs-font,inherit);
+      background:var(--nbs-ink,#1f2933);color:var(--nbs-surf,#ffffff);
+      border:1px solid var(--nbs-line,#c3ced8);
+      border-radius:min(var(--nbs-r,6px),8px);
       box-shadow:0 4px 14px rgba(20,30,40,.22);
       opacity:0;transform:translateY(2px);
       transition:opacity .12s ease,transform .12s ease;}
   .nbtip.on{opacity:1;transform:none;}
-  body.nbskin-retro .nbtip{border-radius:0;box-shadow:3px 3px 0 var(--nbskin-line);}
-  body.nbskin-cyber .nbtip{background:var(--nbskin-surf);color:var(--nbskin-acc);
-      border-color:var(--nbskin-acc);box-shadow:0 0 10px color-mix(in srgb,var(--nbskin-acc) 35%%,transparent);}
-  body.nbskin-fairy .nbtip{border-radius:12px;}
+  
+  
+  
   @media (prefers-reduced-motion:reduce){ .nbtip,.nbcorner > *{transition:none!important;} }
 
   /* ======================================================================
@@ -1039,19 +917,15 @@
      !important); the rules above had none either and lost (R2 image: the
      bubble in the script's grey). The skin's look now carries !important;
      position (left/top) stays the script's. */
-  html body .nbtip{background:var(--nbskin-surf,#fff)!important;color:var(--nbskin-ink,#1f2933)!important;
-      border:1px solid var(--nbskin-line,#c3ced8)!important;
-      border-radius:min(var(--nbskin-r,8px),10px)!important;
-      font-family:var(--nbskin-font,inherit)!important;font-size:12px!important;line-height:1.4!important;
+  html body .nbtip{background:var(--nbs-surf,#fff)!important;color:var(--nbs-ink,#1f2933)!important;
+      border:1px solid var(--nbs-line,#c3ced8)!important;
+      border-radius:min(var(--nbs-r,8px),10px)!important;
+      font-family:var(--nbs-font,inherit)!important;font-size:12px!important;line-height:1.4!important;
       padding:5px 9px!important;box-shadow:0 6px 18px rgba(0,0,0,.16)!important;
       max-width:260px!important;white-space:normal!important;}
-  html body.nbskin-retro .nbtip{border-radius:0!important;border-color:var(--nbskin-acc2)!important;
-      box-shadow:3px 3px 0 var(--nbskin-line)!important;}
-  html body.nbskin-cyber .nbtip{color:var(--nbskin-acc)!important;border-color:var(--nbskin-acc)!important;
-      box-shadow:0 0 12px color-mix(in srgb,var(--nbskin-acc) 40%%,transparent)!important;
-      letter-spacing:.4px!important;}
-  html body.nbskin-fairy .nbtip{border-radius:14px!important;
-      box-shadow:0 6px 20px color-mix(in srgb,var(--nbskin-acc) 28%%,transparent)!important;}
+  
+  
+  
 
   /* ======================================================================
      2026-09-29 (Eilauftrag E6.6, Oberfläche, Skizze) — THE LENS LOOKS AS IT
@@ -1072,34 +946,32 @@
       box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;
       width:34px!important;height:34px!important;min-width:34px!important;
       font-size:15px!important;line-height:1!important;
-      background:color-mix(in srgb,var(--nbskin-surf,#ffffff) 92%%,transparent)!important;
-      border:1px solid var(--nbskin-line,#c3ced8)!important;
-      border-radius:min(var(--nbskin-pill-r,10px),17px)!important;
+      background:color-mix(in srgb,var(--nbs-surf,#ffffff) 92%%,transparent)!important;
+      border:1px solid var(--nbs-line,#c3ced8)!important;
+      border-radius:min(var(--nbs-pill-r,10px),17px)!important;
       box-shadow:0 2px 10px rgba(20,30,40,.16);
       pointer-events:none;}
   html body.nbdark #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc > .nbslval{box-shadow:0 2px 12px rgba(0,0,0,.45);}
-  html body.nbskin-retro #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc > .nbslval{
-      border-radius:0!important;box-shadow:3px 3px 0 var(--nbskin-line,#c8a878);}
-  html body.nbskin-fairy #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc > .nbslval{
-      box-shadow:0 4px 16px color-mix(in srgb,var(--nbmark,#b06cff) 22%%,transparent);}
+  
+  
   html body #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc .nbslider{
-      background:var(--nbskin-line,#cfd7de)!important;border-radius:999px!important;
+      background:var(--nbs-line,#cfd7de)!important;border-radius:999px!important;
       box-shadow:none!important;}
   html body #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc .nbslider:not([style*="vertical"]){
       width:110px;height:4px!important;}
   html body #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc .nbslider::-webkit-slider-thumb{
       width:14px!important;height:14px!important;border-radius:50%%!important;
-      background:var(--nbskin-acc,#4a9fd5)!important;
+      background:var(--nbs-acc,#4a9fd5)!important;
       box-shadow:0 1px 3px rgba(20,30,40,.30)!important;}
   html body #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc .nbslider::-moz-range-thumb{
       width:14px!important;height:14px!important;border-radius:50%%!important;
-      background:var(--nbskin-acc,#4a9fd5)!important;}
-  html body.nbskin-retro #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc .nbslider::-webkit-slider-thumb{border-radius:0!important;}
+      background:var(--nbs-acc,#4a9fd5)!important;}
+  
   /* while the script still stands the slider up (16 px wide box), the
      track is drawn slim in its middle instead of filling the box */
   html body #nbpanel-root#nbpanel-root .nbcorner > .nbzoomgrp.nbz-doc .nbslider[style*="vertical"]{
-      background:linear-gradient(90deg,transparent calc(50%% - 2px),var(--nbskin-line,#cfd7de) calc(50%% - 2px),
-                 var(--nbskin-line,#cfd7de) calc(50%% + 2px),transparent calc(50%% + 2px))!important;}
+      background:linear-gradient(90deg,transparent calc(50%% - 2px),var(--nbs-line,#cfd7de) calc(50%% - 2px),
+                 var(--nbs-line,#cfd7de) calc(50%% + 2px),transparent calc(50%% + 2px))!important;}
 
   /* ======================================================================
      2026-09-29 — EILAUFTRAG E8.14 (Oberfläche, Skizze; Klick/Zustand macht
@@ -1117,8 +989,8 @@
   html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip{
       width:calc(28px * var(--nbk,1))!important;height:calc(28px * var(--nbk,1))!important;
       min-height:0!important;padding:0!important;box-sizing:border-box!important;
-      border-radius:50%%!important;border:1.5px solid var(--nbskin-acc,#1d5c8a)!important;
-      background:var(--nbpanel-surf,var(--nbskin-surf,#fff))!important;
+      border-radius:50%%!important;border:1.5px solid var(--nbs-acc,#1d5c8a)!important;
+      background:var(--nbpanel-surf,var(--nbs-surf,#fff))!important;
       box-shadow:0 1px 4px rgba(0,0,0,.18)!important;cursor:pointer;
       transition:background .15s ease,box-shadow .15s ease,transform .15s ease;}
   html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip span{display:none!important;}
@@ -1127,18 +999,18 @@
       content:''!important;position:absolute!important;left:50%%!important;top:50%%!important;
       width:calc(8px * var(--nbk,1))!important;height:calc(8px * var(--nbk,1))!important;
       margin:0!important;box-sizing:border-box;opacity:1!important;
-      border:0!important;border-left:2.5px solid var(--nbskin-acc,#1d5c8a)!important;
-      border-bottom:2.5px solid var(--nbskin-acc,#1d5c8a)!important;
+      border:0!important;border-left:2.5px solid var(--nbs-acc,#1d5c8a)!important;
+      border-bottom:2.5px solid var(--nbs-acc,#1d5c8a)!important;
       transform:translate(-30%%,-50%%) rotate(45deg)!important;
       transition:transform .32s cubic-bezier(.3,.7,.3,1)!important;}
   html body #nbpanel-root#nbpanel-root#nbpanel-root.vert:is([data-names="1"],.nbnames:not(.nbnotext):not([data-names]),.nbpanel-open) .nbgrip::after{
       transform:translate(-70%%,-50%%) rotate(225deg)!important;}
   html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip:is(:hover,:focus-visible,.nbdragging){
-      background:var(--nbskin-acc,#1d5c8a)!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbskin-acc,#1d5c8a) 22%%,transparent),
+      background:var(--nbs-acc,#1d5c8a)!important;
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbs-acc,#1d5c8a) 22%%,transparent),
                  0 2px 6px rgba(0,0,0,.22)!important;}
   html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip:is(:hover,:focus-visible,.nbdragging)::after{
-      border-color:var(--nbpanel-surf,var(--nbskin-surf,#fff))!important;}
+      border-color:var(--nbpanel-surf,var(--nbs-surf,#fff))!important;}
 
   /* ======================================================================
      2026-09-30 — EILAUFTRAG E11.11 (Oberfläche; das Ziehen macht JS,
@@ -1157,15 +1029,14 @@
       margin:0 0 0 calc(-3.5px * var(--nbk,1))!important;
       top:calc(-9px * var(--nbk,1))!important;bottom:calc(-9px * var(--nbk,1))!important;height:auto!important;
       border:0!important;border-radius:0!important;box-shadow:none!important;mix-blend-mode:normal!important;
-      background:var(--nbread,var(--nbskin-acc,#1d5c8a))!important;
+      background:var(--nbread,var(--nbs-acc,#1d5c8a))!important;
       clip-path:polygon(50%% 0,100%% calc(5px * var(--nbk,1)),50%% calc(5px * var(--nbk,1)),
                         50%% calc(100%% - 5px * var(--nbk,1)),100%% calc(100%% - 5px * var(--nbk,1)),50%% 100%%,
                         0 calc(100%% - 5px * var(--nbk,1)),50%% calc(100%% - 5px * var(--nbk,1)),
                         50%% calc(5px * var(--nbk,1)),0 calc(5px * var(--nbk,1)))!important;
       opacity:.5!important;transform:none!important;pointer-events:none!important;
       transition:opacity .15s ease!important;}
-  html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip:is(:hover,:focus-visible,.nbdragging)::before,
-  html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert.nbread-drag .nbgrip::before{
+  html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip:is(:hover,:focus-visible,.nbdragging)::before,html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert.nbread-drag .nbgrip::before{
       opacity:1!important;}
   @media print{ html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip::before{display:none!important;} }
 
@@ -1216,22 +1087,22 @@
      mit !important gegen den Rueckfall; Lage (top/bottom/left/right) und
      display bleiben JS. Zeile wie im Fenster: Text links, Balken rechts. */
   html body #nbpanel-root .nbrail > :is(.nbp-xp,.nbp-cur){box-sizing:border-box!important;
-      font-family:var(--nbskin-font,inherit)!important;font-size:calc(12px * var(--nbmkz,1))!important;line-height:1.3!important;
-      color:var(--nbskin-ink,#1f2933)!important;}
+      font-family:var(--nbs-font,inherit)!important;font-size:calc(12px * var(--nbmkz,1))!important;line-height:1.3!important;
+      color:var(--nbs-ink,#1f2933)!important;}
   html body #nbpanel-root .nbrail > .nbp-xp{flex-direction:row!important;align-items:center!important;gap:8px!important;
       padding:5px 10px!important;top:6px!important;
-      background:color-mix(in srgb,var(--nbskin-surf,#fff) 92%%,transparent)!important;border:1px solid var(--nbskin-line,#c3ced8)!important;
-      border-radius:min(var(--nbskin-r,10px),12px)!important;box-shadow:0 2px 10px rgba(20,30,40,.10)!important;}
-  html body #nbpanel-root .nbrail > .nbp-xp > .nbp-xp-t{flex:0 0 auto;font-weight:600!important;white-space:nowrap;color:var(--nbskin-quiet,#55636f)!important;}
+      background:color-mix(in srgb,var(--nbs-surf,#fff) 92%%,transparent)!important;border:1px solid var(--nbs-line,#c3ced8)!important;
+      border-radius:min(var(--nbs-r,10px),12px)!important;box-shadow:0 2px 10px rgba(20,30,40,.10)!important;}
+  html body #nbpanel-root .nbrail > .nbp-xp > .nbp-xp-t{flex:0 0 auto;font-weight:600!important;white-space:nowrap;color:var(--nbs-quiet,#55636f)!important;}
   html body #nbpanel-root .nbrail > .nbp-xp > .nbp-xp-bar{position:relative;flex:1 1 auto;min-width:24px;
-      height:calc(8px * var(--nbmkz,1))!important;border-radius:999px!important;background:var(--nbskin-track,#d7dfe7)!important;
-      box-shadow:inset 0 0 0 1px var(--nbskin-line,#c3ced8);}
+      height:calc(8px * var(--nbmkz,1))!important;border-radius:999px!important;background:var(--nbs-track,#d7dfe7)!important;
+      box-shadow:inset 0 0 0 1px var(--nbs-line,#c3ced8);}
   html body #nbpanel-root .nbrail > .nbp-xp .nbp-xp-fill{border-radius:999px!important;background:#237a52!important;transition:width .3s;}
-  html body.nbskin-cyber #nbpanel-root .nbrail > .nbp-xp .nbp-xp-fill{background:var(--nbskin-acc)!important;box-shadow:0 0 8px var(--nbskin-acc);}
+  
   html body #nbpanel-root .nbrail[data-nbc1=shut] > .nbp-xp{padding:4px!important;gap:0!important;}
   html body #nbpanel-root .nbrail > .nbp-cur{padding:4px 8px!important;bottom:4px!important;font-weight:700!important;
-      color:var(--nbskin-acc,#1d5c8a)!important;
-      background:color-mix(in srgb,var(--nbskin-surf,#fff) 92%%,transparent)!important;border-top:1px solid var(--nbskin-line,#c3ced8)!important;}
+      color:var(--nbs-acc,#1d5c8a)!important;
+      background:color-mix(in srgb,var(--nbs-surf,#fff) 92%%,transparent)!important;border-top:1px solid var(--nbs-line,#c3ced8)!important;}
   /* die Schiene blendet oben und unten 84 px aus (01-base E8.20, Maske auf .nbrail): die beiden Zeilen
      liegen darin und waren blass. Ihr Band (--nbp-band) bleibt voll da; die Marken blenden darunter bzw.
      darueber aus wie bisher am Rand */

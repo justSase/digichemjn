@@ -65,7 +65,8 @@ PROBE_JS = r"""() => {
           play: pr && pr.width > 2 ? [Math.round(pr.left), Math.round(pr.top), Math.round(pr.right), Math.round(pr.bottom)] : null,
           viewBottom: scb, probes: n, docHits: doc, lines: Array.from(hits),
           rail: !!(host && getComputedStyle(host).display !== 'none' && host.querySelector('.nbmap')),
-          forms: !!(cov && cov.querySelector('.nbmode .nbmode-opt') && cov.querySelector('.nblang .nblang-opt') && cov.querySelector('.nbacct')),
+          forms: !!(cov && cov.querySelector('.nbmode .nbmode-opt') && cov.querySelector('.nblang .nblang-opt')),
+          login: !!(cov && cov.querySelector('.nbacct, .nbacct-fold')),     // 19.11. P0: no log-in on the cover
           run: f ? f.getAttribute('data-nbid') : null,
           theme: document.body.getAttribute('data-jp-theme-light')};
 }"""
@@ -126,7 +127,8 @@ with sync_playwright() as p:
             elif any(abs(a - c) > 1 for a, c in zip(r["coverBox"], r["area"])): v.append("1 cover %s ≠ notebook %s" % (r["coverBox"], r["area"]))
             if r["rail"]: v.append("1 the timeline panel shows over the cover")
             if r["docHits"]: v.append("2 %d probes on code/document (%s)" % (r["docHits"], "; ".join(r["lines"])[:80]))
-            if not r["forms"]: v.append("3 content/language/login not on the cover")
+            if not r["forms"]: v.append("3 content/language not on the cover")
+            if r.get("login"): v.append("3 a log-in is still on the cover (P0: none in the notebooks)")
             if OUT and (w, h) == (1400, 900) and theme.endswith("Light"):
                 pg.evaluate("""() => [].forEach.call(document.querySelectorAll('.jp-toast-button, .jp-Notification-Toast button'),
                     function(b){ if (b.textContent.trim() === 'No') b.click(); })""")

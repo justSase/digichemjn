@@ -6,7 +6,8 @@ standard library and IPython only — no numpy, no matplotlib, no ipywidgets: Ru
 soon as the kernel answers (Dirigent 27.10.: "Run All → Deckblatt 6,1–6,4 s" in Lab, lesen.html 0,6 s).
 
   _nbp_main(g)       DIGICHEM_LAB=1 → the Lab document as before (the cargo _NBZ, built in the kernel: the build
-                     itself, py_e36 R1, the suites of the Lab). Otherwise: the language (DIGICHEM_LANG, the stored
+                     itself, py_e36 R1, the suites of the Lab) — only in a file built with DIGICHEM_LAB=1 (E40 P1;
+                     the download has no cargo: a line on stderr, then the reading window). Otherwise: the language (DIGICHEM_LANG, the stored
                      choice ~/.digichemjn/<id>.lang and beside the notebook — the newer wins, as notebook_lang();
                      else the build's), ONE output = the reading version of the build in that language, put back
                      together from its skeleton and the hull blocks (<style>/<script> of the kernel's output, the
@@ -55,10 +56,48 @@ def _nbp_lang(d):
     return d.get("lang") or "en"
 
 
+def _nbp_doc(d, lang):
+    """The skeleton of one language: format /1 carries it whole (doc), /2 as numbered pieces both languages share
+    (teile + rezept; ["z", [...]] = a data-z value packed again from its pieces, zlib 9 + base64 as in the kernel;
+    ["p", from, n] = a stretch of what is built already: the picture before it)."""
+    if "doc" in d:
+        return d["doc"].get(lang) or d["doc"]["en"]
+    import base64, zlib
+    T = d["teile"]
+
+    def bau(r):
+        o = []
+        for i in r:
+            if isinstance(i, int):
+                o.append(T[i])
+            elif i[0] == "z":
+                o.append(base64.b64encode(zlib.compress(bau(i[1]).encode("utf-8"), 9)).decode("ascii"))
+            else:                                   # ["p", from, n]: n characters of what is built, from position `from`
+                s = "".join(o)
+                o = [s, s[i[1]:i[1] + i[2]]]
+        return "".join(o)
+    return bau(d["rezept"].get(lang) or d["rezept"]["en"])
+
+
+def _nbp_blocks(d):
+    """The hull blocks; R5: the fonts travel as raw woff2 after the dot of _NBP (lengths in d["schriften"])."""
+    if not d.get("schriften"):
+        return d["blocks"]
+    if "blocks" not in _NBP_STATE:
+        import base64
+        raw, out, at = base64.b85decode(_NBP.split(".")[1]), [], 0       # noqa: F821 — the cell's line
+        for n in d["schriften"]:
+            out.append(base64.b64encode(raw[at:at + n]).decode("ascii"))
+            at += n
+        _NBP_STATE["blocks"] = [__import__("re").sub("\x02(\\d+)\x02", lambda m: out[int(m.group(1))], b)
+                                for b in d["blocks"]]
+    return _NBP_STATE["blocks"]
+
+
 def _nbp_html(d, lang):
     import json, re
-    sk = d["doc"].get(lang) or d["doc"]["en"]
-    blocks = d["blocks"]
+    sk = _nbp_doc(d, lang)
+    blocks = _nbp_blocks(d)
     doc = re.sub("\x00(\\d+)\x00", lambda m: blocks[int(m.group(1))], sk)
     # the output STARTS with the reading version, as the kernel's did (viewers and suites look for it there); the
     # package data go INSIDE it, first child (claude/VERTRAG-E38-js.md: the reader reads
@@ -78,7 +117,9 @@ def _nbp_html(d, lang):
 # start (hosted(): there the Lab document was the interface). The package has no Lab document: this stand-in puts
 # the same output into a page of its own (iframe srcdoc, same origin: the same localStorage, pruefe() reaches it)
 # — where VS Code, PyCharm, Colab put every output anyway — and the reader starts there as in lesen.html. The
-# frame is as tall as its page. Without a run (saved file, not trusted) nothing of this runs: the reading version
+# frame is as tall as the body of its page (E40 C1: not the root, whose scrollHeight never drops below the frame — the
+# frame started at screen − 200, the reader's window is screen − 240: 38 px of empty frame under it, and it never
+# shrank after ↕); its canvas stays transparent through color-scheme (15-reader.css, E40 C1). Without a run (saved file, not trusted) nothing of this runs: the reading version
 # stands as plain HTML, as before. (For JS: once the reader starts by itself next to a package output — e.g.
 # .nbreading[data-nbrw-paket] — this goes.)
 _NBP_RAHMEN = (
@@ -93,7 +134,7 @@ _NBP_RAHMEN = (
     "f.srcdoc='<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
     "</head><body style=\"margin:0\">'+c.innerHTML+'</body></html>';"
     "rd.style.display='none';box.appendChild(f);"
-    "function fit(){try{var d=f.contentDocument;if(!d||!d.documentElement)return;var h=d.documentElement.scrollHeight;"
+    "function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;var h=d.body.scrollHeight;"
     "if(h>40&&Math.abs(h-f.offsetHeight)>1)f.style.height=h+'px'}catch(e){}}"
     "f.addEventListener('load',function(){fit();try{new f.contentWindow.ResizeObserver(fit).observe(f.contentDocument.documentElement)}"
     "catch(e){setInterval(fit,400)}setTimeout(fit,300);setTimeout(fit,1500)})})();</script>")
@@ -155,7 +196,7 @@ def pruefe(key, *fns):
         ok, tip = prog["_nbrw_check"](ns)
     except Exception as e:
         ok, tip = False, _nbp_t("Your function ran but crashed on the test inputs: %r" % (e,),
-                                "Ihre Funktion lief, brach aber bei den Testwerten ab: %r" % (e,))
+                                "Deine Funktion lief, brach aber bei den Testwerten ab: %r" % (e,))
     if ok:
         _nbp_say(True, _nbp_t("correct, well done!", "richtig, gut gemacht!") + (" " + str(tip) if tip else ""), key)
     else:
@@ -195,7 +236,12 @@ def _nbp_live(nr, **values):
 def _nbp_main(g):
     import os
     if os.environ.get("DIGICHEM_LAB") == "1":
-        return g["_nbz_run"](g["_NBZ"], g)
+        if "_NBZ" in g and "_nbz_run" in g:
+            return g["_nbz_run"](g["_NBZ"], g)
+        # E40 P1: the download carries no cargo — say so once (stderr), show the reading window
+        import sys
+        sys.stderr.write("DigiChemJN: DIGICHEM_LAB=1, but this file carries no Lab document (built without "
+                         "DIGICHEM_LAB=1) - showing the reading window.\n")
     _NBP_STATE["lang"] = _nbp_lang(_NBP_DATA)
     show()
     return None

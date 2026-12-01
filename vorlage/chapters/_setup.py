@@ -20,6 +20,7 @@ set_metadata(
     doi="", repo="",
     audience="Audience (degree programme, semester)",
     prerequisites="Prior knowledge (placeholder)",
+    prerequisites_de="Vorwissen (Platzhalter)",   # R9: Vorwissen auf Deutsch (Startseite der App)
     keywords=["keyword 1", "keyword 2", "OER", "Jupyter", "DigiChemJN"],
     source="Source of the content (script, chapter, pages)",
 )

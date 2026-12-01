@@ -27,24 +27,13 @@
      __nbPrintLight). The widgets' input fields print as they are. */
   @media print{
     /* 1. the shell */
-    body:where(.nb-dc-active) #jp-top-panel,body:where(.nb-dc-active) #jp-menu-panel,body:where(.nb-dc-active) .jp-SideBar,body:where(.nb-dc-active) #jp-left-stack,body:where(.nb-dc-active) #jp-right-stack,
-    body:where(.nb-dc-active) #jp-bottom-panel,body:where(.nb-dc-active) .lm-DockPanel-tabBar,.jp-NotebookPanel-toolbar:where([data-digichem],.nbrail-own),
-    :where([data-digichem],.nbrail-own) .jp-Notebook-footer,:where([data-digichem],.nbrail-own) .jp-Notebook-ExecutionIndicator,:where([data-digichem],.nbrail-own) .jp-Toolbar,
-    body:where(.nb-dc-active) .lm-SplitPanel-handle,body:where(.nb-dc-active) .lm-DockPanel-handle,body:where(.nb-dc-active) .jp-Dialog,body:where(.nb-dc-active) .lm-Menu{display:none!important;}
+    body:where(.nb-dc-active) #jp-top-panel,body:where(.nb-dc-active) #jp-menu-panel,body:where(.nb-dc-active) .jp-SideBar,body:where(.nb-dc-active) #jp-left-stack,body:where(.nb-dc-active) #jp-right-stack,body:where(.nb-dc-active) #jp-bottom-panel,body:where(.nb-dc-active) .lm-DockPanel-tabBar,.jp-NotebookPanel-toolbar:where([data-digichem],.nbrail-own),:where([data-digichem],.nbrail-own) .jp-Notebook-footer,:where([data-digichem],.nbrail-own) .jp-Notebook-ExecutionIndicator,:where([data-digichem],.nbrail-own) .jp-Toolbar,body:where(.nb-dc-active) .lm-SplitPanel-handle,body:where(.nb-dc-active) .lm-DockPanel-handle,body:where(.nb-dc-active) .jp-Dialog,body:where(.nb-dc-active) .lm-Menu{display:none!important;}
     /* 1. the panel, the drawer windows, every control */
-    #nbpanel-root,.nbpanel-host,.nbdock,.nbbtn,.nbgrip,.nbcover-play,.nbprog,
-    .nblockwin,:where([data-digichem],.nbrail-own) .jupyter-button,:where([data-digichem],.nbrail-own) .widget-button,.nb-runall,
-    body:where(.nb-dc-active) .Toastify__toast-container,body:where(.nb-dc-active) .jp-toastContainer{display:none!important;}
+    #nbpanel-root,.nbpanel-host,.nbdock,.nbbtn,.nbgrip,.nbcover-play,.nbprog,.nblockwin,:where([data-digichem],.nbrail-own) .jupyter-button,:where([data-digichem],.nbrail-own) .widget-button,.nb-runall,body:where(.nb-dc-active) .Toastify__toast-container,body:where(.nb-dc-active) .jp-toastContainer{display:none!important;}
     /* 1. the cell furniture */
-    :where([data-digichem],.nbrail-own) .jp-InputPrompt,:where([data-digichem],.nbrail-own) .jp-OutputPrompt,:where([data-digichem],.nbrail-own) .jp-Collapser,:where([data-digichem],.nbrail-own) .jp-Cell-inputCollapser,
-    :where([data-digichem],.nbrail-own) .jp-OutputCollapser,:where([data-digichem],.nbrail-own) .jp-cell-toolbar,.jp-CodeCell:has(.acc-group) .jp-Cell-inputWrapper,
-    .jp-CodeCell:has(.acc-group) .jp-InputArea{display:none!important;}
+    :where([data-digichem],.nbrail-own) .jp-InputPrompt,:where([data-digichem],.nbrail-own) .jp-OutputPrompt,:where([data-digichem],.nbrail-own) .jp-Collapser,:where([data-digichem],.nbrail-own) .jp-Cell-inputCollapser,:where([data-digichem],.nbrail-own) .jp-OutputCollapser,:where([data-digichem],.nbrail-own) .jp-cell-toolbar,.jp-CodeCell:has(.acc-group) .jp-Cell-inputWrapper,.jp-CodeCell:has(.acc-group) .jp-InputArea{display:none!important;}
     /* 2. window-sized boxes become flow */
-    html:where(:has(> body.nb-dc-active)),body:where(.nb-dc-active),body:where(.nb-dc-active) #main,body:where(.nb-dc-active) #jp-main-content-panel,body:where(.nb-dc-active) #jp-main-split-panel,body:where(.nb-dc-active) #jp-main-vsplit-panel,
-    body:where(.nb-dc-active) #jp-main-dock-panel,body:where(.nb-dc-active) .lm-DockPanel,body:where(.nb-dc-active) .lm-DockPanel-widget,body:where(.nb-dc-active) .lm-TabPanel-stackedPanel,
-    body:where(.nb-dc-active) .lm-StackedPanel,.jp-NotebookPanel:where([data-digichem],.nbrail-own),.jp-NotebookPanel:where([data-digichem],.nbrail-own)>.lm-Widget,:where([data-digichem],.nbrail-own) .jp-Notebook,
-    :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,:where([data-digichem],.nbrail-own) .jp-WindowedPanel-inner,:where([data-digichem],.nbrail-own) .jp-WindowedPanel-viewport,
-    :where([data-digichem],.nbrail-own) .jp-Notebook .jp-Cell,:where([data-digichem],.nbrail-own) .jp-Cell-outputWrapper,:where([data-digichem],.nbrail-own) .jp-OutputArea{
+    html:where(:has(> body.nb-dc-active)),body:where(.nb-dc-active),body:where(.nb-dc-active) #main,body:where(.nb-dc-active) #jp-main-content-panel,body:where(.nb-dc-active) #jp-main-split-panel,body:where(.nb-dc-active) #jp-main-vsplit-panel,body:where(.nb-dc-active) #jp-main-dock-panel,body:where(.nb-dc-active) .lm-DockPanel,body:where(.nb-dc-active) .lm-DockPanel-widget,body:where(.nb-dc-active) .lm-TabPanel-stackedPanel,body:where(.nb-dc-active) .lm-StackedPanel,.jp-NotebookPanel:where([data-digichem],.nbrail-own),.jp-NotebookPanel:where([data-digichem],.nbrail-own)>.lm-Widget,:where([data-digichem],.nbrail-own) .jp-Notebook,:where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,:where([data-digichem],.nbrail-own) .jp-WindowedPanel-inner,:where([data-digichem],.nbrail-own) .jp-WindowedPanel-viewport,:where([data-digichem],.nbrail-own) .jp-Notebook .jp-Cell,:where([data-digichem],.nbrail-own) .jp-Cell-outputWrapper,:where([data-digichem],.nbrail-own) .jp-OutputArea{
       position:static!important;top:auto!important;left:auto!important;
       right:auto!important;bottom:auto!important;
       width:auto!important;height:auto!important;min-height:0!important;
@@ -64,8 +53,7 @@
     /* 3. every chapter open. No `break-after:avoid` on the headers: Chromium
        answered it by moving a header AND its whole group to a fresh page,
        which left page 1 and page 3 nearly blank (measured, 10 pages). */
-    :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-contents.lm-mod-hidden,
-    :where([data-digichem],.nbrail-own) .lm-Collapse-contents.lm-mod-hidden{display:block!important;}
+    :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-contents.lm-mod-hidden,:where([data-digichem],.nbrail-own) .lm-Collapse-contents.lm-mod-hidden{display:block!important;}
     /* the screen's reading measure is meaningless on paper */
     .nbbox,.nblock,.nbtitle-card{max-width:none!important;}
   }
@@ -87,59 +75,35 @@
      no ink at all passes over retro's #d1793b or fairy's #ff8fc4. The skins
      keep their character (a warm orange, a purple-to-pink) and gain a pill
      whose text is legible across its whole width, worst stop included. */
-  body[class*="nbskin-"] .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body[class*="nbskin-"] .acc-chapter>.lm-Collapse>.lm-Collapse-header,
-  body[class*="nbskin-"] .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body[class*="nbskin-"] .acc-chapter>.lm-Collapse>.lm-Collapse-header *,
-  body[class*="nbskin-"] :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,
-  body[class*="nbskin-"] :where([data-digichem],.nbrail-own) .lm-Collapse-header,
-  body[class*="nbskin-"] :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header *,
-  body[class*="nbskin-"] :where([data-digichem],.nbrail-own) .lm-Collapse-header *{
-      color:var(--nbskin-pill-ink,#ffffff)!important;}
-  body.nbskin-cyber{--nbskin-pill-ink:#c9f7ff;}
-  body.nbskin-retro{--nbskin-pill-ink:#fdf3e2;}
-  body.nbskin-fairy{--nbskin-pill-ink:#fff7fb;}
-  body.nbskin-retro :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,
-  body.nbskin-retro :where([data-digichem],.nbrail-own) .lm-Collapse-header{
-      background:linear-gradient(90deg,#8f3a0c,#a04d1a)!important;}
-  body.nbskin-fairy :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,
-  body.nbskin-fairy :where([data-digichem],.nbrail-own) .lm-Collapse-header{
-      background:linear-gradient(90deg,#7b32c2,#a8306f)!important;}
+  body.nbstil .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbstil .acc-chapter>.lm-Collapse>.lm-Collapse-header,body.nbstil .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbstil .acc-chapter>.lm-Collapse>.lm-Collapse-header *,body.nbstil :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,body.nbstil :where([data-digichem],.nbrail-own) .lm-Collapse-header,body.nbstil :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header *,body.nbstil :where([data-digichem],.nbrail-own) .lm-Collapse-header *{
+      color:var(--nbs-pill-ink,#ffffff)!important;}
+  
+  
+  
+  
+  
   /* ...and the same again one notch heavier, for the DARK page. The default
      dark ink is stated at `body.nbdark.nbquiet .acc-chapter>…>header *` —
      (0,5,1) — which is why, measured, a dark notebook showed #dce6ee on every
      pill whatever the skin, and a LOCKED chapter looked exactly as loud as an
      open one. The state had quietly stopped being visible in dark mode. */
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-chapter>.lm-Collapse>.lm-Collapse-header,
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-chapter>.lm-Collapse>.lm-Collapse-header *{
-      color:var(--nbskin-pill-ink,#ffffff)!important;}
+  body.nbdark.nbquiet.nbstil .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbdark.nbquiet.nbstil .acc-chapter>.lm-Collapse>.lm-Collapse-header,body.nbdark.nbquiet.nbstil .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbdark.nbquiet.nbstil .acc-chapter>.lm-Collapse>.lm-Collapse-header *{
+      color:var(--nbs-pill-ink,#ffffff)!important;}
   /* the locked pill has to out-weigh the rule just above it — a locked
      chapter is ALSO an .acc-chapter, and the attribute in that selector made
      it the heavier of the two. Counted, not guessed: (0,6,2) against (0,5,2). */
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-locked>.lm-Collapse>.lm-Collapse-header,
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbdark.nbquiet[class*="nbskin-"] .acc-locked>.lm-Collapse>.lm-Collapse-header *,
-  body.nbdark.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbdark.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header,
-  body.nbdark.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbdark.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *{
-      color:var(--nbskin-quiet)!important;}
-  body[class*="nbskin-"].nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body[class*="nbskin-"].nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header,
-  body[class*="nbskin-"].nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body[class*="nbskin-"].nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *{
-      color:var(--nbskin-quiet)!important;}
+  body.nbdark.nbquiet.nbstil .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbdark.nbquiet.nbstil .acc-locked>.lm-Collapse>.lm-Collapse-header,body.nbdark.nbquiet.nbstil .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbdark.nbquiet.nbstil .acc-locked>.lm-Collapse>.lm-Collapse-header *,body.nbdark.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbdark.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header,body.nbdark.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbdark.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *{
+      color:var(--nbs-quiet)!important;}
+  body.nbstil.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbstil.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header,body.nbstil.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbstil.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *{
+      color:var(--nbs-quiet)!important;}
 
   /* ---- the four pairs the sweep actually caught ----------------------- */
   /* (1) "This chapter is locked" was WHITE ON WHITE — measured 1.00:1, the
          worst reading on the page and an invisible heading. The box states no
          colour of its own and inherited one; every text states its own now. */
-  .nblocked-head{color:var(--nbskin-acc)!important;}
-  .nblocked-say{color:var(--nbskin-ink)!important;}
-  .nblocked-note{border-color:var(--nbskin-line)!important;}
+  .nblocked-head{color:var(--nbs-acc)!important;}
+  .nblocked-say{color:var(--nbs-ink)!important;}
+  .nblocked-note{border-color:var(--nbs-line)!important;}
   /* (2) the three QUIET greys. They step back on purpose — a locked chapter,
          a section rule, the visualisation pill — but 2.96, 3.54 and 4.21 is
          not stepping back, it is text you cannot read. One token, dark enough
@@ -153,44 +117,21 @@
      and a locked chapter stops wearing the open chapter's paint: it is the
      skin's own quiet surface with a dashed edge, which is both readable on
      every skin and a clearer statement of "shut" than a dimmer orange. */
-  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header{
-      background:var(--nbskin-surf)!important;background-image:none!important;
-      border:1px dashed var(--nbskin-line)!important;
+  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header{
+      background:var(--nbs-surf)!important;background-image:none!important;
+      border:1px dashed var(--nbs-line)!important;
       box-shadow:none!important;text-shadow:none!important;}
-  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header,
-  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *,
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header,
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header *,
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-viz .lm-Collapse-header,
-  body.nbquiet .acc-viz .p-Collapse-header,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-practice .lm-Collapse-header,
-  body.nbquiet .acc-practice .p-Collapse-header,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-code .lm-Collapse-header,
-  body.nbquiet .acc-code .p-Collapse-header,
-  .nbcell-n,.nbend-note{color:var(--nbskin-quiet)!important;}
+  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header,body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *,body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header,body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header *,body.nbquiet .acc-viz .jupyter-widget-Collapse-header,body.nbquiet .acc-viz .lm-Collapse-header,body.nbquiet .acc-viz .p-Collapse-header,body.nbquiet .acc-practice .jupyter-widget-Collapse-header,body.nbquiet .acc-practice .lm-Collapse-header,body.nbquiet .acc-practice .p-Collapse-header,body.nbquiet .acc-code .jupyter-widget-Collapse-header,body.nbquiet .acc-code .lm-Collapse-header,body.nbquiet .acc-code .p-Collapse-header,.nbcell-n,.nbend-note{color:var(--nbs-quiet)!important;}
   /* (3) the title page's subtitle, 3.51 in minimal — the skins already
          override it, so this is the one brightness nobody had looked at */
-  body:not([class*="nbskin-"]) .nbtitle-sub,
-  body:not([class*="nbskin-"]) .nbtitle-lead{color:var(--nbskin-acc2)!important;}
-  body:not(.nbdark):not([class*="nbskin-"]){--nbskin-acc2:#4f5d6a;}
+  
+  
   /* …and the accents are taken FROM the set, in both brightnesses. These are
      the same selectors the skins wrote by hand above; stated once here, later
      in the sheet, so there is one place where an accent colour comes from. */
-  body[class*="nbskin-"] .nbbox b,body[class*="nbskin-"] .nbbox strong,
-  body[class*="nbskin-"] .nblock b,body[class*="nbskin-"] .nblock strong,
-  body[class*="nbskin-"] .nbtitle-h{color:var(--nbskin-acc)!important;}
-  body[class*="nbskin-"] .nbtitle-sub,
-  body[class*="nbskin-"] .nbtitle-lead{color:var(--nbskin-acc2)!important;}
-  body[class*="nbskin-"] .nbbox .nbaccent,
-  body[class*="nbskin-"] .cite-link{color:var(--nbskin-acc)!important;}
+  body.nbstil .nbbox b,body.nbstil .nbbox strong,body.nbstil .nblock b,body.nbstil .nblock strong,body.nbstil .nbtitle-h{color:var(--nbs-acc)!important;}
+  body.nbstil .nbtitle-sub,body.nbstil .nbtitle-lead{color:var(--nbs-acc2)!important;}
+  body.nbstil .nbbox .nbaccent,body.nbstil .cite-link{color:var(--nbs-acc)!important;}
 
 
   /* ======================================================================

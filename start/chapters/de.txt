@@ -1,0 +1,885 @@
+# R5 (22.11.2026, Werkstatt R5-Notebooks): Deutsch für start — die Paare des Fundaments aus vorlage/complex/modeling
+# chapters/de.txt (werkzeuge/de_texte.py) und eigene Übersetzungen (Titel, Kapitel, Abbildungen, Aufgaben, Karten).
+# Format und Regeln: vorlage/chapters/de.txt (du-Form; Zahlen, %-Platzhalter und Tags gleich). Was fehlt, bleibt Englisch.
+
+en: ⎵exercises.</b> You have solved <b>
+de: ⎵Aufgaben.</b> Du hast <b>
+
+en: # How many cells does the file of this notebook have?\n\ndef cell_count():\n    return ...\n
+de: # Wie viele Zellen hat die Datei dieses Notebooks?\n\ndef cell_count():\n    return ...\n
+
+en: # Return (open, pass_rate_percent) for a notebook with these tallies.\n\ndef tally(total, solved, skipped, failed):\n    still_open = ...\n    pass_rate  = ...\n    return (still_open, pass_rate)\n
+de: # Gib (noch offen, Quote in Prozent) für diese Zahlen zurück.\n\ndef tally(total, solved, skipped, failed):\n    still_open = ...\n    pass_rate  = ...\n    return (still_open, pass_rate)\n
+
+en: # Your own code. Change the three values and run it.\n# (Plain numpy and matplotlib, so it also runs in a new cell of your own.)\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# --- change these three lines ------------------------------------------\nlabel   = "my first plot"\nn       = 200\nnoise   = 0.25\n# -----------------------------------------------------------------------\n\nx = np.linspace(0, 4*np.pi, n)\ny = np.sin(x) + noise*np.random.default_rng(7).normal(size=n)\n\nfig, ax = plt.subplots(figsize=(7.2, 3.4))\nax.plot(x, y, lw=1.6, label=label)\nax.plot(x, np.sin(x), lw=2.2, label="without the noise")\nax.set_xlabel("x"); ax.set_ylabel("y")\nax.legend(loc="upper right")\nplt.show()\n\nprint("drew %d points with noise %.2f" % (n, noise))\n
+de: # Dein eigener Code. Ändere die drei Werte und führe ihn aus.\n# (Nur numpy und matplotlib, also läuft er auch in einer eigenen neuen Zelle.)\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# --- diese drei Zeilen ändern -------------------------------------------\nlabel   = "mein erstes Diagramm"\nn       = 200\nnoise   = 0.25\n# -----------------------------------------------------------------------\n\nx = np.linspace(0, 4*np.pi, n)\ny = np.sin(x) + noise*np.random.default_rng(7).normal(size=n)\n\nfig, ax = plt.subplots(figsize=(7.2, 3.4))\nax.plot(x, y, lw=1.6, label=label)\nax.plot(x, np.sin(x), lw=2.2, label="ohne das Rauschen")\nax.set_xlabel("x"); ax.set_ylabel("y")\nax.legend(loc="upper right")\nplt.show()\n\nprint("%d Punkte mit Rauschen %.2f gezeichnet" % (n, noise))\n
+
+en: %d of %d answered — chapter %d is open
+de: %d von %d beantwortet – Kapitel %d ist offen
+
+en: %d of 5
+de: %d von 5
+
+en: .<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step further. You open them yourself, one at a time.<br><br><b>How strictly is it checked?</b> Under <i>Display</i> (Aa) you choose <i>Generous</i>, <i>Normal</i> or <i>Strict</i>. It changes two things and nothing else: how close a number has to be before it counts, and whether hints appear at all — <i>Strict</i> shows none. It never changes which exercises exist or what they ask.<br><br><b>Two ways on.</b> <i>Skip</i> marks the exercise as skipped and opens the next chapter; Contents keeps the mark, so you can find it again. <i>Show solution</i> shows the result, and the exercise then counts as skipped. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.
+de: .<br><br><b>Hinweise in Stufen</b> – der erste Hinweis zeigt, wie du anfängst, der nächste geht einen Schritt weiter. Du öffnest sie selbst, einen nach dem anderen.<br><br><b>Wie genau wird geprüft?</b> Unter <i>Darstellung</i> (Aa) wählst du <i>Großzügig</i>, <i>Normal</i> oder <i>Streng</i>. Das ändert zwei Dinge und sonst nichts: wie nah eine Zahl sein muss, damit sie zählt, und ob überhaupt Hinweise erscheinen – <i>Streng</i> zeigt keine. Es ändert nie, welche Aufgaben es gibt oder was sie fragen.<br><br><b>Zwei Wege weiter.</b> <i>Überspringen</i> markiert die Aufgabe als übersprungen und öffnet das nächste Kapitel; der Inhalt behält die Markierung, damit du sie wiederfindest. <i>Lösung zeigen</i> zeigt das Ergebnis, und die Aufgabe zählt dann als übersprungen. Beides ist keine Strafe: Eine Aufgabe, die man nicht verlassen kann, ist eine Falle, kein Kontrollpunkt.
+
+en: .<br><br><b>Your own cells.</b> In Jupyter you can add cells under the reading window at any time. That is where the guided part stops and yours begins: plot something the author did not think of, or check a claim from the text with your own numbers.<br><br><b>Writing a chapter.</b> Authoring is one function call. <code>build_chapter(n, title, intro=…, info=…, viz=…, practice=…, interp=…)</code> takes the five parts of chapter 2 and makes a chapter that looks exactly like the ones here: the same boxes, an entry in Contents, its exercise and its place in the chain of locks. You supply the subject and the hints; the toolkit supplies everything else. The <b>Vorlage</b> notebook in the catalogue is the template to start from.<br><br><b>Try it below.</b> The block under this text is real Python. Change one of the three values and run it. It needs Python with numpy and matplotlib: in Jupyter it runs in the kernel, in the reading window it runs in the browser where the site provides them.
+de: .<br><br><b>Deine eigenen Zellen.</b> In Jupyter kannst du jederzeit Zellen unter dem Lesefenster anlegen. Dort endet der geführte Teil, und deiner beginnt: Zeichne etwas, woran die Autorin nicht gedacht hat, oder prüfe eine Aussage aus dem Text mit deinen eigenen Zahlen.<br><br><b>Ein Kapitel schreiben.</b> Schreiben ist ein Funktionsaufruf. <code>build_chapter(n, title, intro=…, info=…, viz=…, practice=…, interp=…)</code> nimmt die fünf Teile aus Kapitel 2 und macht daraus ein Kapitel, das genau so aussieht wie die hier: dieselben Kästen, ein Eintrag im Inhalt, seine Aufgabe und sein Platz in der Kette der Sperren. Du lieferst das Thema und die Hinweise; das Toolkit liefert alles andere. Das Notebook <b>Vorlage</b> im Katalog ist die Vorlage, mit der du anfängst.<br><br><b>Probier es unten aus.</b> Der Block unter diesem Text ist echtes Python. Ändere einen der drei Werte und führe ihn aus. Er braucht Python mit numpy und matplotlib: In Jupyter läuft er im Kernel, im Lesefenster im Browser, wenn die Seite sie bereitstellt.
+
+en: 1  key message
+de: 1  Kernaussage
+
+en: 1 · two cells
+de: 1 · zwei Zellen
+
+en: 2  idea: text, formula, symbols
+de: 2  Idee: Text, Formel, Zeichen
+
+en: 2 · anatomy
+de: 2 · Aufbau
+
+en: 3  figure with sliders
+de: 3  Abbildung mit Reglern
+
+en: 3 · checking
+de: 3 · Prüfen
+
+en: 4  exercise (+ optional code)
+de: 4  Aufgabe (+ freiwilliger Code)
+
+en: 4 · locks
+de: 4 · Sperren
+
+en: 5  takeaway
+de: 5  Fazit
+
+en: 5 · contents, display
+de: 5 · Inhalt, Darstellung
+
+en: 6 · progress code
+de: 6 · Fortschrittscode
+
+en: 7 · making it yours
+de: 7 · zu deinem machen
+
+en: : you may copy it, change it, translate it, cut it up and teach from the pieces, commercially or not, on two conditions — credit the source, and pass the result on under the same licence. The second condition keeps a teaching catalogue from being quietly closed, and it is why every notebook ends with its full record, ready to be cited
+de: : Du darfst es kopieren, ändern, übersetzen, zerlegen und aus den Teilen unterrichten, kommerziell oder nicht, unter zwei Bedingungen – nenne die Quelle, und gib das Ergebnis unter derselben Lizenz weiter. Die zweite Bedingung verhindert, dass ein Lehrkatalog still geschlossen wird, und darum endet jedes Notebook mit seinem vollständigen Datensatz, bereit zum Zitieren
+
+en: </b> and answered <b>
+de: </b> übersprungen und <b>
+
+en: </b> wrongly.
+de: </b> falsch beantwortet.
+
+en: </b>, skipped <b>
+de: </b> gelöst, <b>
+
+en: <b>1 · The key message</b> — a short note at the top: what this chapter is about and how it follows from the one before. It is the part to reread the night before an exam.<br><br><b>2 · The idea</b> — the text with its formula and a list of every symbol in it. Symbols are listed even when they look obvious, so you never have to guess whether <i>b</i> still means what it meant two chapters ago.<br><br><b>3 · The figure</b> — a picture with sliders. The axes stay fixed while you drag: if the frame moved with the data, you could not tell a change in the curve from a change in the view.<br><br><b>4 · The exercise</b> — exactly one, with your own numbers. Under it there is often an optional coding exercise that asks the same thing in Python.<br><br><b>5 · The takeaway</b> — one paragraph at the end of the chapter that says what it was for. If you read nothing else, read the key message at the top and the takeaway at the end.<br><br>In the reading window each chapter is a page of its own. <b>Contents</b> lists the parts of every chapter, so you can jump straight to the figure or the exercise.
+de: <b>1 · Die Kernaussage</b> – eine kurze Notiz oben: worum es in diesem Kapitel geht und wie es aus dem vorigen folgt. Das ist der Teil, den du am Abend vor der Prüfung noch einmal liest.<br><br><b>2 · Die Idee</b> – der Text mit seiner Formel und einer Liste aller Zeichen darin. Die Zeichen stehen auch dann da, wenn sie selbstverständlich wirken, damit du nie raten musst, ob <i>b</i> noch dasselbe bedeutet wie zwei Kapitel vorher.<br><br><b>3 · Die Abbildung</b> – ein Bild mit Reglern. Die Achsen bleiben beim Ziehen fest: Würde der Rahmen mit den Daten wandern, könntest du eine Änderung der Kurve nicht von einer Änderung der Ansicht unterscheiden.<br><br><b>4 · Die Aufgabe</b> – genau eine, mit deinen eigenen Zahlen. Darunter steht oft eine freiwillige Programmieraufgabe, die dasselbe in Python fragt.<br><br><b>5 · Das Fazit</b> – ein Absatz am Ende des Kapitels, der sagt, wofür es da war. Wenn du sonst nichts liest, lies die Kernaussage oben und das Fazit unten.<br><br>Im Lesefenster ist jedes Kapitel eine eigene Seite. <b>Inhalt</b> zeigt die Teile jedes Kapitels, damit du direkt zur Abbildung oder zur Aufgabe springen kannst.
+
+en: <b>Chapter 1</b> opens the file: two cells, and why that is the right shape for a document that has to survive being closed. <b>Chapter 2</b> takes one chapter apart into its five parts. <b>Chapter 3</b> is about the exercises — how a check answers, what a hint may say and what the accuracy setting changes. <b>Chapter 4</b> explains the locks, the most misread feature of the format. <b>Chapter 5</b> shows the controls of the reading window — Contents, Search and Display — on a laptop and on a phone. <b>Chapter 6</b> explains where your progress lives and how you take it to another device. <b>Chapter 7</b> hands the notebook over: the licence, your own cells, and how to write a chapter.<br><br>At the end, the conclusion puts the rules on one page, with a glossary and the limits of the format.
+de: <b>Kapitel 1</b> öffnet die Datei: zwei Zellen, und warum das die richtige Form für ein Dokument ist, das das Schließen überstehen muss. <b>Kapitel 2</b> zerlegt ein Kapitel in seine fünf Teile. <b>Kapitel 3</b> handelt von den Aufgaben – wie eine Prüfung antwortet, was ein Hinweis sagen darf und was die Genauigkeit ändert. <b>Kapitel 4</b> erklärt die Sperren, den am häufigsten missverstandenen Teil des Formats. <b>Kapitel 5</b> zeigt die Bedienung des Lesefensters – Inhalt, Suchen und Darstellung – am Laptop und am Handy. <b>Kapitel 6</b> erklärt, wo dein Fortschritt liegt und wie du ihn auf ein anderes Gerät mitnimmst. <b>Kapitel 7</b> übergibt dir das Notebook: die Lizenz, deine eigenen Zellen und wie man ein Kapitel schreibt.<br><br>Am Ende stellt das Fazit die Regeln auf einer Seite zusammen, mit Glossar und den Grenzen des Formats.
+
+en: <b>Contents</b> lists every chapter with its parts — text, figure, exercise, coding exercise, end of chapter — and its state: <i>done</i>, <i>you are here</i> or <i>still locked</i>. Click a part and the window goes there. On a wide screen the contents stay beside the text; on a narrower one they open from the button.<br><br><b>Search</b> finds a word anywhere in the notebook (key <b>/</b>). <b>Esc</b> closes what is open, and the arrow keys <b>← →</b> turn to the previous or next chapter.<br><br><b>Display</b> (Aa) sets the <b>text size</b> (four steps) and <b>dark or light</b>. Without the digi app you also find here which exercises you see, how strictly numbers are checked, the language, your progress code and a reset. In the app these are set in the app instead.<br><br><b>Notes.</b> Sources and terms from the glossary appear as notes. When the text area has room (about 1 010 px), they stand in the margin beside the line they belong to; otherwise they open under the line when you tap them.<br><br><b>On a phone</b> the three controls move into a bar at the bottom, where your thumb is. The bar slides away while you read down and comes back as soon as you scroll up.
+de: <b>Inhalt</b> zeigt jedes Kapitel mit seinen Teilen – Text, Abbildung, Übung, Programmieraufgabe, Kapitelende – und seinem Stand: <i>fertig</i>, <i>hier bist du</i> oder <i>noch zu</i>. Klick auf einen Teil, und das Fenster springt dorthin. Auf einem breiten Bildschirm steht der Inhalt neben dem Text; auf einem schmaleren öffnest du ihn über den Knopf.<br><br><b>Suchen</b> findet ein Wort überall im Notebook (Taste <b>/</b>). <b>Esc</b> schließt, was offen ist, und die Pfeiltasten <b>← →</b> blättern zum vorigen oder nächsten Kapitel.<br><br><b>Darstellung</b> (Aa) stellt die <b>Schriftgröße</b> (vier Stufen) und <b>dunkel oder hell</b> ein. Ohne die digi-App findest du hier außerdem, welche Aufgaben du siehst, wie genau Zahlen geprüft werden, die Sprache, deinen Fortschrittscode und das Zurücksetzen. In der App stellst du das stattdessen in der App ein.<br><br><b>Anmerkungen.</b> Quellen und Begriffe aus dem Glossar erscheinen als Anmerkungen. Hat der Textbereich Platz (etwa 1 010 px), stehen sie am Rand neben der Zeile, zu der sie gehören; sonst öffnen sie sich unter der Zeile, wenn du sie antippst.<br><br><b>Am Handy</b> wandern die drei Bedienelemente in eine Leiste unten, wo dein Daumen ist. Die Leiste verschwindet beim Weiterlesen nach unten und kommt zurück, sobald du nach oben rollst.
+
+en: <b>Drag the slider of the figure above, then answer:</b> why do the axes of a figure stay fixed while you drag?
+de: <b>Zieh am Regler der Abbildung oben und antworte dann:</b> Warum bleiben die Achsen einer Abbildung beim Ziehen fest?
+
+en: <b>Find the buttons under an exercise.</b> Look at the exercise of chapter 3: what sits next to <i>Check</i>? Then answer: what happens after you press <i>Skip</i>?
+de: <b>Such die Knöpfe unter einer Aufgabe.</b> Sieh dir die Aufgabe in Kapitel 3 an: Was steht neben <i>Prüfen</i>? Dann antworte: Was passiert, wenn du <i>Überspringen</i> drückst?
+
+en: <b>Glossary</b>
+de: <b>Glossar</b>
+
+en: <b>Move the slider of the figure to the width of a phone (about 390 px), then answer:</b> where do you find Contents, Search and Display on a phone?
+de: <b>Schieb den Regler der Abbildung auf die Breite eines Handys (etwa 390 px) und antworte dann:</b> Wo findest du am Handy Inhalt, Suchen und Darstellung?
+
+en: <b>Open Display</b> (Aa, at the top or in the bar at the bottom) and find the progress code. Then answer: what is that block of text?
+de: <b>Öffne Darstellung</b> (Aa, oben oder in der Leiste unten) und such den Fortschrittscode. Dann antworte: Was ist dieser Textblock?
+
+en: <b>Run the block above at least once, with one of the three values changed.</b> Then answer the question about the licence that lets you do this — and about what it asks in return.
+de: <b>Führe den Block oben mindestens einmal aus, mit einem der drei Werte geändert.</b> Dann beantworte die Frage zur Lizenz, die dir das erlaubt – und was sie dafür verlangt.
+
+en: <b>The licence.</b> Every notebook in this catalogue is <b>CC BY-SA 4.0</b>
+de: <b>Die Lizenz.</b> Jedes Notebook in diesem Katalog steht unter <b>CC BY-SA 4.0</b>
+
+en: <b>The locks in this notebook set your pace; they are not an assessment.</b> Treat Contents as a note to yourself about what to revisit.
+de: <b>Die Sperren in diesem Notebook geben dein Tempo vor; sie sind keine Bewertung.</b> Nimm den Inhalt als Notiz an dich selbst, wohin du zurückgehen willst.
+
+en: <b>What a lock does.</b> A chapter whose exercise you have not answered yet shows a short page instead: one sentence saying what opens it, and <b>two ways on</b> — <i>to the exercise</i> in the chapter before, or <i>skip the exercise and read on</i>. Below them you see what the chapter is about.<br><br><b>What opens a chapter.</b> Solving the exercise before it, answering it wrongly, or skipping it. All three count as <i>answered</i>. A wrong answer does not hold you back; you can come back and try again at any time.<br><br><b>What a lock is not.</b> It is not an assessment. Nothing is submitted, and no one is told. The lock exists to stop you from arriving at chapter 6 without chapter 3, not to find out whether you did.<br><br><b>Why bother, then?</b> Because a notebook offers no natural resistance: you can scroll to the end of anything. Where every idea builds on the one before, a checkpoint every few pages is the cheapest way to tell <i>you</i> — not your lecturer — that something did not land.<br><br><b>Reading only.</b> Under <i>Display</i> — or in the digi app — you can switch the exercises off. Then every chapter is open from the start.
+de: <b>Was eine Sperre tut.</b> Ein Kapitel, dessen Aufgabe davor du noch nicht beantwortet hast, zeigt stattdessen eine kurze Seite: einen Satz, was es öffnet, und <b>zwei Wege weiter</b> – <i>zur Übung</i> im Kapitel davor oder <i>die Übung überspringen und weiterlesen</i>. Darunter siehst du, worum es in dem Kapitel geht.<br><br><b>Was ein Kapitel öffnet.</b> Die Aufgabe davor lösen, sie falsch beantworten oder sie überspringen. Alle drei zählen als <i>beantwortet</i>. Eine falsche Antwort hält dich nicht auf; du kannst jederzeit zurückkommen und es noch einmal versuchen.<br><br><b>Was eine Sperre nicht ist.</b> Sie ist keine Bewertung. Nichts wird abgegeben, und niemand erfährt etwas. Die Sperre soll verhindern, dass du bei Kapitel 6 ankommst ohne Kapitel 3, nicht herausfinden, ob du es getan hast.<br><br><b>Wozu dann das Ganze?</b> Weil ein Notebook keinen natürlichen Widerstand hat: Man kann zum Ende von allem rollen. Wo jede Idee auf der vorigen aufbaut, ist ein Kontrollpunkt alle paar Seiten der einfachste Weg, <i>dir</i> zu sagen – nicht deiner Dozentin oder deinem Dozenten –, dass etwas nicht angekommen ist.<br><br><b>Nur lesen.</b> Unter <i>Darstellung</i> – oder in der digi-App – kannst du die Aufgaben ausschalten. Dann ist jedes Kapitel von Anfang an offen.
+
+en: <b>What happens to your answers when you reload the page and run the cell again?</b>
+de: <b>Was passiert mit deinen Antworten, wenn du die Seite neu lädst und die Zelle noch einmal ausführst?</b>
+
+en: <b>What the format cannot do.</b> A lock that can always be passed does not stop anyone who wants to skip ahead — it only tells you that the next part assumes the last one. The checks travel with the notebook, so whoever looks for the answers can find them; the checks are for learning, not for marking. Without an account your progress stays in one browser, and clearing the site data starts it from zero. And a figure with sliders shows precomputed steps where no Python is available: the values between the steps are the nearest ones
+de: <b>Was das Format nicht kann.</b> Eine Sperre, an der man immer vorbeikommt, hält niemanden auf, der vorspringen will – sie sagt nur, dass der nächste Teil den letzten voraussetzt. Die Prüfungen reisen mit dem Notebook, wer die Antworten sucht, findet sie also; die Prüfungen sind zum Lernen da, nicht zum Benoten. Ohne Konto bleibt dein Fortschritt in einem Browser, und gelöschte Website-Daten fangen bei null an. Und eine Abbildung mit Reglern zeigt dort, wo kein Python verfügbar ist, vorberechnete Stufen: Die Werte zwischen den Stufen sind die nächstgelegenen
+
+en: <b>Where it lives.</b> Each time you answer an exercise, the reading window writes a small record into this browser's own storage: which exercises you solved, skipped or answered wrongly, where you stopped reading, and the notebook's name. It is the same place a website keeps the fact that you closed its cookie banner. Without an account, no request leaves your computer.<br><br><b>What follows from that.</b> The record belongs to <i>this browser on this device</i>. Another browser, a private window, another laptop or cleared site data all start from zero.<br><br><b>The progress code.</b> Under <i>Display</i> you find a short block of text that holds your record. Copy it, paste it into the same box on another device, and your progress is there. It is not a login: nothing is checked, nothing expires, and anyone you give it to gets your progress — a good reason not to treat it as a password, and a better reason for nobody to grade with it.<br><br><b>With a digi account.</b> When you read inside the digi app with an account, the app keeps your progress for you, on all your devices. The progress code is then not needed.
+de: <b>Wo er liegt.</b> Jedes Mal, wenn du eine Aufgabe beantwortest, schreibt das Lesefenster einen kleinen Eintrag in den eigenen Speicher dieses Browsers: welche Aufgaben du gelöst, übersprungen oder falsch beantwortet hast, wo du zuletzt gelesen hast, und den Namen des Notebooks. Das ist derselbe Ort, an dem eine Webseite sich merkt, dass du ihr Cookie-Banner geschlossen hast. Ohne Konto verlässt keine Anfrage deinen Computer.<br><br><b>Was daraus folgt.</b> Der Eintrag gehört <i>diesem Browser auf diesem Gerät</i>. Ein anderer Browser, ein privates Fenster, ein anderer Laptop oder gelöschte Website-Daten fangen bei null an.<br><br><b>Der Fortschrittscode.</b> Unter <i>Darstellung</i> findest du einen kurzen Textblock, der deinen Eintrag enthält. Kopiere ihn, füge ihn auf einem anderen Gerät in dasselbe Feld ein, und dein Fortschritt ist da. Er ist kein Login: Nichts wird geprüft, nichts läuft ab, und wer ihn bekommt, bekommt deinen Fortschritt – ein guter Grund, ihn nicht wie ein Passwort zu behandeln, und ein noch besserer, dass niemand damit benotet.<br><br><b>Mit einem digi-Konto.</b> Wenn du in der digi-App mit einem Konto liest, bewahrt die App deinen Fortschritt für dich auf, auf allen deinen Geräten. Den Fortschrittscode brauchst du dann nicht.
+
+en: <b>Your imagined course has⎵
+de: <b>Dein ausgedachter Kurs hat⎵
+
+en: <b>Your numbers are not your neighbour's.</b> The exercise values are drawn from your seed. Quote the seed when you ask someone about a result
+de: <b>Deine Zahlen sind nicht die deines Nachbarn.</b> Die Aufgabenwerte werden aus deinem Seed gezogen. Nenn den Seed, wenn du jemanden nach einem Ergebnis fragst
+
+en: <div>Give the number still <b>open</b>, and your <b>pass rate</b> in percent (solved divided by the total). Enter the percentage with two decimals — and before you press <i>Check</i>, set <i>Display › How strictly is it checked?</i> to <i>Generous</i> and then to <i>Strict</i> and watch the hints change. (Wrong answers also open the next chapter; they are no longer <i>open</i>.)</div>
+de: <div>Gib die Zahl der noch <b>offenen</b> Aufgaben an und deine <b>Quote</b> in Prozent (gelöst geteilt durch gesamt). Gib die Prozentzahl mit zwei Nachkommastellen ein – und bevor du <i>Prüfen</i> drückst, stell <i>Darstellung › Wie genau wird geprüft?</i> erst auf <i>Großzügig</i> und dann auf <i>Streng</i> und sieh, wie sich die Hinweise ändern. (Falsche Antworten öffnen ebenfalls das nächste Kapitel; sie sind nicht mehr <i>offen</i>.)</div>
+
+en: <div>In the digi app with an account, Display does not show it: there the app keeps your progress, and you can answer from this chapter.</div>
+de: <div>In der digi-App mit Konto zeigt Darstellung ihn nicht: Dort bewahrt die App deinen Fortschritt auf, und du kannst aus diesem Kapitel heraus antworten.</div>
+
+en: <div>Think about where each part lives: the window comes out of the cell, your answers are kept by the browser.</div>
+de: <div>Überleg, wo jeder Teil lebt: Das Fenster kommt aus der Zelle, deine Antworten bewahrt der Browser auf.</div>
+
+en: A check that only says <i>wrong</i> teaches nothing, and a check that says <i>the answer is 4.7</i> ends the exercise. Everything in this chapter sits between those two, and so does the accuracy setting: it moves the width of the band, never the centre. Set it where the feedback is useful to you rather than where it flatters you — nobody else sees it.
+de: Eine Prüfung, die nur <i>falsch</i> sagt, lehrt nichts, und eine Prüfung, die <i>das Ergebnis ist 4.7</i> sagt, beendet die Aufgabe. Alles in diesem Kapitel liegt dazwischen, und die Genauigkeit auch: Sie verändert die Breite des Bandes, nie die Mitte. Stell sie dort ein, wo die Rückmeldung dir hilft, nicht dort, wo sie dir schmeichelt – sonst sieht sie niemand.
+
+en: A classical teaching notebook is a long ladder of small cells, and you are expected to run them in order. It goes wrong in three ordinary ways. Somebody runs cell 12 before cell 7 and gets an error that has nothing to do with the subject. Somebody changes a cell by accident and cannot get it back. Somebody closes the tab and comes back to a document whose state is spread over forty cells.<br><br><b>Two cells remove all three problems.</b> There is no order to get wrong, because there is one cell. There is nothing to change by accident, because the cell is folded away and locked. And <i>run the cell</i> is a complete repair instruction from any state.<br><br><b>What the cell does.</b> It carries this notebook as a finished package: the text, the figures, the exercises and the checks, all built in advance. Running it unpacks the package and opens the <b>reading window</b> you are looking at. Nothing is downloaded and nothing is installed, so it takes a second, not a minute.<br><br><b>Your progress is not in the cell.</b> It lives in the storage of your browser (chapter 6). That is why running the cell again never loses anything.
+de: Ein klassisches Lehr-Notebook ist eine lange Leiter aus kleinen Zellen, und du sollst sie der Reihe nach ausführen. Das geht auf drei alltägliche Arten schief. Jemand führt Zelle 12 vor Zelle 7 aus und bekommt einen Fehler, der mit dem Thema nichts zu tun hat. Jemand ändert aus Versehen eine Zelle und bekommt sie nicht zurück. Jemand schließt den Tab und kommt zu einem Dokument zurück, dessen Zustand über vierzig Zellen verteilt ist.<br><br><b>Zwei Zellen beseitigen alle drei Probleme.</b> Es gibt keine Reihenfolge, die man falsch machen kann, denn es gibt nur eine Zelle. Es gibt nichts, was man aus Versehen ändert, denn die Zelle ist eingeklappt und gesperrt. Und <i>die Zelle ausführen</i> repariert jeden Zustand vollständig.<br><br><b>Was die Zelle tut.</b> Sie trägt dieses Notebook als fertiges Paket: den Text, die Abbildungen, die Aufgaben und die Prüfungen, alles im Voraus gebaut. Beim Ausführen packt sie das Paket aus und öffnet das <b>Lesefenster</b>, in dem du gerade liest. Nichts wird heruntergeladen und nichts installiert, darum dauert es eine Sekunde, nicht eine Minute.<br><br><b>Dein Fortschritt steckt nicht in der Zelle.</b> Er liegt im Speicher deines Browsers (Kapitel 6). Darum verlierst du nie etwas, wenn du die Zelle noch einmal ausführst.
+
+en: A lock you can always pass is a <b>pace</b>, not a gate. Read it as a message from the notebook to you — <i>this next part assumes the last one</i> — and the feature does what it was built for. Read it as a grade and you will only resent a document that has no opinion about you at all.
+de: Eine Sperre, an der du immer vorbeikommst, ist ein <b>Tempo</b>, kein Tor. Lies sie als Nachricht des Notebooks an dich – <i>der nächste Teil setzt den letzten voraus</i> –, und sie tut, wofür sie gebaut ist. Liest du sie als Note, ärgerst du dich nur über ein Dokument, das überhaupt keine Meinung über dich hat.
+
+en: A teaching notebook that cannot be taken apart is a video with extra steps. The two cells, the build script, the licence and the empty cell at the bottom all point the same way: this is <b>material</b>, not a product. The most useful thing you can do after finishing a notebook is to change one chapter of it and hand it to somebody else.
+de: Ein Lehr-Notebook, das man nicht auseinandernehmen kann, ist ein Video mit Zusatzschritten. Die zwei Zellen, das Bauskript, die Lizenz und die eigenen Zellen zeigen alle in dieselbe Richtung: Das hier ist <b>Material</b>, kein Produkt. Das Nützlichste, was du nach einem Notebook tun kannst, ist, ein Kapitel davon zu ändern und es jemand anderem zu geben.
+
+en: A window that shrinks by squashing becomes hard to read at every size. One that moves each part to where it still fits stays readable on a phone and on a projector alike — and the controls stay where your hand already is.
+de: Ein Fenster, das beim Verkleinern nur zusammengedrückt wird, ist bei jeder Größe schwer zu lesen. Eines, das jeden Teil dorthin bringt, wo er noch Platz hat, bleibt am Handy wie am Beamer lesbar – und die Bedienung bleibt dort, wo deine Hand schon ist.
+
+en: After a reload and running the cell again:
+de: Nach dem Neuladen und erneutem Ausführen der Zelle:
+
+en: After skipping an exercise …
+de: Nach dem Überspringen einer Aufgabe …
+
+en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. So you can check every one of them yourself.<br><br><b>No programming is required.</b> This is a <i>%s</i> notebook. Here the objectives are how the notebook works and how you use it. You solve every exercise by choosing an option or entering numbers. Two exercises also have a clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to try Python. It unlocks the same step, and you never need it to get through.</div>
+de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So kannst du jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> Dies ist ein <i>%s</i>-Notebook. Hier sind die Lernziele, wie das Notebook funktioniert und wie du es benutzt. Jede Aufgabe löst du, indem du eine Antwort wählst oder Zahlen eingibst. Zwei Aufgaben haben außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die Python ausprobieren möchten. Er schaltet denselben Schritt frei, und du brauchst ihn nie, um durchzukommen.</div>
+
+en: An exercise here answers back. It says whether your number is right, often what kind of mistake it looks like, and it offers hints step by step — without handing you the result. This chapter explains what it can and cannot say, and then lets you use it.
+de: Eine Aufgabe antwortet hier. Sie sagt, ob deine Zahl stimmt, oft auch, nach welcher Art Fehler sie aussieht, und sie bietet Hinweise Schritt für Schritt an – ohne dir das Ergebnis zu verraten. Dieses Kapitel erklärt, was sie sagen kann und was nicht, und lässt dich es dann ausprobieren.
+
+en: An invented term, week by week. <b>The three numbers are kept apart on purpose.</b> Fold them into one percentage and the amber part disappears — and with it the only part of the picture that tells you what to go back to. Contents shows the same for the notebook you are in.
+de: Ein ausgedachtes Semester, Woche für Woche. <b>Die drei Zahlen werden absichtlich getrennt gehalten.</b> Fasst man sie zu einer Prozentzahl zusammen, verschwindet der bernsteinfarbene Teil – und mit ihm der einzige Teil des Bildes, der dir sagt, wohin du zurückgehen solltest. Der Inhalt zeigt dasselbe für das Notebook, in dem du bist.
+
+en: Attribution is required, but it is not the only condition. Look at what the second half of the licence name asks for.
+de: Die Namensnennung ist Pflicht, aber nicht die einzige Bedingung. Sieh dir an, was die zweite Hälfte des Lizenznamens verlangt.
+
+en: BY means attribution: name the source. SA means share alike: what you make from it carries the same licence. Which answer names both, and nothing more?
+de: BY heißt Namensnennung: Nenne die Quelle. SA heißt Weitergabe unter gleichen Bedingungen: Was du daraus machst, trägt dieselbe Lizenz. Welche Antwort nennt beides und nichts weiter?
+
+en: Both values, and the skipped ones correctly excluded from the pass rate.
+de: Beide Werte, und die übersprungenen richtig aus der Quote herausgehalten.
+
+en: CC BY-SA has two parts after CC: BY and SA. Each stands for one condition.
+de: CC BY-SA hat nach CC zwei Teile: BY und SA. Jeder steht für eine Bedingung.
+
+en: Cancel
+de: Abbrechen
+
+en: Chapters open one after another. This is the feature most often mistaken for grading, and the difference matters, because what you believe a lock is changes how you behave in front of it.
+de: Die Kapitel öffnen sich nacheinander. Das wird am häufigsten für eine Bewertung gehalten, und der Unterschied ist wichtig, denn was du von einer Sperre hältst, ändert, wie du dich vor ihr verhältst.
+
+en: Check
+de: Prüfen
+
+en: Commercial use is explicitly allowed by CC BY-SA. The restriction you are thinking of is the NC clause, which this licence does not have.
+de: Kommerzielle Nutzung erlaubt CC BY-SA ausdrücklich. Die Einschränkung, an die du denkst, ist die NC-Klausel, und die hat diese Lizenz nicht.
+
+en: Conclusion
+de: Fazit
+
+en: Content:
+de: Inhalt:
+
+en: Contents
+de: Inhalt
+
+en: Contents · Search · Display
+de: Inhalt · Suchen · Darstellung
+
+en: Contents, search and display
+de: Inhalt, Suche und Darstellung
+
+en: Correct. An axis that rescales while you drag makes every change look the same.
+de: Richtig. Eine Achse, die sich beim Ziehen neu einteilt, lässt jede Änderung gleich aussehen.
+
+en: Correct. BY is the attribution, SA is the obligation to pass your version on under the same terms — that is what keeps the catalogue open.
+de: Richtig. BY ist die Namensnennung, SA die Pflicht, deine Fassung unter denselben Bedingungen weiterzugeben – das hält den Katalog offen.
+
+en: Correct. It is a copyable record, nothing more — which is why it can be carried, and why it must never be used to grade anyone.
+de: Richtig. Er ist ein kopierbarer Eintrag, nichts weiter – darum kann man ihn mitnehmen, und darum darf niemand damit benotet werden.
+
+en: Correct. On a phone the controls sit at the bottom, where your thumb is, and the bar comes back whenever you scroll up.
+de: Richtig. Am Handy sitzt die Bedienung unten, wo dein Daumen ist, und die Leiste kommt zurück, sobald du nach oben rollst.
+
+en: Correct. Skipping answers the exercise, so the next chapter opens — and Contents keeps the mark, so you can find it again later.
+de: Richtig. Überspringen beantwortet die Aufgabe, also öffnet sich das nächste Kapitel – und der Inhalt behält die Markierung, damit du sie später wiederfindest.
+
+en: Correct. The window is unpacked anew from the cell; your answers were never in the cell, they are in the browser's storage.
+de: Richtig. Das Fenster wird neu aus der Zelle ausgepackt; deine Antworten waren nie in der Zelle, sie liegen im Speicher des Browsers.
+
+en: Correct: %d still open, and a pass rate of %.2f %%. Notice that the pass rate says nothing about the %d you skipped — which is the point of chapter 4.
+de: Richtig: %d noch offen und eine Quote von %.2f %%. Beachte, dass die Quote nichts über die %d übersprungenen sagt – genau darum geht es in Kapitel 4.
+
+en: Define a function called cell_count() that takes no arguments.
+de: Definiere eine Funktion cell_count() ohne Argumente.
+
+en: Define a function called tally(total, solved, skipped, failed).
+de: Definiere eine Funktion tally(total, solved, skipped, failed).
+
+en: Difficulty:
+de: Schwierigkeit:
+
+en: Display is part of the reading window itself, with or without the app.
+de: Darstellung gehört zum Lesefenster selbst, mit oder ohne App.
+
+en: Drag the slider slowly and watch two things at once: the curve and the numbers on the axes.
+de: Zieh langsam am Regler und achte auf zwei Dinge zugleich: die Kurve und die Zahlen an den Achsen.
+
+en: Eight chapters and one moving frontier. Move <b>answered</b> and watch the green line follow and the open chapter sit one step ahead of it. Contents shows the same for the notebook you are in: <i>done</i>, <i>you are here</i>, <i>still locked</i>.
+de: Acht Kapitel und eine wandernde Grenze. Schiebe <b>beantwortet</b> und sieh, wie die grüne Linie folgt und das offene Kapitel einen Schritt davor steht. Der Inhalt zeigt dasselbe für das Notebook, in dem du bist: <i>fertig</i>, <i>hier bist du</i>, <i>noch zu</i>.
+
+en: Every chapter in every notebook of this catalogue has the same parts in the same order. Once you have seen them here, you know where everything is in any other notebook.
+de: Jedes Kapitel in jedem Notebook dieses Katalogs hat dieselben Teile in derselben Reihenfolge. Wenn du sie hier einmal gesehen hast, weißt du in jedem anderen Notebook, wo alles steht.
+
+en: Every exercise is in exactly one state: solved, skipped, answered wrongly or still open. The pass rate counts only the solved ones, out of all of them.
+de: Jede Aufgabe ist in genau einem Zustand: gelöst, übersprungen, falsch beantwortet oder noch offen. Die Erfolgsquote zählt nur die gelösten, bezogen auf alle.
+
+en: Everyone opening a DigiChemJN notebook for the first time — students and teaching staff alike
+de: Alle, die zum ersten Mal ein DigiChemJN-Notebook öffnen – Studierende und Lehrende
+
+en: Everything came back from the saved output; nothing had to run.
+de: Alles kam aus der gespeicherten Ausgabe zurück; nichts musste laufen.
+
+en: Everything on one screen:
+de: Alles auf einen Blick:
+
+en: For %r the open count should be %d.
+de: Für %r sollte die Zahl der offenen %d sein.
+
+en: Generous
+de: Großzügig
+
+en: How a DigiChemJN notebook works — the first notebook of the catalogue
+de: Wie ein DigiChemJN-Notebook funktioniert – das erste Notebook des Katalogs
+
+en: How an exercise answers back
+de: Wie eine Aufgabe antwortet
+
+en: If the axes moved with every step, could you still say whether the curve got steeper, or only the scale changed?
+de: Wenn sich die Achsen bei jedem Schritt mitbewegten, könntest du dann noch sagen, ob die Kurve steiler wurde oder nur der Maßstab sich geändert hat?
+
+en: It does not identify you. Nothing is checked when you paste it, and nothing expires.
+de: Er identifiziert dich nicht. Beim Einfügen wird nichts geprüft, und nichts läuft ab.
+
+en: Locks: pacing, not grading
+de: Sperren: Tempo, keine Note
+
+en: Look at the contents after a skip: the exercise does not count as solved, but it keeps a mark. Nobody but you sees it.
+de: Schau nach dem Überspringen in den Inhalt: Die Aufgabe zählt nicht als gelöst, behält aber eine Markierung. Niemand außer dir sieht sie.
+
+en: Making it yours
+de: Mach es zu deinem
+
+en: Move <b>step</b> through what happens when you run the cell. Note that the file never changes: the document is unpacked anew each time from the same two cells. That is why the repair instruction is so short — there is no stored state to fix.
+de: Schiebe <b>Schritt</b> durch das, was beim Ausführen der Zelle passiert. Beachte, dass sich die Datei nie ändert: Das Dokument wird jedes Mal neu aus denselben zwei Zellen ausgepackt. Darum ist die Reparaturanweisung so kurz – es gibt keinen gespeicherten Zustand, den man reparieren müsste.
+
+en: My answers are still there; only the window had to start again.
+de: Meine Antworten sind noch da; nur das Fenster musste neu starten.
+
+en: My answers were lost together with the window.
+de: Meine Antworten sind mit dem Fenster verloren gegangen.
+
+en: No account means no account to lose and nothing you type leaving your computer — and, unavoidably, no automatic copy on your other devices. The progress code is the smallest bridge across that gap: a piece of text you carry yourself. The digi account is the larger bridge, when you want it.
+de: Kein Konto heißt: kein Konto, das man verlieren kann, und nichts, was du tippst, verlässt deinen Computer – und, unvermeidlich, keine automatische Kopie auf deinen anderen Geräten. Der Fortschrittscode ist die kleinste Brücke über diese Lücke: ein Stück Text, das du selbst mitnimmst. Das digi-Konto ist die größere Brücke, wenn du sie willst.
+
+en: No — an exercise you cannot leave is a trap. Look for the second button next to Check.
+de: Nein – eine Aufgabe, die man nicht verlassen kann, ist eine Falle. Such den zweiten Knopf neben Prüfen.
+
+en: None. No mathematics, no programming, no account.
+de: Keine. Keine Mathematik, kein Programmieren, kein Konto.
+
+en: Not quite — count what is in the .ipynb file, not what is on the screen.
+de: Noch nicht ganz – zähl, was in der .ipynb-Datei steht, nicht, was auf dem Bildschirm steht.
+
+en: Not yet. Of %d exercises, %d are solved, %d skipped and %d answered wrongly; everything else is still open.
+de: Noch nicht. Von %d Aufgaben sind %d gelöst, %d übersprungen und %d falsch beantwortet; alles andere ist noch offen.
+
+en: Nothing is hidden from you, and fixed axes hide nothing either.
+de: Nichts wird vor dir versteckt, und feste Achsen verstecken auch nichts.
+
+en: Nothing is lost: the file is unchanged, and your answers are kept by the browser, not by the cell.
+de: Nichts geht verloren: Die Datei ist unverändert, und deine Antworten bewahrt der Browser auf, nicht die Zelle.
+
+en: Nothing is reported to anybody. Without an account your progress stays in this browser.
+de: Niemandem wird etwas gemeldet. Ohne Konto bleibt dein Fortschritt in diesem Browser.
+
+en: On a laptop, yes. Move the slider below 760 px and look again.
+de: Am Laptop, ja. Schieb den Regler unter 760 px und sieh noch einmal hin.
+
+en: On a phone your thumb reaches the lower edge of the screen most easily. This chapter says where the reader puts its buttons for that reason.
+de: Am Handy erreicht dein Daumen den unteren Rand des Bildschirms am leichtesten. Dieses Kapitel sagt, wo das Lesefenster seine Knöpfe deshalb hinlegt.
+
+en: On a phone, Contents, Search and Display are …
+de: Am Handy sind Inhalt, Suchen und Darstellung …
+
+en: One page at three widths
+de: Eine Seite in drei Breiten
+
+en: Only the numbers of the exercises were lost.
+de: Nur die Zahlen der Aufgaben sind verloren gegangen.
+
+en: Open Display and look at the code: is it a password, a link, or text you can copy?
+de: Öffne „Darstellung“ und sieh dir den Code an: Ist er ein Passwort, ein Link oder Text, den du kopieren kannst?
+
+en: Open exercises and pass rate
+de: Offene Aufgaben und Quote
+
+en: Open this notebook's file in a text editor and you find <b>two cells</b>. The first is one line that says what to run. The second is a single code cell. Everything you read here comes out of that one cell.
+de: Öffne die Datei dieses Notebooks in einem Texteditor, und du findest <b>zwei Zellen</b>. Die erste ist eine Zeile, die sagt, was du ausführen sollst. Die zweite ist eine einzige Code-Zelle. Alles, was du hier liest, kommt aus dieser einen Zelle.
+
+en: Press <b>Check</b> and you get, in this order:<br><br><b>Under each box</b> — whether that number is right yet. A wrong number is never shown in red: red is kept for something that has really gone wrong, such as code that stops with an error.<br><br><b>A sentence on the mistake</b> — when your number looks like a typical slip. If the size is right but the sign is not, it says so. If you entered degrees where radians were asked, it says that instead. Writing these sentences for the mistakes an author expects is most of the work of writing a chapter
+de: Drück <b>Prüfen</b>, und du bekommst der Reihe nach:<br><br><b>Unter jedem Feld</b> – ob diese Zahl schon stimmt. Eine falsche Zahl erscheint nie rot: Rot ist für etwas reserviert, das wirklich schiefgegangen ist, etwa Code, der mit einem Fehler abbricht.<br><br><b>Einen Satz zum Fehler</b> – wenn deine Zahl nach einem typischen Versehen aussieht. Stimmt die Größe, aber nicht das Vorzeichen, sagt er das. Hast du Grad eingegeben, wo Bogenmaß gefragt war, sagt er stattdessen das. Diese Sätze für die Fehler zu schreiben, die man erwartet, ist der größte Teil der Arbeit an einem Kapitel
+
+en: Return exactly two values: (still_open, pass_rate).
+de: Gib genau zwei Werte zurück: (still_open, pass_rate).
+
+en: Search · Display
+de: Suchen · Darstellung
+
+en: Skip / Show solution
+de: Überspringen / Lösung zeigen
+
+en: Skipped is not solved: the exercise keeps its mark as skipped. But the next chapter opens.
+de: Übersprungen ist nicht gelöst: Die Aufgabe behält ihre Markierung als übersprungen. Aber das nächste Kapitel öffnet sich.
+
+en: Skipping is one of the two ways a locked chapter opens. What would a Skip button be for if it changed nothing?
+de: Überspringen ist einer der zwei Wege, auf denen sich ein gesperrtes Kapitel öffnet. Wozu wäre ein Knopf „Überspringen“ da, wenn er nichts änderte?
+
+en: Solved, skipped, not solved yet
+de: Gelöst, übersprungen, noch nicht gelöst
+
+en: Start here
+de: Hier beginnen
+
+en: Strict
+de: Streng
+
+en: Take the %d exercises and subtract the solved (%d), the skipped (%d) and the wrong ones (%d): what is left is open. For the pass rate divide %d by %d and multiply by 100.
+de: Nimm die %d Aufgaben und zieh die gelösten (%d), die übersprungenen (%d) und die falsch beantworteten (%d) ab: Was übrig bleibt, ist offen. Für die Erfolgsquote teilst du %d durch %d und multiplizierst mit 100.
+
+en: The anatomy of a chapter
+de: Der Aufbau eines Kapitels
+
+en: The axes stay fixed because …
+de: Die Achsen bleiben fest, weil …
+
+en: The controls on a phone
+de: Die Bedienung am Handy
+
+en: The document you are reading is <b>unpacked, not stored as you left it</b>. That one decision makes <i>run the cell</i> a complete repair instruction, and it makes the notebook safe to hand to someone who has never seen Jupyter.
+de: Das Dokument, das du liest, wird <b>ausgepackt, nicht so gespeichert, wie du es verlassen hast</b>. Diese eine Entscheidung macht <i>die Zelle ausführen</i> zu einer vollständigen Reparaturanweisung, und sie macht das Notebook sicher genug, um es jemandem zu geben, der Jupyter nie gesehen hat.
+
+en: The five parts of a chapter
+de: Die fünf Teile eines Kapitels
+
+en: The last thing the format does is get out of the way. This chapter is about the parts of the notebook that are addressed to you as an author rather than as a reader.
+de: Das Letzte, was das Format tut, ist, aus dem Weg zu gehen. Dieses Kapitel handelt von den Teilen des Notebooks, die sich an dich als Autorin oder Autor richten, nicht als Leserin oder Leser.
+
+en: The margin holds the notes on a wide screen — and a phone has no margin at all.
+de: Der Rand trägt auf einem breiten Bildschirm die Anmerkungen – und ein Handy hat gar keinen Rand.
+
+en: The notebook file never changes when you answer; it is the same file for everyone.
+de: Die Notebook-Datei ändert sich nicht, wenn du antwortest; sie ist für alle dieselbe Datei.
+
+en: The open chapter moves with you
+de: Das offene Kapitel wandert mit
+
+en: The parts of one chapter, from top to bottom. Move <b>part</b> to mark each in turn — the chapter you are reading right now is built from exactly these five.
+de: Die Teile eines Kapitels, von oben nach unten. Schiebe <b>Teil</b>, um sie nacheinander zu markieren – das Kapitel, das du gerade liest, ist genau aus diesen fünf gebaut.
+
+en: The pass rate is a percentage: 100 · solved / total.
+de: Die Quote ist ein Prozentwert: 100 · gelöst / gesamt.
+
+en: The pass rate is solved ÷ total, as a percentage: %d ÷ %d. You entered %.2f %%.
+de: Die Quote ist gelöst ÷ gesamt, in Prozent: %d ÷ %d. Du hast %.2f %% eingegeben.
+
+en: The pictures are drawn in advance, so speed is not the reason.
+de: Die Bilder sind im Voraus gezeichnet, also ist die Geschwindigkeit nicht der Grund.
+
+en: The progress code is …
+de: Der Fortschrittscode ist …
+
+en: The reading window has three controls at the top: <b>Contents</b>, <b>Search</b> and <b>Display</b>. This chapter shows what each one does and how the window changes on a small screen.
+de: Das Lesefenster hat oben drei Bedienelemente: <b>Inhalt</b>, <b>Suchen</b> und <b>Darstellung</b>. Dieses Kapitel zeigt, was jedes tut und wie sich das Fenster auf einem kleinen Bildschirm verändert.
+
+en: The repetition is the feature. The same parts in the same order cost you nothing to learn twice, and a reader who opens a notebook in the middle still knows what they are looking at. When you write your own chapter (chapter 7), keep the order even if you leave parts out.
+de: Die Wiederholung ist gewollt. Dieselben Teile in derselben Reihenfolge musst du nicht zweimal lernen, und wer ein Notebook in der Mitte öffnet, weiß trotzdem, was er vor sich hat. Wenn du dein eigenes Kapitel schreibst (Kapitel 7), behalte die Reihenfolge, auch wenn du Teile weglässt.
+
+en: The same page at different window widths. Move <b>width</b> from a laptop down to a phone and watch where the controls, the contents and the notes go. Nothing disappears: each part moves to the place where it still fits.
+de: Dieselbe Seite in verschiedenen Fensterbreiten. Schiebe <b>Breite</b> vom Laptop bis zum Handy und sieh, wohin die Bedienung, der Inhalt und die Anmerkungen wandern. Nichts verschwindet: Jeder Teil zieht dorthin, wo er noch Platz hat.
+
+en: The saved output of the file is only a still preview, without buttons. The window comes back only when the cell runs.
+de: Die gespeicherte Ausgabe der Datei ist nur eine stille Vorschau ohne Knöpfe. Das Fenster kommt erst zurück, wenn die Zelle läuft.
+
+en: The size of the file does not depend on the axes. Think about what you are trying to see while you drag.
+de: Die Größe der Datei hängt nicht von den Achsen ab. Überleg, was du beim Ziehen sehen willst.
+
+en: The three settings drawn as what they are: three widths around the same result. Move <b>answer</b> and watch which bands still contain it. Note how little <i>Strict</i> forgives — and that no setting moves the centre.
+de: Die drei Stufen, gezeichnet als das, was sie sind: drei Breiten um dasselbe Ergebnis. Schiebe <b>Antwort</b> und sieh, welche Bänder sie noch enthalten. Beachte, wie wenig <i>Streng</i> verzeiht – und dass keine Stufe die Mitte verschiebt.
+
+en: Think about where your answers are kept: in the window, or somewhere that outlives the window?
+de: Überleg, wo deine Antworten liegen: im Fenster oder an einem Ort, der das Fenster überdauert?
+
+en: This chapter says it: the browser keeps your progress under the notebook's name, and the cell only builds the window anew. What is lost on a reload, and what is not?
+de: Dieses Kapitel sagt es: Der Browser bewahrt deinen Fortschritt unter dem Namen des Notebooks auf, und die Zelle baut nur das Fenster neu. Was geht beim Neuladen verloren, und was nicht?
+
+en: Three widths, one result
+de: Drei Breiten, ein Ergebnis
+
+en: Two cells, and why
+de: Zwei Zellen, und warum
+
+en: Two: the start line and the one code cell.
+de: Zwei: die Startzeile und die eine Code-Zelle.
+
+en: Under CC BY-SA 4.0 I may reuse this notebook provided that …
+de: Unter CC BY-SA 4.0 darf ich dieses Notebook weiterverwenden, sofern …
+
+en: Use the slider of the figure: set it to about 390 px and look where the three buttons go.
+de: Nimm den Regler der Abbildung: Stell ihn auf etwa 390 px und schau, wohin die drei Knöpfe wandern.
+
+en: What Skip does
+de: Was Überspringen bewirkt
+
+en: What running the cell does
+de: Was das Ausführen der Zelle tut
+
+en: What survives a reload
+de: Was das Neuladen übersteht
+
+en: What the licence asks
+de: Was die Lizenz verlangt
+
+en: What the progress code is
+de: Was der Fortschrittscode ist
+
+en: Where your progress lives
+de: Wo dein Fortschritt liegt
+
+en: Why the axes stay fixed
+de: Warum die Achsen fest bleiben
+
+en: Without an account nothing is sent. The code moves only when you copy and paste it.
+de: Ohne Konto wird nichts geschickt. Der Code wandert nur, wenn du ihn kopierst und einfügst.
+
+en: Without an account nothing leaves your browser. So how could your answers reach another browser? Only if you carry them there yourself.
+de: Ohne Konto verlässt nichts deinen Browser. Wie könnten deine Antworten dann in einen anderen Browser kommen? Nur, wenn du sie selbst hinträgst.
+
+en: Write <code>cell_count()</code> that returns the number of cells in the file of this notebook (not the number of chapters).
+de: Schreibe <code>cell_count()</code>, die die Zahl der Zellen in der Datei dieses Notebooks zurückgibt (nicht die Zahl der Kapitel).
+
+en: Write <code>tally(total, solved, skipped, failed)</code> that returns the number still open and the pass rate in percent (solved divided by total).
+de: Schreibe <code>tally(total, solved, skipped, failed)</code>, die die Zahl der noch offenen Aufgaben und die Quote in Prozent (gelöst geteilt durch gesamt) zurückgibt.
+
+en: You are counting the chapters, not the cells. Everything you read comes out of a single cell.
+de: Du zählst die Kapitel, nicht die Zellen. Alles, was du liest, kommt aus einer einzigen Zelle.
+
+en: You counted the skipped ones as passed. Skipped is not solved — that is why the two are kept apart.
+de: Du hast die übersprungenen als bestanden gezählt. Übersprungen ist nicht gelöst – darum werden die beiden getrennt gehalten.
+
+en: You may change it freely — that is the whole point of the empty cell and of the build script being part of the material.
+de: Du darfst es frei ändern – genau dafür gibt es die eigenen Zellen und gehört das Bauskript zum Material.
+
+en: You subtracted only the solved ones. Skipped exercises and wrong answers are settled too — they are no longer open.
+de: Du hast nur die gelösten abgezogen. Übersprungene Aufgaben und falsche Antworten sind auch erledigt – sie sind nicht mehr offen.
+
+en: Your answers are recorded. Without an account, nothing is sent anywhere. This chapter explains how both can be true — and how to take your progress to another device.
+de: Deine Antworten werden festgehalten. Ohne Konto wird nichts irgendwohin geschickt. Dieses Kapitel erklärt, wie beides zugleich stimmt – und wie du deinen Fortschritt auf ein anderes Gerät mitnimmst.
+
+en: Your numbers come from the same seed every time. Look at what the question asks: what happens to your answers?
+de: Deine Zahlen kommen jedes Mal aus demselben Seed. Lies, was die Frage wissen will: Was passiert mit deinen Antworten?
+
+en: a block of text that holds your record, to paste into another browser
+de: ein Textblock, der deinen Eintrag enthält, zum Einfügen in einem anderen Browser
+
+en: a chapter waits until the exercise before it is answered; a pace, not a grade
+de: ein Kapitel wartet, bis die Aufgabe davor beantwortet ist; ein Tempo, keine Note
+
+en: a lock
+de: eine Sperre
+
+en: a start line and one code cell; run the cell and the reading window opens
+de: eine Startzeile und eine Code-Zelle; führe die Zelle aus, und das Lesefenster öffnet sich
+
+en: accepted by
+de: angenommen von
+
+en: at the place where\nyou stopped last time
+de: an der Stelle, an der\ndu zuletzt aufgehört hast
+
+en: at the top on a laptop, in the bar at the bottom on a phone
+de: oben am Laptop, in der Leiste unten am Handy
+
+en: bar at the bottom
+de: Leiste unten
+
+en: behind a button
+de: hinter einem Knopf
+
+en: beside the text
+de: neben dem Text
+
+en: both open the next chapter; the exercise then counts as skipped
+de: beide öffnen das nächste Kapitel; die Aufgabe zählt dann als übersprungen
+
+en: can always go on
+de: immer weiter
+
+en: carry your progress to another browser or device with the progress code
+de: deinen Fortschritt mit dem Fortschrittscode in einen anderen Browser oder auf ein anderes Gerät mitnehmen
+
+en: cell_count() raised %r.
+de: cell_count() brach mit %r ab.
+
+en: cells involved
+de: beteiligte Zellen
+
+en: drag the sliders
+de: die Regler ziehen
+
+en: explain why the locks are pacing and not assessment, and what that implies for how much a progress figure is worth
+de: erklären, warum die Sperren Tempo und keine Bewertung sind, und was das für den Wert einer Fortschrittszahl bedeutet
+
+en: file changed
+de: Datei geändert
+
+en: find your way with Contents, Search and Display, on a laptop and on a phone
+de: dich mit Inhalt, Suchen und Darstellung zurechtfinden, am Laptop und am Handy
+
+en: head at the top
+de: Kopf oben
+
+en: how close a number must be to count: Generous, Normal or Strict
+de: wie nah eine Zahl sein muss, damit sie zählt: Großzügig, Normal oder Streng
+
+en: in steps, opened by you; none on Strict
+de: in Stufen, von dir geöffnet; keine bei Streng
+
+en: in the bar at the bottom of the screen
+de: in der Leiste unten am Bildschirm
+
+en: in the margin
+de: am Rand
+
+en: in the margin beside the text
+de: am Rand neben dem Text
+
+en: in the top right corner, as on a laptop
+de: oben rechts in der Ecke, wie am Laptop
+
+en: in this browser; the progress code carries it, a digi account keeps it for you
+de: in diesem Browser; der Fortschrittscode nimmt ihn mit, ein digi-Konto bewahrt ihn für dich auf
+
+en: judge whether a piece of teaching material fits this format, and describe how you would restructure it if it did
+de: beurteilen, ob ein Lehrmaterial zu diesem Format passt, und beschreiben, wie du es dafür umbauen würdest
+
+en: key message
+de: Kernaussage
+
+en: key message · idea with formula · figure · exercise · takeaway
+de: Kernaussage · Idee mit Formel · Abbildung · Aufgabe · Fazit
+
+en: name the parts of a chapter — key message, idea, figure, exercise, takeaway — and say what each is for
+de: die Teile eines Kapitels nennen – Kernaussage, Idee, Abbildung, Aufgabe, Fazit – und sagen, wofür jeder da ist
+
+en: none of the three
+de: keiner der drei
+
+en: not solved yet
+de: noch nicht gelöst
+
+en: note under the line (tap)
+de: Anmerkung unter der Zeile (tippen)
+
+en: one chapter
+de: ein Kapitel
+
+en: one exercise, your numbers
+de: eine Aufgabe, deine Zahlen
+
+en: only in the digi app
+de: nur in der digi-App
+
+en: open now
+de: jetzt offen
+
+en: opens when the exercise before is answered: solved, wrong or skipped
+de: öffnet, wenn die Aufgabe davor beantwortet ist: gelöst, falsch oder übersprungen
+
+en: or Run ▸ Run All Cells;\nthe same thing here
+de: oder Run ▸ Run All Cells;\nhier dasselbe
+
+en: parts in total
+de: Teile insgesamt
+
+en: pass rate [%] =
+de: Quote [%] =
+
+en: progress code
+de: Fortschrittscode
+
+en: read from this browser,\nnot from the file
+de: aus diesem Browser gelesen,\nnicht aus der Datei
+
+en: read it first
+de: zuerst lesen
+
+en: read it last
+de: zuletzt lesen
+
+en: reading window
+de: Lesefenster
+
+en: run a DigiChemJN notebook and get it back after closing the tab
+de: ein DigiChemJN-Notebook ausführen und es nach dem Schließen des Tabs zurückholen
+
+en: run the cell
+de: die Zelle ausführen
+
+en: says under each box whether it is right, and often what kind of mistake it looks like
+de: sagt unter jedem Feld, ob es stimmt, und oft, nach welcher Art Fehler es aussieht
+
+en: still locked
+de: noch zu
+
+en: still open =
+de: noch offen =
+
+en: still to come
+de: noch zu kommen
+
+en: tally%r raised %r.
+de: tally%r brach mit %r ab.
+
+en: text, figures and exercises,\nbuilt before you got the file
+de: Text, Abbildungen und Aufgaben,\ngebaut, bevor du die Datei bekamst
+
+en: the .ipynb file
+de: die .ipynb-Datei
+
+en: the finished notebook inside the code cell: text, figures and exercises, built in advance
+de: das fertige Notebook in der Code-Zelle: Text, Abbildungen und Aufgaben, im Voraus gebaut
+
+en: the licence: reuse and change it freely, credit the source, share alike
+de: die Lizenz: frei weiterverwenden und ändern, Quelle nennen, unter gleichen Bedingungen teilen
+
+en: the number your personal exercise values are drawn from
+de: die Zahl, aus der deine persönlichen Aufgabenwerte gezogen werden
+
+en: the package unpacks
+de: das Paket packt sich aus
+
+en: the page in which you read a notebook: one chapter per page, with Contents, Search and Display
+de: die Seite, in der du ein Notebook liest: ein Kapitel je Seite, mit Inhalt, Suchen und Darstellung
+
+en: the paragraph at the end of a chapter that says what it was for
+de: der Absatz am Ende eines Kapitels, der sagt, wofür es da war
+
+en: the reference part
+de: der Teil zum Nachschlagen
+
+en: the short note at the top of a chapter
+de: die kurze Notiz oben in einem Kapitel
+
+en: the window opens
+de: das Fenster öffnet sich
+
+en: two cells
+de: zwei Zellen
+
+en: two cells on disk:\na start line and one code cell
+de: zwei Zellen auf der Platte:\neine Startzeile und eine Code-Zelle
+
+en: under the line
+de: unter der Zeile
+
+en: use the checking deliberately: answer, read the hint, set the accuracy, skip on purpose rather than by accident
+de: das Prüfen bewusst nutzen: antworten, den Hinweis lesen, die Genauigkeit einstellen, absichtlich statt aus Versehen überspringen
+
+en: week of the course
+de: Woche des Semesters
+
+en: what to do
+de: was zu tun ist
+
+en: what you enter (the dotted line is the result)
+de: was du eingibst (die gepunktete Linie ist das Ergebnis)
+
+en: yes: skip
+de: ja: überspringen
+
+en: your entry
+de: deine Eingabe
+
+en: your progress appears
+de: dein Fortschritt erscheint
+
+en: … I credit the source and license my version under the same terms.
+de: … ich die Quelle nenne und meine Fassung unter denselben Bedingungen lizenziere.
+
+en: … I credit the source; there is no other condition.
+de: … ich die Quelle nenne; eine andere Bedingung gibt es nicht.
+
+en: … I do not change it.
+de: … ich es nicht ändere.
+
+en: … I do not use it commercially.
+de: … ich es nicht kommerziell nutze.
+
+en: … a copyable record of my answers, which I move between browsers by hand.
+de: … ein kopierbarer Eintrag meiner Antworten, den ich von Hand zwischen Browsern mitnehme.
+
+en: … a link that uploads my results when I click it.
+de: … ein Link, der meine Ergebnisse hochlädt, wenn ich ihn anklicke.
+
+en: … a login that identifies me to the course.
+de: … ein Login, der mich beim Kurs ausweist.
+
+en: … fixed axes make the file smaller.
+de: … feste Achsen die Datei kleiner machen.
+
+en: … it counts as solved.
+de: … zählt sie als gelöst.
+
+en: … nothing; the next chapter stays locked until I solve it.
+de: … passiert nichts; das nächste Kapitel bleibt zu, bis ich sie löse.
+
+en: … only then can you tell a change in the curve from a change in the view.
+de: … du nur so eine Änderung der Kurve von einer Änderung der Ansicht unterscheiden kannst.
+
+en: … stored inside the notebook file, so it travels with the document.
+de: … in der Notebook-Datei gespeichert, wandert also mit dem Dokument.
+
+en: … the content is hidden until you have read the chapter.
+de: … der Inhalt versteckt ist, bis du das Kapitel gelesen hast.
+
+en: … the figure would otherwise load too slowly.
+de: … die Abbildung sonst zu langsam lädt.
+
+en: … the next chapter opens, and the skipped one stays marked so I can return to it.
+de: … öffnet sich das nächste Kapitel, und die übersprungene bleibt markiert, damit ich zurückkommen kann.
+
+en: … the skip is reported to my lecturer as a gap.
+de: … wird das Überspringen meiner Dozentin oder meinem Dozenten als Lücke gemeldet.
+
+en: <b>Every chapter:</b> an idea with its formula, a <b>Visualisation</b>, one <b>Practice</b> exercise.<br><br><b>No programming needed.</b> Type a number, pick an option or move the sliders, then press <i>Check</i>. A wrong answer gets a hint, never the answer.<br><br><b>Coding is optional.</b> The fold <i>write it in code</i> unlocks the same step. If you skip it, you lose nothing.<br><br><b>Chapters open one by one.</b> Answer, or press <i>Skip for now</i>. The timeline shows what you skipped. The lock only sets your pace; it is not a grade.
+de: <b>Jedes Kapitel:</b> eine Idee mit ihrer Formel, eine <b>Visualisierung</b> und eine <b>Übungsaufgabe</b>.<br><br><b>Programmieren ist nicht nötig.</b> Tippe eine Zahl ein, wähle eine Antwort oder bewege die Schieberegler und drücke dann <i>Prüfen</i>. Eine falsche Antwort bekommt einen Hinweis, nie die Lösung.<br><br><b>Programmieren ist freiwillig.</b> Der Abschnitt <i>in Code schreiben</i> schaltet denselben Schritt frei. Wenn du ihn auslässt, verpasst du nichts.<br><br><b>Die Kapitel öffnen sich nacheinander.</b> Antworte oder drücke <i>Vorerst überspringen</i>. Die Zeitleiste zeigt, was du übersprungen hast. Die Sperre gibt nur dein Tempo vor; sie ist keine Note.
+
+en: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b> — %s.</div>
+de: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b>: %s.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em'>Nothing was reset.</div>
+de: <div class='nbink' style='text-align:center;font-size:.9em'>Es wurde nichts zurückgesetzt.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Keep this code. Paste it back to restore:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+de: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Bewahre diesen Code auf. Füge ihn wieder ein, um den Stand herzustellen:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>New numbers from seed %d. Progress kept.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Neue Zahlen aus Seed %d. Der Fortschritt bleibt.</div>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>Reset: %d exercises open again.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Zurückgesetzt: %d Aufgaben sind wieder offen.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sure?</b> Clears answers and statistics of <b>this notebook</b> and locks the chapters. Seed, style and settings stay.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sicher?</b> Löscht Antworten und Statistik <b>dieses Notebooks</b> und sperrt die Kapitel wieder. Seed, Stil und Einstellungen bleiben.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>A whole number, 0 to 99999999.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Eine ganze Zahl von 0 bis 99999999.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>Could not save this seed here. Nothing changed.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Dieser Seed ließ sich hier nicht speichern. Es hat sich nichts geändert.</div>
+
+en: <div style='text-align:center;font-size:.85em;opacity:.8'>Now: <b>%s</b>. Each choice keeps its own progress.</div>
+de: <div style='text-align:center;font-size:.85em;opacity:.8'>Jetzt: <b>%s</b>. Jede Wahl behält ihren eigenen Fortschritt.</div>
+
+en: Both — calculate and code
+de: Beides: rechnen und programmieren
+
+en: Could not save this choice here.
+de: Diese Wahl ließ sich hier nicht speichern.
+
+en: Gentle — wide tolerance, full hints
+de: Behutsam: große Toleranz, ausführliche Hinweise
+
+en: How to use this notebook
+de: So benutzt du dieses Notebook
+
+en: Language · Sprache:
+de: Sprache:
+
+en: Only calculating
+de: Nur rechnen
+
+en: Only coding
+de: Nur programmieren
+
+en: Plain — text and figures only
+de: Nur lesen: Text und Abbildungen
+
+en: References and licence
+de: Quellen und Lizenz
+
+en: Restore from code
+de: Aus Code wiederherstellen
+
+en: Run ▶
+de: Ausführen ▶
+
+en: Saved: %s from the next run.
+de: Gespeichert: ab dem nächsten Lauf %s.
+
+en: Show my progress code
+de: Meinen Fortschrittscode zeigen
+
+en: Strict — tight tolerance, minimal hints
+de: Streng: enge Toleranz, knappe Hinweise
+
+en: The route through this notebook
+de: Der Weg durch dieses Notebook
+
+en: Use this seed
+de: Diesen Seed verwenden
+
+en: What you will be able to do
+de: Was du danach kannst
+
+en: Yes, reset
+de: Ja, zurücksetzen
+
+en: not pinned: new numbers next run
+de: nicht festgehalten, im nächsten Lauf neue Zahlen
+
+en: paste a progress code here
+de: Fortschrittscode hier einfügen
+
+en: pinned: same numbers next run
+de: festgehalten, im nächsten Lauf dieselben Zahlen
+
+en: “%s” saved — it applies from the next run. ▶ rebuilds now.
+de: „%s“ gespeichert, gilt ab dem nächsten Lauf. ▶ baut jetzt neu auf.
+
+en: ↺  Reset this notebook
+de: ↺  Dieses Notebook zurücksetzen
+
+en: ▶  Rebuild now with this content
+de: ▶  Jetzt mit diesem Inhalt neu aufbauen
+
+en: ▶  Rebuild now · Jetzt neu aufbauen
+de: ▶  Jetzt neu aufbauen
+
+en: 🎲  New random seed
+de: 🎲  Neuer Zufalls-Seed

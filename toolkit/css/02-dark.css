@@ -3,60 +3,36 @@
      (body[data-jp-theme-light="false"]).  Light mode is untouched.
      The boxes carry inline styles, so the overrides need !important.
      ================================================================== */
-  body[data-jp-theme-light="false"] .nbbox,
-  body[data-jp-theme-name*="Dark"]  .nbbox{
+  body[data-jp-theme-light="false"] .nbbox,body[data-jp-theme-name*="Dark"]  .nbbox{
       box-shadow:0 1px 3px rgba(0,0,0,.45)!important;}
   /* text: one readable ink for everything inside a box … */
-  body[data-jp-theme-light="false"] .nbbox,
-  body[data-jp-theme-light="false"] .nbbox *,
-  body[data-jp-theme-name*="Dark"]  .nbbox,
-  body[data-jp-theme-name*="Dark"]  .nbbox *{color:#dbe2e9!important;}
+  body[data-jp-theme-light="false"] .nbbox,body[data-jp-theme-light="false"] .nbbox *,body[data-jp-theme-name*="Dark"]  .nbbox,body[data-jp-theme-name*="Dark"]  .nbbox *{color:#dbe2e9!important;}
   /* … surfaces: the hue of each box kind is kept, the luminance is flipped */
-  body[data-jp-theme-light="false"] .nbbox-concept,
-  body[data-jp-theme-name*="Dark"]  .nbbox-concept{
+  body[data-jp-theme-light="false"] .nbbox-concept,body[data-jp-theme-name*="Dark"]  .nbbox-concept{
       background:linear-gradient(180deg,#1b2128,#1f262e)!important;border-color:#33414f!important;}
-  body[data-jp-theme-light="false"] .nbbox-grey,
-  body[data-jp-theme-name*="Dark"]  .nbbox-grey{
+  body[data-jp-theme-light="false"] .nbbox-grey,body[data-jp-theme-name*="Dark"]  .nbbox-grey{
       background:linear-gradient(180deg,#21262c,#272d34)!important;border-color:#4a545e!important;}
-  body[data-jp-theme-light="false"] .nbbox-viz,
-  body[data-jp-theme-name*="Dark"]  .nbbox-viz{
+  body[data-jp-theme-light="false"] .nbbox-viz,body[data-jp-theme-name*="Dark"]  .nbbox-viz{
       background:linear-gradient(90deg,#2a1d25,#231a1f)!important;border-color:#5b3a4b!important;}
-  body[data-jp-theme-light="false"] .nbbox-ex,
-  body[data-jp-theme-name*="Dark"]  .nbbox-ex{
+  body[data-jp-theme-light="false"] .nbbox-ex,body[data-jp-theme-name*="Dark"]  .nbbox-ex{
       background:linear-gradient(90deg,#2b1c1b,#241818)!important;border-color:#5e3a35!important;}
-  body[data-jp-theme-light="false"] .nbbox-interp,
-  body[data-jp-theme-name*="Dark"]  .nbbox-interp{
+  body[data-jp-theme-light="false"] .nbbox-interp,body[data-jp-theme-name*="Dark"]  .nbbox-interp{
       background:linear-gradient(90deg,#16241e,#1a2a23)!important;border-color:#37624f!important;}
   /* accent inks that must stay coloured — placed AFTER the blanket ink rule */
-  body[data-jp-theme-light="false"] .nbbox .nbaccent,
-  body[data-jp-theme-name*="Dark"]  .nbbox .nbaccent{color:#8fc7e8!important;}
-  body[data-jp-theme-light="false"] .cite-link,
-  body[data-jp-theme-name*="Dark"]  .cite-link{color:#7fb8dc!important;}
-  body[data-jp-theme-light="false"] .nbok,   body[data-jp-theme-name*="Dark"] .nbok{color:#6ed7a6!important;}
-  body[data-jp-theme-light="false"] .nbwarn, body[data-jp-theme-name*="Dark"] .nbwarn{color:#f0b95c!important;}
-  body[data-jp-theme-light="false"] .nberr,  body[data-jp-theme-name*="Dark"] .nberr{color:#f08d80!important;}
+  body[data-jp-theme-light="false"] .nbbox .nbaccent,body[data-jp-theme-name*="Dark"]  .nbbox .nbaccent{color:#8fc7e8!important;}
+  body[data-jp-theme-light="false"] .cite-link,body[data-jp-theme-name*="Dark"]  .cite-link{color:#7fb8dc!important;}
+  body[data-jp-theme-light="false"] .nbok,body[data-jp-theme-name*="Dark"] .nbok{color:#6ed7a6!important;}
+  body[data-jp-theme-light="false"] .nbwarn,body[data-jp-theme-name*="Dark"] .nbwarn{color:#f0b95c!important;}
+  body[data-jp-theme-light="false"] .nberr,body[data-jp-theme-name*="Dark"] .nberr{color:#f08d80!important;}
   /* formulas are monochrome, transparent PNGs → one invert makes them light-on-dark */
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) img.imath,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) img.dmath,
-  body[data-jp-theme-light="false"] img.nbmath,
-  body[data-jp-theme-name*="Dark"]  :where([data-digichem],.nbrail-own) img.imath,
-  body[data-jp-theme-name*="Dark"]  :where([data-digichem],.nbrail-own) img.dmath,
-  body[data-jp-theme-name*="Dark"]  img.nbmath{filter:invert(1) brightness(1.06);}
+  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) img.imath,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) img.dmath,body[data-jp-theme-light="false"] img.nbmath,body[data-jp-theme-name*="Dark"]  :where([data-digichem],.nbrail-own) img.imath,body[data-jp-theme-name*="Dark"]  :where([data-digichem],.nbrail-own) img.dmath,body[data-jp-theme-name*="Dark"]  img.nbmath{filter:invert(1) brightness(1.06);}
   /* plots are NOT inverted — that would falsify the data colours. They are drawn
      transparent with a neutral ink (theme_axes) that carries on both grounds. */
   /* the "— section —" group headers */
-  body[data-jp-theme-light="false"] .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body[data-jp-theme-light="false"] .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body[data-jp-theme-light="false"] .acc-group>.lm-Collapse>.lm-Collapse-header,
-  body[data-jp-theme-light="false"] .acc-group>.lm-Collapse>.lm-Collapse-header *,
-  body[data-jp-theme-name*="Dark"]  .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body[data-jp-theme-name*="Dark"]  .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *{
+  body[data-jp-theme-light="false"] .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body[data-jp-theme-light="false"] .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body[data-jp-theme-light="false"] .acc-group>.lm-Collapse>.lm-Collapse-header,body[data-jp-theme-light="false"] .acc-group>.lm-Collapse>.lm-Collapse-header *,body[data-jp-theme-name*="Dark"]  .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body[data-jp-theme-name*="Dark"]  .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *{
       color:#aebdc9!important;}
   /* quiz cards */
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .MultipleChoiceQn,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .ManyChoiceQn,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .NumericQn,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .StringQn{
+  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .MultipleChoiceQn,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .ManyChoiceQn,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .NumericQn,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .StringQn{
       background:linear-gradient(180deg,#241b33,#1d1729)!important;border-color:#7a5bb5!important;
       /* 2026-09-26b — the question itself. Only its <p> children were given a
          dark-page ink; jupyterquiz writes the question as a bare text node in
@@ -64,12 +40,7 @@
          invisible, in every skin (found by the hit-testing sweep,
          tests/lab_contrast.py). */
       color:#dbe2e9!important;}
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .MultipleChoiceQn p,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .ManyChoiceQn p,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .NumericQn p,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .StringQn p,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton,
-  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton p{color:#dbe2e9!important;}
+  body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .MultipleChoiceQn p,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .ManyChoiceQn p,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .NumericQn p,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .StringQn p,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton,body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton p{color:#dbe2e9!important;}
   body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton{
       background:linear-gradient(180deg,#2b2340,#231d33)!important;border-color:#6d55a0!important;}
   body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton.correctButton{
@@ -78,8 +49,7 @@
   body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton.incorrectButton{
       background:linear-gradient(180deg,#432020,#4d2525)!important;border-color:#c0392b!important;}
   body[data-jp-theme-light="false"] :where([data-digichem],.nbrail-own) .Quiz .MCButton.incorrectButton p{color:#f3b1a8!important;}
-  body[data-jp-theme-light="false"] .nbink,
-  body[data-jp-theme-name*="Dark"]  .nbink{color:#dbe2e9!important;}
+  body[data-jp-theme-light="false"] .nbink,body[data-jp-theme-name*="Dark"]  .nbink{color:#dbe2e9!important;}
   /* ---------- soft lock + progress ---------- */
   .nblock{max-width:820px;margin:12px auto;padding:22px 24px;border-radius:14px;text-align:center;
       background:linear-gradient(180deg,#f3f5f7,#fbfcfd);border:2px dashed #b8c1c9;}
@@ -129,21 +99,21 @@
      so breit wie der Textblock (.nbtitle-facts), wie vor Play; ist die Reihe
      breiter, greifen Verlauf und Leiste aus E13. */
   html body .nbcover-tl{--nbtl-l:#46535f;--nbtl-f:#46535f;--nbtl-b:#46535f;--nbtl-r:3px;--nbtl-u:13.1px;
-      --nbtl-sbg:color-mix(in srgb,var(--nbskin-line,#c3ced8) 60%%,transparent);
+      --nbtl-sbg:color-mix(in srgb,var(--nbs-line,#c3ced8) 60%%,transparent);
       margin-top:22px!important;
-      font-family:var(--nbskin-font,inherit);}
-  body.nbdark .nbcover-tl{--nbtl-l:#39424d;--nbtl-f:var(--nbpanel-surf,#1d2228);--nbtl-b:var(--nbskin-quiet,#9fb0bd);}
-  body.nbskin-cyber .nbcover-tl{--nbtl-l:#3a2a6b;--nbtl-r:0;}
-  body.nbskin-retro .nbcover-tl{--nbtl-l:#8a6b45;--nbtl-r:0;}
-  body.nbskin-fairy .nbcover-tl{--nbtl-l:#c9a8e8;--nbtl-r:50%%;}
-  body.nbskin-digi .nbcover-tl{--nbtl-l:#d5d9e6;--nbtl-r:50%%;}
-  body.nbdark.nbskin-digi .nbcover-tl{--nbtl-l:#2a3050;}
+      font-family:var(--nbs-font,inherit);}
+  body.nbdark .nbcover-tl{--nbtl-l:#39424d;--nbtl-f:var(--nbpanel-surf,#1d2228);--nbtl-b:var(--nbs-quiet,#9fb0bd);}
+  
+  
+  
+  body.nbstil .nbcover-tl{--nbtl-l:#d5d9e6;--nbtl-r:50%%;}
+  body.nbdark.nbstil .nbcover-tl{--nbtl-l:#2a3050;}
   html body .nbcover-tl .nbcover-tl-list{
       display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
       justify-content:flex-start!important;gap:0!important;margin:14px 0 0!important;
       padding:40px 10px!important;border:0!important;background:none!important;
       overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;
-      scrollbar-width:thin;scrollbar-color:var(--nbskin-quiet,#55636f) var(--nbtl-sbg);}
+      scrollbar-width:thin;scrollbar-color:var(--nbs-quiet,#55636f) var(--nbtl-sbg);}
   html body .nbcover-tl .nbtl-grp,html body .nbcover-tl .nbtl-row>div{display:contents!important;}
   html body .nbcover-tl .nbtl-ln{display:none!important;}
   html body .nbcover-tl .nbtl-row{
@@ -179,15 +149,15 @@
       position:absolute;left:50%%;top:calc(50%% + 15px);transform:translateX(-50%%);
       width:max-content;max-width:110px;margin:0!important;font-size:10px!important;font-weight:700;
       line-height:1.2!important;text-align:center;white-space:normal;
-      color:var(--nbskin-ink,#33475b);pointer-events:none;}
+      color:var(--nbs-ink,#33475b);pointer-events:none;}
   html body .nbcover-tl .nbtl-grp:nth-child(even)>.nbtl-row:first-child .nbtl-nm{top:auto;bottom:calc(50%% + 15px);}
   html body .nbcover-tl .nbtl-title .nbtl-nm{left:0;transform:none;text-align:left;}
   html body .nbcover-tl .nbtl-cell .nbtl-nm{left:auto;right:0;transform:none;text-align:right;}
   html body .nbcover-tl :is(.nbtl-group,.nbtl-title,.nbtl-end,.nbtl-cell) .nbtl-nm{
-      font-size:9px!important;letter-spacing:1.4px;text-transform:uppercase;color:var(--nbskin-quiet,#55636f);}
+      font-size:9px!important;letter-spacing:1.4px;text-transform:uppercase;color:var(--nbs-quiet,#55636f);}
   html body .nbcover-tl .nbtl-row:not(:first-child) .nbtl-nm{
       display:none!important;white-space:nowrap;max-width:none;padding:3px 7px;border-radius:6px;
-      background:var(--nbskin-surf,#fff);border:1px solid var(--nbskin-line,#c3ced8);
+      background:var(--nbs-surf,#fff);border:1px solid var(--nbs-line,#c3ced8);
       box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:2;}
   html body .nbcover-tl .nbtl-row:not(:first-child):hover .nbtl-nm{display:block!important;}
   /* 2026-10-01 — EILAUFTRAG E13 (Oberfläche; Rand-Zustand, Leiste, Daumen
@@ -216,11 +186,11 @@
   html body .nbcover-tl:has(.nbtl-sb) .nbtl-lane::-webkit-scrollbar{display:none;}
   html body .nbcover-tl .nbtl-sb{position:relative;display:block;box-sizing:border-box;height:10px;
       margin:0 10px 4px;border-radius:5px;background:var(--nbtl-sbg);
-      box-shadow:inset 0 0 0 1px var(--nbskin-line,#c3ced8);cursor:pointer;}
+      box-shadow:inset 0 0 0 1px var(--nbs-line,#c3ced8);cursor:pointer;}
   html body .nbcover-tl :is(.nbtl-lane[data-fade=""],.nbtl-lane:not([data-fade]))~.nbtl-sb{display:none;}
   .nbcover-tl .nbtl-sb-th{position:absolute;top:0;bottom:0;left:var(--nbtl-tx,0px);
-      width:var(--nbtl-th,48px);border-radius:5px;background:var(--nbskin-quiet,#55636f);cursor:grab;}
-  .nbcover-tl .nbtl-sb-th:is(:hover,.nbdragging){background:var(--nbskin-ink,#1f2933);}
+      width:var(--nbtl-th,48px);border-radius:5px;background:var(--nbs-quiet,#55636f);cursor:grab;}
+  .nbcover-tl .nbtl-sb-th:is(:hover,.nbdragging){background:var(--nbs-ink,#1f2933);}
   .nbcover-tl .nbtl-sb-th.nbdragging{cursor:grabbing;}
 
   /* ======================================================================
@@ -239,8 +209,8 @@
   html body .nbcover-tl :is(.nbtl-quiz,.nbtl-byod,.nbtl-figure,.nbtl-sub,.nbtl-cell,.nbtl-chapter,.nbtl-title):is(:hover,.nbtl-hov,.nbtl-pin) .nbtl-mk{transform:rotate(45deg) scale(1.2);}
   html body .nbcover-tl .nbtl-row:is(:hover,.nbtl-hov,.nbtl-pin){cursor:pointer;z-index:3;}
   .nbcover-tl .nbtl-desc{margin:8px 0 2px;padding:8px 12px;
-      box-sizing:border-box;border:1px solid var(--nbskin-line,#c3ced8);border-radius:min(var(--nbskin-r,10px),12px);
-      background:var(--nbskin-surf,#fff);color:var(--nbskin-ink,#1f2933);
+      box-sizing:border-box;border:1px solid var(--nbs-line,#c3ced8);border-radius:min(var(--nbs-r,10px),12px);
+      background:var(--nbs-surf,#fff);color:var(--nbs-ink,#1f2933);
       font-size:12.5px;text-align:left;}
   .nbcover-tl .nbtl-desc:is(:empty,[hidden]){display:none;}
   .nbcover-tl:has(.nbtl-pin):not(:has(.nbtl-hov:not(.nbtl-pin))) .nbtl-desc{border-color:var(--nbmark,#0d63e0);}
@@ -279,7 +249,6 @@
   html body:not(#nbcov) .nbtitle:has(>.nbcover) .nbtitle-chap{margin:2px 0;}
   html body:not(#nbcov) .nbtitle:has(>.nbcover) .nbtitle-time{margin-top:14px;font-weight:700;letter-spacing:.3px;}
   html body:not(#nbcov) .nbtitle:has(>.nbcover) .nbcover{max-width:940px;margin:26px auto 0;}
-  html body:not(#nbcov) .nbtitle:has(>.nbcover) .nbacct{max-width:640px;margin:0 auto 18px;text-align:center;}
   html body:not(#nbcov) .nbtitle:has(>.nbcover) .nbcover-play{display:block;margin:0 auto;width:74px;height:74px;
       border-radius:50%%;border:2px solid #8b98a5;background:transparent;color:#8b98a5;cursor:pointer;
       font-size:26px;line-height:1;padding:0 0 0 6px;}
@@ -306,8 +275,8 @@
      v1.80 (Lab dunkel, frisches Profil, ein Bild je Malvorgang nach Run All,
      tests/regress/css_e35.py C3): das Stylesheet ist da, body hat noch keine
      Klasse des Stils — die Werte von minimal hell (body:not(.nbdark):
-     --nbskin-surf #f8fafb) malen die Ladeansicht (#nbload) weiß, bis das
-     Skript nbdark und nbskin-digi setzt (Vorlage: 7,3 → 10,9 s). Solange
+     --nbs-surf #f8fafb) malen die Ladeansicht (#nbload) weiß, bis das
+     Skript nbdark und nbstil setzt (Vorlage: 7,3 → 10,9 s). Solange
      body.nb-dc-active fehlt (das Skript lief noch nicht), gelten darum die
      Werte von digi dunkel — der Standard (E34). Die Lücke danach (das Skript
      setzt nb-dc-active ~3 s vor Stil und hell/dunkel) schließt J1 (JS). Nur
@@ -318,11 +287,11 @@
      body.nb-dc-active kommt. */
   html body:has(>#main):not(.nb-dc-active):not(#nbz){
       --nbmark:#ffd36b;--nbglow:rgba(255,211,107,.62);--nbring:#ffd36b;
-      --nbskin-page:#04050b;--nbskin-surf:#0b0e1c;--nbskin-ink:#e9ecf6;--nbskin-line:#ffffff1c;--nbskin-track:#1d2342;
-      --nbskin-acc:#ffd36b;--nbskin-acc2:#7fb4ff;--nbskin-quiet:#c3c9de;--nbpanel-surf:#0b0e1c;
+      --nbs-page:#04050b;--nbs-surf:#0b0e1c;--nbs-ink:#e9ecf6;--nbs-line:#ffffff1c;--nbs-track:#1d2342;
+      --nbs-acc:#ffd36b;--nbs-acc2:#7fb4ff;--nbs-quiet:#c3c9de;--nbpanel-surf:#0b0e1c;
       --nbcov-acc:#ffd36b;--nbcov-face:#0b0e1c;--nbcov-ink:#c3c9de;
-      --nbskin-font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","DejaVu Sans",sans-serif;}
+      --nbs-font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","DejaVu Sans",sans-serif;}
   /* die Ladeansicht in digi (vor dem Skript und in digi dunkel): der Grund
      der Seite, Schrift hell, der Balken Gold → Blau */
-  html body:has(>#main):is(:not(.nb-dc-active),.nbskin-digi.nbdark):not(#nbz) #nbload{
+  html body:has(>#main):is(:not(.nb-dc-active),.nbstil.nbdark):not(#nbz) #nbload{
       background:#04050b!important;color:#e9ecf6!important;}

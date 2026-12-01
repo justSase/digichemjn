@@ -1,0 +1,133 @@
+/* Stufe 3 (28.11.2026, Werkstatt N) — GESTALT DES LESERS, ergänzt 15-reader.css (gleiche Tokens, nur unter .nbrw.l-app).
+   1. Tafel (21-tafel.js): Abbildungen, die der Browser zeichnet — greifen und ziehen, Werte daneben, nichts springt.
+   2. Ein Layout je Breite: Laptop (Text + Randnotizen), Monitor (Abbildungen neben dem Text), großer Monitor ab 2200 px
+      (Doppelseite wie ein aufgeschlagenes Buch, Grundschrift wächst mit). Handy und Tablet wie bisher.
+   3. Gliederung: der Fortschritt je Kapitel als Ring um die Nummer.
+   4. „Vorschlag machen“ (23-auswahl.js): Hover hebt hervor, Klick öffnet das Textfeld. */
+
+/* ---------------------------------------------------------------- 1. Tafel */
+/* Sprungziele (Abbildung, Übung, Abschnitt) nie unter der Kopfleiste — auch beim scrollIntoView() des Browsers (#Anker, Suche) */
+.nbrw.l-app .l-abb,.nbrw.l-app .l-seite [id]{scroll-margin-top:calc(var(--kopf) + 16px)}
+.nbrw.l-app svg.nbt-tafel{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.nbrw.l-app svg.nbt-tafel.nbt-zieht,.nbrw.l-app .l-abb[data-zieht] svg{cursor:grabbing}
+.nbrw.l-app .l-abb[data-tafel] .l-zahl b{transition:none}
+.nbrw.l-app .l-zahl.l-warn b{color:var(--warn)}
+.nbrw.l-app .l-zahl.l-ok b{color:var(--ok)}
+
+/* ---------------------------------------------------------------- 2. Ein Layout je Breite (Sase 29.11.: nichts mitskalieren, Platz ≥ 85 % nutzen)
+   Gemessen wird die Lesefläche (.l-lesen ist ein Container): Handy und Tablet wie bisher (15-reader.css).
+   Laptop  (Fläche 900–1279 px, z. B. 1366): eine Spalte Text + Randnotizen daneben, Abbildungen und Übungen über beide.
+   Monitor (Fläche ≥ 1280 px bis 2199 px Fenster, z. B. 1920): Text links, Abbildungen rechts daneben (schwebend, neben Text und Übung).
+   großer Monitor (Fenster ≥ 2200 px, z. B. 2560): Doppelseite — zwei Spalten Text wie ein aufgeschlagenes Buch, Bund in der Mitte,
+   Abbildungen und Übungen quer über beide Seiten; die Grundschrift wächst mit (20 → 22 px). */
+@container (min-width:900px) and (max-width:1279.98px){
+  .nbrw.l-app .l-seite{max-width:none}
+  .nbrw.l-app .l-text{grid-template-columns:minmax(0,var(--spalte)) minmax(180px,1fr);column-gap:40px}
+  .nbrw.l-app .l-text>.l-rand,.nbrw.l-app .l-tor>.l-rand{display:block;grid-column:2;align-self:start;padding-top:6px}
+  .nbrw.l-app .l-rand[data-auf]{margin:0;padding:6px 0 0;background:none;border:0}
+  .nbrw.l-app .l-rand .l-notiz{padding:0 6px;margin:0 -6px 16px;border-radius:6px}
+  .nbrw.l-app .l-rand .l-notiz-g{display:block}
+  .nbrw.l-app .l-text>.l-abb,.nbrw.l-app .l-tor>.l-abb,.nbrw.l-app .l-text>.l-karte,.nbrw.l-app .l-tor>.l-karte,.nbrw.l-app .l-tor>.l-wahl-panel{grid-column:1/-1;max-width:none}
+}
+@media (max-width:2199.98px){
+  @container (min-width:1280px){
+    /* Text links in der Lesebreite, die Abbildung rechts daneben — oben im Kapitel (dicht gepackt), neben Text und Übung */
+    .nbrw.l-app .l-seite{max-width:none}
+    .nbrw.l-app .l-text{display:grid;grid-template-columns:minmax(0,var(--spalte)) minmax(0,1fr);column-gap:56px;grid-auto-flow:row dense}
+    .nbrw.l-app .l-text>*,.nbrw.l-app .l-tor>*{grid-column:1;max-width:none}
+    .nbrw.l-app .l-text>.l-rand,.nbrw.l-app .l-tor>.l-rand{display:block;grid-column:1;margin:-4px 0 22px;padding:2px 0 2px 14px;border-left:2px solid var(--linie);background:none}
+    .nbrw.l-app .l-rand .l-notiz{margin:0 0 10px;padding:0}
+    .nbrw.l-app .l-rand .l-notiz-g{display:block}
+    .nbrw.l-app .l-text>.l-abb,.nbrw.l-app .l-tor>.l-abb{grid-column:2;grid-row:span 60;align-self:start;margin:6px 0 40px;max-width:none}
+  }
+}
+@media (min-width:2200px){
+  .nbrw.l-app{--seite-b:clamp(680px,calc((100vw - var(--leiste) - 96px - 112px) / 2),860px);--bund:112px}
+  .nbrw.l-app .l-lt,.nbrw.l-app .l-mt{font-size:clamp(var(--l-lese),calc(var(--l-lese) + (100vw - 2200px) * .0056),calc(var(--l-lese) + 2px))}
+  .nbrw.l-app .l-lt.l-erst{font-size:clamp(var(--l-lead),calc(var(--l-lead) + (100vw - 2200px) * .0056),calc(var(--l-lead) + 2px))}
+  .nbrw.l-app .l-seite{max-width:calc(2 * var(--seite-b) + var(--bund))}
+  .nbrw.l-app .l-kap-kopf,.nbrw.l-app .l-zu-seite{max-width:calc(2 * var(--seite-b) + var(--bund))}
+  .nbrw.l-app .l-kap-titel{max-width:var(--seite-b)}
+  .nbrw.l-app .l-ende{max-width:var(--seite-b)}
+  .nbrw.l-app .l-text{display:block;columns:2;column-gap:var(--bund);column-rule:1px solid var(--linie);column-fill:balance}
+  .nbrw.l-app .l-text>.l-tor{display:contents}
+  .nbrw.l-app .l-text p,.nbrw.l-app .l-tor>p{orphans:3;widows:3}
+  .nbrw.l-app .l-text>.l-formel,.nbrw.l-app .l-tor>.l-formel,.nbrw.l-app .l-tor>.l-merk,.nbrw.l-app .l-text>.l-merk,
+  .nbrw.l-app .l-tor>.l-begriffe,.nbrw.l-app .l-text>.l-begriffe,.nbrw.l-app .l-tor>table,.nbrw.l-app .l-tor>.l-rand,.nbrw.l-app .l-text>.l-rand{break-inside:avoid}
+  /* Randnotizen stehen im Buch unter ihrem Absatz (der Rand gehört der anderen Seite) */
+  .nbrw.l-app .l-text>.l-rand,.nbrw.l-app .l-tor>.l-rand{display:block;margin:-4px 0 22px;padding:2px 0 2px 14px;border-left:2px solid var(--linie);background:none}
+  .nbrw.l-app .l-rand .l-notiz{margin:0 0 10px;padding:0}
+  .nbrw.l-app .l-rand .l-notiz-g{display:block}
+  /* Abbildungen und Übungen liegen quer über beide Seiten, mittig */
+  .nbrw.l-app .l-text>.l-abb,.nbrw.l-app .l-tor>.l-abb,.nbrw.l-app .l-text>.l-karte,.nbrw.l-app .l-tor>.l-karte,.nbrw.l-app .l-tor>.l-wahl-panel{
+    column-span:all;max-width:calc(var(--seite-b) + 240px);margin-left:auto;margin-right:auto}
+  .nbrw.l-app .l-tor>.l-abb,.nbrw.l-app .l-text>.l-abb{margin-top:40px;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:var(--bund);grid-auto-flow:row dense;align-items:start}
+  .nbrw.l-app .l-abb>.l-kopfz{grid-column:1/-1}
+  .nbrw.l-app .l-abb>.l-abb-bild,.nbrw.l-app .l-abb>.l-legende{grid-column:1}
+  .nbrw.l-app .l-abb>.l-ablesen,.nbrw.l-app .l-abb>.l-regler-box,.nbrw.l-app .l-abb>.l-abb-fuss,.nbrw.l-app .l-abb>.l-abb-code{grid-column:2}
+  .nbrw.l-app .l-abb>.l-regler-box{margin-top:0;border-top:0;padding-top:0}
+  .nbrw.l-app .l-abb>*:not(.l-kopfz){grid-row:auto}
+  .nbrw.l-app .l-abb>.l-abb-bild{grid-row:span 4}
+}
+
+/* ---------------------------------------------------------------- 3. Gliederung: Ring */
+.nbrw.l-app .l-nr.l-ring{position:relative;border-color:transparent}
+.nbrw.l-app .l-ring-s{position:absolute;left:-1px;top:-1px;width:30px;height:30px;overflow:visible;pointer-events:none}
+.nbrw.l-app .l-ring-g{fill:none;stroke:var(--linie-stark);stroke-width:1.5}
+.nbrw.l-app .l-ring-f{fill:none;stroke:var(--ink-2);stroke-width:3;stroke-linecap:round}
+.nbrw.l-app .l-ring-i{position:relative;display:grid;place-items:center}
+.nbrw.l-app .l-nr.l-ring.l-hier{border-color:transparent}
+.nbrw.l-app .l-nr.l-ring.l-hier .l-ring-g{stroke:var(--ink);stroke-width:2}
+.nbrw.l-app .l-nr.l-ring.l-hier .l-ring-f{stroke:var(--ink)}
+.nbrw.l-app .l-nr.l-ring.l-fertig{border-color:var(--ink-2)}
+.nbrw.l-app .l-nr.l-ring.l-fertig .l-ring-s{display:none}
+
+/* ---------------------------------------------------------------- 4. Vorschlag machen */
+.nbrw.l-app .l-vorschlag[hidden]{display:none!important}
+.nbrw.l-app .l-vorschlag[aria-pressed=true]{background:var(--flaeche-2);color:var(--ink)}
+/* Runde 5 (29.11.2026, Sase 05:49): deutlicher — beim Zeigen ein goldener Rand (3 px) mit leichtem Schein, die Box hebt sich ab
+   (goldener Rand, kräftiger Schatten, hellere Fläche). Gemeinsamer Token --dv-gold (App, Zentrale, Leser; Werte von K): hell #9a6b00 (4,4 : 1 auf
+   dem Grund), dunkel #e8b730 (10,0 : 1) — Ränder brauchen ≥ 3 : 1 (WCAG 1.4.11). */
+.nbrw.nbrw{--dv-gold:#e8b730;--dv-gold-schein:rgba(232,183,48,.38);--dv-box:#20262f}
+@media (prefers-color-scheme:light){.nbrw.nbrw:not([data-nbrw-theme=dark]){--dv-gold:#9a6b00;--dv-gold-schein:rgba(154,107,0,.28);--dv-box:#ffffff}}
+.nbrw.nbrw[data-nbrw-theme=light]{--dv-gold:#9a6b00;--dv-gold-schein:rgba(154,107,0,.28);--dv-box:#ffffff}
+.nbrw.nbrw[data-nbrw-theme=dark]{--dv-gold:#e8b730;--dv-gold-schein:rgba(232,183,48,.38);--dv-box:#20262f}
+.nbrw.l-app[data-auswahl] .l-wahl-hover{outline:3px solid var(--dv-gold);outline-offset:4px;border-radius:6px;cursor:pointer;
+  box-shadow:0 0 0 7px var(--dv-gold-schein)}
+.nbrw.l-app .l-wahl-an{outline:3px solid var(--dv-gold);outline-offset:4px;border-radius:6px;box-shadow:0 0 0 7px var(--dv-gold-schein)}
+.nbrw.l-app .l-wahl-hinweis[hidden]{display:none}
+/* Runde 6 (29.11.2026): der Hinweis steht IM KOPF (sticky, nicht schwebend über dem Text), eine Zeile, Gold-Rand wie die Markierung */
+.nbrw.l-app .l-wahl-hinweis{position:absolute;left:12px;right:12px;top:8px;bottom:8px;z-index:3;display:flex;align-items:center;justify-content:center;
+  gap:14px;padding:0 6px 0 16px;border:2px solid var(--dv-gold);border-radius:var(--r-voll);background:var(--grund);color:var(--ink);
+  font:500 var(--s-sm)/1.2 var(--f-text);white-space:nowrap}
+.nbrw.l-app .l-wahl-hinweis .l-link{flex:none;color:inherit;text-decoration:underline;min-height:36px;padding:0 10px}
+/* das Feld wie im Katalog (Werkstatt K, vorschlag.js .dv-form): Kopf, Typ, Feld, Knöpfe rechts */
+.nbrw.l-app .l-wahl-panel{display:flex;flex-direction:column;gap:10px;margin:18px 0 32px;padding:16px 18px;border:2px solid var(--dv-gold);border-radius:var(--r3);
+  background:var(--dv-box);box-shadow:0 14px 36px rgba(0,0,0,.28),0 0 0 6px var(--dv-gold-schein);break-inside:avoid;position:relative;z-index:2}
+.nbrw.l-app .l-wahl-kopf{font:600 var(--s-ui)/1.3 var(--f-text);color:var(--ink)}
+.nbrw.l-app .l-wahl-typ{margin-top:-6px;font:400 var(--s-xs)/1.3 var(--f-text);color:var(--ink-2)}
+.nbrw.l-app .l-wahl-text{width:100%;box-sizing:border-box;min-height:96px;padding:10px 12px;border-radius:var(--r1);border:1px solid var(--linie-stark);
+  background:var(--grund);color:var(--ink);font:400 var(--s-ui)/1.5 var(--f-text);resize:vertical}
+.nbrw.l-app .l-wahl-text::placeholder{color:var(--ink-3)}
+.nbrw.l-app .l-wahl-text:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.nbrw.l-app .l-wahl-reihe{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0}
+.nbrw.l-app .l-wahl-fm{margin:0;font:500 var(--s-xs)/1.4 var(--f-text)}
+.nbrw.l-app .l-wahl-fm.l-ok{color:var(--ok)}
+.nbrw.l-app .l-wahl-fm.l-no{color:var(--no)}
+@media (max-width:760px){
+  .nbrw.l-app .l-unten{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .nbrw.l-app .l-wahl-hinweis{left:8px;right:8px;gap:8px;padding-left:12px}
+  .nbrw.l-app .l-wahl-panel{margin:12px 0 28px;padding:14px}
+  .nbrw.l-app .l-wahl-reihe .l-knopf,.nbrw.l-app .l-wahl-reihe .l-knopf.l-haupt{flex:0 0 auto;min-height:44px}   /* wie im Katalog: rechts nebeneinander */
+  /* Runde 6: ohne Silbentrennung passen Tabellen am Handy knapp nicht (Modeling 3: 393 statt 358 px) — etwas kleiner, weniger Abstand */
+  .nbrw.l-app .l-tab{font-size:var(--s-sm)}
+  .nbrw.l-app .l-tab td,.nbrw.l-app .l-tab th{padding-right:10px}
+}
+@media print{.nbrw.l-app .l-wahl-hinweis,.nbrw.l-app .l-wahl-panel{display:none!important}}
+
+
+/* ---------------------------------------------------------------- 6. Gliederung: weicher Rand unten (Runde 6, 29.11.2026)
+   Ist die Gliederung länger als das Fenster (Modeling, 8 Kapitel), schnitt ihre Unterkante eine Zeile hart an (abgeschnitten.js f).
+   Jetzt blendet sie unten weich aus, und der Platz am Ende sorgt dafür, dass der letzte Eintrag ganz lesbar wird. */
+.nbrw.l-app .l-inhalt{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);padding-bottom:40px}

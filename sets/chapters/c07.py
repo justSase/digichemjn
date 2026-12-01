@@ -63,7 +63,7 @@ def _read_c07(n=6, k=3):
                     ("ordered first", "%d!/(%d−%d)! = %d"
                      % (n, n, k, factorial(n) // factorial(n - k))),
                     ("orders of k", "%d! = %d" % (k, factorial(k))),
-                    ("result", str(comb(n, k)))])
+                    (_nbL("result", "Ergebnis"), str(comb(n, k)))])
 
 
 viz = [viz_intro_box("",
@@ -75,7 +75,7 @@ viz = [viz_intro_box("",
 viz += slider_plot(_render_c07,
                    {"n": IntSlider(value=6, min=0, max=10, step=1, description="n"),
                     "k": IntSlider(value=3, min=0, max=10, step=1, description="k")},
-                   readout_fn=_read_c07)
+                   readout_fn=_read_c07, plan="mg7")
 
 _n, _k = TV["n_ch"], TV["k_ch"]
 from math import comb as _comb, factorial as _fact
@@ -94,7 +94,13 @@ practice = [
       + "! — and checking that your two numbers really stand in that ratio is the fastest way "
         "to catch a slip.</div>"),
   numeric_answer([("ordered", "ordered ="), ("choose", "C(%d, %d) =" % (_n, _k))],
-                 lambda v: _ans_t7(v), task="t7"),
+                 lambda v: _ans_t7(v), task="t7",
+                 answer=lambda: {"ordered": _want_ord, "choose": _want_ch}),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t7", lambda: [
+    "Ordered: for the first pick there are n items, for the second one fewer, and so on, one factor per pick. Unordered: every choice of k items was counted once for each of its k! orders, so divide by k!.",
+    "Here n is %d and k is %d. The ordered count is %d · %d · … with %d factors, and C(%d, %d) is that product divided by %d!." % (_n, _k, _n, _n - 1, _k, _n, _k, _k),
+  ], forbid=lambda: (_want_ord, _want_ch)),
   code_fold("def choose(n, k):\n"
             "    # return (ordered count, unordered count) — do NOT use math.comb here\n"
             "    return (..., ...)\n",
@@ -111,7 +117,7 @@ practice = [
 
 
 def _ans_t7(v):
-    if abs(v["ordered"] - _want_ord) > tol() * max(1, _want_ord):
+    if abs(v["ordered"] - _want_ord) > tol():
         if abs(v["ordered"] - _n ** _k) < 0.5:
             return False, ("That is %d^%d — which would allow the same item to be chosen "
                            "twice. Here each pick removes one, so the factors fall: %d · %d · …"
@@ -120,7 +126,7 @@ def _ans_t7(v):
             return False, "That is already the unordered count — this box wants the ordered one."
         return False, ("Multiply %d factors, starting at %d and counting down: %s."
                        % (_k, _n, " · ".join(str(j) for j in range(_n, _n - _k, -1))))
-    if abs(v["choose"] - _want_ch) > tol() * max(1, _want_ch):
+    if abs(v["choose"] - _want_ch) > tol():
         if abs(v["choose"] - _want_ord) < 0.5:
             return False, ("You gave the ordered count again. Divide it by %d! = %d, the number "
                            "of orders the same %d items could have been picked in."
@@ -157,5 +163,5 @@ interp = interpretation_box(
   "these count as a different outcome?</i> The lottery says no, so 14 million and not 10 "
   "billion; a peptide sequence says yes, so 20ⁿ and no division at all.")
 
-build_chapter(7, "Choosing without order: the binomial coefficient",
+build_chapter(7, "Choosing without order: the binomial coefficient", figure="Pascal's triangle",
               info=info, viz=viz, practice=practice, interp=interp, locked_by="t6", task="t7")

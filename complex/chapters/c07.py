@@ -41,10 +41,10 @@ def _read_c07(r1=2.0, p1=0.5, r2=1.5, p2=1.0, op="z₁ · z₂"):
     z = z1*z2 if prod else z1/z2
     return (readout([("|z₁|", "%.2f" % r1), ("φ₁", "%.2f" % (p1 % (2*np.pi))),
                      ("|z₂|", "%.2f" % r2), ("φ₂", "%.2f" % (p2 % (2*np.pi)))])
-            + readout([("moduli", "%.2f %s %.2f = %.2f" % (r1, "×" if prod else "÷", r2, abs(z))),
-                       ("angles", "%.2f %s %.2f = %.2f" % (p1 % (2*np.pi), "+" if prod else "−",
+            + readout([(_nbL("moduli", "Beträge"), "%.2f %s %.2f = %.2f" % (r1, "×" if prod else "÷", r2, abs(z))),
+                       (_nbL("angles", "Winkel"), "%.2f %s %.2f = %.2f" % (p1 % (2*np.pi), "+" if prod else "−",
                                                            p2 % (2*np.pi), np.angle(z) % (2*np.pi)))])
-            + readout([("result", zs(z, 3))]))
+            + readout([(_nbL("result", "Ergebnis"), zs(z, 3))]))
 
 viz = [viz_intro_box("",
     "Here you steer the two numbers directly in polar form, each by a length and an angle. Switch "
@@ -59,7 +59,7 @@ viz += slider_plot(_render_c07, {
     "r2": FloatSlider(value=1.5, min=0.5, max=2.5, step=0.1, description="|z₂|"),
     "p2": FloatSlider(value=1.0, min=0, max=6.28, step=0.05, description="φ₂"),
     "op": Dropdown(options=["z₁ · z₂", "z₁ / z₂"], value="z₁ · z₂", description="operation")},
-                   readout_fn=_read_c07)
+                   readout_fn=_read_c07, plan="cx7")
 
 _phi = TV["phi"]
 on_reseed(lambda: globals().update(_phi=TV["phi"]))   # R2 · 13
@@ -101,7 +101,7 @@ def _read_target(r2=1.0, p2=0.0):
                      ("φ₁+φ₂", "0.60 + %.2f = %.2f  (target %.2f)"
                                % (p2 % (2*np.pi), np.angle(z) % (2*np.pi),
                                   np.angle(_TGT) % (2*np.pi))),
-                     ("product", zs(z, 2))])
+                     (_nbL("product", "Produkt"), zs(z, 2))])
             + "<div style='text-align:center;font-weight:700;margin-top:2px'>%s</div>" % state
             + "<div style='text-align:center;margin-top:2px;font-size:.92em'>%s</div>" % hint)
 

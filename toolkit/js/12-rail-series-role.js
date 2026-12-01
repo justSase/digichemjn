@@ -16,10 +16,7 @@
       // useless — it scaled neither properly.
       var GKEY = 'digichemjn.guizoom.v1', GPXKEY = 'digichemjn.guipx.v1';
       var OKEY = 'digichemjn.orient.v1';
-      // '' (or absent) = follow the front end; 'dark' / 'light' = the reader
-      // decided, and that decision outlives a reload until they change the
-      // front end's own theme, which is a louder statement than the ◐ button.
-      var TKEY = 'digichemjn.theme.v1';
+      // 29.11.2026 (Sase 04:48): kein gespeichertes hell/dunkel mehr (bisher TKEY digichemjn.theme.v1) — die Umgebung bestimmt
       // 25 % is "one line and nothing else"; 160 % is the panel at its most
       // generous. The whole range is reachable, because the far end of it is the
       // point: a reader who wants the text and not the instrument can wind the
@@ -389,8 +386,8 @@
       // moved). Same values as Python's NB_DEFAULTS (py-E34 P1/P2). `themeseen` = the front end's
       // light/dark last seen by this notebook, so the standard survives a reload under a light Lab and
       // a switch in Settings → Theme still wins (E15.3) — before, every reload was „new“.
-      var NB_DEF = window.__nbDEF = {skin: 'digi', theme: 'dark'};
-      var PROF_RE = /^digichemjn\.(skin|theme|themepick|themeseen|lang|role|defmode)\.v1$/;
+      var NB_DEF = window.__nbDEF = {};   // 29.11.2026 (Sase): kein Stil und kein hell/dunkel mehr zu wählen — beides bestimmt die Umgebung (bisher E34: Standard dunkel)
+      var PROF_RE = /^digichemjn\.(lang|role|defmode)\.v1$/;     // 29.11.2026: die Schlüssel für hell/dunkel gibt es nicht mehr
       // The language is spelled as py-E25.o reads it in Lite (the kernel
       // learns it there from `digichemjn.lang.<id>`): one key for both sides.
       function pk(k){
@@ -486,12 +483,14 @@
         nbStore.put(ACCT_KEY, r);
         if (k && 'on' in a) { if (a.on) nbStore.set(k, '1'); else nbStore.del(k); }
       }
-      var FAV = {skin: {digi: 'd', minimal: 'm', cyber: 'c', retro: 'r', fairy: 'f', anime: 'a'},
-                 theme: {auto: 'a', light: 'l', dark: 'd'},
+      // 29.11.2026: der erste Platz war der Stil, der zweite hell/dunkel — beides gibt es nicht mehr; die Plätze bleiben
+      // (alte Codes lesen sich weiter), immer „-“
+      var FAV = {stil0: {},
+                 thema0: {},
                  lang: {en: 'e', de: 'd'},
                  role: {reader: 'r'},          // E38a J3: an old 'a' reads as nothing
                  mode: {both: 'b', calc: 'c', code: 'k', plain: 'p'}};
-      var FAV_ORDER = ['skin', 'theme', 'lang', 'role', 'mode'];
+      var FAV_ORDER = ['stil0', 'thema0', 'lang', 'role', 'mode'];
       function favPack(f){
         return FAV_ORDER.map(function(k){ return FAV[k][f[k]] || '-'; }).join('');
       }
@@ -507,10 +506,7 @@
       // the profile as it stands = the favourites a new account starts with
       function favNow(){
         var a = acGet(), f = (a && a.fav) || {};
-        return {skin: nbStore.get('digichemjn.skin.v1') || NB_DEF.skin,             // E34
-                // light/dark is always stored (E15.3 writes the front end's);
-                // the FAVOURITE is what was picked in 👤 (auto = as the front end)
-                theme: nbStore.get('digichemjn.themepick.v1') || f.theme || 'auto',
+        return {                // 29.11.2026: kein hell/dunkel mehr im Favoriten (die Umgebung bestimmt)
                 lang: langNow(),
                 role: 'reader',            // E38a J3: no role any more (the code keeps its place)
                 mode: nbStore.get(DEFMODE_KEY) || f.mode || ''};
@@ -657,28 +653,16 @@
         if (window.__nbFavDone === fd && !force) return false;
         window.__nbFavDone = fd;
         var f = a.fav;
-        if (f.skin === 'retro') { f.skin = 'minimal'; acSave(a); }   // E24.6: retro is not offered any more
-        if (f.skin && nbStore.get('digichemjn.skin.v1') !== f.skin) nbStore.set('digichemjn.skin.v1', f.skin);
         if (f.lang) nbStore.set(LANG_KEY, f.lang);
         if (f.mode) nbStore.set(DEFMODE_KEY, f.mode);
-        if (f.theme) nbStore.set('digichemjn.themepick.v1', f.theme);
-        if (f.theme === 'light' || f.theme === 'dark') {
-          nbStore.set('digichemjn.theme.v1', f.theme);
-          // the front end's present state is not news (E15.3): the favourite stands until it moves
-          window.__nbThemeSeen = document.body.getAttribute('data-jp-theme-light');
-          if (window.__nbThemeSeen !== null) nbStore.set('digichemjn.themeseen.v1', window.__nbThemeSeen);   // E34
-        }
-        try { window.__nbApplySkin && window.__nbApplySkin(); } catch (e) {}
-        try { window.__nbApplyTheme && window.__nbApplyTheme(); } catch (e) {}
+        // 29.11.2026: ein gespeichertes f.theme wird nicht mehr angewandt (hell/dunkel = die Umgebung)
         try { window.__nbApplyRole && window.__nbApplyRole(); } catch (e) {}
         return true;
       }
       // a setting changed in the window: the profile, and the account if one is on
       function acSetFav(k, v){
-        if (k === 'skin') nbStore.set('digichemjn.skin.v1', v);
         if (k === 'lang') nbStore.set(LANG_KEY, v === 'de' ? 'de' : 'en');
         if (k === 'mode') { if (v) nbStore.set(DEFMODE_KEY, v); else nbStore.del(DEFMODE_KEY); }
-        if (k === 'theme') { nbStore.set('digichemjn.themepick.v1', v); if (v === 'light' || v === 'dark') nbStore.set('digichemjn.theme.v1', v); }
         var a = acGet();
         if (a && a.on) { a.fav = a.fav || {}; a.fav[k] = v; acSave(a); }
       }
@@ -739,251 +723,11 @@
         }
       };
 
-      // ---- the log-in, wherever it is shown (E19.5) ----------------------
-      // One form, two places: the 👤 window (E17.2) and the cover (E17.3).
-      // A container `.nbacct[data-where]` is filled here and answers its own
-      // clicks. 2026-10-03 (rebase on v1.62): the markup is the stylesheet's
-      // contract of E19.5 (13-stats.css) and py-E17.3's cover block, no own
-      // one any more —
-      //   .nbacct[data-in="0|1"][data-where][data-step="out|new|in"]
-      //     .nbacct-t                    heading (cover; in 👤 the cell's .nbcell-h)
-      //     .nbacct-me                   .nbacct-id (person id, or "not logged in")
-      //                                  + logged in: password + "Show my code" + Log out
-      //     .nbacct-form                 logged out: code, password, Log in, New account, file
-      //                                  · new: password twice, Create, Cancel
-      //       input.nbacct-code · .nbacct-pwbox > input.nbacct-pw + button.nbacct-eye[aria-pressed]
-      //       button.nbacct-btn[data-do] (.nbprimary main · .nbdanger log out)
-      //     .nbacct-codebox > code.nbacct-codetext + buttons + .nbacct-qr > svg
-      //     .nbacct-msg[data-kind="ok|err|info"] · .nbacct-note
-      // [hidden] and [aria-invalid] as the stylesheet reads them. Inline only
-      // what the layout needs (a code that breaks anywhere).
-      function acEsc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
-      // The state of a form (message, step, code shown, what was typed) is
-      // kept per place, not on the box: the panel is rebuilt whole when its
-      // shape or its marks change (18, adopt), and a rebuilt 👤 window shows
-      // the same answer and the same typed text (measured lab_acct c: a
-      // rebuild right after the run took the code, the click and the answer
-      // with it). Page memory only — nothing of it goes to the store.
-      var AC_UI = window.__nbAcUi = window.__nbAcUi || {};
-      function acState(where){ return AC_UI[where] || (AC_UI[where] = {vals: {}}); }
-      function acForm(box){
-        var a = acGet(), de = langNow() === 'de';
-        var L = function(en, dd){ return de ? dd : en; };
-        var where = box.getAttribute('data-where') || '';
-        var ui = acState(where);
-        var st = a && a.on ? 'in' : (ui.mk ? 'new' : 'out');
-        var sig = [st, a ? a.id : '', de, ui.code || '', ui.qr ? 1 : 0, where, ui.msg || '', ui.kind || '', ui.bad || ''].join('|');
-        if (box.__nbSig === sig && !box.__nbForce) return;
-        // a tick never re-draws under the reader's typing; an answer does,
-        // and what was typed stays
-        var ae = document.activeElement, same = box.__nbSig && box.__nbSig.split('|')[0] === st;
-        if (!box.__nbForce && ae && box.contains(ae) && ae.tagName === 'INPUT' && same) return;
-        box.__nbForce = false;
-        if (ui.step !== st) { ui.vals = {}; ui.step = st; }             // another step: nothing typed carries over
-        var kept = ui.vals;
-        if (same) [].forEach.call(box.querySelectorAll('input'), function(i){ if (i.value) kept[i.className] = i.value; });
-        box.__nbSig = sig;
-        box.setAttribute('data-in', st === 'in' ? '1' : '0');
-        box.setAttribute('data-step', st);
-        if (box.style.display === 'none') box.style.removeProperty('display');      // py-E17.3: hidden before Play
-        var btn = function(d, t, cls){ return '<button type="button" class="nbacct-btn' + (cls ? ' ' + cls : '') + '" data-do="' + d + '">' + t + '</button>'; };
-        var badPw = ui.bad === 'pw', badCode = ui.bad === 'code';
-        var pw = function(ph, cls, nw){
-          return '<span class="nbacct-pwbox"><input type="password" class="nbacct-pw' + (cls ? ' ' + cls : '') + '" autocomplete="'
-               + (nw ? 'new-password' : 'current-password') + '" placeholder="' + ph + '" aria-label="' + ph + '"'
-               + (badPw ? ' aria-invalid="true"' : '') + '><button type="button" class="nbacct-eye" aria-pressed="false" title="'
-               + L('show or hide the password', 'Passwort zeigen oder verbergen') + '">&#128065;</button></span>';
-        };
-        var h = where === 'cover' ? '<div class="nbacct-t">' + L('Your account', 'Ihr Konto') + '</div>' : '';
-        if (st === 'in') {
-          h += '<div class="nbacct-me"><b class="nbacct-id" title="' + L('your person id: random, no name in it', 'Ihre Personen-Id: zufällig, kein Name darin')
-             + '">' + acEsc(a.id) + '</b>' + pw(L('password', 'Passwort')) + btn('code', L('Show my code', 'Meinen Code zeigen'), 'nbprimary')
-             + btn('out', L('Log out', 'Abmelden'), 'nbacct-logout nbdanger') + '</div>';
-          if (ui.code) {
-            h += '<div class="nbacct-codebox"><code class="nbacct-codetext" style="display:block;word-break:break-all;white-space:normal;margin:8px 0">'
-               + acEsc(ui.code) + '</code><div class="nbacct-form">' + btn('copy', L('Copy', 'Kopieren')) + btn('qr', 'QR')
-               + btn('file', L('Save as file', 'Als Datei')) + '</div>'
-               + (ui.qr ? '<div class="nbacct-qr">' + qrSvg(ui.code, 232) + '</div>' : '') + '</div>';
-          }
-        } else if (st === 'new') {
-          h += '<div class="nbacct-me"><b class="nbacct-id">' + L('New account', 'Neues Konto') + '</b></div>'
-             + '<div class="nbacct-form">' + pw(L('password (8 or more)', 'Passwort (8 oder mehr)'), 'nbacct-pw1', 1)
-             + pw(L('password again', 'Passwort noch einmal'), 'nbacct-pw2', 1)
-             + btn('create', L('Create account', 'Konto anlegen'), 'nbprimary') + btn('cancel', L('Cancel', 'Abbrechen')) + '</div>';
-        } else {
-          h += '<div class="nbacct-me"><b class="nbacct-id">' + L('Not logged in', 'Nicht angemeldet') + '</b></div>'
-             + '<div class="nbacct-form"><input type="text" class="nbacct-code" spellcheck="false" autocomplete="username" placeholder="'
-             + L('account code DCJ1.… (or an older progress code)', 'Konto-Code DCJ1.… (oder ein älterer Fortschritts-Code)')
-             + '" aria-label="' + L('account code', 'Konto-Code') + '"' + (badCode ? ' aria-invalid="true"' : '') + '>' + pw(L('password', 'Passwort'))
-             + btn('in', L('Log in', 'Anmelden'), 'nbacct-login nbprimary') + btn('new', L('New account', 'Neues Konto'), 'nbacct-new')
-             + btn('load', L('Load file', 'Datei laden')) + '</div>';
-        }
-        h += '<div class="nbacct-msg" role="status" aria-live="polite" data-kind="' + (ui.kind || 'info') + '">' + acEsc(ui.msg || '') + '</div>';
-        h += '<div class="nbacct-note">' + L('The code carries your settings and progress, never answers or cells. '
-             + '<b>There is no password reset:</b> without the password nobody can open the code, not even we.',
-             'Der Code trägt Einstellungen und Fortschritt, nie Antworten oder Zellen. <b>Ein Passwort lässt sich nicht '
-             + 'zurücksetzen:</b> ohne Passwort kann niemand den Code öffnen, auch wir nicht.') + '</div>';
-        box.innerHTML = h;
-        [].forEach.call(box.querySelectorAll('input'), function(i){ if (kept[i.className]) i.value = kept[i.className]; });
-      }
-      // o: {msg, tone: ok|bad|'' (→ data-kind ok|err|info), bad: pw|code|'', code, qr, mk}
-      function acUi(box, o){
-        o = Object.assign({}, o);
-        if ('tone' in o) { o.kind = o.tone === 'ok' ? 'ok' : o.tone === 'bad' ? 'err' : 'info'; delete o.tone; if (!('bad' in o)) o.bad = ''; }
-        var where = box.getAttribute('data-where') || '', ui = acState(where);
-        // the box may have been rebuilt since the click: its typed values first
-        if (box.isConnected) [].forEach.call(box.querySelectorAll('input'), function(i){ if (i.value) ui.vals[i.className] = i.value; });
-        if (o.clearPw) { Object.keys(ui.vals).forEach(function(k){ if (/nbacct-pw/.test(k)) delete ui.vals[k]; }); delete o.clearPw; }
-        Object.assign(ui, o);
-        [].forEach.call(document.querySelectorAll('.nbacct[data-where="' + where + '"]'), function(b){ b.__nbForce = true; acForm(b); });
-        acAll();
-      }
-      // what is typed is kept for its place (see AC_UI)
-      function acInput(ev){
-        var i = ev.target, bx = i && i.closest ? i.closest('.nbacct[data-where]') : null;
-        if (!bx || i.tagName !== 'INPUT') return;
-        acState(bx.getAttribute('data-where')).vals[i.className] = i.value;
-      }
-      // every form on the page shows the same account
-      function acAll(){ [].forEach.call(document.querySelectorAll('.nbacct[data-where]'), acForm); }
-      window.__nbAcctForm = acForm;
-      window.__nbAcctAll = acAll;
-      // an older single-notebook code goes to the kernel of the notebook in
-      // front: through py-E17.5's merge field (`.nbctl-merge`, the kernel
-      // merges, never lowers) when the build has it, else the toolkit's own
-      // "Restore from code" (it checks the code either way)
-      function acOldCode(code){
-        var vp = visiblePanel(), h = document.getElementById(HOST_ID);
-        var box = (h && h.querySelector('.nbctl-code')) || (vp || document).querySelector('.nbctl-code');
-        if (!box) return false;
-        var mi = box.querySelector('.nbctl-merge input, input.nbctl-merge');
-        var inp = box.querySelector('input'), go = null;
-        [].forEach.call(box.querySelectorAll('button'), function(b){ if (/Restore|Wiederherstellen/.test(b.textContent)) go = b; });
-        if (!mi && (!inp || !go)) return false;
-        window.__nbKpHold = Date.now() + 8000;          // E17.5: no read of the kernel meanwhile
-        var t = mi || inp;
-        t.value = code;
-        t.dispatchEvent(new Event('input', {bubbles: true}));
-        t.dispatchEvent(new Event('change', {bubbles: true}));
-        if (!mi) setTimeout(function(){ go.click(); }, 120);
-        return box;
-      }
-      // which field an answer blames (the stylesheet marks it, aria-invalid)
-      function acBad(r){
-        var w = r && (r.why || '');
-        if (w === 'password' || w === 'wrongpw' || w === 'short' || w === 'nomatch') return 'pw';
-        if (w === 'typo' || w === 'form') return 'code';
-        return '';
-      }
-      function acClick(ev){
-        var eye = ev.target && ev.target.closest ? ev.target.closest('.nbacct .nbacct-eye') : null;
-        if (eye) {                                         // show / hide the password
-          ev.preventDefault(); ev.stopPropagation();
-          var pi = eye.parentNode && eye.parentNode.querySelector('input.nbacct-pw');
-          var on = eye.getAttribute('aria-pressed') !== 'true';
-          eye.setAttribute('aria-pressed', on ? 'true' : 'false');
-          if (pi) { pi.type = on ? 'text' : 'password'; pi.focus(); }
-          return;
-        }
-        var b = ev.target && ev.target.closest ? ev.target.closest('.nbacct .nbacct-btn') : null;
-        if (!b) return;
-        var box = b.closest('.nbacct'), d = b.getAttribute('data-do'), A = window.__nbAcct;
-        ev.preventDefault(); ev.stopPropagation();
-        var val = function(sel){ var i = box.querySelector(sel); return i ? i.value : ''; };
-        var busy = function(t){ acUi(box, {msg: t, tone: ''}); };
-        var de = langNow() === 'de', L = function(en, dd){ return de ? dd : en; };
-        var showCode = function(c, extra){ acUi(box, {code: c, qr: false, mk: false, clearPw: true, msg: extra || L(
-          'This is your account code. Keep it, with your password, outside this browser.',
-          'Das ist Ihr Konto-Code. Bewahren Sie ihn mit Ihrem Passwort außerhalb dieses Browsers auf.'), tone: 'ok'}); };
-        if (d === 'new') return acUi(box, {mk: true, msg: '', code: ''});
-        if (d === 'cancel') return acUi(box, {mk: false, msg: ''});
-        if (d === 'out') { A.logout(); return acUi(box, {code: '', qr: false, clearPw: true, msg: L('Logged out. Your progress stays in this browser.',
-                                       'Abgemeldet. Ihr Fortschritt bleibt in diesem Browser.'), tone: 'ok'}); }
-        if (d === 'qr') return acUi(box, {qr: !acState(box.getAttribute('data-where') || '').qr});
-        if (d === 'copy') {
-          var c = acState(box.getAttribute('data-where') || '').code || '';
-          var done = function(){ acUi(box, {msg: L('Copied.', 'Kopiert.'), tone: 'ok'}); };
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(done, function(){});
-          else { var t = box.querySelector('.nbacct-codetext'); if (t) { var r = document.createRange(); r.selectNodeContents(t);
-                 var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} } }
-          return;
-        }
-        if (d === 'file') return A.file(acState(box.getAttribute('data-where') || '').code || '');
-        if (d === 'load') {
-          var f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json';
-          f.onchange = function(){
-            var fl = f.files && f.files[0]; if (!fl) return;
-            fl.text().then(function(t){
-              var c2 = A.unfile(t), ci = box.querySelector('.nbacct-code');
-              if (c2 && ci) { ci.value = c2; acUi(box, {msg: L('Code loaded from the file. Now the password.',
-                                                                 'Code aus der Datei geladen. Jetzt das Passwort.'), tone: 'ok'}); }
-              else acUi(box, {msg: L('This is not an account file.', 'Das ist keine Konto-Datei.'), tone: 'bad'});
-            });
-          };
-          f.click();
-          return;
-        }
-        if (d === 'create') {
-          var p1 = val('.nbacct-pw1'), p2 = val('.nbacct-pw2');
-          if (p1 !== p2) return acUi(box, {msg: acSay('nomatch'), tone: 'bad', bad: 'pw'});
-          busy(L('Creating …', 'Wird angelegt …'));
-          var kc0 = window.__nbKernelProgress;
-          return A.create(p1).then(function(r){
-            if (!r.ok) return acUi(box, {msg: r.msg, tone: 'bad', bad: acBad(r)});
-            return Promise.resolve(kc0 ? kc0() : 0).catch(function(){}).then(function(){ return A.code(p1); }).then(function(c3){ showCode(c3.code, L('Account created. This is your code: keep it, with your password, outside this browser.',
-                                                                    'Konto angelegt. Das ist Ihr Code: Bewahren Sie ihn mit Ihrem Passwort außerhalb dieses Browsers auf.')); });
-          });
-        }
-        if (d === 'code') {
-          busy(L('Sealing …', 'Wird versiegelt …'));
-          var kc = window.__nbKernelProgress;
-          return Promise.resolve(kc ? kc() : 0).catch(function(){}).then(function(){ return A.code(val('.nbacct-pw')); })
-            .then(function(r){ if (r.ok) showCode(r.code); else acUi(box, {msg: r.msg, tone: 'bad', bad: acBad(r)}); });
-        }
-        if (d === 'in') {
-          var code = val('.nbacct-code').trim(), p = val('.nbacct-pw');
-          if (!code) return;
-          busy(L('Opening …', 'Wird geöffnet …'));
-          return A.login(code, p).then(function(r){
-            if (r.old) {
-              var ob = acOldCode(code);
-              if (!ob) return acUi(box, {msg: L('An older progress code needs this notebook to have run once.',
-                                               'Ein älterer Fortschritts-Code braucht ein Notebook, das einmal gelaufen ist.'), tone: 'bad'});
-              acUi(box, {msg: L('An older progress code: handed to this notebook …', 'Ein älterer Fortschritts-Code: an dieses Notebook übergeben …'), tone: ''});
-              var t0 = Date.now();
-              (function wait(){
-                var o = ob.querySelector('.nbctl-merge-res') || ob.querySelector('.widget-html, .jupyter-widget-HTML, .widget-html-content');
-                var t = o ? o.textContent.replace(/\s+/g, ' ').trim() : '';
-                var done = /Restored|does not|belongs|covers|contains|look like/.test(t);
-                if (!done && Date.now() - t0 < 6000) return setTimeout(wait, 200);
-                acUi(box, {msg: done ? t : L('Sent to the kernel.', 'An den Kernel geschickt.'), tone: /Restored/.test(t) ? 'ok' : (done ? 'bad' : '')});
-              })();
-              return;
-            }
-            if (!r.ok) return acUi(box, {msg: r.msg, tone: 'bad', bad: acBad(r)});
-            try { window.__nbKernelPush && window.__nbKernelPush(); } catch (e) {}
-            // the favourites may have brought another language: say it in that one
-            var de2 = langNow() === 'de', L2 = function(en, dd){ return de2 ? dd : en; };
-            acUi(box, {code: '', clearPw: true, msg: L2('Logged in. Settings applied; progress of ', 'Angemeldet. Einstellungen übernommen; Fortschritt aus ')
-                       + r.notebooks + L2(' notebook(s) merged (nothing goes back).', ' Notebook(s) zusammengeführt (nichts wird zurückgestuft).'), tone: 'ok'});
-          });
-        }
-      }
-      if (window.__nbAcctOff) { try { window.__nbAcctOff(); } catch (e) {} }
-      document.addEventListener('click', acClick, true);
-      document.addEventListener('input', acInput, true);
-      // Enter in a field of the form presses its first button
-      var acKeyH = function(ev){
-        var i = ev.target;
-        if (ev.key !== 'Enter' || !i || !i.closest || !i.closest('.nbacct') || i.tagName !== 'INPUT') return;
-        var b = i.closest('.nbacct').querySelector('.nbacct-btn[data-do="in"], .nbacct-btn[data-do="create"], .nbacct-btn[data-do="code"]');
-        if (b) { ev.preventDefault(); ev.stopPropagation(); b.click(); }
-      };
-      document.addEventListener('keydown', acKeyH, true);
-      window.__nbAcctOff = function(){
-        document.removeEventListener('click', acClick, true);
-        document.removeEventListener('keydown', acKeyH, true);
-        document.removeEventListener('input', acInput, true);
-      };
+      // ---- the log-in (E19.5) is gone since 19.11. P0 (Sase): no account form in the notebooks (cover, 👤,
+      // reading window) — accounts live in the digi app. The record above (favourites, language, progress
+      // merge) stays; a browser that was logged in keeps its favourites. An older toolkit's form listeners on
+      // the same page are switched off.
+      if (window.__nbAcctOff) { try { window.__nbAcctOff(); } catch (e) {} window.__nbAcctOff = null; }
+      window.__nbAcctForm = null; window.__nbAcctAll = null;
       // logged in: the favourites hold in every notebook opened (once per page)
       try { acApplyFav(); } catch (e) {}

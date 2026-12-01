@@ -1,3 +1,5 @@
+# R5 (22.11.2026): every answer of Sets is a whole number (a count): "> tol()" — the absolute band of the level, the same
+# the reading window uses (py_e38_p2 D4) — instead of "> tol() * max(1, want)" (Gentle accepted 63 for 2⁶ = 64 subsets).
 _intro = (
   "A <b>set</b> is an amount of elements — nothing more" + cite(1) + ". What makes the idea "
   "useful is that it says nothing about what the elements <i>are</i>: the six faces of a die, "
@@ -56,7 +58,7 @@ def _render_c01(n=6):
 def _read_c01(n=6):
     n = int(n)
     return readout([("# M", str(n)),
-                    ("kind", "finite"),
+                    (_nbL("kind", "Art"), _nbL("finite", "endlich")),
                     ("is x in M?", "no — x ∉ M"),
                     ("subsets of M", str(2 ** n))])
 
@@ -68,7 +70,7 @@ viz = [viz_intro_box("",
     "the set. The readout counts the subsets, which is the number that grows alarmingly fast.")]
 viz += slider_plot(_render_c01,
                    {"n": IntSlider(value=6, min=1, max=12, step=1, description="# M")},
-                   readout_fn=_read_c01)
+                   readout_fn=_read_c01, plan="mg1")
 
 _A = TV["A"]
 practice = [
@@ -80,7 +82,13 @@ practice = [
         "made by going through the elements one at a time and deciding, for each one "
         "independently, in or out.</div>"),
   numeric_answer([("card", "#A ="), ("subs", "number of subsets =")],
-                 lambda v: _ans_t1(v), task="t1"),
+                 lambda v: _ans_t1(v), task="t1",
+                 answer=lambda: {"card": len(_A), "subs": 2 ** len(_A)}),   # R5: reading window
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t1", [
+    "Count each element of A once: a set has no repeats. For the subsets, go through the elements one at a time and decide for each: in or out. The decisions are independent, so the numbers of choices multiply.",
+    "Count the elements in the list above, each one once. With n elements there are n decisions with two choices each: 2 · 2 · … · 2, with n factors. Check the rule on a small set: {a, b} has the subsets ∅, {a}, {b} and {a, b}.",
+  ], forbid=lambda: (len(_A), 2 ** len(_A))),
   code_fold("def about(A):\n"
             "    # return (number of elements, number of subsets) for the list A\n"
             "    n = ...\n"
@@ -94,10 +102,10 @@ practice = [
 
 def _ans_t1(v):
     n = len(_A)
-    if abs(v["card"] - n) > tol() * max(1, n):
+    if abs(v["card"] - n) > tol():
         return False, ("#A is the number of elements you can count in " + setstr(_A) + ".")
     want = 2.0 ** n
-    if abs(v["subs"] - want) > tol() * max(1, want):
+    if abs(v["subs"] - want) > tol():
         if abs(v["subs"] - (2 ** n - 1)) < 0.5:
             return False, ("Close — but ∅ counts as a subset too, so nothing is subtracted.")
         if abs(v["subs"] - n) < 0.5:
@@ -135,5 +143,5 @@ interp = interpretation_box(
   "this gets big: twenty amino acids give 2²⁰ ≈ a million possible subsets, which is why "
   "counting arguments, not lists, are what you will reach for later in the course.")
 
-build_chapter(1, "What a set is", info=info, viz=viz, practice=practice, interp=interp,
+build_chapter(1, "What a set is", figure="A set as a boundary", info=info, viz=viz, practice=practice, interp=interp,
               task="t1", chapter_open=True)

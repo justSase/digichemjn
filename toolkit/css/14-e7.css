@@ -37,8 +37,7 @@
       content:'';position:absolute;left:28%%;right:28%%;top:50%%;
       height:calc(10px * var(--nbk,1));transform:translateY(-50%%);pointer-events:none;
       background:repeating-linear-gradient(180deg,rgba(255,255,255,.92) 0 1.5px,transparent 1.5px 4px);}
-  html body #nbpanel-root#nbpanel-root.vert .nbmap-cursor:hover::before,
-  html body #nbpanel-root#nbpanel-root.vert .nbmap-cursor.nbdragging::before{
+  html body #nbpanel-root#nbpanel-root.vert .nbmap-cursor:hover::before,html body #nbpanel-root#nbpanel-root.vert .nbmap-cursor.nbdragging::before{
       height:auto!important;margin-top:0!important;filter:brightness(1.12);
       box-shadow:0 0 0 calc(3px * var(--nbk,1)) var(--nbpanel-surf,#f6f8fa),
                  0 0 0 calc(4px * var(--nbk,1)) var(--nbmark,#0d63e0),
@@ -56,11 +55,10 @@
       border-style:solid!important;}
   html body #nbpanel-root#nbpanel-root.vert .nbgrip::after{
       content:'';position:absolute;left:50%%;top:9px;width:5px;height:5px;
-      margin-left:-1px;border-left:2px solid var(--nbskin-quiet,#55636f);
-      border-bottom:2px solid var(--nbskin-quiet,#55636f);transform:rotate(45deg);
+      margin-left:-1px;border-left:2px solid var(--nbs-quiet,#55636f);
+      border-bottom:2px solid var(--nbs-quiet,#55636f);transform:rotate(45deg);
       opacity:.85;pointer-events:none;}
-  html body #nbpanel-root#nbpanel-root.vert .nbgrip:hover,
-  html body #nbpanel-root#nbpanel-root.vert .nbgrip.nbdragging{
+  html body #nbpanel-root#nbpanel-root.vert .nbgrip:hover,html body #nbpanel-root#nbpanel-root.vert .nbgrip.nbdragging{
       border-color:var(--nbmark,#0d63e0)!important;}
   html body #nbpanel-root#nbpanel-root.vert .nbgrip:is(:hover,.nbdragging) span{
       background:var(--nbmark,#0d63e0)!important;opacity:1!important;
@@ -124,11 +122,9 @@
       content:'';position:absolute;right:-4px;top:-4.5px;width:8px;height:8px;
       border-radius:50%%;background:var(--nbread);
       box-shadow:0 0 0 3px var(--nbread-soft),0 0 8px var(--nbglow,rgba(13,99,224,.45));}
-  html body:has(#nbpanel-root.nbread-drag) .nbreadfix,
-  html body:has(#nbpanel-root .nbgrip:is(:hover,.nbdragging)) .nbreadfix,
-  html body:has(#nbpanel-root .nbmap-cursor:is(:hover,.nbdragging)) .nbreadfix{
+  html body:has(#nbpanel-root.nbread-drag) .nbreadfix,html body:has(#nbpanel-root .nbgrip:is(:hover,.nbdragging)) .nbreadfix,html body:has(#nbpanel-root .nbmap-cursor:is(:hover,.nbdragging)) .nbreadfix{
       border-top:1.5px solid var(--nbread);}
-  body.nbskin-retro .nbreadfix::after{border-radius:0;}
+  
   html body.nbdark #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip::before{mix-blend-mode:screen;}
 
   /* ======================================================================
@@ -140,14 +136,10 @@
      Marker und Scrollbar-Daumen, und der Punkt am Panelrand des Fixpunkts
      (.nbreadfix::after) bleibt. `.nbreadfix` selbst bleibt im DOM — JS
      misst daran die Lesehöhe. */
-  html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip::before,
-  html body #nbpanel-root#nbpanel-root#nbpanel-root.vert:is(.nbread-drag,
+  html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbgrip::before,html body #nbpanel-root#nbpanel-root#nbpanel-root.vert:is(.nbread-drag,
       :has(.nbgrip:is(:hover,.nbdragging)),:has(.nbmap-cursor:is(:hover,.nbdragging))) .nbgrip::before{
       border-top:0!important;}
-  html body .nbreadfix,
-  html body:has(#nbpanel-root.nbread-drag) .nbreadfix,
-  html body:has(#nbpanel-root .nbgrip:is(:hover,.nbdragging)) .nbreadfix,
-  html body:has(#nbpanel-root .nbmap-cursor:is(:hover,.nbdragging)) .nbreadfix{
+  html body .nbreadfix,html body:has(#nbpanel-root.nbread-drag) .nbreadfix,html body:has(#nbpanel-root .nbgrip:is(:hover,.nbdragging)) .nbreadfix,html body:has(#nbpanel-root .nbmap-cursor:is(:hover,.nbdragging)) .nbreadfix{
       border-top:0!important;}
 
   /* ======================================================================
@@ -241,8 +233,8 @@
   html body:not(.nbdark) #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here::before{
       box-shadow:0 calc(-2px * var(--nbkz,1)) 0 var(--nbm-edge,#fff),
                  0 calc(2px * var(--nbkz,1)) 0 var(--nbm-edge,#fff)!important;}
-  html body.nbskin-fairy:not(.nbdark) #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here::before{box-shadow:none!important;}
-  html body.nbskin-retro:not(.nbdark) #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here::before{background:#6e2c00!important;}
+  
+  
   html body:not(.nbdark) #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here::after{
       background:color-mix(in srgb,var(--nbmark-ink,var(--nbmark,#0d63e0)) 70%%,transparent)!important;
       filter:blur(calc(5px * var(--nbkz,1)))!important;opacity:1!important;}
@@ -256,14 +248,14 @@
      Fläche hinter dem Text: Lesbarkeit (E19.7) bleibt unberührt. */
   body.nb-dc-active{--nborn:#9aaabb;--nborn-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'><path d='M30 12H108M132 12H210' stroke='black' stroke-width='1.2'/><path d='M120 5l7 7-7 7-7-7z'/><circle cx='30' cy='12' r='1.8'/><circle cx='210' cy='12' r='1.8'/></svg>");}
   body.nb-dc-active.nbdark{--nborn:#5d6f82;}
-  body.nb-dc-active.nbskin-cyber{--nborn:#7c5cd6;--nborn-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'><path d='M14 12H84l8-7h56l8 7h70M100 19h40' fill='none' stroke='black' stroke-width='1.5'/><circle cx='14' cy='12' r='3'/><circle cx='226' cy='12' r='3'/><rect x='116' y='9' width='8' height='6'/></svg>");}
-  body.nb-dc-active.nbskin-cyber.nbdark{--nborn:#00e5ff;}
-  body.nb-dc-active.nbskin-retro{--nborn:#a8703a;--nborn-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'><path d='M24 10H102M24 14H102M138 10H216M138 14H216' stroke='black' stroke-width='1'/><path d='M120 3c7 5 7 13 0 18c-7-5-7-13 0-18z'/><circle cx='108' cy='12' r='2'/><circle cx='132' cy='12' r='2'/></svg>");}
-  body.nb-dc-active.nbskin-retro.nbdark{--nborn:#c98a4b;}
-  body.nb-dc-active.nbskin-fairy{--nborn:#c85aaa;--nborn-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'><path d='M22 12c12-9 24 9 36 0s24 9 36 0M146 12c12-9 24 9 36 0s24 9 36 0' fill='none' stroke='black' stroke-width='1.4'/><path d='M120 3l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z'/><circle cx='104' cy='12' r='1.6'/><circle cx='136' cy='12' r='1.6'/></svg>");}
-  body.nb-dc-active.nbskin-fairy.nbdark{--nborn:#e6a0ff;}
-  body.nb-dc-active.nbskin-digi{--nborn:#d9a21c;}
-  body.nb-dc-active.nbskin-digi.nbdark{--nborn:#ffd36b;}
+  
+  
+  
+  
+  
+  
+  body.nb-dc-active.nbstil{--nborn:#d9a21c;}
+  body.nb-dc-active.nbstil.nbdark{--nborn:#ffd36b;}
   html body .jp-Notebook .nbbox.nbbox-concept::after{content:'';display:block;height:20px;max-width:260px;
       margin:16px auto 0;background:var(--nborn);-webkit-mask:var(--nborn-m) center/contain no-repeat;
       mask:var(--nborn-m) center/contain no-repeat;animation:nborn-in .6s ease both;}
@@ -271,7 +263,7 @@
   html body .jp-Notebook .nbbox.nbbox-concept::after{opacity:.85;}
   @media (prefers-reduced-motion:reduce){html body .jp-Notebook .nbbox.nbbox-concept::after{animation:none;}}
   html body [data-digichem] .jupyter-widget-Collapse-header.jupyter-widget-Collapse-header:hover{transform:translateY(-1px)!important;}
-  html body:not(.nbskin-retro) [data-digichem] .jupyter-widget-Collapse-header.jupyter-widget-Collapse-header:hover{
+  html body.nbstil [data-digichem] .jupyter-widget-Collapse-header.jupyter-widget-Collapse-header:hover{
       box-shadow:0 6px 16px -8px color-mix(in srgb,var(--nborn) 70%%,transparent)!important;}
 
   /* ======================================================================
@@ -296,7 +288,7 @@
   html body .nblang button.nblang-opt{all:unset;box-sizing:border-box;cursor:pointer;
       display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;
       font-size:13px;font-weight:700;font-family:inherit;
-      color:var(--nbskin-ink,#1f2933)!important;background:var(--nbcov-face,#fff)!important;
+      color:var(--nbs-ink,#1f2933)!important;background:var(--nbcov-face,#fff)!important;
       border:1.5px solid color-mix(in srgb,var(--nbcov-ink,#55636f) 35%%,transparent)!important;
       transition:transform .16s ease;}
   html body .nblang button.nblang-opt .nblang-ic{font-size:10.5px;font-weight:900;letter-spacing:.06em;
@@ -308,10 +300,9 @@
       background:color-mix(in srgb,var(--nbcov-acc,#3fa877) 12%%,var(--nbcov-face,#fff))!important;
       box-shadow:0 0 0 3px color-mix(in srgb,var(--nbcov-acc,#3fa877) 22%%,transparent)!important;}
   html body .nblang button.nblang-opt:is([aria-checked="true"],.on)::after{content:"✓";
-      font-size:11px;font-weight:900;color:var(--nbskin-ink,#1f2933);}
-  html body .nbtitle:has(>.nbcover) .nblang{--nbskin-ink:#1f2933;--nbskin-font:var(--jp-content-font-family);}
-  html body.nbdark .nbtitle:has(>.nbcover) .nblang,
-  html body[data-jp-theme-light="false"] .nbtitle:has(>.nbcover) .nblang{--nbskin-ink:#dbe2e9;}
+      font-size:11px;font-weight:900;color:var(--nbs-ink,#1f2933);}
+  html body .nbtitle:has(>.nbcover) .nblang{--nbs-ink:#1f2933;--nbs-font:var(--jp-content-font-family);}
+  html body.nbdark .nbtitle:has(>.nbcover) .nblang,html body[data-jp-theme-light="false"] .nbtitle:has(>.nbcover) .nblang{--nbs-ink:#dbe2e9;}
   @media (prefers-reduced-motion:reduce){ html body .nblang button.nblang-opt{transition:none!important;} }
 
   /* ======================================================================
@@ -343,23 +334,6 @@
      Textschrift statt in der Code-Schrift, weil ein Name kein Code ist;
      auf dem Cover teilt er sich die Reihe wie Code und Passwort (≥ 150 px).
      Eine ID mehr als die Schubladen-Regeln (wie 13-stats E17.2). */
-  html body .nbacct:not(#nbz) input.nbacct-name{
-      all:unset;box-sizing:border-box!important;flex:1 1 180px;min-width:0;width:100%%!important;
-      height:36px!important;padding:0 12px!important;margin:0!important;
-      border:1.5px solid color-mix(in srgb,var(--nbacct-ink) 32%%,var(--nbacct-face))!important;
-      border-radius:10px!important;background:var(--nbacct-face)!important;
-      color:var(--nbacct-ink)!important;-webkit-text-fill-color:var(--nbacct-ink);
-      font-family:var(--nbskin-font,var(--jp-content-font-family,inherit))!important;font-size:14px!important;
-      line-height:34px!important;letter-spacing:.01em;text-align:left!important;}
-  html body .nbacct:not(#nbz) input.nbacct-name::placeholder{
-      color:var(--nbacct-quiet);-webkit-text-fill-color:var(--nbacct-quiet);opacity:1;}
-  html body .nbacct:not(#nbz) input.nbacct-name:focus{
-      border-color:var(--nbacct-acc)!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbacct-acc) 25%%,transparent)!important;}
-  html body .nbacct:not(#nbz) input.nbacct-name[aria-invalid="true"]{
-      border-color:var(--nbacct-red)!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbacct-red) 22%%,transparent)!important;}
-  html body .nbtitle:has(>.nbcover) .nbacct:not(#nbz) :is(.nbacct-form,.nbacct-row) input.nbacct-name{flex:1 1 150px;}
 
   /* ======================================================================
      2026-10-08 — EILAUFTRAG E25.k (Oberfläche; Markup und Reihenfolge
@@ -399,28 +373,14 @@
   html body .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt::after{content:none!important;}
   html body .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt .nblang-ic{display:none!important;}
   html body .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:is([aria-checked="true"],.on){
-      color:var(--nbskin-ink,#1f2933)!important;}
+      color:var(--nbs-ink,#1f2933)!important;}
   html body .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:is([aria-checked="true"],.on)::before{
       font-weight:900;text-decoration:underline 2px var(--nbcov-acc,#3fa877);text-underline-offset:4px;}
   html body .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:hover{color:var(--nbcov-acc,#3fa877)!important;}
   html body .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:focus-visible{outline:2px solid var(--nbring,#0d63e0);outline-offset:1px;}
-  html body.nbdark .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:is([aria-checked="true"],.on),
-  html body[data-jp-theme-light="false"] .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:is([aria-checked="true"],.on){
+  html body.nbdark .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:is([aria-checked="true"],.on),html body[data-jp-theme-light="false"] .nbcover-out .nbcover-lang-slot .nblang button.nblang-opt:is([aria-checked="true"],.on){
       color:#e8eef3!important;}
   /* die Faltzeilen */
-  html body .nbcover-out :is(details.nbcover-learn,details.nbacct-fold){max-width:640px!important;margin:14px auto 0!important;}
-  html body .nbcover-out details.nbacct-fold{margin-top:22px!important;text-align:center!important;}
-  html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h){display:block;list-style:none;cursor:pointer!important;
-      text-align:center!important;font-size:11.5px!important;font-weight:800!important;letter-spacing:2px!important;
-      text-transform:uppercase!important;color:var(--nbcov-ink,#55636f)!important;padding:4px 0;
-      transition:color .15s ease;user-select:none;}
-  html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h)::-webkit-details-marker{display:none;}
-  html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h)::marker{content:'';}
-  html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h)::after{content:'▸';display:inline-block;
-      margin-left:.5em;letter-spacing:0;transition:transform .15s ease;}
-  html body .nbcover-out details[open] > :is(.nbcover-learn-h,.nbacct-fold-h)::after{transform:rotate(90deg);}
-  html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h):hover{color:var(--nbcov-acc,#3fa877)!important;}
-  html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h):focus-visible{outline:2px solid var(--nbring,#0d63e0);outline-offset:2px;border-radius:4px;}
   /* die Reihe */
   html body .nbcover-out .nbcover-series{max-width:640px!important;margin:22px auto 0!important;text-align:center!important;
       font-size:13px!important;color:var(--nbcov-ink,#55636f)!important;}
@@ -437,14 +397,12 @@
   html body .nbcover-out .nbser-it + .nbser-it::before{content:'';position:absolute;right:100%%;top:50%%;width:22px;
       border-top:1.5px solid color-mix(in srgb,var(--nbcov-ink,#55636f) 40%%,transparent);}
   html body .nbcover-out .nbser-it.nbser-me{border-color:var(--nbcov-acc,#3fa877);font-weight:800!important;
-      color:var(--nbskin-ink,#1f2933);box-shadow:0 0 0 3px color-mix(in srgb,var(--nbcov-acc,#3fa877) 18%%,transparent);}
-  html body.nbdark .nbcover-out .nbser-it.nbser-me,
-  html body[data-jp-theme-light="false"] .nbcover-out .nbser-it.nbser-me{color:#e8eef3;}
+      color:var(--nbs-ink,#1f2933);box-shadow:0 0 0 3px color-mix(in srgb,var(--nbcov-acc,#3fa877) 18%%,transparent);}
+  html body.nbdark .nbcover-out .nbser-it.nbser-me,html body[data-jp-theme-light="false"] .nbcover-out .nbser-it.nbser-me{color:#e8eef3;}
   html body .nbcover-out .nbser-here{opacity:1!important;font-weight:400!important;margin-left:.35em;}
   html body .nbcover-out :is(a.nbser-it,.nbser-it[data-href]){cursor:pointer;text-decoration:none;}
   html body .nbcover-out :is(a.nbser-it,.nbser-it[data-href]):hover{border-color:var(--nbcov-acc,#3fa877);}
-  @media (prefers-reduced-motion:reduce){
-      html body .nbcover-out :is(.nbcover-learn-h,.nbacct-fold-h)::after{transition:none;}}
+  
 
   /* ======================================================================
      2026-10-12 — EILAUFTRAG E29 (CSS; Rückmeldung Nutzer zu v1.75, Lab).
@@ -483,21 +441,6 @@
       box-shadow:0 4px 14px rgba(0,0,0,.10);}
   html body .nbcover-out .nbcover-tl > .nbtl-desc > b{display:block;text-align:center;margin:0 0 2px;}
   html body .nbcover-out .nbcover-tl > .nbtl-desc > span{display:block;text-align:center;}
-  html body .nbcover-out :is(.nbfb-note,.nbfb-cover):not(#nbz){all:unset;display:block!important;box-sizing:border-box;
-      width:fit-content!important;max-width:min(640px,100%%)!important;min-height:0!important;
-      margin:16px auto 0!important;padding:0 4px!important;border:0!important;border-radius:0!important;
-      background:none!important;box-shadow:none!important;transform:none!important;
-      font-family:inherit;font-size:12px!important;font-weight:400!important;line-height:1.45!important;
-      letter-spacing:0;text-align:center!important;text-decoration:none!important;
-      color:var(--nbcov-ink,#55636f)!important;cursor:auto!important;-webkit-user-select:text;user-select:text;}
-  html body .nbcover-out :is(.nbfb-note,.nbfb-cover):not(#nbz):hover{transform:none!important;}
-  html body :is(.nbcover-out,#nbpanel-root .nbdrawer) :is(.nbfb-to,.nbfb-addr){font-weight:700;white-space:nowrap;
-      -webkit-user-select:all;user-select:all;color:inherit;text-decoration:none;}
-  html body #nbpanel-root .nbdrawer .nbcell.pg-fb :is(a.nbfb-link,button.nbfb-btn){display:inline;min-height:0;padding:0;margin:0;
-      border:0;border-radius:0;background:none;font-size:12px;font-weight:700;color:inherit;cursor:text;transform:none;
-      -webkit-user-select:all;user-select:all;}
-  html body #nbpanel-root .nbdrawer .nbcell.pg-fb,html body #nbpanel-root .nbdrawer .nbcell.pg-fb *{font-size:12px!important;}
-  html body #nbpanel-root .nbdrawer .nbcell.pg-fb .nbcell-n{line-height:1.45;opacity:1;}
 
   /* D5  Vollbild: JupyterLab gibt dem Viewport des Fensterlisten-Scrollers
          je 10 px Innenrand; 05-document setzt ihn im Vollbild auf width:100%%
@@ -561,9 +504,7 @@
          (cyber-Gitter, retro-Korn, fairy-Staub) lief durch die Plotfläche.
          Jetzt liegt unter jeder Abbildung die ruhige Seitenfarbe des Stils;
          die Textur bleibt außerhalb. */
-  body:is(.nbskin-cyber,.nbskin-retro,.nbskin-fairy,.nbskin-digi) .nbrail-own .jp-WindowedPanel-outer
-      :is(svg.nbplot,img.nbplot,.jp-RenderedImage > img,.jp-RenderedSVG > svg){
-      background-color:var(--nbskin-page)!important;border-radius:4px;}
+  
 
   /* ======================================================================
      2026-10-12 — RUNDE E30 (CSS; Nutzer, PyCharm-Bilder Complex v1.75), alle
@@ -593,7 +534,7 @@
   html body:not(#nbz) .nbbox.nbconcl{box-sizing:border-box!important;width:min(94%%,calc(40em + 48px))!important;
       max-width:none!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;}
   html body:not(#nbz) .nbconcl .nbconcl-p{margin:0!important;text-align:justify!important;text-align-last:left;
-      -webkit-hyphens:auto;hyphens:auto;line-height:1.65!important;text-indent:0;}
+      -webkit-hyphens:manual;hyphens:manual;overflow-wrap:break-word;line-height:1.65!important;text-indent:0;}   /* 29.11.2026 (Runde 6): keine Silbentrennung */
   html body:not(#nbz) .nbconcl .nbconcl-p + .nbconcl-p{text-indent:1.5em!important;}
   html body:not(#nbz) .nbconcl .nbconcl-h{margin:1em 0 .3em!important;font-size:.78em!important;font-weight:800!important;
       letter-spacing:.12em;text-transform:uppercase;text-align:left;line-height:1.4;}
@@ -676,7 +617,7 @@
   /* ======================================================================
      2026-10-19 — E34 C4 (CSS). KORREKTUR DES NUTZERS ZU E34: „Es soll
      wirklich alles aussehen wie in der App, Farben einheitlich, alle Felder
-     passend eingefärbt.“ Unter body.nbskin-digi trägt jede Fläche des
+     passend eingefärbt.“ Unter body.nbstil trägt jede Fläche des
      Dokuments und des Panels die Palette aus AUFTRAG.md — keine Grau- und
      Grüntöne des alten Dunkel-Themas mehr (gemessen: 58 Arten Fläche außerhalb
      der Palette, css_e34 R6). Am Ende der letzten Datei und mit sechs IDs
@@ -692,11 +633,11 @@
                Blau #2a5bc8 · Rosa #c2338f · Grün #1a7a4c · Rot #b3263a
      Bedeutung der Zustände bleibt: erledigt = Grün, Code erledigt = Rosa,
      falsch = Rot, übersprungen = Gold, offen/gesperrt = Fläche mit Linie. */
-  html body.nbskin-digi.nbdark{--nbskin-lock:#ffd36b;--nbsb-c:#8a91aa;--nbskin-track:rgba(255,255,255,.11);
+  html body.nbstil.nbdark{--nbs-lock:#ffd36b;--nbsb-c:#8a91aa;--nbs-track:rgba(255,255,255,.11);
       --nbcode-bg:#04050b;--nbpanel-surf:#0b0e1c;
       --dg-s1:#0b0e1c;--dg-s2:#10142a;--dg-ln:rgba(255,255,255,.11);--dg-q:#8a91aa;--dg-ink:#e9ecf6;
       --dg-ok:#6be3a0;--dg-co:#ff7bd5;--dg-no:#ff6b7a;--dg-sk:#ffd36b;--dg-bl:#7fb4ff;--dg-pg:#04050b;--dg-btn:#10142a;}
-  html body.nbskin-digi:not(.nbdark){--nbskin-track:#e3e6ef;
+  html body.nbstil:not(.nbdark){--nbs-track:#e3e6ef;
       --dg-s1:#ffffff;--dg-s2:#f7f8fc;--dg-ln:#dde1ec;--dg-q:#5b6178;--dg-ink:#141826;
       --dg-ok:#1a7a4c;--dg-co:#c2338f;--dg-no:#b3263a;--dg-sk:#9a6b00;--dg-bl:#2a5bc8;--dg-pg:#f6f7fb;--dg-btn:#ffffff;}
   /* E35 C2 (Nutzer 19.10.: „auch bei unterschiedlichen Stilen, hell/dunkel
@@ -705,132 +646,103 @@
      Linie, leise, Schrift aus 07; Grün/Rot aus 12-k3). Gemessen v1.80: in
      cyber und fairy trugen Dock, Knöpfe, Felder, Marken der Rail, Cover und
      Zeitleiste die Grautöne von minimal (#1d2228, #262c33, #f6f8fa …). */
-  html body.nbdark.nbskin-cyber{
-      --dg-s1:#141a2e;--dg-s2:#1b1330;--dg-ln:#3a2a6b;--dg-q:#8fa8d8;--dg-ink:#d8e6ff;
-      --dg-ok:#3dffb0;--dg-co:#ff2fd0;--dg-no:#ff6b93;--dg-sk:#ffe066;--dg-bl:#00e5ff;--dg-pg:#0c1020;--dg-btn:#141a2e;}
-  html body.nbskin-cyber:not(.nbdark){
-      --dg-s1:#f2eeff;--dg-s2:#eef2ff;--dg-ln:#9b7fe0;--dg-q:#54437e;--dg-ink:#231a3d;
-      --dg-ok:#086643;--dg-co:#a3128c;--dg-no:#a8183f;--dg-sk:#8a5b00;--dg-bl:#00647f;--dg-pg:#f3f1fb;--dg-btn:#f2eeff;}
-  html body.nbdark.nbskin-fairy{
-      --dg-s1:#1b1426;--dg-s2:#241c33;--dg-ln:#4a3a63;--dg-q:#b3a2c8;--dg-ink:#e6d9f7;
-      --dg-ok:#82e3b8;--dg-co:#ff8fc4;--dg-no:#ff94b4;--dg-sk:#ffd38a;--dg-bl:#c79cff;--dg-pg:#1c1629;--dg-btn:#241c33;}
-  html body.nbskin-fairy:not(.nbdark){
-      --dg-s1:#fdf8ff;--dg-s2:#fbf3ff;--dg-ln:#e2cdf5;--dg-q:#655377;--dg-ink:#4a3a63;
-      --dg-ok:#1d6645;--dg-co:#a8306f;--dg-no:#a3264f;--dg-sk:#8a5b00;--dg-bl:#7b32c2;--dg-pg:#fbf6ff;--dg-btn:#fdf8ff;}
+  
+  
+  
+  
   /* Merksatz und Kernaussage: Karte mit goldener Kante statt grünem Schleier;
      die Warnung behält Rot */
-  html body.nb-dc-active.nbskin-digi{--nbk-g:#9a6b00;}
-  html body.nb-dc-active.nbskin-digi.nbdark{--nbk-g:#ffd36b;}
-  html body.nbskin-digi:not(#nbz#nbz#nbz#nbz#nbz#nbz) .jp-Notebook .nbbox.nbbox:is(.nbbox-interp,.nbbox-key,.nbbox-warn){
+  html body.nb-dc-active.nbstil{--nbk-g:#9a6b00;}
+  html body.nb-dc-active.nbstil.nbdark{--nbk-g:#ffd36b;}
+  html body.nbstil:not(#nbz#nbz#nbz#nbz#nbz#nbz) .jp-Notebook .nbbox.nbbox:is(.nbbox-interp,.nbbox-key,.nbbox-warn){
       background:var(--dg-s2)!important;border:1px solid var(--dg-ln)!important;border-left:3px solid var(--nbk)!important;
       border-radius:0 14px 14px 0!important;}
 
   /* ---- die Seite hinter dem Scroller (JupyterLabs #111 an den Rändern; in
      Notebook 7 malen auch die inneren Ebenen des Scrollers und die Zelle
      #111 über die Seite — gemessen R6 nb7 dunkel) */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbrail-own .jp-WindowedPanel-outer :is(.jp-WindowedPanel-inner,.jp-WindowedPanel-viewport,.jp-Cell){
-      background-color:transparent!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.jp-NotebookPanel.nbrail-own,.nbrail-own .jp-Notebook,.nbrail-own .jp-NotebookPanel-notebook){
-      background-color:var(--dg-pg)!important;}
+  
+  
 
   /* ---- Bedienelemente: Dock-Knöpfe, Knöpfe der Widgets, Felder, Auswahl */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbdock{background:var(--dg-s1)!important;border-color:var(--dg-ln)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbbtn,
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbchip-open{
-      background:var(--dg-s2)!important;border-color:var(--dg-ln)!important;color:var(--dg-ink)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz)  .jupyter-button:not(.mod-primary,.mod-success,.mod-info,.mod-warning,.mod-danger,.sc-btn,.sol-btn,.nb-runall){
-      background:var(--dg-s2)!important;background-image:none!important;border:1px solid var(--dg-ln)!important;color:var(--dg-ink)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz)  :where([data-digichem],.nbrail-own,.nbpanel-host,.nbdrawer) :is(input[type="text"],input[type="number"],input:not([type]),select,textarea,.widget-input,.nbpref,.nbrolepick){
-      background:var(--dg-s1)!important;border-color:var(--dg-ln)!important;color:var(--dg-ink)!important;}
+  
+  
+  
+  
   /* die farbigen Knöpfe (Gold „neu würfeln / neu aufbauen“, Lösung): ihre Schrift bleibt, die Fläche wird die von digi */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.sc-btn,.sol-btn){background:var(--dg-btn)!important;background-image:none!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.sc-btn,.sol-btn):hover{background:color-mix(in srgb,var(--nbmark) 12%%,var(--dg-btn))!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbacct-note{background:var(--dg-s2)!important;border-color:var(--dg-ln)!important;}
+  
+  
   /* die Köpfe der Code-Falte wie die übrigen kleinen Pillen */
   /* (E35: cyber und fairy behalten ihre farbigen Kapitel-Pillen — deren Schrift ist hell auf dem Verlauf des Stils) */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header:not(.acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header):not(body:is(.nbskin-cyber,.nbskin-fairy) .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header){
-      background:var(--dg-s2)!important;background-image:none!important;border:1px solid var(--dg-ln)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :where([data-digichem],.nbrail-own) .acc-group>:is(.jupyter-widget-Collapse,.lm-Collapse)>:is(.jupyter-widget-Collapse-header,.lm-Collapse-header){
-      background:transparent!important;border:0!important;box-shadow:none!important;}
+  
+  
 
   /* ---- Schieberegler (Dokument und Lupe links), Fortschritt, Bildlauf */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :where([data-digichem],.nbrail-own) .noUi-target,
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbslider,
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbp-xp-bar{
-      background:var(--nbskin-track)!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :where([data-digichem],.nbrail-own) .noUi-connect{background:var(--nbmark)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :where([data-digichem],.nbrail-own) .noUi-handle{background:var(--nbmark)!important;border-color:var(--nbmark)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbsb{background:color-mix(in srgb,var(--nbsb-c) 60%%,transparent)!important;}
+  
+  
+  
+  
   /* die Griffrillen auf dem goldenen Cursor: dunkel statt weiß */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-cursor::after{
-      background:repeating-linear-gradient(180deg,rgba(5,6,12,.55) 0 1.5px,transparent 1.5px 4px)!important;}
+  
 
   /* ---- die Zeitleiste rechts: Linie, Kreise, Rauten, Pfeile in Ruhe */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-inner::before,
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-ahead{background:var(--dg-ln)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop,.passed) :is(.nbchapdot,.nbsubdot){
-      background:var(--dg-q)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node.passed:not(.here,:hover,.nbsel,.nbpop) :is(.nbchapdot,.nbsubdot){
-      background:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop) .nbsect{background:var(--dg-bl)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:is(.sect.cell,.sect.title,.sect.end,.locked):not(.here,:hover,.nbsel,.nbpop) .nbsect{background:var(--dg-q)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop) :is(.nbrail-dot,.nbcodemark,.nbvizmark):not(.st-done,.st-both,.st-fail,.st-skip,.cd-done){
-      background-color:var(--dg-s1)!important;background-image:none!important;border-color:var(--dg-q)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop) .nbrail-dot:is(.st-done,.st-both){background-color:var(--dg-ok)!important;border-color:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop) .nbrail-dot.st-fail{background-color:var(--dg-no)!important;border-color:var(--dg-no)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop) .nbrail-dot.st-skip{background-color:var(--dg-sk)!important;border-color:var(--dg-sk)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(.here,:hover,.nbsel,.nbpop) .nbcodemark.cd-done{background-color:var(--dg-co)!important;border-color:var(--dg-co)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node .nbcodemark{--nbsc:var(--dg-co)!important;}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* die Zeichen in den Marken (Schloss, Haken, offener Zustand) */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node.locked:not(:hover,.nbsel,.here) .nbchapdot::after{background:var(--dg-q)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(:hover,.nbsel,.here) :is(.st-lock,.cd-lock) .nbdotg{color:var(--dg-q)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(:hover,.nbsel,.here) :is(.st-lock,.cd-lock) .nbdotg::after{background:var(--dg-q)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(:hover,.nbsel,.here) .nbrail-dot.st-open .nbdotg::after{background:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:not(:hover,.nbsel,.here) .nbcodemark.cd-open .nbdotg::after{background:var(--dg-co)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbdotg .ck.ok{color:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbdotg .ck.co{color:var(--dg-co)!important;}
+  
+  
+  
+  
+  
+  
+  
 
   /* ---- die Punkte des Fortschritts (Panel, Reihe): offen = Fläche, Zustände = Akzente */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .ps{--kc:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .ps[data-kind="code"],
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .ps.c{--kc:var(--dg-co)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) i.ps.open{background:var(--dg-s2)!important;box-shadow:inset 0 0 0 1px var(--dg-ln)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) i.ps.open::after{background:var(--kc)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) i.ps.a.done{background:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) i.ps.c.done{background:var(--dg-co)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) i.ps.fail{background:var(--dg-no)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) i.ps.skip{background:var(--dg-sk)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.nbchapstat,.nbseries-chap,.nbseries-key) .ps.done{color:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.nbchapstat,.nbseries-chap,.nbseries-key) .ps.c.done{color:var(--dg-co)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.nbchapstat,.nbseries-chap,.nbseries-key) .ps.fail{color:var(--dg-no)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :is(.nbchapstat,.nbseries-chap,.nbseries-key) .ps.skip{color:var(--dg-sk)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbseg[data-s="done"]{background:var(--dg-ok)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbend-rule{background:var(--dg-ln)!important;}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* ---- das Cover: Zeitleiste (Linie, Schlösser, offene Aufgaben), die
      gewählte Modus-Karte, der Grund hinter dem Cover (gemessen R6, Cover) */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl{--nbtl-lockc:var(--dg-q);--nbtl-calc:var(--dg-ok);--nbtl-code:var(--dg-co);}
-  html body:is(.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl{--nbtl-l:var(--dg-ln);}
-  html body.nbdark.nbskin-digi:not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl{--nbtl-l:rgba(255,255,255,.14);}
+  
+  
+  html body.nbdark.nbstil:not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl{--nbtl-l:rgba(255,255,255,.14);}
   /* das Cover liegt als feste Fläche über dem Notebook; ihr Grund steht inline
      (JS: background:var(--jp-layout-color0)) — hier also nur die Variable */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-out{--jp-layout-color0:var(--dg-pg);}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode .nbmode-opt:is([aria-checked="true"],.on){
-      background:var(--dg-s2)!important;background-image:none!important;border-color:var(--nbcov-acc)!important;}
+  
+  
 
   /* ---- Hauptwerkstatt E34 (Zusammenführen, CSS): die Spur der Code-Aufgaben
      blieb unter C1 (#nbpanel-root .nbmap-fill = Goldverlauf) gold wie die
      Rechenspur — test_js „coding lane not purple“: rgba(0,0,0,0). In digi ist
      Code Rosa (wie die Marken, C4); das Leuchten bleibt das der Spur. */
-  html body.nbskin-digi:not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root .nbmap-fill.code{
+  html body.nbstil:not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root .nbmap-fill.code{
       background:rgba(194,51,143,.30)!important;background-image:none!important;}
-  html body.nbskin-digi.nbdark:not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root .nbmap-fill.code{
+  html body.nbstil.nbdark:not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root .nbmap-fill.code{
       background:rgba(255,123,213,.34)!important;}
   /* E35: cyber und fairy ebenso in ihrem Code-Rosa (--dg-co) */
-  html body:is(.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root .nbmap-fill.code{
-      background:color-mix(in srgb,var(--dg-co) 30%%,transparent)!important;background-image:none!important;}
-  html body.nbdark:is(.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root .nbmap-fill.code{
-      background:color-mix(in srgb,var(--dg-co) 34%%,transparent)!important;}
+  
+  
 
   /* ======================================================================
      2026-10-19 — E35 C2 (CSS). ALLE FLÄCHEN IN ALLEN STILEN. Was die Regeln
@@ -845,79 +757,53 @@
        * das Cover in cyber und fairy (seit E15.2 überall minimal; Nutzer
          19.10.: Cover im Stil): Karte, Titel, Linie, Kicker, Leitsatz, Play,
          Modus-Karten (--nbcov-*); in digi hell die Rauten der Zeitleiste. */
-  html body.nbdark.nbskin-cyber{--nbcov-acc:#00e5ff;--nbcov-face:#141a2e;--nbcov-ink:#8fa8d8;}
-  html body.nbskin-cyber:not(.nbdark){--nbcov-acc:#00647f;--nbcov-face:#f2eeff;--nbcov-ink:#54437e;}
-  html body.nbdark.nbskin-fairy{--nbcov-acc:#c79cff;--nbcov-face:#241c33;--nbcov-ink:#b3a2c8;}
-  html body.nbskin-fairy:not(.nbdark){--nbcov-acc:#7b32c2;--nbcov-face:#fdf8ff;--nbcov-ink:#655377;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy) #nbpanel-root :is(.nbrail,.nbmap){--nbrail-bg:var(--dg-s1)!important;}
+  
+  
+  
+  
+  
   /* steht der Leser auf der aktuellen Aufgabe (.here): Fläche = Marker (--nbmark), Ring und Hof in der Farbe der Spur */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot{
-      border-color:var(--nbmark)!important;
-      box-shadow:0 0 0 2px var(--nbmark),0 0 12px 3px color-mix(in srgb,var(--nbmark) 90%%,transparent),
-                 0 0 26px 9px color-mix(in srgb,var(--nbmark) 50%%,transparent)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-node.here .nbcodemark:is(.cd-current,.cd-done){
-      border-color:var(--dg-co)!important;
-      box-shadow:0 0 0 2px var(--dg-co),0 0 12px 3px color-mix(in srgb,var(--dg-co) 88%%,transparent),
-                 0 0 26px 9px color-mix(in srgb,var(--dg-co) 48%%,transparent)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-fill:not(.tail):not(.code){
-      background:var(--nbmark)!important;background-color:var(--nbmark)!important;background-image:none!important;
-      box-shadow:0 0 7px 2px color-mix(in srgb,var(--nbmark) 85%%,transparent),
-                 0 0 18px 7px color-mix(in srgb,var(--nbmark) 45%%,transparent)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-fill.code{
-      border-left-color:var(--dg-co)!important;border-right-color:var(--dg-co)!important;
-      box-shadow:0 0 10px 2px color-mix(in srgb,var(--dg-co) 75%%,transparent),
-                 0 0 22px 8px color-mix(in srgb,var(--dg-co) 42%%,transparent)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-node.is-current:not(.here,.nbsel) .nbrail-dot{
-      border-color:var(--nbmark)!important;background:color-mix(in srgb,var(--nbmark) 32%%,transparent)!important;
-      box-shadow:0 0 0 max(2px, calc(3px * var(--nbthick,1))) var(--dg-s1),
-                 0 0 11px 2px color-mix(in srgb,var(--nbmark) 85%%,transparent),
-                 0 0 24px 8px color-mix(in srgb,var(--nbmark) 48%%,transparent)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-node:not(.here,.nbsel) .nbcodemark.cd-current{
-      border-color:var(--dg-co)!important;background:color-mix(in srgb,var(--dg-co) 32%%,transparent)!important;
-      box-shadow:0 0 0 max(2px, calc(3px * var(--nbthick,1))) var(--dg-s1),
-                 0 0 11px 2px color-mix(in srgb,var(--dg-co) 85%%,transparent),
-                 0 0 24px 8px color-mix(in srgb,var(--dg-co) 48%%,transparent)!important;}
+  
+  
+  
+  
+  
+  
   /* das Cover in cyber und fairy: die Karte und ihre Schrift wie die Titelkarte des Stils */
-  html body:is(.nbskin-cyber,.nbskin-fairy) .nbtitle:has(>.nbcover):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle-card{
-      background:var(--dg-s1)!important;background-image:none!important;border-color:var(--dg-ln)!important;}
-  html body:is(.nbskin-cyber,.nbskin-fairy) .nbtitle:has(>.nbcover):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle-h{color:var(--dg-ink)!important;}
-  html body:is(.nbskin-cyber,.nbskin-fairy) .nbtitle:has(>.nbcover):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle-rule{background:var(--nbcov-acc)!important;}
-  html body:is(.nbskin-cyber,.nbskin-fairy) .nbtitle:has(>.nbcover):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle-sub{color:var(--nbcov-acc)!important;}
-  html body:is(.nbskin-cyber,.nbskin-fairy) .nbtitle:has(>.nbcover):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle-lead{color:var(--dg-q)!important;}
-  html body:is(.nbskin-cyber,.nbskin-fairy) .nbtitle:has(>.nbcover):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode{--nbskin-ink:var(--dg-ink);}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl{--nbtl-f:var(--dg-q);--nbtl-b:var(--dg-q);}
-  html body.nbdark:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover-tl{--nbtl-f:var(--dg-s1);--nbtl-b:var(--dg-q);}
+  
+  
+  
+  
+  
+  
+  
+  
   /* die Marken der Cover-Zeitleiste (Rechnen Orange, Code Violett, Abbildung
      Grün aus 02 und inline von Python — in jedem Stil): Akzent, Code-Rosa,
      Blau des Stils */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz) .nbtitle:has(>.nbcover) .nbtl-calc .nbtl-mk{color:var(--nbmark)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz) .nbtitle:has(>.nbcover) .nbtl-code .nbtl-mk{color:var(--dg-co)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz) .nbtitle:has(>.nbcover) .nbtl-figure .nbtl-mk{color:var(--dg-bl)!important;}
+  
+  
+  
   /* Dock: der Strich, der hell/dunkel anzeigt (minimal #46535f / #b7c3cd),
      und der Griff des senkrechten Panels (Fläche, Linie, drei Rillen) */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbbtn.nbtheme{
-      box-shadow:inset -3px 0 0 0 var(--nbmark)!important;}
-  html body.nbdark:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbbtn.nbtheme{
-      box-shadow:inset 3px 0 0 0 var(--dg-bl)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbpanel-host.vert .nbgrip{
-      background:var(--dg-s1)!important;border-color:var(--dg-ln)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbpanel-host.vert .nbgrip span{
-      background:var(--dg-q)!important;box-shadow:-4px 0 0 0 var(--dg-q),4px 0 0 0 var(--dg-q)!important;}
+  
+  
+  
+  
   /* die leisen Namen der Rail (gesperrt, Titel, Ende, eigene Zelle): minimal
      #7d8c99 / #8894a0 / #78848f (2,4–3,6 : 1 auf der Fläche des Panels) → leise des Stils */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node.sect:not(.here,:hover,.nbsel,.nbpop) .nbmap-lab{color:var(--dg-bl)!important;}
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) .nbmap-node:is(.locked,.sect.cell,.sect.title,.sect.end):not(.here,:hover,.nbsel,.nbpop) .nbmap-lab{color:var(--dg-q)!important;}
+  
+  
   /* KONTRAST in jedem Stil, auch minimal (gemessen css_e35 C2k, hell, v1.80;
      in digi seit E34 behoben): die Versionszeile in ⚙ (Deckkraft .6 → 3,1),
      „Use this seed“ weiß auf #8a94a0 (3,1), „New random seed“ #b07d08 (3,2–3,6),
      die leisen Namen der Rail in minimal (#8894a0 / #7d8c99: 3,1–3,5) */
-  html body:not(#nbz):not(#nbz) .nbbuild{color:var(--nbskin-quiet,#55636f)!important;opacity:1!important;}
-  html body:not(.nbdark):not(.nbskin-digi):not(#nbz) .nbunlock{background:var(--nbskin-quiet,#55636f)!important;color:#ffffff!important;}
-  html body:not(.nbdark):not(.nbskin-digi):not(#nbz) .sc-btn{color:#8a5b00!important;}
-  html body:not(.nbdark):not(.nbskin-digi):not(.nbskin-cyber):not(.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz) .nbmap-node:is(.locked,.sect.cell,.sect.title,.sect.end):not(.here,:hover,.nbsel,.nbpop) .nbmap-lab{color:#55636f!important;}
+  html body:not(#nbz):not(#nbz) .nbbuild{color:var(--nbs-quiet,#55636f)!important;opacity:1!important;}
+  
+  
+  
   /* JupyterLabs Fuß unter der letzten Zelle (Knopf „neue Zelle“): ohne eigene Fläche, Linie des Stils */
-  html body:is(.nbskin-digi,.nbskin-cyber,.nbskin-fairy):not(#nbz#nbz#nbz#nbz#nbz#nbz) :where([data-digichem],.nbrail-own) .jp-Notebook-footer{
-      background:transparent!important;border-color:var(--dg-ln)!important;color:var(--dg-q)!important;}
+  
 
   /* ======================================================================
      2026-10-26 — E38a C3 (CSS). COVER-KONTRAST ≥ 4,5 IN JEDEM STIL × HELL/DUNKEL.
@@ -939,7 +825,5 @@
       opacity:1!important;color:var(--nbcov-ink)!important;}
   html body.nbdark:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle:has(>.nbcover) .nbtitle-facts{color:var(--nbcov-ink)!important;}
   html body:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode .nbmode-d{opacity:1!important;}
-  html body:not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode .nbmode-opt:is([aria-checked="true"],.on),
-  html body:not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode .nbmode-opt:is([aria-checked="true"],.on) :is(.nbmode-l,.nbmode-d),
-  html body:not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle .nbcover .nbcover-play-lab{
+  html body:not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode .nbmode-opt:is([aria-checked="true"],.on),html body:not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbmode .nbmode-opt:is([aria-checked="true"],.on) :is(.nbmode-l,.nbmode-d),html body:not(.nbdark):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbtitle .nbcover .nbcover-play-lab{
       color:color-mix(in srgb,var(--nbcov-acc) 68%%,#000)!important;}

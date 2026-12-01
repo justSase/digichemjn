@@ -51,7 +51,7 @@ viz += [viz_intro_box("",
          "correct side of it."),
         plot_html(boundary_fig())]
 
-def check(ns):
+def _check_t3(ns):          # R5: own name (the reading window's check is found by its name)
     f = ns.get("my_sigmoid")
     if f is None: return False, "Define a function called <code>my_sigmoid</code>."
     z0 = float(f(0)); zp = float(f(100)); zn = float(f(-100))
@@ -66,17 +66,18 @@ def check(ns):
     return False, "σ(0) must be 0.5, σ(large)≈1, σ(−large)≈0; you got %s at z=0. Use 1/(1+np.exp(−z))." % fnum(z0)
 
 practice = [
-  exercise_box("",
-               taskline("Complete my_sigmoid(z) so that it evaluates the sigmoid function.") +
-               formula_line(r"$\sigma(z)=\dfrac{1}{1+e^{-z}}$", color="#7a4a4a") +
-               "Read it straight off the formula: negate z, raise <i>e</i> to that power with np.exp(-z), "
-               "add one, then take the reciprocal. Because z is already a numpy array the same expression "
-               "runs on every element at once, so no loop is needed. As quick sanity checks, the sigmoid "
-               "of 0 is 0.5, a large positive z gives almost 1, and a large negative z gives almost 0."),
-  editable_exercise(
-    "def my_sigmoid(z):\n    z = np.asarray(z, dtype=float)\n    return z\n", check),
-  solution_box("Worked version:",
-    "def my_sigmoid(z):\n    z = np.asarray(z, dtype=float)\n    return 1.0 / (1.0 + np.exp(-z))")]
+  # R5 (23.11.2026): the exercise is a coding task of its own (t3) — checked in Lab, with pruefe("t3") and in the
+  # reading window (Pyodide, the same check); it counts on the coding lane and locks no chapter (was editable_exercise)
+  code_fold("def my_sigmoid(z):\n    z = np.asarray(z, dtype=float)\n    return z\n",
+            _check_t3, task="t3", title="💻  Write it in code",
+            task_text=(
+                 taskline("Complete my_sigmoid(z) so that it evaluates the sigmoid function.") +
+                 formula_line(r"$\sigma(z)=\dfrac{1}{1+e^{-z}}$", color="#7a4a4a") +
+                 "Read it straight off the formula: negate z, raise <i>e</i> to that power with np.exp(-z), "
+                 "add one, then take the reciprocal. Because z is already a numpy array the same expression "
+                 "runs on every element at once, so no loop is needed. As quick sanity checks, the sigmoid "
+                 "of 0 is 0.5, a large positive z gives almost 1, and a large negative z gives almost 0."),
+            solution="def my_sigmoid(z):\n    z = np.asarray(z, dtype=float)\n    return 1.0 / (1.0 + np.exp(-z))")]
 
 interp = interpretation_box(
     "The curve is a soft <b>yes/no switch</b>. A larger weight makes the switch sharper, so the model "
@@ -85,5 +86,5 @@ interp = interpretation_box(
     imath(r"\sigma=0.5") + ", where the model has learned a straight boundary separating the two groups "
     "of molecules, which shows that classification is just a sigmoid placed on a line.")
 
-build_chapter(5, "From a line to a probability: The sigmoid",
-              info=info, viz=viz, practice=practice, interp=interp)
+build_chapter(5, "From a line to a probability: The sigmoid", figure="The sigmoid curve",
+              info=info, viz=viz, practice=practice, interp=interp, task="t3")   # R5: the chapter carries its coding task (timeline mark, reader)

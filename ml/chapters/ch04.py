@@ -16,7 +16,9 @@ def render(w=0.5, b=1.0):
     ax.scatter(xd, yd, color="#2c6e91", label="data")
     ax.plot(xd, pred, color="#b5482e", lw=2.5, label="guess w=%.1f" % w)
     ax.set_title("MSE loss = %s   (smaller = better)" % fnum(mse(yd, pred)))
-    ax.legend(); ax.grid(alpha=.3); ax.set_xlabel("x"); ax.set_ylabel("y")
+    # R5 (22.11.2026): FIXED AXES (tests/test_fixed.py) — the frame no longer follows the data while you drag
+    ax.set_xlim(-0.5, 10.5); ax.set_ylim(-10, 55)
+    ax.legend(loc="upper left"); ax.grid(alpha=.3); ax.set_xlabel("x"); ax.set_ylabel("y")
     return fig
 
 viz = [viz_intro_box("",
@@ -30,7 +32,7 @@ viz = [viz_intro_box("",
 viz += slider_plot(render, {"w": FloatSlider(value=0.5, min=-1, max=5, step=0.1, description="w"),
                             "b": FloatSlider(value=1.0, min=-5, max=5, step=0.5, description="b")})
 
-def check(ns):
+def _check_t1(ns):          # R5: own name (the reading window's check is found by its name)
     f = ns.get("my_mse")
     if f is None: return False, "Define a function called <code>my_mse</code>."
     a = float(f([1, 2, 3], [1, 2, 3]))   # identical → 0
@@ -48,20 +50,21 @@ def check(ns):
     return False, "Expected 0 and 5 for the two test cases; got %s and %s. Square the errors, then take the mean." % (fnum(a), fnum(b))
 
 practice = [
-  exercise_box("",
-               taskline("Complete the function my_mse(y_true, y_pred) so that it returns the mean squared error.") +
-               formula_line(r"$\mathrm{MSE}=\frac{1}{n}\sum_i (y_i-\hat{y}_i)^2$", color="#7a4a4a") +
-               "Work in three small steps: first subtract the predictions from the true values to get "
-               "the error of every point, then square those errors so that over- and under-estimates "
-               "both count and large gaps count more, and finally take the mean over all points. Both "
-               "inputs are already numpy arrays, so writing y_true - y_pred subtracts them element by "
-               "element and np.mean(...) averages the result in a single call."),
-  editable_exercise(
-    "def my_mse(y_true, y_pred):\n"
+  # R5 (23.11.2026): the exercise is a coding task of its own (t1) — checked in Lab, with pruefe("t1") and in the
+  # reading window (Pyodide, the same check); it counts on the coding lane and locks no chapter (was editable_exercise)
+  code_fold("def my_mse(y_true, y_pred):\n"
     "    y_true = np.asarray(y_true); y_pred = np.asarray(y_pred)\n"
-    "    return 0.0\n", check),
-  solution_box("",
-    "def my_mse(y_true, y_pred):\n"
+    "    return 0.0\n",
+            _check_t1, task="t1", title="💻  Write it in code",
+            task_text=(
+                 taskline("Complete the function my_mse(y_true, y_pred) so that it returns the mean squared error.") +
+                 formula_line(r"$\mathrm{MSE}=\frac{1}{n}\sum_i (y_i-\hat{y}_i)^2$", color="#7a4a4a") +
+                 "Work in three small steps: first subtract the predictions from the true values to get "
+                 "the error of every point, then square those errors so that over- and under-estimates "
+                 "both count and large gaps count more, and finally take the mean over all points. Both "
+                 "inputs are already numpy arrays, so writing y_true - y_pred subtracts them element by "
+                 "element and np.mean(...) averages the result in a single call."),
+            solution="def my_mse(y_true, y_pred):\n"
     "    y_true = np.asarray(y_true); y_pred = np.asarray(y_pred)\n"
     "    return float(np.mean((y_true - y_pred)**2))")]
 
@@ -70,4 +73,4 @@ interp = interpretation_box(
     "walking along this bowl; in the next section the model finds the bottom automatically. "
     "That bottom is what 'a trained model' means.")
 
-build_chapter(3, "Measuring error: The loss", info=info, viz=viz, practice=practice, interp=interp)
+build_chapter(3, "Measuring error: The loss", figure="The loss of your line", info=info, viz=viz, practice=practice, interp=interp, task="t1")   # R5: the chapter carries its coding task (timeline mark, reader)

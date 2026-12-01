@@ -93,7 +93,7 @@ viz = [viz_intro_box("",
 viz += frame_player(_euler_frames, _euler_labels, description="φ step", n=_NFR)
 viz += slider_plot(_render_trap, {"a": FloatSlider(value=-2.0, min=-5, max=5, step=0.5, description="a"),
                                   "b": FloatSlider(value=-4.0, min=-5, max=5, step=0.5, description="b")},
-                   readout_fn=_read_trap)
+                   readout_fn=_read_trap, plan="cx6")
 
 _zq = TV["zq"]
 _RQ  = abs(_zq)

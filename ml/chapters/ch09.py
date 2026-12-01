@@ -1,3 +1,5 @@
+# R7 (23.11.2026): kurze Tabellen-/Regler-Wörter direkt mit _nbL (wie modeling/chapters/byod_m.py) — ein Paar in de.txt
+# würde auch gleichlautende Schlüssel ("answers" in _setup_extra.py, Regler-Namen) übersetzen. (behauptete bisher: Englisch)
 _intro_txt = (
   "Placing a sigmoid on a line added a single non-linearity. A <b>neuron</b> generalises that idea: "
   "it takes a weighted sum of its inputs and passes it through an activation function. Stacking many "
@@ -15,6 +17,8 @@ def render_act(activation="relu"):
     f = {"relu": np.maximum(0, z), "sigmoid": sigmoid(z), "tanh": np.tanh(z)}[activation]
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(z, f, color="#2c6e91", lw=2.5); ax.axhline(0, color="gray", lw=.6); ax.axvline(0, color="gray", lw=.6)
+    # R5 (22.11.2026): FIXED AXES (tests/test_fixed.py) — the frame no longer follows the data while you drag
+    ax.set_xlim(-4.4, 4.4); ax.set_ylim(-1.2, 4.2)
     ax.set_title("activation: %s" % activation); ax.grid(alpha=.3)
     ax.set_xlabel("input z"); ax.set_ylabel("f(z)")
     return fig
@@ -42,7 +46,7 @@ viz = [viz_intro_box("",
         "everything below zero, while <b>sigmoid</b> and <b>tanh</b> are smooth S-curves that flatten "
         "out for large positive or negative inputs. Switch between them and note where each one is flat "
         "and where it responds most strongly.")]
-viz += slider_plot(render_act, {"activation": Dropdown(options=["relu", "sigmoid", "tanh"], value="relu", description="activation")})
+viz += slider_plot(render_act, {"activation": Dropdown(options=["relu", "sigmoid", "tanh"], value="relu", description=_nbL("activation", "Aktivierung"))})
 viz += [viz_intro_box("",
         "Here a network with a single hidden layer, written in plain numpy, is trained to reproduce a "
         "curved target function (a sine wave). The number of hidden units sets the network's capacity "
@@ -51,7 +55,7 @@ viz += [viz_intro_box("",
         "raise it toward " + imath("8", color="#6b4a5e") + " and " + imath("30", color="#6b4a5e") +
         " units and watch the curve follow the target ever more closely as capacity grows.")]
 viz += slider_plot(render_net, {
-    "hidden_units": IntSlider(value=8, min=1, max=30, step=1, description="units"),
+    "hidden_units": IntSlider(value=8, min=1, max=30, step=1, description=_nbL("units", "Einheiten")),
     "learning_rate": FloatSlider(value=0.03, min=0.005, max=0.2, step=0.005, readout_format=".3f", description="lr")})
 
 interp = interpretation_box(
@@ -61,5 +65,5 @@ interp = interpretation_box(
     "little capacity to bend; adding units lets it follow the sine ever more closely (MSE ↓). This is exactly "
     "how deep networks gain their expressive power: they combine many simple bent units.")
 
-build_chapter(7, "Neural networks: Neurons, activations & a tiny network",
+build_chapter(7, "Neural networks: Neurons, activations & a tiny network", figure="Three activation functions",
               info=info, viz=viz, interp=interp)

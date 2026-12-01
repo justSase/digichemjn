@@ -186,122 +186,80 @@
       }
 
       // ---- the theme ---------------------------------------------------
-      // The notebook's palette FOLLOWS the front end's. Anything else and a
-      // reader who switches JupyterLab to light is left with a dark document
-      // inside a light application — which is exactly what happened: the ◐
-      // button used to set a class that nothing ever took off again.
-      function labDark(){
-        return document.body.getAttribute('data-jp-theme-light') === 'false'
-            || /Dark/.test(document.body.getAttribute('data-jp-theme-name') || '');
-      }
-      function themePref(){
-        var v = (window.__nbStore ? window.__nbStore.get(TKEY) : '') || '';     // E25.o: this notebook's
-        return v === 'dark' || v === 'light' ? v : '';
-      }
-      function setThemePref(v){
-        if (window.__nbStore) { if (v) window.__nbStore.set(TKEY, v); else window.__nbStore.del(TKEY); }
-      }
-      // 2026-09-24bg — SKINS: what the notebook is made of, not how bright it
-      // is. Light/dark and skin are two independent axes on purpose, so every
-      // skin has a light half and a dark half and neither button undoes the
-      // other. "minimal" is the absence of a skin class, not a copy of the
-      // default rules — the one spelling that cannot drift from them.
-      // 2026-10-06 (E24.6) — retro is no longer offered (nutzer): not in the
-      // cycle, not in the 👤 choice; a saved "retro" is written back as
-      // minimal once. Its rules stay in the stylesheet sources.
-      // E34: „digi“ first — the standard (NB_DEF, 12-rail-series-role) and the cycle's start
-      var SKINS = ['digi', 'minimal', 'cyber', 'fairy'];
-      var SKINFACE = {digi: '\u25C9', minimal: '\u25CB', cyber: '\u25C6', fairy: '\u2726'};
-      var SKEY = 'digichemjn.skin.v1';
-      function skinPref(){
-        var S = window.__nbStore, v = S ? S.get(SKEY) : null;                   // E25.o: this notebook's
-        if (v === 'retro') { S.set(SKEY, 'minimal'); v = 'minimal'; }
-        // E34: nothing stored = the standard (digi); an unknown stored word (an older build's) = minimal,
-        // as before — a reader who had chosen is never moved to the new standard
-        if (v == null || v === '') return NB_DEF.skin;
-        return SKINS.indexOf(v) > -1 ? v : 'minimal';
-      }
-      function applySkin(){
-        var sk = skinPref(), i;
-        for (i = 0; i < SKINS.length; i++)
-          document.body.classList.toggle('nbskin-' + SKINS[i],
-                                         SKINS[i] !== 'minimal' && SKINS[i] === sk);
-        document.body.classList.remove('nbskin-retro');   // E24.6: an older tab's class
-        var host = document.getElementById(HOST_ID);
-        var b = host && host.querySelector('.nbbtn.nbskin');
-        if (b) {
-          // the button wears the skin it is ON, not the one it would go to:
-          // a control that shows its own state is readable standing still.
-          if (b.textContent !== SKINFACE[sk]) b.textContent = SKINFACE[sk];
-          b.title = nbL('style: ', 'Stil: ') + sk + nbL(' \u2014 click for ', '; ein Klick wechselt zu ')
-                  + SKINS[(SKINS.indexOf(sk) + 1) % SKINS.length]
-                  + nbL('. It works with light and dark, not instead of them.', '. Er gilt in hell und dunkel, nicht statt ihrer.');
+      // 29.11.2026 (Sase 04:48) — HELL UND DUNKEL FOLGEN IMMER DER UMGEBUNG. Kein Knopf ◐, keine Taste D, kein Favorit,
+      // keine gespeicherte Wahl (digichemjn.theme/.themepick/.themeseen werden nicht mehr gelesen), kein Standard „dunkel“
+      // (E34) und keine erzwungene Palette (nbforce-dark/-light) mehr: die Umgebung bestimmt, das Notebook folgt.
+      // >>> umgebung — 29.11.2026 (Sase 04:48): HELL UND DUNKEL FOLGEN IMMER DER UMGEBUNG, das Notebook hat keinen eigenen
+      // Schalter. Derselbe Text steht in 02-loading.js, 15-rail-theme.js und 20-reader.js (tests/regress/kein_schalter.py
+      // vergleicht ihn und prüft ihn an nachgebauten Seiten). Reihenfolge: (1) JupyterLab, JupyterLite, Notebook 7:
+      // body[data-jp-theme-light]; (2) VS Code: body.vscode-dark/-light/-high-contrast(-light), sonst die Farbe
+      // --vscode-editor-background; (3) Colab: html[theme=dark|light], sonst die Farbe --colab-primary-surface-color
+      // (Colab nicht echt gemessen); (4) prefers-color-scheme. Gelesen wird das eigene Dokument, dann das der Elternseite
+      // (wo der Browser es erlaubt: Ausgabe-iframes in JupyterLab).
+      function nbUmgebung(W) {
+        var docs = [W.document], i, b, a, c, h;
+        try { if (W.parent && W.parent !== W && W.parent.document) docs.push(W.parent.document); } catch (e) {}
+        function hellDunkel(d, name) {
+          var v = '', m, x;
+          try { v = W.getComputedStyle(d.documentElement).getPropertyValue(name).trim(); } catch (e) {}
+          m = /^#([0-9a-f]{6})$/i.exec(v) || /^#([0-9a-f]{3})$/i.exec(v);
+          if (!m) return '';
+          x = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+          return 0.2126 * parseInt(x.slice(0, 2), 16) + 0.7152 * parseInt(x.slice(2, 4), 16) + 0.0722 * parseInt(x.slice(4, 6), 16) < 128 ? 'dark' : 'light';
         }
-        return sk;
+        for (i = 0; i < docs.length; i++) {
+          b = docs[i].body; a = b && b.getAttribute('data-jp-theme-light');
+          if (a === 'true') return 'light';
+          if (a === 'false') return 'dark';
+        }
+        for (i = 0; i < docs.length; i++) {
+          c = (docs[i].body && docs[i].body.className) || '';
+          if (typeof c !== 'string') c = '';
+          if (/\bvscode-(high-contrast-light|light)\b/.test(c)) return 'light';
+          if (/\bvscode-(dark|high-contrast)\b/.test(c)) return 'dark';
+          h = hellDunkel(docs[i], '--vscode-editor-background'); if (h) return h;
+        }
+        for (i = 0; i < docs.length; i++) {
+          h = docs[i].documentElement.getAttribute('theme');
+          if (h === 'dark' || h === 'light') return h;
+          h = hellDunkel(docs[i], '--colab-primary-surface-color'); if (h) return h;
+        }
+        try { return W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; }
       }
-      function nextSkin(){
-        var sk = SKINS[(SKINS.indexOf(skinPref()) + 1) % SKINS.length];
-        if (window.__nbStore) window.__nbStore.set(SKEY, sk);
-        applySkin();
-        return sk;
-      }
-      window.__nbApplySkin = applySkin;
+      // <<< umgebung
+      // 29.11.2026 (Sase): KEINE STILE ODER SKINS MEHR. Es gibt einen Stil (vorher „digi“), nur hell und dunkel.
+      // Er hängt an der festen Klasse .nbstil (die Regeln von 07-stil.css & Co. tragen sie, gleiche Spezifität wie früher
+      // der früheren Klasse des Stils „digi“). Gespeicherte Wahl (digichemjn.skin.v1) wird nicht mehr gelesen.
+      function applyStil(){ document.body.classList.add('nbstil'); return 'stil'; }
+      window.__nbApplyStil = applyStil;
 
       function applyTheme(){
-        // 2026-09-25 — THE FRONT END IS A SEED, NOT A SOURCE.
-        // `pref ? … : labDark()` meant that with no stored choice the document
-        // re-read JupyterLab's theme on every call, so a switch in the Settings
-        // menu moved the notebook for ever after. The front end is now read
-        // ONCE, on the first run, and written down as the reader's own
-        // preference — a friendly starting point that cannot come back later
-        // and overrule them.
-        // E15.3 — THE FRONT END'S SWITCH WINS. Seeded once, the stored
-        // choice outlived every later Settings → Theme: one dark, and a light
-        // JupyterLab stayed dark under nbforce-dark (measured v1.49, both
-        // ways, also after a reload). Now each time the front end's state is
-        // new to this page (first call, Settings, reload) it is written down
-        // as the choice; ◐ still overrides until the front end moves again.
-        // E34 — THE STANDARD IS DARK, AND IT LASTS. This notebook holds no light/dark and has never
-        // seen the front end → the standard (NB_DEF.theme), whatever the Lab is; the Lab's state is
-        // written down as SEEN, not as the choice. What it saw is kept per notebook (`themeseen`), so
-        // a reload is not news any more; Settings → Theme (a state other than the one seen) still wins,
-        // also while the notebook was closed. A notebook that holds a choice but no `seen` (a build
-        // before E34) takes the front end's state once, as before — nobody is moved.
-        var lab = document.body.getAttribute('data-jp-theme-light'), S = window.__nbStore;
-        var SEEN = 'digichemjn.themeseen.v1';
-        if (lab !== null) {
-          var seen = S ? S.get(SEEN) : null;
-          if (seen == null && !themePref() && S && S.set(SEEN, lab)) {
-            setThemePref(NB_DEF.theme === 'light' || NB_DEF.theme === 'dark' ? NB_DEF.theme : (labDark() ? 'dark' : 'light'));
-          } else if (seen == null ? lab !== window.__nbThemeSeen : lab !== seen) {
-            if (S) S.set(SEEN, lab);
-            setThemePref(labDark() ? 'dark' : 'light');
-          }
-          window.__nbThemeSeen = lab;
-        }
-        var pref = themePref();
-        // no id yet (nothing stored) → the standard
-        if (!pref) { pref = NB_DEF.theme === 'light' || NB_DEF.theme === 'dark' ? NB_DEF.theme : (labDark() ? 'dark' : 'light'); setThemePref(pref); }
         // 2026-09-27a — while the page prints, it is light (see printLight).
-        var dark = pref === 'dark' && !window.__nbPrintSaved;
+        var dark = nbUmgebung(window) === 'dark' && !window.__nbPrintSaved;
         window.__nbDark = dark;      // the one place anything may read it from
         document.body.classList.toggle('nbdark', dark);
-        // The hand-made palette is only for the case where the front end did
-        // NOT move — otherwise it would paint over a theme that is already right
-        // and the two would drift apart at every edge.
-        document.body.classList.toggle('nbforce-dark', dark && !labDark());
-        // ...and the mirror image: a light choice while the front end is still
-        // dark. Both overrides are dropped the moment the front end agrees, and
-        // because they are the colours already on screen, that drop is invisible.
-        document.body.classList.toggle('nbforce-light', !dark && labDark());
-        var host = document.getElementById(HOST_ID);
-        if (host) {
-          var b = host.querySelector('.nbtheme');
-          if (b) b.title = dark ? nbL('switch this notebook to light', 'dieses Notebook hell schalten')
-                                : nbL('switch this notebook to dark', 'dieses Notebook dunkel schalten');
-        }
+        document.body.classList.remove('nbforce-dark', 'nbforce-light');
         return dark;
       }
+      // Wechsel zur Laufzeit: Theme der Umgebung (Attribut/Klasse am body der Seite, html[theme]) und System (matchMedia).
+      // Unsere eigenen Klassen am body (nbdark …) lösen nach() auch aus; es schreibt nur, wenn die Umgebung wechselte.
+      if (window.__nbThemeOff) window.__nbThemeOff();
+      (function(){
+        var last = null, offs = [];
+        function nach(){ var t = nbUmgebung(window); if (t !== last) { last = t; try { applyTheme(); } catch (e) {} } }
+        try {
+          var mo = new MutationObserver(nach);
+          mo.observe(document.body, {attributes: true, attributeFilter: ['data-jp-theme-light', 'class']});
+          mo.observe(document.documentElement, {attributes: true, attributeFilter: ['theme', 'class', 'style']});
+          offs.push(function(){ mo.disconnect(); });
+        } catch (e) {}
+        try {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) { mq.addEventListener('change', nach); offs.push(function(){ mq.removeEventListener('change', nach); }); }
+          else if (mq.addListener) { mq.addListener(nach); offs.push(function(){ mq.removeListener(nach); }); }
+        } catch (e) {}
+        window.__nbThemeOff = function(){ offs.forEach(function(f){ try { f(); } catch (e) {} }); };
+      })();
       // One duration for everything on screen: armed before the switch, taken
       // off after it, so the transition costs nothing for the rest of the time.
       window.__nbApplyTheme = applyTheme;
@@ -317,8 +275,8 @@
         // `<key>.<id>`, never matched here: another notebook moves nothing of
         // this one. What is left is the account record (password check,
         // favourites; logged in or not is per notebook) — a full key only
-        if (e.key && !/^digichemjn\.(skin|theme|lang|role|account|defmode)\.v1$/.test(e.key)) return;
-        try { applySkin(); applyTheme(); applyGui(document.getElementById(HOST_ID)); } catch (x) {}
+        if (e.key && !/^digichemjn\.(lang|role|account|defmode)\.v1$/.test(e.key)) return;     // 29.11.: theme und skin nicht mehr
+        try { applyStil(); applyTheme(); applyGui(document.getElementById(HOST_ID)); } catch (x) {}
         if (e.key && /(lang|role|account|defmode)\.v1$/.test(e.key)) {
           try { applyRole(); } catch (x) {}
           try { if (window.__nbAcctAll) window.__nbAcctAll(); } catch (x) {}
@@ -503,7 +461,7 @@
         if (document.body.style.getPropertyValue('--nbtexz') !== tz)
           document.body.style.setProperty('--nbtexz', tz);
         // 2026-09-30 (E9.3, Struktur) — THE LENS FACTOR FOR THE STYLESHEET
-        // (contract of 07-skins / 10-names / CSS-E9.3, open since E8.2):
+        // (contract of 07-stil / 10-names / CSS-E9.3, open since E8.2):
         // on <body> and on <html>, the same number. The stylesheet scales the
         // panel's sizes with it (--nbk × --nbzf); applyGui scales its
         // geometry with the same factor (window.__nbK).

@@ -27,17 +27,18 @@ DIST = os.path.abspath(a[a.index("--dist") + 1] if "--dist" in a else os.path.jo
 
 PROBE = r'''
 import json as _j, re as _r, html as _hh
-from ipywidgets import Widget as _W, Button as _B
+from ipywidgets import Widget as _Wp2, Button as _Bp2   # R5: eigene Namen (Sets hat globale _A/_B: die Probe überschrieb sie)
 def _txt(v):
     return _hh.unescape(_r.sub(r"<[^>]+>", "", v or ""))
 _o = {"hint": {}, "sol": [], "skip": [], "tol": {}, "lock": {}, "diff": {}, "lang": LANG["value"]}
-for _k, (_b, _body, _steps) in list(_HINT_WIDGETS.items()):
+# R5: Schleifen-Namen mit Endung p2 — die Probe lief im Namensraum des Notebooks und überschrieb dessen _k (Sets c07)
+for _kp2, (_b, _body, _steps) in list(_HINT_WIDGETS.items()):
     _seen = []
     for _i in range(len(_steps)):
         _b.click()
         _seen = [_txt(x) for x in _r.findall(r"<b>[^<]*</b>\s*(.*?)</div>", _body.value, _r.S)]
-    _o["hint"][_k] = {"shown": _seen, "steps": [_txt(x) for x in _steps]}
-_ws = [w for w in list(_W.widgets.values()) if isinstance(w, _B)]
+    _o["hint"][_kp2] = {"shown": _seen, "steps": [_txt(x) for x in _steps]}
+_ws = [w for w in list(_Wp2.widgets.values()) if isinstance(w, _Bp2)]
 for _w in _ws:
     if "sol-btn" in _w._dom_classes and "nbhint-btn" not in _w._dom_classes:
         _cb = _w._click_handlers.callbacks[0]
@@ -158,11 +159,11 @@ print("@@CK@@" + _j.dumps(_o))
                 out, e = run(r'''
 import json as _j
 _o = {}
-for _k, _g in list(_TASKS["guard"].items()):
+for _kp2, _g in list(_TASKS["guard"].items()):
     if not _g: continue
-    _was = bool(_is_locked(_k))
+    _was = bool(_is_locked(_kp2))
     task_skipped(_g)
-    _o[_k] = [_was, bool(_is_locked(_k)), _TASKS["state"].get(_g)]
+    _o[_kp2] = [_was, bool(_is_locked(_kp2)), _TASKS["state"].get(_g)]
 print("@@GT@@" + _j.dumps(_o))
 ''')
                 lab["gt"] = json.loads([l for l in out.splitlines() if l.startswith("@@GT@@")][-1][6:]) if not e else {"fehler": e}
@@ -170,15 +171,15 @@ print("@@GT@@" + _j.dumps(_o))
                 # answer; code-Route ist noch offen)
                 out, e = run(r'''
 import json as _j, re as _r, html as _hh
-from ipywidgets import Widget as _W, Button as _B
+from ipywidgets import Widget as _Wp2, Button as _Bp2   # R5: eigene Namen (Sets hat globale _A/_B: die Probe überschrieb sie)
 _o = []
-for _w in [w for w in list(_W.widgets.values()) if isinstance(w, _B) and "nbskipnow" in w._dom_classes]:
+for _w in [w for w in list(_Wp2.widgets.values()) if isinstance(w, _Bp2) and "nbskipnow" in w._dom_classes]:
     _cb = _w._click_handlers.callbacks[0]
     _cl = dict(zip(_cb.__code__.co_freevars, [c.cell_contents for c in _cb.__closure__]))
-    _k = _cb.__defaults__[0]; _rt = _cl.get("route")
+    _kp2 = _cb.__defaults__[0]; _rt = _cl.get("route")
     _w.click()
-    _st = (_TASKS["code"] if _rt == "code" else _TASKS["state"]).get(_k)
-    _o.append({"task": _k, "route": _rt, "state": _st, "say": _hh.unescape(_r.sub(r"<[^>]+>", "", _cl["out"].value))})
+    _st = (_TASKS["code"] if _rt == "code" else _TASKS["state"]).get(_kp2)
+    _o.append({"task": _kp2, "route": _rt, "state": _st, "say": _hh.unescape(_r.sub(r"<[^>]+>", "", _cl["out"].value))})
 print("@@SK@@" + _j.dumps(_o, ensure_ascii=False))
 ''')
                 lab["sk"] = json.loads([l for l in out.splitlines() if l.startswith("@@SK@@")][-1][6:]) if not e else {"fehler": e}

@@ -53,6 +53,35 @@ VOR_CASES = {} if not _VOR else {
 }
 if _VOR:
     MOD_CASES, _MOD = VOR_CASES, True       # the same path as Modeling: own cases, players below
+# R5 (22.11.2026, Werkstatt R5-Notebooks) — SETS, START, ML: every slider figure the reading window shows
+# (_NBRW_LIVE: render function + its controls), at each control's minimum, maximum and start value; a menu at
+# each option. ML's chapters all call their function `render`, so it is found through the registry, not by name.
+_NEU = any(k in (sys.argv[1] if len(sys.argv) > 1 else "") for k in ("Sets_", "Start_Here", "Machine_Learning"))
+if _NEU:
+    NEU = {}
+    _regs = [r for r in G["_NBRW"].values() if r.get("kind") == "slider" and r.get("render") is not None]
+    if not _regs:
+        print("no slider figure found in _NBRW — nothing would be checked"); sys.exit(1)
+    for _i, _r in enumerate(_regs):
+        _sl = _r["sliders"]
+        _base = {k: w.value for k, w in _sl.items()}
+        # a menu (or an integer slider called "mode"/"kind"/"op", which switches the picture) chooses a VIEW: the
+        # frame must stay fixed within each view, it may differ between them — one case list per view
+        _views = [{}]
+        for k, w in _sl.items():
+            if hasattr(w, "options"):
+                _views = [dict(v, **{k: (o[1] if isinstance(o, tuple) else o)}) for v in _views for o in w.options]
+            elif k in ("mode", "kind", "op", "side", "which"):
+                _views = [dict(v, **{k: x}) for v in _views for x in range(int(w.min), int(w.max) + 1)]
+        for _v in _views:
+            _b = dict(_base, **_v); _cs = [dict(_b)]
+            for k, w in _sl.items():
+                if k in _v or not (hasattr(w, "min") and hasattr(w, "max")):
+                    continue
+                _cs += [dict(_b, **{k: w.min}), dict(_b, **{k: w.max})]
+            NEU["%02d %s%s" % (_i + 1, getattr(_r["render"], "__name__", "?"),
+                               (" " + ",".join("%s=%s" % kv for kv in _v.items())) if _v else "")] = (_r["render"], _cs)
+    MOD_CASES, _MOD = NEU, True
 CASES = MOD_CASES if _MOD else {
  "c01 parabola":      (G["_render_c01"], [dict(q=-6), dict(q=0), dict(q=10)]),
  "c02 argand":        (G["_render_c02"], [dict(a=-5,b=-5), dict(a=0,b=0), dict(a=5,b=5)]),

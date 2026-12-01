@@ -1,0 +1,940 @@
+# R5 (22.11.2026, Werkstatt R5-Notebooks): Deutsch für ml — die Paare des Fundaments aus vorlage/complex/modeling
+# chapters/de.txt (werkzeuge/de_texte.py) und eigene Übersetzungen (Titel, Kapitel, Abbildungen, Aufgaben, Karten).
+# Format und Regeln: vorlage/chapters/de.txt (du-Form; Zahlen, %-Platzhalter und Tags gleich). Was fehlt, bleibt Englisch.
+
+en: ⎵and⎵
+de: ⎵und⎵
+
+en: ⎵and repeatedly steps each parameter a little way downhill on the loss. The left plot shows the line gradually settling onto the data, while the right plot shows the loss falling with every step. The learning rate sets the size of each step and is the single most important knob in machine learning: try a tiny rate such as⎵
+de: ⎵und schiebt jeden Parameter immer wieder ein Stück auf dem Verlust bergab. Die linke Abbildung zeigt, wie sich die Gerade nach und nach auf die Daten legt, die rechte, wie der Verlust mit jedem Schritt fällt. Die Lernrate legt die Größe jedes Schritts fest und ist der wichtigste Regler im maschinellen Lernen: Probiere eine winzige Rate wie⎵
+
+en: ⎵and watch the loss crawl down, a moderate⎵
+de: ⎵und sieh, wie der Verlust nur langsam sinkt, dann eine mittlere Rate⎵
+
+en: ⎵flattens the distribution, so rarer words get chosen and the text becomes more varied but more erratic.
+de: ⎵macht die Verteilung flacher, seltenere Wörter kommen dran, und der Text wird abwechslungsreicher, aber auch sprunghafter.
+
+en: ⎵for a straight line that is too simple, a middling⎵
+de: ⎵für eine Gerade, die zu einfach ist, einen mittleren⎵
+
+en: ⎵for a very gentle S-shape, then raise it toward⎵
+de: ⎵für eine sehr sanfte S-Form, dann erhöhe in Richtung⎵
+
+en: ⎵hidden unit, where the fit is almost a straight line with too little capacity to bend, then raise it toward⎵
+de: ⎵verborgenen Einheit: Die Anpassung ist fast eine Gerade, mit zu wenig Kapazität zum Biegen. Erhöhe dann in Richtung⎵
+
+en: ⎵is a perfect fit, and large errors are punished quadratically.
+de: ⎵ist eine perfekte Anpassung, und große Fehler zählen quadratisch.
+
+en: ⎵is the steeper it runs, while the bias <b><i>b</i></b> slides it vertically. A model 'learns' by choosing exactly these two numbers so that the line runs through the data, which is the whole game, simply scaled up.
+de: ⎵ist, desto steiler läuft sie; der Bias <b><i>b</i></b> schiebt sie senkrecht. Ein Modell „lernt“, indem es genau diese zwei Zahlen so wählt, dass die Gerade durch die Daten läuft. Mehr ist es im Kern nicht, nur größer.
+
+en: ⎵makes the single most likely word dominate, so the text is safe but repetitive, while a high value such as⎵
+de: ⎵lässt das wahrscheinlichste Wort dominieren, der Text ist sicher, aber eintönig; ein großer Wert wie⎵
+
+en: ⎵on a fixed pair of axes. Drag the two sliders to reshape it: the slope <b><i>w</i></b> sets how steeply the line rises or falls, while the intercept <b><i>b</i></b> moves the whole line up or down without changing its tilt. Try a steep positive slope such as⎵
+de: ⎵auf festen Achsen. Ziehe an den beiden Reglern, um sie zu verändern: Die Steigung <b><i>w</i></b> legt fest, wie steil die Gerade steigt oder fällt, der Achsenabschnitt <b><i>b</i></b> schiebt die ganze Gerade nach oben oder unten, ohne ihre Neigung zu ändern. Probiere eine steile positive Steigung wie⎵
+
+en: ⎵that bends through every training point; watch how the training error keeps falling while the test error stops improving and starts to rise again.
+de: ⎵mit einer Kurve, die sich durch jeden Trainingspunkt biegt; sieh, wie der Trainingsfehler weiter fällt, während der Testfehler nicht mehr besser wird und wieder steigt.
+
+en: ⎵that converges smoothly, and a large⎵
+de: ⎵mit glatter Konvergenz und eine große⎵
+
+en: ⎵that overshoots so far that the loss grows without bound — the training diverges; the epochs slider controls how many steps are taken in total.
+de: ⎵mit so weitem Überschießen, dass der Verlust ohne Grenze wächst — das Training divergiert; der Regler für die Epochen legt fest, wie viele Schritte es insgesamt sind.
+
+en: ⎵the natural groups are recovered, while too small a <b><i>k</i></b> merges real groups and too large a <b><i>k</i></b> splits them. Choosing <b><i>k</i></b> is the hard part of clustering, so use the elbow or silhouette method rather than guesswork (verify the AI).
+de: ⎵werden die natürlichen Gruppen wiedergefunden; ein zu kleines <b><i>k</i></b> legt echte Gruppen zusammen, ein zu großes <b><i>k</i></b> teilt sie. Die Wahl von <b><i>k</i></b> ist der schwierige Teil beim Clustern; nimm deshalb die Ellbogen- oder die Silhouetten-Methode statt zu raten (prüfe die KI).
+
+en: ⎵through the <b>sigmoid</b> squashes any value into a probability between 0 and 1. A line plus a sigmoid is exactly <b>logistic regression</b>, the simplest classifier
+de: ⎵durch die <b>Sigmoidfunktion</b>, wird jeder Wert in eine Wahrscheinlichkeit zwischen 0 und 1 gedrückt. Gerade plus Sigmoid ist genau die <b>logistische Regression</b>, der einfachste Klassifikator
+
+en: ⎵to bracket the lowest value, and nudge <b><i>b</i></b> to see how the intercept changes the fit as well.
+de: ⎵um den kleinsten Wert einzugrenzen, und verschiebe <b><i>b</i></b>, um zu sehen, wie auch der Achsenabschnitt die Anpassung ändert.
+
+en: ⎵to recover them, then try⎵
+de: ⎵ein, um sie wiederzufinden, dann probiere⎵
+
+en: ⎵to see the curve approach a hard step; the dashed line marks the decision boundary at⎵
+de: ⎵und sieh, wie die Kurve fast zur harten Stufe wird; die gestrichelte Linie markiert die Entscheidungsgrenze bei⎵
+
+en: ⎵turns any real number into a probability between 0 and 1. The slider <b><i>w</i></b> stretches or compresses the input and so sets how sharp the switch is, while <b><i>b</i></b> shifts the whole curve left or right along the axis. Start near⎵
+de: ⎵macht aus jeder reellen Zahl eine Wahrscheinlichkeit zwischen 0 und 1. Der Regler <b><i>w</i></b> streckt oder staucht die Eingabe und legt so fest, wie scharf der Schalter ist; <b><i>b</i></b> schiebt die ganze Kurve auf der Achse nach links oder rechts. Beginne nahe⎵
+
+en: ⎵units and watch the curve follow the target ever more closely as capacity grows.
+de: ⎵Einheiten und sieh, wie die Kurve dem Ziel mit wachsender Kapazität immer genauer folgt.
+
+en: %d units
+de: %d Einheiten
+
+en: ), while <b>sigmoid/tanh</b> saturate smoothly. Stacking many such bent units is what gives a network its power to fit curves. With <b>1 unit</b> the tiny network is nearly a line, with too little capacity to bend; adding units lets it follow the sine ever more closely (MSE ↓). This is exactly how deep networks gain their expressive power: they combine many simple bent units.
+de: ), während <b>Sigmoid/tanh</b> glatt sättigen. Viele solcher gebogenen Einheiten zu stapeln, gibt einem Netz die Kraft, Kurven anzupassen. Mit <b>1 Einheit</b> ist das winzige Netz fast eine Gerade, mit zu wenig Kapazität zum Biegen; mit mehr Einheiten folgt es dem Sinus immer genauer (MSE ↓). Genau so gewinnen tiefe Netze ihre Ausdruckskraft: Sie kombinieren viele einfache gebogene Einheiten.
+
+en: , and a high⎵
+de: , und einen hohen Grad⎵
+
+en: , and fix seeds and record versions so the work stays reproducible and <b>FAIR</b>
+de: , und lege Seeds fest und notiere Versionen, damit die Arbeit reproduzierbar und <b>FAIR</b> bleibt
+
+en: , so it separates the two groups; the accuracy in the title says how many points end up on the correct side of it.
+de: . Sie trennt die beiden Gruppen, und die Treffsicherheit im Titel sagt, wie viele Punkte auf der richtigen Seite landen.
+
+en: , then a flat line⎵
+de: , dann eine flache Gerade⎵
+
+en: , then a negative slope, watching how the line pivots each time; afterwards change <b><i>b</i></b> and see the same line slide vertically while its steepness stays fixed.
+de: , dann eine negative Steigung, und beobachte, wie sich die Gerade jedes Mal dreht; ändere danach <b><i>b</i></b> und sieh, wie dieselbe Gerade senkrecht verrutscht, während ihre Steilheit bleibt.
+
+en: , where the model has learned a straight boundary separating the two groups of molecules, which shows that classification is just a sigmoid placed on a line.
+de: , wo das Modell eine gerade Grenze zwischen den beiden Gruppen von Molekülen gelernt hat. Das zeigt: Klassifikation ist nur eine Sigmoidfunktion auf einer Geraden.
+
+en: , which is forced to merge two real groups, and⎵
+de: , das zwei echte Gruppen zusammenlegen muss, und⎵
+
+en: , which splits them apart, to see why the choice of <b><i>k</i></b> matters so much.
+de: , das sie auseinanderreißt, um zu sehen, warum die Wahl von <b><i>k</i></b> so viel ausmacht.
+
+en: . Our tiny <b>bigram</b> model learns, for each word, the distribution over the next word. <b>Temperature</b> then reshapes that distribution before sampling: low values are safe and repetitive, high values are creative and erratic
+de: . Unser winziges <b>Bigramm</b>-Modell lernt für jedes Wort die Verteilung über das nächste Wort. Die <b>Temperatur</b> formt diese Verteilung vor dem Ziehen um: Kleine Werte sind sicher und wiederholen sich, große sind kreativ und sprunghaft
+
+en: . The data below has three natural groups.
+de: . Die Daten unten haben drei natürliche Gruppen.
+
+en: . The same 'follow the downhill gradient' rule also trains every neural network, including LLMs.
+de: . Dieselbe Regel „folge dem Gradienten bergab“ trainiert auch jedes neuronale Netz, LLMs eingeschlossen.
+
+en: . The title reports the mean squared error, the average of the squared vertical gaps between each point and the line. Move the slope slider and watch that number shrink as the line settles onto the points and grow as it moves away; try⎵
+de: . Der Titel nennt den mittleren quadratischen Fehler, also den Mittelwert der quadrierten senkrechten Abstände zwischen jedem Punkt und der Geraden. Bewege den Regler für die Steigung und sieh, wie die Zahl schrumpft, wenn sich die Gerade auf die Punkte legt, und wächst, wenn sie sich entfernt; probiere⎵
+
+en: . What such a model can and cannot be trusted to do is the subject of the next section.
+de: . Was man einem solchen Modell zutrauen kann und was nicht, steht im nächsten Abschnitt.
+
+en: .</li></ul><div style='font-weight:700;color:#1a1a1a;margin:14px 0 4px'>Large language models in particular</div><ul style='margin:4px 0 0;padding-left:20px'><li><b>Hallucination:</b> A fluent answer can be confidently wrong, because the model optimises for plausibility rather than truth
+de: .</li></ul><div style='font-weight:700;color:#1a1a1a;margin:14px 0 4px'>Große Sprachmodelle im Besonderen</div><ul style='margin:4px 0 0;padding-left:20px'><li><b>Halluzination:</b> Eine flüssige Antwort kann selbstsicher falsch sein, weil das Modell auf Plausibilität optimiert, nicht auf Wahrheit
+
+en: .</li><li><b>No built-in facts:</b> There is no database inside, so facts, numbers and citations must be checked against primary sources.</li><li><b>Bias:</b> A model mirrors the biases present in its training data
+de: .</li><li><b>Kein eingebautes Wissen:</b> Es gibt keine Datenbank im Modell; Fakten, Zahlen und Zitate musst du an Primärquellen prüfen.</li><li><b>Verzerrung:</b> Ein Modell spiegelt die Verzerrungen seiner Trainingsdaten
+
+en: .</li><li><b>Non-determinism:</b> The prompt wording and the temperature both change the output.</li><li><b>Stale knowledge:</b> A model only knows its training data up to its cut-off date.</li></ul><div style='margin-top:12px'>In science, treat any model as a fast but fallible assistant, and verify every claim, unit and reference against primary, measured sources.</div>
+de: .</li><li><b>Nicht deterministisch:</b> Die Formulierung des Prompts und die Temperatur ändern beide die Ausgabe.</li><li><b>Veraltetes Wissen:</b> Ein Modell kennt seine Trainingsdaten nur bis zu seinem Stichtag.</li></ul><div style='margin-top:12px'>Behandle in der Wissenschaft jedes Modell als schnellen, aber fehlbaren Helfer und prüfe jede Aussage, jede Einheit und jede Quelle an primären, gemessenen Quellen.</div>
+
+en: 1 · coding
+de: 1 · Programmieren
+
+en: 2 · coding
+de: 2 · Programmieren
+
+en: 3 · coding
+de: 3 · Programmieren
+
+en: 4 · coding
+de: 4 · Programmieren
+
+en: 5 · coding
+de: 5 · Programmieren
+
+en: 6 · coding
+de: 6 · Programmieren
+
+en: ; real LLMs use the same idea but with hundreds of dimensions instead of the two used here.
+de: ; echte LLMs nutzen dieselbe Idee, aber mit Hunderten Dimensionen statt der zwei hier.
+
+en: </div>A single number can mislead. A deliberately lazy classifier that ignores its input and always predicts the majority class scores 90 percent accuracy on data where 90 percent of the cases belong to that class, yet its recall for the minority class is zero, so it never finds a single one. That is exactly the failure accuracy alone would hide, which is why precision and recall must be reported on imbalanced data.
+de: </div>Eine einzelne Zahl kann täuschen. Ein absichtlich fauler Klassifikator, der seine Eingabe übergeht und immer die Mehrheitsklasse vorhersagt, erreicht 90 Prozent Treffsicherheit auf Daten, in denen 90 Prozent der Fälle zu dieser Klasse gehören. Seine Trefferquote (Recall) für die Minderheitsklasse ist aber null: Er findet keinen einzigen Fall. Genau diesen Fehler würde die Treffsicherheit allein verstecken; deshalb gehören bei unausgewogenen Daten Präzision und Recall in den Bericht.
+
+en: </div>In <b>supervised</b> learning the examples are labelled, so the model either predicts a number (regression) or assigns a category (classification). In <b>unsupervised</b> learning the data carries no labels and the model instead discovers structure in it, such as clusters or a lower-dimensional representation. In <b>reinforcement</b> learning the model learns from reward, which this notebook does not cover.<br><br><b>Where do LLMs fit?</b> An LLM is a very large <b>neural network</b> trained by <b>supervised</b> next-word prediction. Everything covered here, from parameters, loss and gradient descent to softmax and attention, is a building block of exactly that.<br><br><b>Key idea:</b> Learning means <b>adjusting the parameters to reduce a loss</b>, a single number that measures how wrong the model currently is.
+de: </div>Beim <b>überwachten</b> Lernen sind die Beispiele beschriftet. Das Modell sagt dann eine Zahl vorher (Regression) oder ordnet eine Klasse zu (Klassifikation). Beim <b>unüberwachten</b> Lernen tragen die Daten keine Beschriftung, und das Modell findet stattdessen Struktur in ihnen, etwa Gruppen (Cluster) oder eine Darstellung mit weniger Dimensionen. Beim <b>bestärkenden</b> Lernen lernt das Modell aus Belohnung; das behandelt dieses Notebook nicht.<br><br><b>Wo stehen LLMs?</b> Ein LLM (großes Sprachmodell) ist ein sehr großes <b>neuronales Netz</b>, trainiert durch <b>überwachte</b> Vorhersage des nächsten Worts. Alles, was hier vorkommt, von Parametern, Verlust und Gradientenabstieg bis zu Softmax und Attention, ist ein Baustein genau davon.<br><br><b>Kernidee:</b> Lernen heißt, <b>die Parameter so anzupassen, dass ein Verlust kleiner wird</b>. Der Verlust ist eine einzige Zahl, die misst, wie falsch das Modell gerade liegt.
+
+en: <b><i>e</i></b> <b>&#8776; 2.71828</b>
+de: <b><i>e</i></b> <b>&#8776; 2,71828</b>
+
+en: <b>Every chapter:</b> an idea with its formula, often a <b>figure</b> with sliders, and a <b>takeaway</b> at the end.<br><br><b>Move the sliders</b> and watch what changes; each figure says what to look for.<br><br><b>Six chapters have a small coding exercise.</b> Complete the function and run it: the check says whether it is right and gives a tip if not. The solution is there when you want it. A solved exercise counts towards your progress; nothing is graded, and every chapter is open from the start.
+de: <b>Jedes Kapitel:</b> eine Idee mit ihrer Formel, oft eine <b>Abbildung</b> mit Reglern, und am Ende das <b>Wichtigste</b>.<br><br><b>Bewege die Regler</b> und beobachte, was sich ändert; jede Abbildung sagt, worauf du achten sollst.<br><br><b>Sechs Kapitel haben eine kleine Programmieraufgabe.</b> Ergänze die Funktion und führe sie aus: Die Prüfung sagt, ob sie stimmt, und gibt dir sonst einen Tipp. Die Lösung ist da, wenn du sie brauchst. Eine gelöste Aufgabe zählt in deinem Fortschritt; benotet wird nichts, und jedes Kapitel ist von Anfang an offen.
+
+en: <b>Glossary</b>
+de: <b>Glossar</b>
+
+en: <b>Remarks and limits</b><div style='margin-top:8px'>
+de: <b>Anmerkungen und Grenzen</b><div style='margin-top:8px'>
+
+en: <b>machine learning</b>
+de: <b>maschinelles Lernen</b>
+
+en: <b>the rule (parameters)</b>
+de: <b>die Regel (Parameter)</b>
+
+en: A good model is the simplest one that still fits the data, because too much flexibility ends up memorising noise and then fails on new examples, which is exactly why a model is always judged on <b>held-out data</b> rather than on the data it was trained on. Stacking many simple non-linear units into a <b>neural network</b> lets it bend to capture complex patterns, while <b>unsupervised</b> methods such as k-means uncover structure in data that carries no labels at all.
+de: Ein gutes Modell ist das einfachste, das die Daten noch erfasst. Zu viel Flexibilität lernt Rauschen auswendig und versagt dann bei neuen Beispielen; genau deshalb wird ein Modell immer auf <b>zurückgehaltenen Daten</b> beurteilt und nicht auf den Daten, mit denen es trainiert wurde. Viele einfache nichtlineare Einheiten, gestapelt zu einem <b>neuronalen Netz</b>, können sich komplexen Mustern anpassen, und <b>unüberwachte</b> Methoden wie k-Means finden Struktur in Daten ganz ohne Beschriftung.
+
+en: A line you can reshape
+de: Eine Gerade, die du formst
+
+en: A modern LLM is nothing exotic. It scales up exactly the pieces you have just built: <b>tokens &rarr; embeddings &rarr; many attention layers &rarr; softmax over the vocabulary</b>, trained by next-token prediction (<b>pre-training</b>), then adapted (<b>fine-tuning</b>, instruction-tuning, RLHF) and steered by <b>prompting</b>
+de: Ein modernes LLM ist nichts Exotisches. Es vergrößert genau die Teile, die du gerade gebaut hast: <b>Tokens &rarr; Embeddings &rarr; viele Attention-Schichten &rarr; Softmax über den Wortschatz</b>, trainiert durch Vorhersage des nächsten Tokens (<b>Pre-Training</b>), dann angepasst (<b>Fine-Tuning</b>, Instruction-Tuning, RLHF) und gesteuert durch <b>Prompting</b>
+
+en: A number the model learns.
+de: Eine Zahl, die das Modell lernt.
+
+en: A sampling knob where low values stay safe and repetitive while high values become creative and erratic.
+de: Ein Regler beim Ziehen: Kleine Werte bleiben sicher und wiederholen sich, große werden kreativ und sprunghaft.
+
+en: A tiny language model: Next-token prediction & temperature
+de: Ein winziges Sprachmodell: das nächste Token und die Temperatur
+
+en: A token's query is compared to every key; softmax turns the scores into weights that sum to 1; the output mixes the values accordingly.
+de: Die Query eines Tokens wird mit jedem Key verglichen; Softmax macht aus den Werten Gewichte, die zusammen 1 ergeben; die Ausgabe mischt die Values entsprechend.
+
+en: A vector that represents a token, where nearby vectors mean similar meaning.
+de: Ein Vektor, der ein Token darstellt; nahe Vektoren bedeuten ähnliche Bedeutung.
+
+en: Activation
+de: Aktivierung
+
+en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>The chapters below work towards these objectives, one step at a time.<br><br><b>Programming is part of this notebook, and nothing depends on it.</b> This is a <i>%s</i> notebook: besides the concepts and the critical check, the objectives include writing the formulas in a few lines of Python. Six chapters have a coding exercise with a check, a tip and a solution. Every chapter is open without them, and nothing is graded.</div>
+de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Die Kapitel unten arbeiten Schritt für Schritt auf diese Ziele hin.<br><br><b>Programmieren gehört zu diesem Notebook, und nichts hängt davon ab.</b> Dies ist ein <i>%s</i>-Notebook: Neben den Begriffen und der kritischen Prüfung gehört zu den Lernzielen, die Formeln in wenigen Zeilen Python zu schreiben. Sechs Kapitel haben eine Programmieraufgabe mit Prüfung, Tipp und Lösung. Jedes Kapitel ist auch ohne sie offen, und benotet wird nichts.</div>
+
+en: An⎵
+de: Ein⎵
+
+en: Attention
+de: Attention
+
+en: Attention and embeddings gave a model a way to relate tokens; a language model puts these to work by predicting the <b>next token</b>
+de: Attention und Embeddings geben einem Modell einen Weg, Tokens aufeinander zu beziehen; ein Sprachmodell setzt sie ein, um das <b>nächste Token</b> vorherzusagen
+
+en: Attention weights
+de: Attention-Gewichte
+
+en: Attention: The heart of the transformer
+de: Attention: das Herz des Transformers
+
+en: Build it from three pieces: the dot product of the two vectors, written a @ b, in the numerator, and each vector's length (its norm) via np.linalg.norm(...) multiplied together in the denominator. The result is 1 when the vectors point the same way and 0 when they are perpendicular, and it ignores their lengths, which is exactly why it measures similarity of meaning rather than magnitude.
+de: Bau ihn aus drei Teilen: im Zähler das Skalarprodukt der beiden Vektoren, geschrieben a @ b, im Nenner die Längen (Normen) beider Vektoren mit np.linalg.norm(...), miteinander multipliziert. Das Ergebnis ist 1, wenn die Vektoren in dieselbe Richtung zeigen, und 0, wenn sie senkrecht stehen. Ihre Längen spielen keine Rolle, und genau deshalb misst es die Ähnlichkeit der Bedeutung und nicht die Größe.
+
+en: Cancel
+de: Abbrechen
+
+en: Chemistry, biochemistry and pharmaceutical sciences students
+de: Studierende der Chemie, Biochemie und Pharmazie
+
+en: Choose a starting word and a <b>temperature</b>, and the bigram model samples a short continuation one word at a time; the bar chart shows the probability it assigns to each possible next word and the title prints the sentence it generated. Temperature rescales those probabilities before sampling: a low value such as⎵
+de: Wähle ein Startwort und eine <b>Temperatur</b>, und das Bigramm-Modell zieht Wort für Wort eine kurze Fortsetzung; das Balkendiagramm zeigt die Wahrscheinlichkeit für jedes mögliche nächste Wort, und der Titel zeigt den erzeugten Satz. Die Temperatur skaliert diese Wahrscheinlichkeiten vor dem Ziehen: Ein kleiner Wert wie⎵
+
+en: Complete apply_temperature(logits, T) so that it rescales the scores by the temperature and then normalises them into probabilities.
+de: Ergänze apply_temperature(logits, T) so, dass die Funktion die Werte mit der Temperatur skaliert und dann zu Wahrscheinlichkeiten normiert.
+
+en: Complete cosine(a, b) so that it returns the cosine of the angle between two vectors.
+de: Ergänze cosine(a, b) so, dass die Funktion den Kosinus des Winkels zwischen zwei Vektoren zurückgibt.
+
+en: Complete gd_step(p, g, lr) so that it performs one gradient-descent update of a single parameter.
+de: Ergänze gd_step(p, g, lr) so, dass die Funktion einen Schritt des Gradientenabstiegs für einen einzelnen Parameter macht.
+
+en: Complete my_sigmoid(z) so that it evaluates the sigmoid function.
+de: Ergänze my_sigmoid(z) so, dass die Funktion die Sigmoidfunktion berechnet.
+
+en: Complete my_softmax(z) so that it turns a vector of scores into a probability distribution.
+de: Ergänze my_softmax(z) so, dass die Funktion einen Vektor von Werten in eine Wahrscheinlichkeitsverteilung verwandelt.
+
+en: Complete the function my_mse(y_true, y_pred) so that it returns the mean squared error.
+de: Ergänze die Funktion my_mse(y_true, y_pred) so, dass sie den mittleren quadratischen Fehler zurückgibt.
+
+en: Conclusion
+de: Fazit
+
+en: Content:
+de: Inhalt:
+
+en: Define a function called <code>apply_temperature</code>.
+de: Definiere eine Funktion mit dem Namen <code>apply_temperature</code>.
+
+en: Define a function called <code>cosine</code>.
+de: Definiere eine Funktion mit dem Namen <code>cosine</code>.
+
+en: Define a function called <code>gd_step</code>.
+de: Definiere eine Funktion mit dem Namen <code>gd_step</code>.
+
+en: Define a function called <code>my_mse</code>.
+de: Definiere eine Funktion mit dem Namen <code>my_mse</code>.
+
+en: Define a function called <code>my_sigmoid</code>.
+de: Definiere eine Funktion mit dem Namen <code>my_sigmoid</code>.
+
+en: Define a function called <code>my_softmax</code>.
+de: Definiere eine Funktion mit dem Namen <code>my_softmax</code>.
+
+en: Difficulty:
+de: Schwierigkeit:
+
+en: Each activation bends the signal differently: <b>ReLU</b> zeroes negatives (simple, fast, the deep-learning default
+de: Jede Aktivierung biegt das Signal anders: <b>ReLU</b> setzt negative Werte auf null (einfach, schnell, der Standard im Deep Learning
+
+en: Each word is a point (vector); words with a similar role sit close together (<b>cat/dog</b>, <b>the/a</b>). Red points are the tokens of your sentence. <b>Cosine similarity</b> (the exercise) is exactly how we measure that closeness. LLMs use the same idea with hundreds of learned dimensions.
+de: Jedes Wort ist ein Punkt (Vektor); Wörter mit ähnlicher Rolle liegen nahe beieinander (<b>cat/dog</b>, <b>the/a</b>). Rote Punkte sind die Tokens deines Satzes. Die <b>Kosinus-Ähnlichkeit</b> (die Übung) misst genau diese Nähe. LLMs nutzen dieselbe Idee mit Hunderten gelernten Dimensionen.
+
+en: Embedding
+de: Embedding
+
+en: Euler's number
+de: Eulersche Zahl
+
+en: Evaluation & good practice
+de: Bewertung und gute Praxis
+
+en: Every method so far was <b>supervised</b>, learning from labelled examples. This chapter switches to <b>unsupervised</b> learning, which finds structure in <b>unlabelled</b> data where there are no correct answers to match. <b>k-means</b> groups points into <b><i>k</i></b> clusters by repeatedly assigning each point to the nearest centre and then moving each centre to the mean of its assigned points
+de: Jede Methode bisher war <b>überwacht</b> und lernte aus beschrifteten Beispielen. Dieses Kapitel wechselt zum <b>unüberwachten</b> Lernen, das Struktur in <b>unbeschrifteten</b> Daten findet, wo es keine richtigen Antworten zum Vergleichen gibt. <b>k-Means</b> teilt Punkte in <b><i>k</i></b> Gruppen: Es ordnet jeden Punkt immer wieder dem nächsten Zentrum zu und schiebt dann jedes Zentrum auf den Mittelwert seiner Punkte
+
+en: Every model in this notebook can be wrong, so its output always has to be checked against measured data and domain knowledge. The habit of “verify the AI” applies to all of the methods below.<div style='font-weight:700;color:#1a1a1a;margin:14px 0 4px'>Machine-learning models in general</div><ul style='margin:4px 0 0;padding-left:20px'><li><b>Overfitting:</b> A low training error does not guarantee good predictions on new data, so a model must always be judged on held-out data.</li><li><b>Correlation is not causation:</b> A fitted trend describes an association in the data, not a mechanism, and a single feature can only ever explain part of the picture.</li><li><b>Metrics can mislead:</b> On imbalanced data a high accuracy can hide a useless model, so the metric has to match the question (for example precision and recall).</li><li><b>Data quality decides everything:</b> Small, biased, simulated or poorly documented data leads to unreliable models, so record the source, licence and a DOI and keep the work reproducible and FAIR
+de: Jedes Modell in diesem Notebook kann falschliegen; seine Ausgabe musst du deshalb immer an gemessenen Daten und Fachwissen prüfen. Die Gewohnheit „prüfe die KI“ gilt für alle Methoden unten.<div style='font-weight:700;color:#1a1a1a;margin:14px 0 4px'>Modelle des maschinellen Lernens allgemein</div><ul style='margin:4px 0 0;padding-left:20px'><li><b>Überanpassung:</b> Ein kleiner Trainingsfehler garantiert keine guten Vorhersagen für neue Daten; beurteile ein Modell deshalb immer auf zurückgehaltenen Daten.</li><li><b>Korrelation ist keine Kausalität:</b> Ein angepasster Trend beschreibt einen Zusammenhang in den Daten, keinen Mechanismus, und ein einzelnes Merkmal erklärt immer nur einen Teil des Bilds.</li><li><b>Maße können täuschen:</b> Bei unausgewogenen Daten kann eine hohe Treffsicherheit ein nutzloses Modell verstecken; das Maß muss zur Frage passen (zum Beispiel Präzision und Recall).</li><li><b>Datenqualität entscheidet alles:</b> Kleine, verzerrte, simulierte oder schlecht dokumentierte Daten führen zu unzuverlässigen Modellen; notiere deshalb Quelle, Lizenz und DOI und halte die Arbeit reproduzierbar und FAIR
+
+en: Expected 0 and 5 for the two test cases; got %s and %s. Square the errors, then take the mean.
+de: Erwartet waren 0 und 5 für die zwei Testfälle; du hast %s und %s. Quadriere die Fehler, dann bilde den Mittelwert.
+
+en: Explained step by step
+de: Schritt für Schritt erklärt
+
+en: Fitting a polynomial
+de: Ein Polynom anpassen
+
+en: Fitting the training noise versus being too simple to capture the pattern.
+de: Das Rauschen der Trainingsdaten mitlernen oder zu einfach sein, um das Muster zu fassen.
+
+en: For p=5, g=2, lr=0.1 the answer is 4.8; you got %s. Step against the gradient, scaled by lr.
+de: Für p=5, g=2, lr=0.1 ist die Antwort 4,8; du hast %s. Geh gegen den Gradienten, mit lr multipliziert.
+
+en: Four tokens each carry a fixed two-dimensional <b>key</b>. The two sliders set the <b>query</b> vector, and the bar chart shows the resulting attention weight on each token together with the mixed output value in the title. Move the query around and watch the weight shift toward whichever token's key it most resembles; because the weights come from a softmax they always stay positive and add up to 1, so paying more attention to one token necessarily means paying less to the others.
+de: Vier Tokens tragen je einen festen zweidimensionalen <b>Key</b>. Die zwei Regler stellen den <b>Query</b>-Vektor ein, und das Balkendiagramm zeigt das Attention-Gewicht auf jedem Token, dazu den gemischten Ausgabewert im Titel. Bewege die Query und sieh, wie das Gewicht zu dem Token wandert, dessen Key ihr am ähnlichsten ist. Weil die Gewichte aus einer Softmax kommen, bleiben sie immer positiv und ergeben zusammen 1: Mehr Aufmerksamkeit für ein Token heißt zwangsläufig weniger für die anderen.
+
+en: From a line to a probability: The sigmoid
+de: Von der Geraden zur Wahrscheinlichkeit: die Sigmoidfunktion
+
+en: From words to vectors: Tokenisation & embeddings
+de: Von Wörtern zu Vektoren: Tokenisierung und Einbettungen
+
+en: Functions that turn scores into a probability or a probability distribution.
+de: Funktionen, die Werte in eine Wahrscheinlichkeit oder eine Wahrscheinlichkeitsverteilung verwandeln.
+
+en: Good, the values are ≥ 0, but they must also sum to 1. Divide each by their total.
+de: Gut, die Werte sind ≥ 0, aber sie müssen auch zusammen 1 ergeben. Teile jeden durch ihre Summe.
+
+en: Gradient descent
+de: Gradientenabstieg
+
+en: Gradient descent step by step
+de: Gradientenabstieg Schritt für Schritt
+
+en: Having built and trained models, the final question is how to judge them honestly. Always evaluate on <b>held-out data</b>, pick metrics that fit the problem
+de: Wer Modelle gebaut und trainiert hat, muss sie zuletzt ehrlich beurteilen. Bewerte immer auf <b>zurückgehaltenen Daten</b>, wähle Maße, die zum Problem passen
+
+en: Here a network with a single hidden layer, written in plain numpy, is trained to reproduce a curved target function (a sine wave). The number of hidden units sets the network's capacity and the learning rate sets the training step size. Start with⎵
+de: Hier wird ein Netz mit einer einzigen verborgenen Schicht, geschrieben in reinem numpy, darauf trainiert, eine gekrümmte Zielfunktion (eine Sinuswelle) nachzubilden. Die Zahl der verborgenen Einheiten legt die Kapazität des Netzes fest, die Lernrate die Schrittweite beim Training. Beginne mit⎵
+
+en: How wrong the model is; training minimises it.
+de: Wie falsch das Modell liegt; das Training macht ihn klein.
+
+en: Identical inputs should give 0: subtract y_pred from y_true before anything else.
+de: Gleiche Eingaben müssen 0 ergeben: Ziehe zuerst y_pred von y_true ab.
+
+en: In classical programming you write the <b>rules</b> and the computer applies them. <b>Machine learning</b> turns this around. You provide <b>examples</b> (the data), and the computer <i>learns the rule</i> by itself, adjusting its internal <b>parameters</b> until its predictions match those examples.<div style='margin:14px 0'>
+de: Beim klassischen Programmieren schreibst du die <b>Regeln</b>, und der Computer wendet sie an. <b>Maschinelles Lernen</b> dreht das um. Du gibst <b>Beispiele</b> (die Daten), und der Computer <i>lernt die Regel</i> selbst: Er stellt seine inneren <b>Parameter</b> so lange nach, bis seine Vorhersagen zu den Beispielen passen.<div style='margin:14px 0'>
+
+en: In words: exponentiate every score with np.exp so all values become positive, then divide each one by the sum of them all so the whole vector adds up to 1. One practical tip for numerical stability is to subtract the largest score from every element first, writing z - z.max(); this leaves the result unchanged but stops np.exp from overflowing on large inputs.
+de: In Worten: Nimm jeden Wert mit np.exp als Exponenten, damit alle Werte positiv werden, und teile dann jeden durch die Summe aller, damit der ganze Vektor zusammen 1 ergibt. Ein praktischer Tipp für numerische Stabilität: Ziehe vorher den größten Wert von jedem Element ab, also z - z.max(). Das ändert das Ergebnis nicht, verhindert aber, dass np.exp bei großen Eingaben überläuft.
+
+en: It is just two steps: divide the whole logits array by T, then pass the result to the ready-made softmax helper. It helps to see why dividing works: a small T makes the scaled scores larger and more spread out, so softmax sharpens onto the top choice, whereas a large T shrinks the differences, so the distribution flattens toward uniform.
+de: Es sind nur zwei Schritte: Teile das ganze logits-Array durch T, dann gib das Ergebnis an die fertige Hilfsfunktion softmax. Es hilft zu sehen, warum das Teilen wirkt: Ein kleines T macht die skalierten Werte größer und weiter gespreizt, die Softmax konzentriert sich dann auf die beste Wahl; ein großes T verkleinert die Unterschiede, die Verteilung wird flacher, fast gleichmäßig.
+
+en: It's flipped: large z should give ~1. Check the sign of the exponent (it is −z).
+de: Es ist gespiegelt: Ein großes z sollte etwa 1 ergeben. Prüfe das Vorzeichen im Exponenten (es ist −z).
+
+en: It's the wrong way round: <i>lower</i> T should sharpen the peak. Divide by T, don't multiply.
+de: Es ist verkehrt herum: Ein <i>kleineres</i> T soll die Spitze schärfen. Teile durch T, multipliziere nicht.
+
+en: Judge a model on data it has not seen, and choose the metric that matches the cost of each kind of mistake. On imbalanced problems a high accuracy can be worthless, so report <b>precision and recall</b> alongside it and treat any single headline number with suspicion.
+de: Beurteile ein Modell auf Daten, die es nicht gesehen hat, und wähle das Maß, das zu den Kosten jeder Art von Fehler passt. Bei unausgewogenen Problemen kann eine hohe Treffsicherheit wertlos sein; nenne also <b>Präzision und Recall</b> mit und misstraue jeder einzelnen Schlagzeilen-Zahl.
+
+en: Learning by rolling downhill (gradient descent)
+de: Lernen durch Bergabrollen (Gradientenabstieg)
+
+en: Learning from labelled examples versus finding structure in unlabelled data.
+de: Aus beschrifteten Beispielen lernen oder Struktur in unbeschrifteten Daten finden.
+
+en: Learning rate
+de: Lernrate
+
+en: Left: The line settling onto the data. Right: The <b>loss curve</b>, which should fall smoothly to a plateau. A tiny learning rate makes it fall too slowly; a large one makes it <b>jump around or explode</b> upward. A concrete chemistry use of exactly this fit is predicting a molecule's aqueous solubility (logS) from its lipophilicity (logP), where the fitted line captures the trend that more lipophilic compounds tend to be less soluble
+de: Links: Die Gerade legt sich auf die Daten. Rechts: Die <b>Verlustkurve</b>, die glatt bis auf ein Plateau fallen sollte. Eine winzige Lernrate lässt sie zu langsam fallen; eine große lässt sie <b>springen oder nach oben explodieren</b>. Eine konkrete Anwendung genau dieser Anpassung in der Chemie: die Wasserlöslichkeit eines Moleküls (logS) aus seiner Lipophilie (logP) vorhersagen. Die angepasste Gerade zeigt den Trend, dass lipophilere Verbindungen meist schlechter löslich sind
+
+en: Loss
+de: Verlust
+
+en: Low T should make the top choice dominate (>0.98); yours is %s. Divide the logits by T, then softmax.
+de: Kleines T soll die beste Wahl dominieren lassen (>0,98); bei dir ist es %s. Teile die Logits durch T, dann Softmax.
+
+en: MSE loss = %s   (smaller = better)
+de: MSE-Verlust = %s   (kleiner = besser)
+
+en: Machine Learning, LLMs & AI
+de: Maschinelles Lernen, LLMs und KI
+
+en: Machine learning starts from the simplest possible model, a straight line. <b>Learning means adjusting parameters to reduce a loss</b>, and here we meet the very first parameters, the slope <b><i>w</i></b> and the intercept <b><i>b</i></b>. Every richer model in this notebook, up to a full neural network, is built by combining and stacking exactly this building block
+de: Maschinelles Lernen beginnt mit dem einfachsten Modell, einer Geraden. <b>Lernen heißt, Parameter so anzupassen, dass ein Verlust kleiner wird</b>, und hier triffst du die ersten Parameter: die Steigung <b><i>w</i></b> und den Achsenabschnitt <b><i>b</i></b>. Jedes reichere Modell in diesem Notebook, bis hin zu einem ganzen neuronalen Netz, entsteht, indem genau dieser Baustein kombiniert und gestapelt wird
+
+en: Measuring error: The loss
+de: Den Fehler messen: der Verlust
+
+en: Neural networks: Neurons, activations & a tiny network
+de: Neuronale Netze: Neuronen, Aktivierungen und ein winziges Netz
+
+en: Now that a model can be fitted by gradient descent, a new danger appears. More flexibility fits the training data better, but it may <b>memorise noise</b> and then fail on new data. The art of machine learning is choosing a model just flexible enough: complex enough to capture the real pattern, simple enough to generalise
+de: Jetzt kann ein Modell durch Gradientenabstieg angepasst werden, und damit kommt eine neue Gefahr. Mehr Flexibilität passt die Trainingsdaten besser an, kann aber <b>Rauschen auswendig lernen</b> und dann bei neuen Daten versagen. Die Kunst im maschinellen Lernen ist, ein Modell zu wählen, das gerade flexibel genug ist: komplex genug für das echte Muster, einfach genug, um zu verallgemeinern
+
+en: One step downhill: gd_step()
+de: Ein Schritt bergab: gd_step()
+
+en: Over- and underfitting
+de: Über- und Unteranpassung
+
+en: Overfitting and underfitting
+de: Überanpassung und Unteranpassung
+
+en: Own text; sources in the references
+de: Eigener Text; Quellen im Literaturverzeichnis
+
+en: P(next | '%s') at T=%s\n%s
+de: P(nächstes | '%s') bei T=%s\n%s
+
+en: Parallel → 1, perpendicular → 0; you got %s and %s. Divide a·b by the product of the norms.
+de: Parallel → 1, senkrecht → 0; du hast %s und %s. Teile a·b durch das Produkt der Normen.
+
+en: Parameter (weight or bias)
+de: Parameter (Gewicht oder Bias)
+
+en: Perpendicular vectors must give 0. Use the dot product a·b in the numerator.
+de: Senkrechte Vektoren müssen 0 ergeben. Nimm das Skalarprodukt a·b in den Zähler.
+
+en: Pick a sentence from the dropdown. It is split into <b>tokens</b> (individual words), and each token is looked up in a tiny two-dimensional vocabulary of toy word vectors, which is drawn as a scatter of points. The words of your chosen sentence are highlighted in red, and the title lists their integer token ids. Notice how words with a similar role, such as <i>cat</i> and <i>dog</i> or <i>the</i> and <i>a</i>, sit close together, which previews how real embeddings place related words near one another.
+de: Wähle einen Satz aus der Liste. Er wird in <b>Tokens</b> (einzelne Wörter) zerlegt, und jedes Token wird in einem winzigen zweidimensionalen Wortschatz aus Spielzeug-Wortvektoren nachgeschlagen, gezeichnet als Punktwolke. Die Wörter deines Satzes sind rot hervorgehoben, und der Titel nennt ihre Token-IDs. Achte darauf, wie Wörter mit ähnlicher Rolle, etwa <i>cat</i> und <i>dog</i> oder <i>the</i> und <i>a</i>, nahe beieinander liegen. Das zeigt im Kleinen, wie echte Embeddings verwandte Wörter nebeneinander legen.
+
+en: Placing a sigmoid on a line added a single non-linearity. A <b>neuron</b> generalises that idea: it takes a weighted sum of its inputs and passes it through an activation function. Stacking many such neurons into layers gives a <b>neural network</b> that can bend to fit almost any pattern, which is the foundation of modern deep learning
+de: Eine Sigmoidfunktion auf einer Geraden hat eine einzige Nichtlinearität hinzugefügt. Ein <b>Neuron</b> verallgemeinert diese Idee: Es bildet eine gewichtete Summe seiner Eingaben und schickt sie durch eine Aktivierungsfunktion. Viele solcher Neuronen in Schichten gestapelt ergeben ein <b>neuronales Netz</b>, das sich fast jedem Muster anpassen kann. Das ist die Grundlage des modernen Deep Learning
+
+en: Probabilities can't be negative. Exponentiate before normalising.
+de: Wahrscheinlichkeiten können nicht negativ sein. Nimm erst die Exponentialfunktion, dann normiere.
+
+en: Read it straight off the formula: negate z, raise <i>e</i> to that power with np.exp(-z), add one, then take the reciprocal. Because z is already a numpy array the same expression runs on every element at once, so no loop is needed. As quick sanity checks, the sigmoid of 0 is 0.5, a large positive z gives almost 1, and a large negative z gives almost 0.
+de: Lies sie direkt an der Formel ab: z negieren, <i>e</i> mit np.exp(-z) hoch diesen Wert nehmen, eins addieren und dann den Kehrwert bilden. Weil z schon ein numpy-Array ist, läuft derselbe Ausdruck auf allen Elementen auf einmal, eine Schleife brauchst du nicht. Zur schnellen Kontrolle: Die Sigmoidfunktion von 0 ist 0,5, ein großes positives z ergibt fast 1, ein großes negatives z fast 0.
+
+en: Repeatedly step downhill against the gradient until the loss stops falling.
+de: Geh immer wieder gegen den Gradienten bergab, bis der Verlust nicht mehr fällt.
+
+en: Repeatedly stepping downhill on the loss.
+de: Immer wieder auf dem Verlust bergab gehen.
+
+en: Sampling the next word
+de: Das nächste Wort ziehen
+
+en: School mathematics; reading simple Python helps but is not required
+de: Schulmathematik; einfaches Python lesen zu können hilft, ist aber keine Voraussetzung
+
+en: Scores to probabilities: my_softmax()
+de: Werte zu Wahrscheinlichkeiten: my_softmax()
+
+en: Sigmoid and softmax
+de: Sigmoid und Softmax
+
+en: Similarity: cosine()
+de: Ähnlichkeit: cosine()
+
+en: So far the line has produced an unbounded number, which is fine for regression but not for a <b>yes/no</b> decision. Feeding the same line⎵
+de: Bisher liefert die Gerade eine Zahl ohne Grenzen. Für eine Regression ist das richtig, für eine <b>Ja/Nein</b>-Entscheidung nicht. Schickst du dieselbe Gerade⎵
+
+en: Supervised and unsupervised
+de: Überwacht und unüberwacht
+
+en: T has no effect yet because you're ignoring it. Scale the logits by T before the softmax.
+de: T wirkt noch nicht, weil du es übergehst. Teile die Logits durch T, bevor die Softmax kommt.
+
+en: Temperature
+de: Temperatur
+
+en: Temperature: apply_temperature()
+de: Temperatur: apply_temperature()
+
+en: That looks like the mean of the raw differences. Square each difference before averaging.
+de: Das sieht nach dem Mittelwert der rohen Differenzen aus. Quadriere jede Differenz, bevor du mittelst.
+
+en: The activation is the small non-linearity inside each neuron, and it is what lets a network bend instead of staying a straight line. The dropdown draws the three most common choices so you can compare their shapes: <b>ReLU</b> passes positive inputs through unchanged and clips everything below zero, while <b>sigmoid</b> and <b>tanh</b> are smooth S-curves that flatten out for large positive or negative inputs. Switch between them and note where each one is flat and where it responds most strongly.
+de: Die Aktivierung ist die kleine Nichtlinearität in jedem Neuron. Sie lässt ein Netz biegen, statt gerade zu bleiben. Die Auswahl zeichnet die drei häufigsten Arten, damit du ihre Formen vergleichen kannst: <b>ReLU</b> lässt positive Eingaben unverändert durch und schneidet alles unter null ab; <b>Sigmoid</b> und <b>tanh</b> sind glatte S-Kurven, die bei großen positiven oder negativen Eingaben flach werden. Wechsle zwischen ihnen und achte darauf, wo jede flach ist und wo sie am stärksten reagiert.
+
+en: The bars are the <b>attention weights</b>, showing how much the query 'looks at' each token. They always sum to 1, because they come from the <b>softmax</b> you just implemented. A query near a token's key puts most weight there. Stacking many such attention operations is the core mechanism of every transformer/LLM.
+de: Die Balken sind die <b>Attention-Gewichte</b>: Sie zeigen, wie sehr die Query auf jedes Token „schaut“. Sie ergeben immer zusammen 1, weil sie aus der <b>Softmax</b> kommen, die du gerade geschrieben hast. Eine Query nahe am Key eines Tokens legt dort das meiste Gewicht hin. Viele solcher Attention-Operationen übereinander sind der Kern jedes Transformers/LLMs.
+
+en: The bars show the next-word distribution. <b>Low temperature</b> spikes on the single most likely word (predictable text); <b>high temperature</b> flattens the bars, so rarer words get sampled (creative but more error-prone), which is exactly what your <code>apply_temperature</code> does by dividing the logits by <b><i>T</i></b>. This one knob trades safety for creativity in real LLMs too.
+de: Die Balken zeigen die Verteilung für das nächste Wort. Eine <b>niedrige Temperatur</b> setzt alles auf das wahrscheinlichste Wort (vorhersagbarer Text); eine <b>hohe Temperatur</b> macht die Balken flacher, seltenere Wörter werden gezogen (kreativ, aber fehleranfälliger). Genau das macht dein <code>apply_temperature</code>, indem es die Logits durch <b><i>T</i></b> teilt. Dieser eine Regler tauscht auch in echten LLMs Sicherheit gegen Kreativität.
+
+en: The blue points are a fixed data set and the red line is your current model⎵
+de: Die blauen Punkte sind ein fester Datensatz, und die rote Gerade ist dein aktuelles Modell⎵
+
+en: The building block: A line
+de: Der Baustein: eine Gerade
+
+en: The colours show the discovered groups and the black crosses mark the cluster centres. With⎵
+de: Die Farben zeigen die gefundenen Gruppen, die schwarzen Kreuze markieren die Zentren. Mit⎵
+
+en: The curve is a soft <b>yes/no switch</b>. A larger weight makes the switch sharper, so the model becomes more 'confident' near the boundary. Classification is simply a sigmoid placed on top of a straight line. In the analysis plot the black line is the <b>decision boundary</b> at⎵
+de: Die Kurve ist ein weicher <b>Ja/Nein-Schalter</b>. Ein größeres Gewicht macht den Schalter schärfer, das Modell wird nahe der Grenze „sicherer“. Klassifikation ist einfach eine Sigmoidfunktion auf einer Geraden. In der Auswertung ist die schwarze Linie die <b>Entscheidungsgrenze</b> bei⎵
+
+en: The gradient g points in the direction that <i>increases</i> the loss, so to go downhill you move the opposite way; scale the gradient by the step size lr and subtract it from the current value p. The whole update is a single arithmetic expression, and this very same line is applied to every weight when a neural network is trained.
+de: Der Gradient g zeigt in die Richtung, in der der Verlust <i>steigt</i>; um bergab zu gehen, gehst du also in die Gegenrichtung. Multipliziere den Gradienten mit der Schrittweite lr und ziehe das vom aktuellen Wert p ab. Der ganze Schritt ist ein einziger Rechenausdruck, und genau diese Zeile wird beim Training eines neuronalen Netzes auf jedes Gewicht angewandt.
+
+en: The loss forms a bowl with one lowest point, the best parameters, and until now that point was found by hand. This step lets the model find it <b>automatically</b>. <b>Gradient descent</b> repeatedly nudges each parameter a small step against the slope of the loss, and this single idea trains everything from a line to a deep neural network and the largest language models
+de: Der Verlust bildet eine Schüssel mit einem tiefsten Punkt, den besten Parametern, und bisher hast du diesen Punkt von Hand gesucht. In diesem Schritt findet das Modell ihn <b>selbst</b>. Der <b>Gradientenabstieg</b> schiebt jeden Parameter immer wieder ein kleines Stück gegen die Steigung des Verlusts, und diese eine Idee trainiert alles, von einer Geraden über tiefe neuronale Netze bis zu den größten Sprachmodellen
+
+en: The loss in code: my_mse()
+de: Der Verlust als Code: my_mse()
+
+en: The loss is a <b>bowl</b> with one lowest point, the best <b><i>w</i></b>. Guessing by hand means walking along this bowl; in the next section the model finds the bottom automatically. That bottom is what 'a trained model' means.
+de: Der Verlust ist eine <b>Schüssel</b> mit einem tiefsten Punkt, dem besten <b><i>w</i></b>. Raten von Hand heißt, an dieser Schüssel entlangzugehen; im nächsten Abschnitt findet das Modell den Boden selbst. Dieser Boden ist das, was „ein trainiertes Modell“ bedeutet.
+
+en: The loss of your line
+de: Der Verlust deiner Geraden
+
+en: The models so far worked on numbers, yet language models must read text. The bridge is to turn text into <b>tokens</b> (integer ids) and then into <b>embeddings</b> (vectors), so that similar meanings become <b>nearby vectors</b>, with closeness measured by <b>cosine similarity</b>. These learned word vectors are what let a network handle meaning
+de: Die Modelle bisher rechneten mit Zahlen, Sprachmodelle aber müssen Text lesen. Die Brücke: Text wird in <b>Tokens</b> (ganzzahlige IDs) zerlegt und dann in <b>Embeddings</b> (Vektoren) übersetzt, sodass ähnliche Bedeutungen zu <b>nahe beieinander liegenden Vektoren</b> werden. Die Nähe misst die <b>Kosinus-Ähnlichkeit</b>. Diese gelernten Wortvektoren lassen ein Netz mit Bedeutung umgehen
+
+en: The non-linearity inside a neuron, such as ReLU, sigmoid or tanh.
+de: Die Nichtlinearität in einem Neuron, etwa ReLU, Sigmoid oder tanh.
+
+en: The output should still sum to 1, so apply softmax after scaling by T.
+de: Die Ausgabe muss weiter zusammen 1 ergeben, also nimm die Softmax nach dem Skalieren mit T.
+
+en: The plot shows the straight line⎵
+de: Die Abbildung zeigt die Gerade⎵
+
+en: The points carry no labels, yet k-means still groups them into <b><i>k</i></b> clusters on its own: colours show the discovered groups and the black crosses mark the cluster centres. The data has three natural groups, so set⎵
+de: Die Punkte tragen keine Beschriftung, und doch teilt k-Means sie selbst in <b><i>k</i></b> Gruppen: Die Farben zeigen die gefundenen Gruppen, die schwarzen Kreuze markieren die Zentren. Die Daten haben drei natürliche Gruppen, also stelle⎵
+
+en: The result must be ≥ 0 and sum to 1 (yours sums to %s). exp, then divide by the sum.
+de: Das Ergebnis muss ≥ 0 sein und zusammen 1 ergeben (deines ergibt %s). Erst exp, dann durch die Summe teilen.
+
+en: The sigmoid⎵
+de: Die Sigmoidfunktion⎵
+
+en: The sigmoid curve
+de: Die Sigmoidkurve
+
+en: The sigmoid: my_sigmoid()
+de: Die Sigmoidfunktion: my_sigmoid()
+
+en: The simplest model; <b><i>w</i></b> tilts the line, <b><i>b</i></b> shifts it up or down.
+de: Das einfachste Modell; <b><i>w</i></b> kippt die Gerade, <b><i>b</i></b> schiebt sie nach oben oder unten.
+
+en: The slider fits a polynomial of the chosen <b>degree</b> to a small, noisy data set. Blue points are the training data the curve is fitted to, red points are held-out test data it never sees during fitting, and the grey dotted line is the true underlying function. The title reports the error on both sets. Try⎵
+de: Der Regler passt ein Polynom vom gewählten <b>Grad</b> an einen kleinen, verrauschten Datensatz an. Blaue Punkte sind die Trainingsdaten, an die die Kurve angepasst wird; rote Punkte sind zurückgehaltene Testdaten, die sie beim Anpassen nie sieht; die graue gepunktete Linie ist die wahre Funktion dahinter. Der Titel nennt den Fehler auf beiden Datensätzen. Probiere⎵
+
+en: The slope <b><i>w</i></b> tilts the line, and the larger⎵
+de: Die Steigung <b><i>w</i></b> kippt die Gerade, und je größer⎵
+
+en: The step size of gradient descent.
+de: Die Schrittweite des Gradientenabstiegs.
+
+en: This notebook built the ideas behind modern machine learning from a single line all the way up to large language models, and every step was something you could edit and run yourself. At its core, a <b>model</b> maps inputs to outputs through its <b>parameters</b>, and <b>learning</b> means adjusting those parameters to reduce a <b>loss</b>, a single number that measures how wrong the model currently is. <b>Gradient descent</b> carries out this adjustment by repeatedly stepping downhill on the loss, and the <b>learning rate</b> decides how large each step is. Placing a <b>sigmoid</b> on top of a straight line turns a regression into a classifier that outputs probabilities.
+de: Dieses Notebook hat die Ideen hinter dem modernen maschinellen Lernen aufgebaut, von einer einzigen Geraden bis zu großen Sprachmodellen, und jeden Schritt konntest du selbst ändern und ausführen. Im Kern bildet ein <b>Modell</b> Eingaben über seine <b>Parameter</b> auf Ausgaben ab, und <b>Lernen</b> heißt, diese Parameter so anzupassen, dass ein <b>Verlust</b> kleiner wird: eine einzige Zahl, die misst, wie falsch das Modell gerade liegt. Der <b>Gradientenabstieg</b> erledigt diese Anpassung, indem er immer wieder auf dem Verlust bergab geht, und die <b>Lernrate</b> bestimmt, wie groß jeder Schritt ist. Eine <b>Sigmoidfunktion</b> auf einer Geraden macht aus einer Regression einen Klassifikator, der Wahrscheinlichkeiten ausgibt.
+
+en: This notebook sits in the middle of a planned series. More <b>fundamental</b> prerequisites come before it and deeper <b>advanced</b> topics after it, and both will be published as separate notebooks and <b>linked here</b> as they are created.<div style='margin-top:12px'><b>Fundamental &mdash; recommended before this notebook (separate notebooks, coming soon):</b><ul style='margin:4px 0 0;padding-left:22px;line-height:1.6'><li>Introduction to Python programming <i>(coming soon)</i></li><li>Working with data: NumPy &amp; pandas basics <i>(coming soon)</i></li><li>Scientific plotting with matplotlib <i>(coming soon)</i></li><li>A short primer on reproducible &amp; FAIR notebooks <i>(coming soon)</i></li></ul></div><div style='margin-top:12px'><b>Advanced &mdash; coming soon as separate notebooks (links to follow):</b><ul style='margin:4px 0 0;padding-left:22px;line-height:1.6'><li>Deep neural networks &amp; backpropagation in depth <i>(coming soon)</i></li><li>Transformers &amp; multi-head attention <i>(coming soon)</i></li><li>Training &amp; adapting LLMs: pre-training, fine-tuning, instruction-tuning, RLHF <i>(coming soon)</i></li><li>Embeddings &amp; vector search / retrieval <i>(coming soon)</i></li><li>Molecular ML for chemistry &amp; pharmacy (QSAR, property prediction) <i>(coming soon)</i></li><li>Evaluation, uncertainty &amp; reproducibility in depth <i>(coming soon)</i></li></ul></div><div style='margin-top:14px;padding-top:12px;border-top:1px solid #cdd6dd'>All notebooks of the series will be collected on the project's GitHub page: <a href='https://github.com/digichemjn/digichemjn'>github.com/digichemjn/digichemjn</a> <i>(placeholder link &mdash; the repository will be filled in as notebooks are published)</i>.</div>
+de: Dieses Notebook steht in der Mitte einer geplanten Reihe. <b>Grundlegendes</b> kommt davor, <b>vertiefende</b> Themen danach. Beides erscheint als eigene Notebooks und wird <b>hier verlinkt</b>, sobald es fertig ist.<div style='margin-top:12px'><b>Grundlagen &mdash; vor diesem Notebook empfohlen (eigene Notebooks, in Vorbereitung):</b><ul style='margin:4px 0 0;padding-left:22px;line-height:1.6'><li>Einführung in das Programmieren mit Python <i>(in Vorbereitung)</i></li><li>Arbeiten mit Daten: Grundlagen von NumPy &amp; pandas <i>(in Vorbereitung)</i></li><li>Wissenschaftliche Diagramme mit matplotlib <i>(in Vorbereitung)</i></li><li>Eine kurze Einführung in reproduzierbare &amp; FAIRe Notebooks <i>(in Vorbereitung)</i></li></ul></div><div style='margin-top:12px'><b>Vertiefung &mdash; bald als eigene Notebooks (Links folgen):</b><ul style='margin:4px 0 0;padding-left:22px;line-height:1.6'><li>Tiefe neuronale Netze &amp; Backpropagation im Detail <i>(in Vorbereitung)</i></li><li>Transformer &amp; Multi-Head-Attention <i>(in Vorbereitung)</i></li><li>LLMs trainieren &amp; anpassen: Pre-Training, Fine-Tuning, Instruction-Tuning, RLHF <i>(in Vorbereitung)</i></li><li>Embeddings &amp; Vektorsuche / Retrieval <i>(in Vorbereitung)</i></li><li>Molekulares ML für Chemie &amp; Pharmazie (QSAR, Vorhersage von Eigenschaften) <i>(in Vorbereitung)</i></li><li>Bewertung, Unsicherheit &amp; Reproduzierbarkeit im Detail <i>(in Vorbereitung)</i></li></ul></div><div style='margin-top:14px;padding-top:12px;border-top:1px solid #cdd6dd'>Alle Notebooks der Reihe werden auf der GitHub-Seite des Projekts gesammelt: <a href='https://github.com/digichemjn/digichemjn'>github.com/digichemjn/digichemjn</a> <i>(vorläufiger Link &mdash; das Repositorium füllt sich, sobald die Notebooks veröffentlicht sind)</i>.</div>
+
+en: This second plot fits a logistic-regression classifier to two clouds of points and colours the plane by the predicted probability of belonging to class 1. The black curve is the decision boundary, the set of points where that probability equals⎵
+de: Die zweite Abbildung passt einen Klassifikator mit logistischer Regression an zwei Punktwolken an und färbt die Ebene nach der vorhergesagten Wahrscheinlichkeit, zu Klasse 1 zu gehören. Die schwarze Kurve ist die Entscheidungsgrenze: alle Punkte mit der Wahrscheinlichkeit⎵
+
+en: Three activation functions
+de: Drei Aktivierungsfunktionen
+
+en: Throughout, the same warning applies: these models are powerful but <b>fallible</b>. They can overfit, mislead through a poorly chosen metric, hallucinate, or mirror the bias in their training data. You should therefore evaluate on held-out data, choose metrics that fit the question, <i>verify the AI</i> against primary sources, and document your data and code so that the whole analysis stays reproducible and <b>FAIR</b>.
+de: Durchgehend gilt dieselbe Warnung: Diese Modelle sind mächtig, aber <b>fehlbar</b>. Sie können sich überanpassen, durch ein schlecht gewähltes Maß täuschen, halluzinieren oder die Verzerrungen ihrer Trainingsdaten spiegeln. Bewerte deshalb auf zurückgehaltenen Daten, wähle Maße, die zur Frage passen, <i>prüfe die KI</i> an Primärquellen und dokumentiere Daten und Code, damit die ganze Auswertung reproduzierbar und <b>FAIR</b> bleibt.
+
+en: Tokens are now <b>vectors</b> whose closeness reflects meaning. Attention is the mechanism that lets those vectors <b>interact</b>: every token forms a query and compares it to the keys of all other tokens, then mixes their values by how relevant they are. This operation is the defining component of the <b>transformer</b> and therefore of every modern large language model
+de: Tokens sind jetzt <b>Vektoren</b>, deren Nähe Bedeutung zeigt. Attention ist der Mechanismus, der diese Vektoren <b>zusammenwirken</b> lässt: Jedes Token bildet eine Anfrage (Query), vergleicht sie mit den Schlüsseln (Keys) aller anderen Tokens und mischt deren Werte (Values) danach, wie wichtig sie sind. Diese Operation ist der prägende Baustein des <b>Transformers</b> und damit jedes modernen großen Sprachmodells
+
+en: Topic roadmap
+de: Themenübersicht
+
+en: Training starts from⎵
+de: Das Training beginnt bei⎵
+
+en: Turning words into vectors, called <b>embeddings</b>, places similar meanings close together, and <b>attention</b> lets every token weigh how much the others matter to it. A language model combines these pieces to <b>predict the next token</b>, and its <b>temperature</b> trades safety for creativity while sampling. A large language model is precisely this machinery, scaled up and trained on very large amounts of text.
+de: Wörter in Vektoren zu verwandeln, sogenannte <b>Embeddings</b>, legt ähnliche Bedeutungen nahe zusammen, und <b>Attention</b> lässt jedes Token abwägen, wie wichtig die anderen für es sind. Ein Sprachmodell verbindet diese Teile, um <b>das nächste Token vorherzusagen</b>, und seine <b>Temperatur</b> tauscht beim Ziehen Sicherheit gegen Kreativität. Ein großes Sprachmodell ist genau diese Maschinerie, vergrößert und mit sehr viel Text trainiert.
+
+en: Unsupervised learning: Clustering
+de: Unüberwachtes Lernen: Clustering
+
+en: Watch the two MSE numbers in the title. Low degree: <b>both high</b> (underfitting). High degree: the green curve wiggles through every training point (train MSE ↓) but misses the grey true curve, so <b>test MSE ↑</b> (overfitting). The best model is the simplest one that still fits, which is why we always keep a test set.
+de: Achte auf die zwei MSE-Zahlen im Titel. Niedriger Grad: <b>beide hoch</b> (Unteranpassung). Hoher Grad: Die grüne Kurve schlängelt sich durch jeden Trainingspunkt (Trainings-MSE ↓), verfehlt aber die graue wahre Kurve, also <b>Test-MSE ↑</b> (Überanpassung). Das beste Modell ist das einfachste, das noch passt; deshalb behalten wir immer einen Testdatensatz zurück.
+
+en: We now have a line with two parameters, but nothing yet tells us whether a particular choice of <b><i>w</i></b> and <b><i>b</i></b> is good or bad. The missing piece is a <b>loss</b>, a single number measuring how wrong the model's predictions are. The <b>mean squared error</b> is the classic choice for regression, because squaring punishes large mistakes and gives a smooth, bowl-shaped surface that is easy to minimise
+de: Jetzt hast du eine Gerade mit zwei Parametern, aber noch sagt dir nichts, ob eine bestimmte Wahl von <b><i>w</i></b> und <b><i>b</i></b> gut oder schlecht ist. Es fehlt ein <b>Verlust</b>: eine einzige Zahl, die misst, wie falsch die Vorhersagen des Modells sind. Der <b>mittlere quadratische Fehler</b> ist die klassische Wahl für Regression, denn das Quadrieren bestraft große Fehler stark und ergibt eine glatte Schüssel, deren Tiefpunkt leicht zu finden ist
+
+en: Weighting other tokens by their relevance; it is the core of transformers.
+de: Andere Tokens nach ihrer Wichtigkeit gewichten; der Kern des Transformers.
+
+en: What LLMs are and are not
+de: Was Sprachmodelle sind und was nicht
+
+en: What is machine learning?
+de: Was ist maschinelles Lernen?
+
+en: Without the non-linearity <b><i>f</i></b>, stacked layers collapse into a single line.
+de: Ohne die Nichtlinearität <b><i>f</i></b> fallen gestapelte Schichten zu einer einzigen Geraden zusammen.
+
+en: Words as vectors
+de: Wörter als Vektoren
+
+en: Work in three small steps: first subtract the predictions from the true values to get the error of every point, then square those errors so that over- and under-estimates both count and large gaps count more, and finally take the mean over all points. Both inputs are already numpy arrays, so writing y_true - y_pred subtracts them element by element and np.mean(...) averages the result in a single call.
+de: Geh in drei kleinen Schritten vor: Ziehe zuerst die Vorhersagen von den wahren Werten ab, dann hast du den Fehler jedes Punkts. Quadriere dann diese Fehler, damit Über- und Unterschätzungen beide zählen und große Abstände stärker. Bilde zuletzt den Mittelwert über alle Punkte. Beide Eingaben sind schon numpy-Arrays, also zieht y_true - y_pred sie Element für Element ab, und np.mean(...) mittelt das Ergebnis in einem Aufruf.
+
+en: Wrong direction: you're going uphill. Move <i>against</i> the gradient, not with it.
+de: Falsche Richtung: Du gehst bergauf. Geh <i>gegen</i> den Gradienten, nicht mit ihm.
+
+en: You forgot the step size. Scale the gradient by <code>lr</code>.
+de: Du hast die Schrittweite vergessen. Multipliziere den Gradienten mit <code>lr</code>.
+
+en: You have the dot product but not the normalisation. Divide by (‖a‖·‖b‖).
+de: Das Skalarprodukt hast du, aber nicht die Normierung. Teile durch (‖a‖·‖b‖).
+
+en: You summed the squared errors but didn't average them. Divide by the number of points.
+de: Du hast die quadrierten Fehler addiert, aber nicht gemittelt. Teile durch die Anzahl der Punkte.
+
+en: You're returning p unchanged. Take one step away from p.
+de: Du gibst p unverändert zurück. Geh einen Schritt von p weg.
+
+en: You're returning z unchanged. Pass it through the sigmoid instead of returning it directly.
+de: Du gibst z unverändert zurück. Schick es durch die Sigmoidfunktion, statt es direkt zurückzugeben.
+
+en: You're still returning the placeholder. Compute the dot product of a and b first.
+de: Du gibst noch den Platzhalter zurück. Berechne zuerst das Skalarprodukt von a und b.
+
+en: You're still returning the placeholder. Now actually combine y_true and y_pred.
+de: Du gibst noch den Platzhalter zurück. Verrechne jetzt wirklich y_true und y_pred.
+
+en: You're still returning the scores unchanged. Exponentiate them first with np.exp.
+de: Du gibst die Werte noch unverändert zurück. Nimm sie zuerst mit np.exp als Exponenten.
+
+en: activation: %s
+de: Aktivierung: %s
+
+en: apply the ideas to a chemistry example and document it reproducibly
+de: die Ideen auf ein Chemie-Beispiel anwenden und es nachvollziehbar dokumentieren
+
+en: attention weight
+de: Attention-Gewicht
+
+en: balanced classes
+de: Klassen gleich groß
+
+en: bias / intercept
+de: Bias / Achsenabschnitt
+
+en: class 0
+de: Klasse 0
+
+en: class 1
+de: Klasse 1
+
+en: data
+de: Daten
+
+en: data + answers
+de: Daten + Antworten
+
+en: degree %d
+de: Grad %d
+
+en: describe neural networks, embeddings and attention, the core of modern language models
+de: neuronale Netze, Einbettungen und Attention beschreiben, den Kern moderner Sprachmodelle
+
+en: dim 1
+de: Dim. 1
+
+en: dim 2
+de: Dim. 2
+
+en: explain the ML workflow, tell supervised from unsupervised learning and say where LLMs fit
+de: den Ablauf des maschinellen Lernens erklären, überwachtes von unüberwachtem Lernen unterscheiden und sagen, wo Sprachmodelle hingehören
+
+en: false negatives costly
+de: falsch Negative sind teuer
+
+en: false positives costly
+de: falsch Positive sind teuer
+
+en: final %s
+de: am Ende %s
+
+en: fit: diverged
+de: Anpassung: divergiert
+
+en: fit: w=%s, b=%s
+de: Anpassung: w=%s, b=%s
+
+en: fraction correct
+de: Anteil richtig
+
+en: gradient: slope of the loss
+de: Gradient: Steigung des Verlusts
+
+en: guess w=%.1f
+de: Schätzung w=%.1f
+
+en: how close are the numbers?
+de: wie nah sind die Zahlen?
+
+en: implement the loss, the sigmoid, softmax, a gradient step and a sampler in a few lines of Python
+de: den Verlust, die Sigmoidfunktion, Softmax, einen Gradientenschritt und ein Ziehverfahren in wenigen Zeilen Python schreiben
+
+en: input
+de: Eingabe
+
+en: input z
+de: Eingabe z
+
+en: interpret how weight, bias, learning rate and temperature shape a prediction by changing one at a time
+de: deuten, wie Gewicht, Bias, Lernrate und Temperatur eine Vorhersage formen, indem du jeweils eines änderst
+
+en: judge a model critically (over- and underfitting, metrics) and state the limits of AI and LLMs
+de: ein Modell kritisch beurteilen (Über- und Unteranpassung, Kennzahlen) und die Grenzen von KI und Sprachmodellen nennen
+
+en: k-means on unlabelled points
+de: k-Means auf unbeschrifteten Punkten
+
+en: k-means, k=%d (inertia %s)
+de: k-Means, k=%d (Trägheit %s)
+
+en: key dimension (scales the scores)
+de: Dimension der Keys (skaliert die Werte)
+
+en: keys of all tokens
+de: Keys aller Tokens
+
+en: language models
+de: Sprachmodelle
+
+en: logistic regression, accuracy %.0f%%
+de: logistische Regression, Treffsicherheit %.0f%%
+
+en: loss vs step (lr=%s) · %s
+de: Verlust je Schritt (lr=%s) · %s
+
+en: machine learning
+de: maschinelles Lernen
+
+en: mean squared error (the loss)
+de: mittlerer quadratischer Fehler (der Verlust)
+
+en: neural networks
+de: neuronale Netze
+
+en: non-linear activation function
+de: nichtlineare Aktivierungsfunktion
+
+en: number of data points
+de: Anzahl der Datenpunkte
+
+en: of predicted-positives, how many right?
+de: von den vorhergesagten Positiven, wie viele stimmen?
+
+en: of true-positives, how many caught?
+de: von den echten Positiven, wie viele gefunden?
+
+en: paradigm
+de: Ansatz
+
+en: predicted value of point i
+de: vorhergesagter Wert von Punkt i
+
+en: prediction
+de: Vorhersage
+
+en: prediction ŷ
+de: Vorhersage ŷ
+
+en: probability in (0, 1)
+de: Wahrscheinlichkeit in (0, 1)
+
+en: query (%.2f, %.2f) → context %s
+de: Query (%.2f, %.2f) → Kontext %s
+
+en: rules + data
+de: Regeln + Daten
+
+en: shift
+de: Verschiebung
+
+en: steepness
+de: Steilheit
+
+en: target sin(x)
+de: Ziel sin(x)
+
+en: the computer finds
+de: der Computer findet
+
+en: the line <b><i>w·x + b</i></b>
+de: die Gerade <b><i>w·x + b</i></b>
+
+en: the neuron's output (activation)
+de: die Ausgabe des Neurons (Aktivierung)
+
+en: the parameter being updated
+de: der Parameter, der angepasst wird
+
+en: the query vector (what a token looks for)
+de: der Query-Vektor (wonach ein Token sucht)
+
+en: tiny neural net, MSE %s
+de: winziges neuronales Netz, MSE %s
+
+en: tokens: %s   ids: %s
+de: Tokens: %s   IDs: %s
+
+en: train MSE=%s   test MSE=%s
+de: Trainings-MSE=%s   Test-MSE=%s
+
+en: true value of point i
+de: wahrer Wert von Punkt i
+
+en: use when
+de: nimm es, wenn
+
+en: values of all tokens
+de: Values aller Tokens
+
+en: weight / slope
+de: Gewicht / Steigung
+
+en: weights and inputs
+de: Gewichte und Eingaben
+
+en: you provide
+de: du gibst
+
+en: σ(0) must be 0.5, σ(large)≈1, σ(−large)≈0; you got %s at z=0. Use 1/(1+np.exp(−z)).
+de: σ(0) muss 0,5 sein, σ(groß)≈1, σ(−groß)≈0; du hast %s bei z=0. Nimm 1/(1+np.exp(−z)).
+
+en: σ(0) should be 0.5, not 1. Don't forget the +1 in the denominator.
+de: σ(0) sollte 0,5 sein, nicht 1. Vergiss die +1 im Nenner nicht.
+
+en: 💻  Write it in code
+de: 💻  Schreib es als Code
+
+en: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b> — %s.</div>
+de: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b>: %s.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em'>Nothing was reset.</div>
+de: <div class='nbink' style='text-align:center;font-size:.9em'>Es wurde nichts zurückgesetzt.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Keep this code. Paste it back to restore:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+de: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Bewahre diesen Code auf. Füge ihn wieder ein, um den Stand herzustellen:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>New numbers from seed %d. Progress kept.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Neue Zahlen aus Seed %d. Der Fortschritt bleibt.</div>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>Reset: %d exercises open again.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Zurückgesetzt: %d Aufgaben sind wieder offen.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sure?</b> Clears answers and statistics of <b>this notebook</b> and locks the chapters. Seed, style and settings stay.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sicher?</b> Löscht Antworten und Statistik <b>dieses Notebooks</b> und sperrt die Kapitel wieder. Seed, Stil und Einstellungen bleiben.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>A whole number, 0 to 99999999.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Eine ganze Zahl von 0 bis 99999999.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>Could not save this seed here. Nothing changed.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Dieser Seed ließ sich hier nicht speichern. Es hat sich nichts geändert.</div>
+
+en: <div style='text-align:center;font-size:.85em;opacity:.8'>Now: <b>%s</b>. Each choice keeps its own progress.</div>
+de: <div style='text-align:center;font-size:.85em;opacity:.8'>Jetzt: <b>%s</b>. Jede Wahl behält ihren eigenen Fortschritt.</div>
+
+en: Both — calculate and code
+de: Beides: rechnen und programmieren
+
+en: Could not save this choice here.
+de: Diese Wahl ließ sich hier nicht speichern.
+
+en: Gentle — wide tolerance, full hints
+de: Behutsam: große Toleranz, ausführliche Hinweise
+
+en: How to use this notebook
+de: So benutzt du dieses Notebook
+
+en: Language · Sprache:
+de: Sprache:
+
+en: Only calculating
+de: Nur rechnen
+
+en: Only coding
+de: Nur programmieren
+
+en: Plain — text and figures only
+de: Nur lesen: Text und Abbildungen
+
+en: References and licence
+de: Quellen und Lizenz
+
+en: Restore from code
+de: Aus Code wiederherstellen
+
+en: Saved: %s from the next run.
+de: Gespeichert: ab dem nächsten Lauf %s.
+
+en: Show my progress code
+de: Meinen Fortschrittscode zeigen
+
+en: Strict — tight tolerance, minimal hints
+de: Streng: enge Toleranz, knappe Hinweise
+
+en: Use this seed
+de: Diesen Seed verwenden
+
+en: What you will be able to do
+de: Was du danach kannst
+
+en: Yes, reset
+de: Ja, zurücksetzen
+
+en: input x
+de: Eingabe x
+
+en: jupyterquiz not available (%s). Questions as text:
+de: jupyterquiz ist nicht verfügbar (%s). Die Fragen als Text:
+
+en: learning rate, the step size
+de: Lernrate, die Schrittweite
+
+en: not pinned: new numbers next run
+de: nicht festgehalten, im nächsten Lauf neue Zahlen
+
+en: paste a progress code here
+de: Fortschrittscode hier einfügen
+
+en: pinned: same numbers next run
+de: festgehalten, im nächsten Lauf dieselben Zahlen
+
+en: “%s” saved — it applies from the next run. ▶ rebuilds now.
+de: „%s“ gespeichert, gilt ab dem nächsten Lauf. ▶ baut jetzt neu auf.
+
+en: ↺  Reset this notebook
+de: ↺  Dieses Notebook zurücksetzen
+
+en: ▶  Rebuild now with this content
+de: ▶  Jetzt mit diesem Inhalt neu aufbauen
+
+en: ▶  Rebuild now · Jetzt neu aufbauen
+de: ▶  Jetzt neu aufbauen
+
+en: 🎲  New random seed
+de: 🎲  Neuer Zufalls-Seed
+
+# R9 (24.11.2026, Sase): Startseite der App auf Deutsch
+en: From a single line to attention, building the intuition by editing code yourself
+de: Von einer einzigen Zeile bis zur Attention: das Gespür dafür entsteht, indem du selbst Code änderst

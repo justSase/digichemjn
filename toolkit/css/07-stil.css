@@ -1,0 +1,44 @@
+/* 29.11.2026 (Sase, 01:53: „Es gibt keine Designs oder Skins mehr. Der einzige Stil ist der schlichte, minimale Stil, nur
+   Hell und Dunkel, überall gleich.“) — Werkstatt N. DER EINE STIL DER LAB-FASSUNG.
+   Ersetzt die frühere Stil-Datei (Nr. 07: Stile digi/minimal/cyber/fairy/retro) und die nie wiederhergestellten
+   D3-Dateien (Nr. 00 und 16). Die Tokens sind die des Lesers (15-reader.css, Tokens von digi, gleiche Namen und Werte): hell an body, dunkel an body.nbdark
+   (15-rail-theme.js: digi.thema, sonst das JupyterLab-Theme, sonst das System). Die Schriften sind dieselben wie im
+   Leser (Newsreader für Titel, Instrument Sans für Text und Bedienung, JetBrains Mono für Code) und reisen als data:-URLs
+   im Lab-Stylesheet (Zeile darunter, assemble.py). Alles andere — Flächen, Ecken, Bewegung — kommt aus 01–14 und liest
+   nur diese Tokens (--nbs-* und --nbplot-* zeigen auf die Tokens von digi). body trägt dazu die Klasse .nbstil (02-loading.js), damit Regeln den Stil benennen können. */
+/*@labfonts*/
+body{--f-titel:'Newsreader',Georgia,'Times New Roman',serif;--f-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;--s-xs:14px;--s-sm:15px;--s-ui:16px;--s-text:17px;--s-lesen:19px;--s-t3:21px;--s-t2:28px;--s-t1:42px;--s-anz:60px;--zh-eng:1.25;--zh-ui:1.4;--zh-text:1.55;--zh-lesen:1.65;--a1:4px;--a2:8px;--a3:12px;--a4:16px;--a5:24px;--a6:32px;--a7:48px;--a8:64px;--r1:6px;--r2:10px;--r3:14px;--r-voll:999px;--dauer:140ms;--kurve:cubic-bezier(.2,.7,.2,1);--breite-lesen:68ch;--grund:#f6f7f9;--flaeche:#ffffff;--flaeche-2:#eef0f4;--flaeche-3:#e3e7ed;--linie:#dde1e8;--linie-stark:#c7cdd7;--rand:#7f8896;--ink:#14171d;--ink-2:#4a5260;--ink-3:#5b6372;--auf-ink:#ffffff;--fokus:#2453c7;--ok:#146c39;--warn:#7d5900;--no:#b42318;--info:#2453c7;--ok-flaeche:rgba(23,119,63,.09);--warn-flaeche:rgba(138,99,0,.10);--no-flaeche:rgba(180,35,24,.08);--pf-zen:#b0157f;--pf-git:#5d3fd0;--pf-bau:#076b61;--pf-srv:#a84500;--pf-app:#1f53cc;--schatten:0 1px 2px rgba(20,23,29,.06);--schatten-hoch:0 12px 32px rgba(20,23,29,.14);--nbs-surf:var(--flaeche);--nbs-page:var(--grund);--nbs-ink:var(--ink);--nbs-quiet:var(--ink-2);--nbs-line:var(--linie);--nbs-track:var(--linie-stark);--nbs-acc:var(--pf-app);--nbs-acc2:var(--info);--nbs-lock:var(--ink-3);--nbs-bad:var(--no);--nbs-font:var(--f-text);--nbs-head:var(--f-titel);--nbs-mono:var(--f-mono);--nbs-r:var(--r2);--nbs-pill-r:var(--r-voll);--nbs-pill-ink:var(--ink);--nbs-tex:none;--nbplot-ink:var(--ink-2);--nbplot-acc:var(--pf-app);--nbplot-z:var(--no);--nbplot-sum:var(--ok);--nbplot-aux:var(--pf-git);--nbplot-warn:var(--warn);--nbplot-ghost:var(--ink-3);--nbplot-font:var(--f-text);}
+body.nbdark{--grund:#101318;--flaeche:#161a21;--flaeche-2:#1d222b;--flaeche-3:#252b36;--linie:#2b313c;--linie-stark:#3a4250;--rand:#646d7c;--ink:#e9ebef;--ink-2:#aab1bd;--ink-3:#8a93a1;--auf-ink:#101318;--fokus:#9ec1ff;--ok:#5fd18b;--warn:#f2c14e;--no:#ff7a70;--info:#9ec1ff;--ok-flaeche:rgba(95,209,139,.12);--warn-flaeche:rgba(242,193,78,.12);--no-flaeche:rgba(255,122,112,.12);--pf-zen:#ff6ad5;--pf-git:#ac95ff;--pf-bau:#34d6c3;--pf-srv:#ff9150;--pf-app:#6aa0ff;--schatten:0 1px 0 rgba(0,0,0,.25);--schatten-hoch:0 12px 32px rgba(0,0,0,.45);}
+/* Schrift wie im Leser: Text und Bedienung Instrument Sans, Titel Newsreader (die Kapitelzeile ohne Füllung: Tinte) */
+body.nbstil :is(.nbbox,.nblock,.nbtitle-card,#nbpanel-root){font-family:var(--nbs-font)}
+body.nbstil :is(.nbtitle .nbtitle-h,.nbtitle-card h1,.nbtitle-card h2,.nbbox h2,.nbbox h3){font-family:var(--nbs-head)!important;font-weight:600;letter-spacing:0}
+/* Bewegung (unverändert aus der früheren Stil-Datei: Leuchten, Aufklappen, Landen; bei prefers-reduced-motion aus) und der Startknopf des Deckblatts */
+body{--nbm-glow-dur:.36s;--nbm-glow-ease:ease-out;
+       --nbm-spin-dur:.5s;--nbm-spin-ease:cubic-bezier(.22,.61,.36,1);--nbm-grow-dur:.26s;
+       --nbm-fold-dur:.22s;--nbm-fold-ease:cubic-bezier(.34,.9,.35,1);
+       --nbm-fold-from:translateY(-6px);
+       --nbm-land-dur:1.2s;--nbm-land-ease:ease-out;
+       --nbm-trail-ms:1000;}
+@keyframes nbm-glow{0%%{--nbgrow:1;}
+45%%{--nbgrow:1.16;}
+100%%{--nbgrow:1;}
+}@keyframes nbm-fold{from{opacity:0;transform:var(--nbm-fold-from);}
+to{opacity:1;transform:none;}
+}@keyframes nbm-land{0%%{opacity:.45;}
+100%%{opacity:1;}
+}html body #nbpanel-root.vert .nbmap-node.here :is(.nbrail-dot,.nbchapdot,.nbsubdot,.nbsect,.nbvizmark,.nbcodemark){animation:nbm-glow var(--nbm-glow-dur) var(--nbm-glow-ease) 1;}
+html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node :is(.nbrail-dot,.nbvizmark,.nbcodemark){transition:--nbspin var(--nbm-spin-dur) var(--nbm-spin-ease),
+                 --nbgrow var(--nbm-grow-dur) var(--nbm-spin-ease),
+                 background .3s ease,border-color .3s ease!important;}
+html body :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-contents,html body :where([data-digichem],.nbrail-own) .lm-Collapse-contents,html body :where([data-digichem],.nbrail-own) .p-Collapse-contents{animation:nbm-fold var(--nbm-fold-dur) var(--nbm-fold-ease) backwards;}
+html body .nbjump-land > :is(.jupyter-widget-Collapse-header,.lm-Collapse-header),html body .nbjump-land > * > :is(.jupyter-widget-Collapse-header,.lm-Collapse-header){animation:nbm-land var(--nbm-land-dur) var(--nbm-land-ease) 1;}
+html body .ref-flash{animation:refflash var(--nbm-land-dur) var(--nbm-land-ease) 1;}
+@media (prefers-reduced-motion:reduce){html body #nbpanel-root.vert .nbmap-node.here :is(.nbrail-dot,.nbchapdot,.nbsubdot,.nbsect,.nbvizmark,.nbcodemark),html body :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-contents,html body :where([data-digichem],.nbrail-own) .lm-Collapse-contents,html body :where([data-digichem],.nbrail-own) .p-Collapse-contents,html body .ref-flash,html body .nbjump-land > :is(.jupyter-widget-Collapse-header,.lm-Collapse-header),html body .nbjump-land > * > :is(.jupyter-widget-Collapse-header,.lm-Collapse-header){animation:none!important;}
+html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node :is(.nbrail-dot,.nbvizmark,.nbcodemark){transition:none!important;}
+body{--nbm-trail-ms:0;}
+html body :is([data-digichem],.nbrail-own,#nbpanel-root,.nbhelp,.nbhelp-back,.nbtip),html body :is([data-digichem],.nbrail-own,#nbpanel-root,.nbhelp,.nbhelp-back,.nbtip) *,html body :is([data-digichem],.nbrail-own,#nbpanel-root,.nbhelp,.nbhelp-back,.nbtip) *::before,html body :is([data-digichem],.nbrail-own,#nbpanel-root,.nbhelp,.nbhelp-back,.nbtip) *::after,html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root *,html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root *::before,html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root *::after{transition:none!important;animation:none!important;}
+}html body:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover .nbcover-play{position:relative!important;padding:0!important;
+      font-size:0!important;line-height:0!important;text-indent:0!important;}
+html body:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) .nbcover .nbcover-play::before{content:'';position:absolute;left:50%%;top:50%%;width:26px;height:30px;margin:-15px 0 0 -13px;
+      background:currentColor;
+      -webkit-clip-path:polygon(0 0,100%% 50%%,0 100%%);clip-path:polygon(0 0,100%% 50%%,0 100%%);}

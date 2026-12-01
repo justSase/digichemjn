@@ -1,7 +1,7 @@
 # E17.1 (2026-10-02, Inhalt) — Complex Numbers auf Deutsch.
 # Eine Zeile "en:" (das englische Literal, genau wie im Quelltext; \n = Zeilenumbruch),
 # darunter "de:". Der Build (toolkit/i18n.py) prüft je Paar: gleiche %-Platzhalter,
-# gleiche HTML-Tags, gleiche Zahlen. Anrede: Sie (E22.2). Zahlen im Text mit Dezimalkomma, in <code> mit Punkt; die Eingabefelder nehmen beides.
+# gleiche HTML-Tags, gleiche Zahlen. Anrede: du (Sase, 22.11.2026; vorher Sie, E22.2). Zahlen im Text mit Dezimalkomma, in <code> mit Punkt; die Eingabefelder nehmen beides.
 # ⎵ = ein Leerzeichen am Anfang oder Ende des Literals (sichtbar, damit es kein Werkzeug still entfernt).
 # Was hier fehlt, bleibt Englisch (Literaturangaben, Code, Formeln, Zeichen wie Re(z) =).
 
@@ -19,10 +19,10 @@ en: Second chapter title (placeholder)
 de: Zweiter Kapiteltitel (Platzhalter)
 
 en: <b>Compute y for x = 3.</b>
-de: <b>Berechnen Sie y für x = 3.</b>
+de: <b>Berechne y für x = 3.</b>
 
 en: <b>Compute y for x = 4.</b>
-de: <b>Berechnen Sie y für x = 4.</b>
+de: <b>Berechne y für x = 4.</b>
 
 en: Third chapter title (placeholder)
 de: Dritter Kapiteltitel (Platzhalter)
@@ -34,24 +34,24 @@ en: Fifth chapter title (placeholder)
 de: Fünfter Kapiteltitel (Platzhalter)
 
 en: <b>Pick the right statement.</b>
-de: <b>Wählen Sie die richtige Aussage.</b>
+de: <b>Wähle die richtige Aussage.</b>
 
 en: <b>Turn the arrow by half a circle.</b>
-de: <b>Drehen Sie den Pfeil um einen halben Kreis.</b>
+de: <b>Dreh den Pfeil um einen halben Kreis.</b>
 
 en: <b>Steer the point into the circle.</b>
-de: <b>Steuern Sie den Punkt in den Kreis.</b>
+de: <b>Steuere den Punkt in den Kreis.</b>
 
 # E28: Rückmeldungen der Aufgaben (deutsche Zahlen mit Komma, py_e22 E22.2b)
 
 en: Not yet. Put x = 3 into y = a·x. You entered %g.
-de: Noch nicht. Setzen Sie x = 3 in y = a·x ein. Sie haben %g eingegeben.
+de: Noch nicht. Setze x = 3 in y = a·x ein. Du hast %g eingegeben.
 
 en: Correct: y = %d · 3 = %d.
 de: Richtig: y = %d · 3 = %d.
 
 en: Not yet. Put x = 4 into y = a·x. You entered %g.
-de: Noch nicht. Setzen Sie x = 4 in y = a·x ein. Sie haben %g eingegeben.
+de: Noch nicht. Setze x = 4 in y = a·x ein. Du hast %g eingegeben.
 
 en: Correct: y = %d · 4 = %d.
 de: Richtig: y = %d · 4 = %d.
@@ -60,10 +60,10 @@ en: Correct: a positive slope makes y grow (placeholder).
 de: Richtig: Eine positive Steigung lässt y wachsen (Platzhalter).
 
 en: Not yet. Look at the sign of a in the figure (placeholder).
-de: Noch nicht. Achten Sie auf das Vorzeichen von a in der Abbildung (Platzhalter).
+de: Noch nicht. Achte auf das Vorzeichen von a in der Abbildung (Platzhalter).
 
 en: Not yet. Turning by half a circle adds π (placeholder). You entered %g.
-de: Noch nicht. Eine halbe Drehung addiert π (Platzhalter). Sie haben %g eingegeben.
+de: Noch nicht. Eine halbe Drehung addiert π (Platzhalter). Du hast %g eingegeben.
 
 en: Correct: %.2f + π, any full turn more or less is the same angle.
 de: Richtig: %.2f + π; eine volle Drehung mehr oder weniger ist derselbe Winkel.
@@ -72,7 +72,7 @@ en: On target (placeholder).
 de: Im Ziel (Platzhalter).
 
 en: Off by %.2f. Move x first, then y (placeholder).
-de: Um %.2f daneben. Verschieben Sie zuerst x, dann y (Platzhalter).
+de: Um %.2f daneben. Verschiebe zuerst x, dann y (Platzhalter).
 
 # E29 P1 (2026-10-12): alles auf dem Cover zweisprachig — Untertitel, Abbildungs- und Aufgabennamen
 en: Series &mdash; Section (placeholder)
@@ -116,10 +116,10 @@ de: Lernziel 2 (Platzhalter)
 
 # E29 P1 (Hauptwerkstatt 12.10., beim Zusammenführen): Namen der Abschnitte in Einführung/Anhang (Zeitleiste, Hover-Box)
 en: How to use this notebook
-de: So benutzen Sie dieses Notebook
+de: So benutzt du dieses Notebook
 
 en: What you will be able to do
-de: Was Sie danach können
+de: Was du danach kannst
 
 en: The route through this notebook
 de: Der Weg durch dieses Notebook
@@ -132,13 +132,13 @@ de: Fazit
 
 # E30 A1 — the conclusion as a text (conclusion.py)
 en: Summary (placeholder). In full sentences, what the chapters established and how they build on each other: the first chapter introduced the idea and its formula, the second applied it to a picture, and the exercises practised the step that matters. Write it as one line of argument, not as a list of topics.
-de: Zusammenfassung (Platzhalter). In ganzen Sätzen, was die Kapitel gezeigt haben und wie sie aufeinander aufbauen: Das erste Kapitel hat die Idee und ihre Formel eingeführt, das zweite hat sie auf ein Bild angewandt, und die Aufgaben haben den entscheidenden Schritt geübt. Schreiben Sie es als einen Gedankengang, nicht als Liste von Themen.
+de: Zusammenfassung (Platzhalter). In ganzen Sätzen, was die Kapitel gezeigt haben und wie sie aufeinander aufbauen: Das erste Kapitel hat die Idee und ihre Formel eingeführt, das zweite hat sie auf ein Bild angewandt, und die Aufgaben haben den entscheidenden Schritt geübt. Schreib es als einen Gedankengang, nicht als Liste von Themen.
 
 en: Context (placeholder). Where the result stands: what it means for the lecture, the lab or a neighbouring field, which assumption it rests on, and what it does not cover.
 de: Einordnung (Platzhalter). Wo das Ergebnis steht: was es für die Vorlesung, das Labor oder ein Nachbarfach bedeutet, auf welcher Annahme es beruht und was es nicht abdeckt.
 
 en: Outlook (placeholder). What comes next: the question this notebook leaves open, the notebook that follows in the series, and one thing to try on your own with the code of the exercises.
-de: Ausblick (Platzhalter). Wie es weitergeht: die Frage, die dieses Notebook offenlässt, das nächste Notebook der Reihe und eine Sache, die Sie mit dem Code der Aufgaben selbst ausprobieren können.
+de: Ausblick (Platzhalter). Wie es weitergeht: die Frage, die dieses Notebook offenlässt, das nächste Notebook der Reihe und eine Sache, die du mit dem Code der Aufgaben selbst ausprobieren kannst.
 
 # E30 B2 — the template's German was incomplete (howto, ⚙ controls, goals, glossary): pairs as in Complex/Modeling
 en: <b>Glossary</b>
@@ -211,7 +211,7 @@ en: Restore from code
 de: Aus Code wiederherstellen
 
 en: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Keep this code. Paste it back to restore:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
-de: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Bewahren Sie diesen Code auf. Fügen Sie ihn wieder ein, um den Stand herzustellen:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+de: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Bewahre diesen Code auf. Füge ihn wieder ein, um den Stand herzustellen:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
 
 en: Seed:
 de: Seed:
@@ -241,7 +241,7 @@ en: <div class='nbwarn' style='text-align:center;font-size:.9em'>Could not save 
 de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Dieser Seed ließ sich hier nicht speichern. Es hat sich nichts geändert.</div>
 
 en: <b>Every chapter:</b> an idea with its formula, a <b>Visualisation</b>, one <b>Practice</b> exercise.<br><br><b>No programming needed.</b> Type a number, pick an option or move the sliders, then press <i>Check</i>. A wrong answer gets a hint, never the answer.<br><br><b>Coding is optional.</b> The fold <i>write it in code</i> unlocks the same step. If you skip it, you lose nothing.<br><br><b>Chapters open one by one.</b> Answer, or press <i>Skip for now</i>. The timeline shows what you skipped. The lock only sets your pace; it is not a grade.
-de: <b>Jedes Kapitel:</b> eine Idee mit ihrer Formel, eine <b>Visualisierung</b> und eine <b>Übungsaufgabe</b>.<br><br><b>Programmieren ist nicht nötig.</b> Tippen Sie eine Zahl ein, wählen Sie eine Antwort oder bewegen Sie die Schieberegler und drücken Sie dann <i>Prüfen</i>. Eine falsche Antwort bekommt einen Hinweis, nie die Lösung.<br><br><b>Programmieren ist freiwillig.</b> Der Abschnitt <i>in Code schreiben</i> schaltet denselben Schritt frei. Wenn Sie ihn auslassen, verpassen Sie nichts.<br><br><b>Die Kapitel öffnen sich nacheinander.</b> Antworten Sie oder drücken Sie <i>Vorerst überspringen</i>. Die Zeitleiste zeigt, was Sie übersprungen haben. Die Sperre gibt nur Ihr Tempo vor; sie ist keine Note.
+de: <b>Jedes Kapitel:</b> eine Idee mit ihrer Formel, eine <b>Visualisierung</b> und eine <b>Übungsaufgabe</b>.<br><br><b>Programmieren ist nicht nötig.</b> Tippe eine Zahl ein, wähle eine Antwort oder bewege die Schieberegler und drücke dann <i>Prüfen</i>. Eine falsche Antwort bekommt einen Hinweis, nie die Lösung.<br><br><b>Programmieren ist freiwillig.</b> Der Abschnitt <i>in Code schreiben</i> schaltet denselben Schritt frei. Wenn du ihn auslässt, verpasst du nichts.<br><br><b>Die Kapitel öffnen sich nacheinander.</b> Antworte oder drücke <i>Vorerst überspringen</i>. Die Zeitleiste zeigt, was du übersprungen hast. Die Sperre gibt nur dein Tempo vor; sie ist keine Note.
 
 en: output
 de: Ergebnis
@@ -250,7 +250,7 @@ en: step
 de: Schritt
 
 en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. So you can check every one of them yourself.<br><br><b>No programming is required.</b> This is a <i>%s</i> notebook. In this standard, the objectives are the concepts, the physics and the critical check, not the implementation. You solve every exercise by entering numbers, choosing an option or moving sliders. Each exercise also has a clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to write the formula in Python. It unlocks the same step, and you never need it to get through.</div>
-de: Wenn Sie dieses Notebook durchgearbeitet haben, können Sie:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So können Sie jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> Dies ist ein <i>%s</i>-Notebook. In diesem Standard sind die Lernziele die Begriffe, die Physik und die kritische Prüfung, nicht die Umsetzung in Code. Jede Aufgabe lösen Sie, indem Sie Zahlen eingeben, eine Antwort wählen oder Schieberegler bewegen. Jede Aufgabe hat außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die die Formel in Python schreiben möchten. Er schaltet denselben Schritt frei, und Sie brauchen ihn nie, um durchzukommen.</div>
+de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So kannst du jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> Dies ist ein <i>%s</i>-Notebook. In diesem Standard sind die Lernziele die Begriffe, die Physik und die kritische Prüfung, nicht die Umsetzung in Code. Jede Aufgabe löst du, indem du Zahlen eingibst, eine Antwort wählst oder Schieberegler bewegst. Jede Aufgabe hat außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die die Formel in Python schreiben möchten. Er schaltet denselben Schritt frei, und du brauchst ihn nie, um durchzukommen.</div>
 
 # E30 B2 — the metadata of _setup.py in English, German here
 en: Series, section (placeholder)
@@ -302,3 +302,200 @@ de: Idee: x und y bewegen den Punkt unabhängig voneinander (Platzhalter).
 
 en: Working: set x to the circle's centre first (placeholder).
 de: Rechnung: zuerst x auf die Mitte des Kreises stellen (Platzhalter).
+
+# R5 (22.11.2026, Werkstatt R5-Notebooks): die Programmieraufgaben und ihre Prüfsätze (Lücke R4) und die übrigen
+# Platzhalter der Kapitel auf Deutsch (du-Form). Code, Formeln und Parameter (upper left) bleiben, wie sie sind.
+
+en: Only calculating
+de: Nur rechnen
+
+en: Only coding
+de: Nur programmieren
+
+en: Placeholder: the route through this notebook in three to five sentences — where it starts, what each chapter adds, where it ends.
+de: Platzhalter: der Weg durch dieses Notebook in drei bis fünf Sätzen – wo er beginnt, was jedes Kapitel hinzufügt, wo er endet.
+
+en: Placeholder: the idea of this chapter in two to four sentences
+de: Platzhalter: die Idee dieses Kapitels in zwei bis vier Sätzen
+
+en: slope (placeholder)
+de: Steigung (Platzhalter)
+
+en: Placeholder: what the slider shows and what to look for.
+de: Platzhalter: was der Regler zeigt und worauf du achten sollst.
+
+en: <div>Your personal value is <b>a =⎵
+de: <div>Dein persönlicher Wert ist <b>a =⎵
+
+en: Write <code>y_von(a, x)</code> that returns a·x. Example: <code>y_von(2, 3)</code> → <code>6</code>.
+de: Schreibe <code>y_von(a, x)</code>, die a·x zurückgibt. Beispiel: <code>y_von(2, 3)</code> → <code>6</code>.
+
+en: Define a function y_von(a, x).
+de: Definiere eine Funktion y_von(a, x).
+
+en: y_von(%g, %g) should be %g.
+de: y_von(%g, %g) sollte %g sein.
+
+en: y_von(%g, %g) raised %r.
+de: y_von(%g, %g) brach mit %r ab.
+
+en: Correct.
+de: Richtig.
+
+en: Placeholder: the one statement to take away from this chapter.
+de: Platzhalter: die eine Aussage, die du aus diesem Kapitel mitnimmst.
+
+en: Placeholder: what the figure shows and what to look for.
+de: Platzhalter: was die Abbildung zeigt und worauf du achten sollst.
+
+en: Placeholder: one sentence that links this chapter to the previous one.
+de: Platzhalter: ein Satz, der dieses Kapitel mit dem vorigen verbindet.
+
+en: Placeholder: the idea of this chapter, now with a constant
+de: Platzhalter: die Idee dieses Kapitels, jetzt mit einer Konstanten
+
+en: fixed offset (placeholder)
+de: fester Versatz (Platzhalter)
+
+en: value at x = 0 (placeholder)
+de: Wert bei x = 0 (Platzhalter)
+
+en: <b>Placeholder limit:</b> where this simple model stops being right.
+de: <b>Platzhalter Grenze:</b> wo dieses einfache Modell nicht mehr stimmt.
+
+en: Placeholder: two sliders and a menu. The table lists what each control does.
+de: Platzhalter: zwei Regler und ein Menü. Die Tabelle zeigt, was jedes Bedienelement tut.
+
+en: what it changes
+de: was es ändert
+
+en: offset (placeholder)
+de: Versatz (Platzhalter)
+
+en: line or curve (placeholder)
+de: Gerade oder Kurve (Platzhalter)
+
+en: y grows with x (placeholder)
+de: y wächst mit x (Platzhalter)
+
+en: y stays constant (placeholder)
+de: y bleibt gleich (Platzhalter)
+
+en: y falls with x (placeholder)
+de: y fällt mit x (Platzhalter)
+
+en: <div>Placeholder: what the reader should decide, in one or two sentences.</div>
+de: <div>Platzhalter: was du entscheiden sollst, in ein oder zwei Sätzen.</div>
+
+en: For a &gt; 0, what does y do?
+de: Was macht y für a &gt; 0?
+
+en: Write <code>zunahme(a)</code> that returns <code>True</code> when y grows with x.
+de: Schreibe <code>zunahme(a)</code>, die <code>True</code> zurückgibt, wenn y mit x wächst.
+
+en: Define a function zunahme(a).
+de: Definiere eine Funktion zunahme(a).
+
+en: zunahme(%g) should be %s.
+de: zunahme(%g) sollte %s sein.
+
+en: zunahme(%g) raised %r.
+de: zunahme(%g) brach mit %r ab.
+
+en: Key message (placeholder)
+de: Kernaussage (Platzhalter)
+
+en: Placeholder: the key message of this chapter and its link to chapter 3.
+de: Platzhalter: die Kernaussage dieses Kapitels und ihre Verbindung zu Kapitel 3.
+
+en: Placeholder: an angle φ is only fixed up to full turns,⎵
+de: Platzhalter: Ein Winkel φ ist nur bis auf volle Drehungen festgelegt,⎵
+
+en: length (placeholder)
+de: Länge (Platzhalter)
+
+en: angle in rad (placeholder)
+de: Winkel in rad (Platzhalter)
+
+en: <div style='text-align:center'>step %d of 3 (placeholder)</div>
+de: <div style='text-align:center'>Schritt %d von 3 (Platzhalter)</div>
+
+en: Placeholder: <b>top</b> steps through prepared frames, <b>bottom</b> has three sliders.
+de: Platzhalter: <b>oben</b> gehst du durch vorbereitete Bilder, <b>unten</b> gibt es drei Regler.
+
+en: <div>Your angle is⎵
+de: <div>Dein Winkel ist⎵
+
+en: . Enter the new angle in rad.</div>
+de: . Gib den neuen Winkel in rad ein.</div>
+
+en: Write <code>halb(phi)</code> that returns φ + π in [0, 2π).
+de: Schreibe <code>halb(phi)</code>, die φ + π in [0, 2π) zurückgibt.
+
+en: Define a function halb(phi).
+de: Definiere eine Funktion halb(phi).
+
+en: halb(%g) should be %.4f.
+de: halb(%g) sollte %.4f sein.
+
+en: halb(%g) raised %r.
+de: halb(%g) brach mit %r ab.
+
+en: Placeholder: an angle and the same angle plus 2π are one direction.
+de: Platzhalter: Ein Winkel und derselbe Winkel plus 2π sind eine Richtung.
+
+en: Placeholder: a chapter without a single formula box, with a fixed picture and code to run.
+de: Platzhalter: ein Kapitel ohne Formelkasten, mit einem festen Bild und Code zum Ausführen.
+
+en: value (placeholder)
+de: Wert (Platzhalter)
+
+en: doppelt(3) should be 6.
+de: doppelt(3) sollte 6 sein.
+
+en: Placeholder: one worked solution.
+de: Platzhalter: eine ausgearbeitete Lösung.
+
+en: <div>Placeholder: what to move and why. Then press the button.</div>
+de: <div>Platzhalter: was du verschieben sollst und warum. Dann drück den Knopf.</div>
+
+en: Write <code>abstand(x, y, tx, ty)</code> that returns the distance to the target.
+de: Schreibe <code>abstand(x, y, tx, ty)</code>, die den Abstand zum Ziel zurückgibt.
+
+en: Define a function abstand(x, y, tx, ty).
+de: Definiere eine Funktion abstand(x, y, tx, ty).
+
+en: abstand%s should be %.3f.
+de: abstand%s sollte %.3f sein.
+
+en: abstand%s raised %r.
+de: abstand%s brach mit %r ab.
+
+en: Placeholder: what hitting the target shows.
+de: Platzhalter: was das Treffen des Ziels zeigt.
+
+en: term 1
+de: Begriff 1
+
+en: explanation (placeholder)
+de: Erklärung (Platzhalter)
+
+en: 1 · exercise
+de: 1 · Aufgabe
+
+en: 2 · exercise
+de: 2 · Aufgabe
+
+en: 3 · exercise
+de: 3 · Aufgabe
+
+en: 4 · exercise
+de: 4 · Aufgabe
+
+en: 5 · exercise
+de: 5 · Aufgabe
+
+# R9 (24.11.2026, Dirigent): Code-Vorlagen der Programmieraufgaben mit deutschen Kommentaren
+# k01.py (R9: Kommentar der Code-Vorlage)
+en: def y_von(a, x):\n    # return a·x\n    return ...\n
+de: def y_von(a, x):\n    # gib a·x zurück\n    return ...\n

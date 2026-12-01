@@ -33,7 +33,7 @@ def _read_m07(degree=3):
     fit = _fit_m07(degree)
     trn = float(np.mean((_m07yt - fit(_m07xt))**2)); tst = float(np.mean((_m07yv - fit(_m07xv))**2))
     return readout([("degree", "%d" % int(degree)), ("train MSE", "%.3f" % trn),
-                    ("test MSE", "%.3f" % tst), ("gap", "%.3f" % (tst - trn))])
+                    ("test MSE", "%.3f" % tst), (_nbL("gap", "Abstand"), "%.3f" % (tst - trn))])
 
 viz = [viz_intro_box("",
         "Blue points are the training half, red points the held-out test half. The green curve is a "
@@ -89,7 +89,7 @@ practice = [
       + "<div>A polynomial reached <b>MSE = %g</b> on its training half. On three held-out points "
         "(simulated) it predicts <b>ŷ = %s</b>, where the observations were <b>y = %s</b>. Compute the "
         "test MSE and the gap.</div>" % (_q7tr, ", ".join("%g" % x for x in _q7p), ", ".join("%g" % x for x in _q7y)))),
-  numeric_answer([("m", "test MSE ="), ("g", "gap =")], _ans_t7, task="t7"),
+  numeric_answer([("m", "test MSE ="), ("g", "gap =")], _ans_t7, task="t7", answer=lambda: {"m": (_Q7, _tol_m(_Q7)), "g": (_Q7g, _tol_m(_Q7g))}),
   hint_steps("t7", lambda: [
     "The test MSE is the <i>mean</i> of the squared errors on the held-out points. For each point, error "
     "= observed − predicted. Square each error, add, and divide by the number of points. The gap is test "

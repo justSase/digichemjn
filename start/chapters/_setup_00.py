@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------------------
 # DigiChemJN · Notebook 0 — "Start here" — domain setup
 # The notebook whose subject is the notebooks themselves. Everything a reader
-# learns here is demonstrated on the page they are reading: the boxes, the
-# folds, the exercises, the locks and the panel are not screenshots, they are
-# the live objects.
+# learns here is demonstrated on the page they are reading: the chapters, the
+# figures, the exercises and the locks are not screenshots, they are the real thing.
+# R5 (22.11.2026): built from the Vorlage, chapters rewritten for the reading window (R4 reader).
 # ---------------------------------------------------------------------------
 
 use_profile("biophysics")
@@ -19,16 +19,17 @@ set_metadata(
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",
-    version="0.9 (pre-release)",
+    version=NB_VERSION,
     date="2026-09",
     doi="",
     repo="",
     audience="Everyone opening a DigiChemJN notebook for the first time — "
              "students and teaching staff alike",
     prerequisites="None. No mathematics, no programming, no account.",
-    duration="25–40 minutes",
-    keywords=["OER", "Jupyter", "JupyterLite", "Pyodide", "ipywidgets",
-              "self-assessment", "flipped classroom", "DigiChemJN", "onboarding"],
+    prerequisites_de="Keins. Keine Mathematik, kein Programmieren, kein Konto.",   # R9: Vorwissen auf Deutsch (Startseite der App)
+    # duration: not typed — time_budget() counts it (refs.py writes it in)
+    keywords=["OER", "Jupyter", "reading window", "self-assessment", "flipped classroom",
+              "DigiChemJN", "onboarding"],
     source="DigiChemJN toolkit, chapter_template.py (TOOLKIT_VERSION %s)" % TOOLKIT_VERSION,
 )
 inject_style()
@@ -37,7 +38,8 @@ inject_style()
 # Same mechanism as every other notebook in the catalogue, and for the same
 # reason: the reader should SEE that the numbers are theirs, here, on the one
 # page where the mechanism itself is the subject.
-ST_SEED = int(_NBID, 16) % 100000
+ST_SEED = notebook_seed(int(_NBID, 16) % 100000)
+ST_MODE = notebook_mode()          # R3 · 18: read once, before the first chapter
 _rng = np.random.default_rng(ST_SEED)
 
 TV = dict(
@@ -54,19 +56,33 @@ if TV["open"] < 1:                                    # keep the arithmetic sane
 
 # --- the tasks, declared up front so the progress strip is complete --------
 # (key, label, anchor of the chapter the exercise lives in)
-register_tasks([
-    ("t1", "1 · two cells",        "ch1"),
-    ("t2", "2 · anatomy",          "ch2"),
-    ("t3", "3 · checking",         "ch3"),
-    ("t4", "4 · locks",            "ch4"),
-    ("t5", "5 · the rail",         "ch5"),
-    ("t6", "6 · progress code",    "ch6"),
-    ("t7", "7 · making it yours",  "ch7"),
-    ("q1", "8 · multiple choice",  "quiz"),
-    ("b1", "9 · your own chapter", "byod"),
+register_goals([
+ ("K1", "basic", "run a DigiChemJN notebook and get it back after closing the tab"),
+ ("K1", "basic", "name the parts of a chapter — key message, idea, figure, exercise, takeaway — and say what each is for"),
+ ("K3", "basic", "find your way with Contents, Search and Display, on a laptop and on a phone"),
+ ("K4", "intermediate", "use the checking deliberately: answer, read the hint, set the accuracy, skip on purpose "
+                        "rather than by accident"),
+ ("K5", "intermediate", "explain why the locks are pacing and not assessment, and what that implies for how much a "
+                        "progress figure is worth"),
+ ("K4", "intermediate", "carry your progress to another browser or device with the progress code"),
+ ("K6", "advanced", "judge whether a piece of teaching material fits this format, and describe how you would "
+                    "restructure it if it did"),
 ])
 
-# --- quiz ------------------------------------------------------------------
+# (key, short label, chapter anchor, name on the timeline) — E25.l as in Complex: the quiz and "your own chapter"
+# are not built for now (quiz.py, byod.py stay)
+register_tasks([
+    ("t1", "1 · two cells",          "ch1", "What survives a reload"),
+    ("t2", "2 · anatomy",            "ch2", "Why the axes stay fixed"),
+    ("t3", "3 · checking",           "ch3", "Open exercises and pass rate"),
+    ("t4", "4 · locks",              "ch4", "What Skip does"),
+    ("t5", "5 · contents, display",  "ch5", "The controls on a phone"),
+    ("t6", "6 · progress code",      "ch6", "What the progress code is"),
+    ("t7", "7 · making it yours",    "ch7", "What the licence asks"),
+])
+
+set_time_rule(chapter=3, task=5, figure=2, coding=10)
+
 QUIZ = [
  {"question": "You close the browser tab and open the notebook again the next day. "
               "What do you see, and what do you do?",

@@ -9,7 +9,10 @@ def render(k=3):
     # pure-numpy k-means (Lloyd's algorithm) with several restarts — keep the best
     # (lowest inertia); no scikit-learn, so it runs anywhere
     k = int(k)
-    blobs = np.vstack([rng.normal(c, 0.45, (60, 2)) for c in ([0, 0], [3, 3], [0, 3])])
+    # R5 (22.11.2026): the points from a generator of their own — the shared `rng` gave new points at every move of
+    # the slider, so the picture changed although k did not (tests/test_fixed.py: axis limits vary)
+    _r10 = np.random.default_rng(10)
+    blobs = np.vstack([_r10.normal(c, 0.45, (60, 2)) for c in ([0, 0], [3, 3], [0, 3])])
     def _one(seed):
         r = np.random.default_rng(seed)
         centers = blobs[r.choice(len(blobs), k, replace=False)].copy()
@@ -28,6 +31,8 @@ def render(k=3):
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.scatter(blobs[:, 0], blobs[:, 1], c=labels, cmap="tab10", s=18)
     ax.scatter(centers[:, 0], centers[:, 1], c="black", marker="X", s=140)
+    # R5 (22.11.2026): FIXED AXES (tests/test_fixed.py) — the frame no longer follows the data while you drag
+    ax.set_xlim(-1.6, 4.6); ax.set_ylim(-1.6, 4.6)
     ax.set_title("k-means, k=%d (inertia %s)" % (k, fnum(inertia))); ax.grid(alpha=.3)
     return fig
 
@@ -46,4 +51,4 @@ interp = interpretation_box(
     "groups and too large a <b><i>k</i></b> splits them. Choosing <b><i>k</i></b> is the hard part of "
     "clustering, so use the elbow or silhouette method rather than guesswork (verify the AI).")
 
-build_chapter(8, "Unsupervised learning: Clustering", info=info, viz=viz, interp=interp)
+build_chapter(8, "Unsupervised learning: Clustering", figure="k-means on unlabelled points", info=info, viz=viz, interp=interp)

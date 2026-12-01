@@ -1053,7 +1053,7 @@
           var sH = Math.max(0, segs[ti][1] - segs[ti][0]) + 'px';
           if (sg.style.top !== sTop) sg.style.top = sTop;
           if (sg.style.height !== sH) sg.style.height = sH;
-          var bgO = segs[ti][2] === 'own' ? 'var(--nbxp2, var(--nbskin-acc2, #2c6e91))' : '';
+          var bgO = segs[ti][2] === 'own' ? 'var(--nbxp2, var(--nbs-acc2, #2c6e91))' : '';
           if (sg.style.background !== bgO && (bgO || sg.style.background)) sg.style.background = bgO;
         }
         // Standing on its side the segments ARE the lane, so the one-piece green
@@ -1329,7 +1329,7 @@
       // 2026-09-29 (E6.6, Struktur) — THE LENS GOES UP, right beside ⛶ in the
       // top corner (last in the list, placed out of the column below); the
       // lower corner closes up without it.
-      var NB_CORNER_TL = ['.nbbtn.nbfull', '.nbbtn.nbtheme', '.nbbtn.nbskin', '.nbzoomgrp'];
+      var NB_CORNER_TL = ['.nbbtn.nbfull', '.nbzoomgrp'];      // 29.11.2026: kein ◐ mehr (hell/dunkel = die Umgebung)
       // E17.2 (2026-10-02): 📚 is part of the 👤 window now. It keeps its
       // place in the corner (the re-render's shape check counts it, and the
       // stylesheet's contract hides `.nbcorner .nbbtn.nbseries`, css-E17.2)
@@ -1466,10 +1466,10 @@
                       'max-height': maxH + 'px', 'overflow-y': 'auto',
                       width: dw + 'px',
                       'pointer-events': open ? 'auto' : 'none', 'box-sizing': 'border-box',
-                      'border-radius': '12px', background: 'var(--nbskin-surf, #ffffff)',
+                      'border-radius': '12px', background: 'var(--nbs-surf, #ffffff)',
                       'box-shadow': open ? '0 6px 22px rgba(0,0,0,.22)' : 'none',
                       padding: open ? '10px 14px' : '0 14px',
-                      border: open ? '1px solid var(--nbskin-line, #d6e2ec)' : '0'});
+                      border: open ? '1px solid var(--nbs-line, #d6e2ec)' : '0'});
           // 2026-10-02 (E21.3/E21.10, Applikation) — A SHUT WINDOW TAKES NO
           // CLICK. Shut, the drawer is only transparent (opacity 0) and keeps
           // its box beside the corner, in the middle of the page; its own
@@ -1498,7 +1498,6 @@
         var open = host.classList.contains('open'), op = open ? cornerOpener(host, dock) : null;
         [].forEach.call(dock.querySelectorAll('.nbcorner .nbbtn'), function(b){
           var on = b === op;
-          if (b.classList.contains('nbtheme')) on = document.body.classList.contains('nbdark');
           if (b.classList.contains('nbfull')) on = !!document.fullscreenElement;
           var v = on ? 'true' : 'false';
           if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v);

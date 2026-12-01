@@ -1,3 +1,7 @@
+> **29.11.2026 (Werkstatt N, Runde 6, Sase):** Die alten Prüfungen, die Stile (Skins) oder das alte Lab-Panel voraussetzen, liegen
+> jetzt in `tests/alt/` (gleiche Pfade: `tests/alt/lab_*.py`, `tests/alt/regress/…`, auch `run.py` und `scripts.txt`) — verschoben,
+> nicht gelöscht. Hier bleiben die Prüfungen des Lesers (r4/r7/r9/r_leser_v189, vorschlag_*, kein_skin, kein_schalter u. a.).
+
 # tests/regress — was der Nutzer schon abgenommen hat (E21.0)
 
 **Pflicht ab E21:** jede Werkstatt vor dem Abliefern, die Hauptwerkstatt nach **jedem** Zusammenführen und vor **jedem**

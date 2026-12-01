@@ -137,7 +137,7 @@ for path in NBS:
                        if not l.lstrip().startswith("#"))
     if "\U0001F512" in _nocom or "\U0001F513" in _nocom:
         fails.append("a padlock emoji is still written into the MARKUP")
-    for _probe in ("--nbskin-lock", ".nbmap-node.locked .nbchapdot::before",
+    for _probe in ("--nbs-lock", ".nbmap-node.locked .nbchapdot::before",   # 29.11.2026: --nbskin-* heißt --nbs-*
                    ".nbcodemark.cd-current .nbdotg::before"):
         if _probe not in _c:
             fails.append("the drawn lock is missing from the stylesheet (%r)" % _probe)
@@ -149,11 +149,13 @@ for path in NBS:
     # the controls must be in the panel
     # 2026-09-24ao: `nbgui-lab` (the panel's own size control) is gone — with
     # the names off the rail there was nothing in a wide panel to look at.
-    for c in ("nbfull", "nbtheme", "nbprofile", "nbzoom-lab"):
+    for c in ("nbfull", "nbprofile", "nbzoom-lab"):
         if c not in G["_prog_html"](): fails.append("control %r missing from the panel" % c)
+    # 29.11.2026 (Runde 4): kein ◐ mehr — hell/dunkel bestimmt die Umgebung
+    if "nbtheme" in G["_prog_html"](): fails.append("the light/dark button is back in the panel")
     if "nbgui-lab" in G["_prog_html"]():
         fails.append("the panel size control is back in the toolbar")
-    if "body.nbdark" not in _css_of(G): fails.append("the ◐ override has no CSS")
+    if "body.nbdark" not in _css_of(G): fails.append("dark (body.nbdark) has no CSS")
     # 2026-09-24ar — UNLOCKING IS AN EVENT YOU CAN SEE.
     # Three things had to be true and only the first was: the chapter's lock
     # comes off, its mark stops being a lock on the rail, and the accordion is
@@ -270,25 +272,19 @@ for path in NBS:
     # the panel's size control is back, and it is part of the rail's own markup
     if 'class="nbgrip"' not in G["_prog_html"]():
         fails.append("the grip (the panel size control) is missing from the rail")
-    # 2026-09-24bg — the marker's handle and the style button are part of the
-    # rail's own markup, so they survive a panel rebuild the way the marks do.
+    # 2026-09-24bg — the marker's handle is part of the rail's own markup, so it survives a panel rebuild the way the
+    # marks do. 29.11.2026 (Sase: keine Skins mehr) — behauptete bisher: the style button is in the panel, and the
+    # styles cyber/retro/fairy have >= 8 rules each reaching .nbbox, the rail and the title card. Now: one style —
+    # no style button, and not one nbskin in the stylesheet.
     _r = G["_prog_html"]()
-    for _c, _what in (('class="nbmap-cursor"', "the marker's cursor"),
-                      ('nbbtn nbskin', "the style button")):
-        if _c not in _r:
-            fails.append("%s is missing from the panel" % _what)
-    # ...and each style is a complete palette, not three boxes. The JS suite
-    # drives a mock page with no prose in it, so the rules are checked here.
+    if 'class="nbmap-cursor"' not in _r:
+        fails.append("the marker's cursor is missing from the panel")
+    if "nbskin" in _r:
+        fails.append("a style button (nbskin) is still in the panel")
     _c2 = _css_of(G)
-    for _sk in ("cyber", "retro", "fairy"):
-        _n = _c2.count("body.nbskin-%s" % _sk)
-        if _n < 8:
-            fails.append("the %r style has only %d rules — it cannot repaint "
-                         "the whole instrument" % (_sk, _n))
-        for _part in (".nbbox", "#nbpanel-root .nbrail", ".nbtitle-card"):
-            if ("body.nbskin-%s %s" % (_sk, _part)) not in _c2 and \
-               ("body.nbskin-%s %s," % (_sk, _part)) not in _c2:
-                fails.append("the %r style does not reach %s" % (_sk, _part))
+    if "nbskin" in _c2:
+        fails.append("the stylesheet still names a style (nbskin), first at …%s…"
+                     % _c2[max(0, _c2.index("nbskin") - 50):_c2.index("nbskin") + 30])
     # the native windows the browser draws for us have to be told which way
     # round the page is, or a forced dark theme leaves white-on-white dropdowns
     for _cs in ("body.nbforce-dark{color-scheme:dark;}",

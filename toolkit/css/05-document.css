@@ -37,8 +37,7 @@
       box-shadow:0 0 6px 2px var(--nbglow,rgba(255,255,255,.8)),
                  0 0 18px 7px var(--nbglow,rgba(255,255,255,.4))!important;
       opacity:.95;z-index:1!important;}
-  .nbpanel-host.vert .nbmap-here:hover,
-  .nbpanel-host.vert .nbmap-here.dragging{opacity:1;}
+  .nbpanel-host.vert .nbmap-here:hover,.nbpanel-host.vert .nbmap-here.dragging{opacity:1;}
   /* E16.3: no trail (the stretch since the last mark) — the marker's light is one circle */
   .nbmap-trail{display:none!important;}
   /* 2026-09-24ab — IT PAINTS AGAIN, IN BOTH THEMES.
@@ -69,41 +68,31 @@
   /* ---- the document gets its hierarchy back --------------------------- */
   /* A chapter opener is the most important line on the page, so it looks like
      one: larger, darker, and closed by a hairline that spans the column. */
-  body.nbquiet .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-chapter>.lm-Collapse>.lm-Collapse-header,
-  body.nbquiet .acc-chapter>.p-Collapse>.p-Collapse-header{
+  body.nbquiet .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-chapter>.lm-Collapse>.lm-Collapse-header,body.nbquiet .acc-chapter>.p-Collapse>.p-Collapse-header{
       font-size:1.52em!important;font-weight:800!important;
       letter-spacing:-.2px!important;color:#12324a!important;
       padding:14px 0 10px!important;margin:34px auto 6px!important;
       border-bottom:0!important;}
-  body.nbquiet .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-chapter>.lm-Collapse>.lm-Collapse-header *{color:#12324a!important;}
-  body.nbquiet .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header:hover,
-  body.nbquiet .acc-chapter>.lm-Collapse>.lm-Collapse-header:hover{
+  body.nbquiet .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbquiet .acc-chapter>.lm-Collapse>.lm-Collapse-header *{color:#12324a!important;}
+  body.nbquiet .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header:hover,body.nbquiet .acc-chapter>.lm-Collapse>.lm-Collapse-header:hover{
       color:#2c6e91!important;}
   body[data-jp-theme-light="false"].nbquiet
-      .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body[data-jp-theme-light="false"].nbquiet
+      .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body[data-jp-theme-light="false"].nbquiet
       .acc-chapter>.lm-Collapse>.lm-Collapse-header{
       color:#dce6ee!important;border-bottom:0!important;}
   body[data-jp-theme-light="false"].nbquiet
-      .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body[data-jp-theme-light="false"].nbquiet
+      .acc-chapter>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body[data-jp-theme-light="false"].nbquiet
       .acc-chapter>.lm-Collapse>.lm-Collapse-header *{color:#dce6ee!important;}
   /* a locked chapter is legible as locked while it is shut */
-  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header{
+  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header{
       color:#8898a6!important;}
-  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *{color:#8898a6!important;}
+  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header *{color:#8898a6!important;}
   /* the section headers step back so the chapters can step forward */
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
       font-size:.78em!important;letter-spacing:2.6px!important;
       text-transform:uppercase!important;color:#7b8a97!important;
       margin:46px auto 6px!important;font-weight:700!important;}
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header *{color:#7b8a97!important;}
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header *,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header *{color:#7b8a97!important;}
 
   /* ---- the reading column uses the width it has ----------------------- */
   /* The boxes were capped at 780px inside a 1200px column, which left a third
@@ -139,9 +128,7 @@
   body.nbquiet .nbend{
       width:100%%!important;max-width:74rem!important;
       margin-left:auto!important;margin-right:auto!important;}
-  body.nbquiet .acc-viz .nbbox,body.nbquiet .acc-viz .nblock,
-  body.nbquiet .acc-practice .nbbox,body.nbquiet .acc-practice .nblock,
-  body.nbquiet .acc-code .nbbox,body.nbquiet .acc-code .nblock{
+  body.nbquiet .acc-viz .nbbox,body.nbquiet .acc-viz .nblock,body.nbquiet .acc-practice .nbbox,body.nbquiet .acc-practice .nblock,body.nbquiet .acc-code .nbbox,body.nbquiet .acc-code .nblock{
       max-width:min(88%%,64rem)!important;}
   /* 2026-09-24bi — and NOT the chapter pills. This was the second of the two
      places the pill's width was set, and the wider one: it put every heading
@@ -149,23 +136,15 @@
      heading and a banner the moment a skin paints one. The width of a name is
      the width of the name. The SECTION rule keeps its full span — that one is
      a hairline with a label in it, and it is meant to separate. */
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,
-  body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-header,
-  body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-header{
+  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-header,body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-header,body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-header{
       width:fit-content!important;max-width:74rem!important;
       margin-left:auto!important;margin-right:auto!important;}
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
       width:100%%!important;max-width:74rem!important;}
   .nbcover .nbtitle-card{width:fit-content!important;
       max-width:min(94%%,70rem)!important;
       margin-left:auto!important;margin-right:auto!important;}
-  body.nbquiet .acc-viz .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-viz .p-Collapse-header,
-  body.nbquiet .acc-practice .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-practice .p-Collapse-header,
-  body.nbquiet .acc-code .jupyter-widget-Collapse-header,
-  body.nbquiet .acc-code .p-Collapse-header{
+  body.nbquiet .acc-viz .jupyter-widget-Collapse-header,body.nbquiet .acc-viz .p-Collapse-header,body.nbquiet .acc-practice .jupyter-widget-Collapse-header,body.nbquiet .acc-practice .p-Collapse-header,body.nbquiet .acc-code .jupyter-widget-Collapse-header,body.nbquiet .acc-code .p-Collapse-header{
       width:fit-content!important;max-width:94%%!important;}
 
   /* ipywidgets caps every HTML widget at 880px and gives it 2px of margin —
@@ -176,9 +155,7 @@
      slider, dropdown and checkbox in the notebooks across the whole reading
      column. The cap that had to go was the one on the BOXES; a control keeps
      the size ipywidgets gives it. */
-  body.nbquiet :where([data-digichem],.nbrail-own) .widget-html,body.nbquiet :where([data-digichem],.nbrail-own) .widget-html-content,
-  body.nbquiet :where([data-digichem],.nbrail-own) .widget-inline-hbox.widget-html,
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-html,body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-html-content{
+  body.nbquiet :where([data-digichem],.nbrail-own) .widget-html,body.nbquiet :where([data-digichem],.nbrail-own) .widget-html-content,body.nbquiet :where([data-digichem],.nbrail-own) .widget-inline-hbox.widget-html,body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-html,body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-html-content{
       max-width:none!important;width:100%%!important;
       margin-left:0!important;margin-right:0!important;}
   /* the title page's own paragraphs take the same width as everything else */
@@ -190,18 +167,13 @@
   /* a group's body indents everything inside it by 15px on each side, so a
      chapter rule was 28px narrower than the section rule above it. Side padding
      off; the vertical padding, which is real spacing, stays. */
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-contents,
-  body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-contents,
-  body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-contents{
+  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse-contents,body.nbquiet :where([data-digichem],.nbrail-own) .p-Collapse-contents,body.nbquiet :where([data-digichem],.nbrail-own) .lm-Collapse-contents{
       padding-left:0!important;padding-right:0!important;}
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Accordion,
-  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse{margin-left:0!important;margin-right:0!important;}
+  body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Accordion,body.nbquiet :where([data-digichem],.nbrail-own) .jupyter-widget-Collapse{margin-left:0!important;margin-right:0!important;}
 
   /* the markdown cell's own side padding is taken off, so the title banner is
      exactly as wide as the boxes under it and as the empty cells below */
-  body.nbvert .jp-NotebookPanel:where([data-digichem],.nbrail-own) .jp-MarkdownCell .jp-RenderedMarkdown,
-  body.nbvert .jp-NotebookPanel:where([data-digichem],.nbrail-own) .jp-MarkdownCell .jp-Cell-inputArea,
-  body.nbvert .jp-NotebookPanel:where([data-digichem],.nbrail-own) .jp-MarkdownCell .jp-InputArea{
+  body.nbvert .jp-NotebookPanel:where([data-digichem],.nbrail-own) .jp-MarkdownCell .jp-RenderedMarkdown,body.nbvert .jp-NotebookPanel:where([data-digichem],.nbrail-own) .jp-MarkdownCell .jp-Cell-inputArea,body.nbvert .jp-NotebookPanel:where([data-digichem],.nbrail-own) .jp-MarkdownCell .jp-InputArea{
       padding-left:0!important;padding-right:0!important;}
 
   /* ---- the title page fills the page ---------------------------------- */
@@ -274,8 +246,7 @@
       background:#4fbf8b;border-color:#4fbf8b;}
   body[data-jp-theme-light="false"] .nbcodemark.cd-skip{background:#e0ad4a;border-color:#e0ad4a;}
   body[data-jp-theme-light="false"] .nbcodemark.cd-fail{background:#d4584a;border-color:#d4584a;}
-  .nbmap-node:hover .nbcodemark,.nbmap-node:focus .nbcodemark,
-  .nbmap-node.nbpop .nbcodemark{transform:translate(-50%%,-50%%) scale(1.22);}
+  .nbmap-node:hover .nbcodemark,.nbmap-node:focus .nbcodemark,.nbmap-node.nbpop .nbcodemark{transform:translate(-50%%,-50%%) scale(1.22);}
   .nbpanel-host.vert .nbmap-node.codetask{z-index:6;}
   /* the detail ladder drops it with the other small marks */
   .nbpanel-host.det-dot .nbcodemark{display:none;}
@@ -286,9 +257,7 @@
      the width, so the caps only left a band of empty page between the text and
      the rail. Everything in full screen is the column, exactly as it is outside
      it. */
-  body.nbfs .jp-NotebookPanel:where([data-digichem],.nbrail-own),body.nbfs :where([data-digichem],.nbrail-own) .jp-Notebook,
-  body.nbfs :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,body.nbfs :where([data-digichem],.nbrail-own) .jp-WindowedPanel-inner,
-  body.nbfs :where([data-digichem],.nbrail-own) .jp-WindowedPanel-viewport{
+  body.nbfs .jp-NotebookPanel:where([data-digichem],.nbrail-own),body.nbfs :where([data-digichem],.nbrail-own) .jp-Notebook,body.nbfs :where([data-digichem],.nbrail-own) .jp-WindowedPanel-outer,body.nbfs :where([data-digichem],.nbrail-own) .jp-WindowedPanel-inner,body.nbfs :where([data-digichem],.nbrail-own) .jp-WindowedPanel-viewport{
       width:100%%!important;max-width:none!important;}
   /* 2026-09-28b (K2.1) — AND NO BOX CHANGES WIDTH EITHER.
      Here stood a second set of full-screen widths: boxes and the quiz at 94%%
@@ -318,8 +287,7 @@
       left:var(--nbvert-axis,30px)!important;top:0!important;}
   body[data-jp-theme-light="false"] .nbvizmark{
       background:#171c22;border-color:#8fc7e8;}
-  .nbmap-node:hover .nbvizmark,.nbmap-node:focus .nbvizmark,
-  .nbmap-node.nbpop .nbvizmark{
+  .nbmap-node:hover .nbvizmark,.nbmap-node:focus .nbvizmark,.nbmap-node.nbpop .nbvizmark{
       transform:translate(-50%%,-50%%) scale(1.25);background:#2c6e91;}
   .nbpanel-host.det-dot .nbvizmark{display:none;}
 
@@ -333,9 +301,7 @@
      stays, and the name comes back when the pointer is on it */
   .nbpanel-host.vert .nbmap-node.nblabgone .nbmap-lab{
       opacity:0!important;pointer-events:none!important;}
-  .nbpanel-host.vert .nbmap-node.nblabgone:hover .nbmap-lab,
-  .nbpanel-host.vert .nbmap-node.nblabgone:focus .nbmap-lab,
-  .nbpanel-host.vert .nbmap-node.nblabgone.nbpop .nbmap-lab{
+  .nbpanel-host.vert .nbmap-node.nblabgone:hover .nbmap-lab,.nbpanel-host.vert .nbmap-node.nblabgone:focus .nbmap-lab,.nbpanel-host.vert .nbmap-node.nblabgone.nbpop .nbmap-lab{
       opacity:1!important;pointer-events:auto!important;}
 
   /* ---- the lock lives in the panel (2026-09-24ah) ---------------------- */
@@ -345,8 +311,7 @@
      all. That is the point of moving the lock: there is exactly one way past
      it, and it is on the timeline. The pill still says which chapter it is and
      still goes quiet, so nothing is hidden — only the door is somewhere else. */
-  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header{
+  body.nbquiet .acc-locked>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-locked>.lm-Collapse>.lm-Collapse-header{
       pointer-events:none!important;cursor:default!important;}
   /* a locked mark that is waiting for its second click says so — a ring in the
      unlock colour, nothing that opens or covers anything (2026-09-24aj) */
@@ -376,28 +341,26 @@
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell{
       background:transparent!important;}
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell .jp-InputArea-editor{
-      background:var(--nbskin-surf)!important;
-      border:1px solid var(--nbskin-line)!important;
-      border-radius:min(var(--nbskin-r,10px),10px)!important;
-      color:var(--nbskin-ink)!important;box-shadow:none!important;}
+      background:var(--nbs-surf)!important;
+      border:1px solid var(--nbs-line)!important;
+      border-radius:min(var(--nbs-r,10px),10px)!important;
+      color:var(--nbs-ink)!important;box-shadow:none!important;}
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell.jp-mod-active .jp-InputArea-editor{
-      border-color:var(--nbskin-acc2,#2c6e91)!important;
-      box-shadow:0 0 0 1px var(--nbskin-acc2,#2c6e91)!important;}
+      border-color:var(--nbs-acc2,#2c6e91)!important;
+      box-shadow:0 0 0 1px var(--nbs-acc2,#2c6e91)!important;}
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell :is(.cm-editor,.cm-gutters,.cm-content){
       background:transparent!important;}
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell .cm-cursor{
-      border-left-color:var(--nbskin-ink)!important;}
+      border-left-color:var(--nbs-ink)!important;}
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell :is(.jp-InputPrompt,.jp-OutputPrompt){
-      font-family:var(--nbskin-font,inherit)!important;
-      color:var(--nbskin-quiet,#55636f)!important;opacity:1!important;}
+      font-family:var(--nbs-font,inherit)!important;
+      color:var(--nbs-quiet,#55636f)!important;opacity:1!important;}
   html body .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell .jp-OutputArea-output{
-      color:var(--nbskin-ink)!important;background:transparent!important;}
+      color:var(--nbs-ink)!important;background:transparent!important;}
   /* retro's boxes carry a hard offset shadow; its own cells too */
-  html body.nbskin-retro .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell .jp-InputArea-editor{
-      box-shadow:3px 3px 0 var(--nbskin-line)!important;}
+  
   /* cyber: a glow edge in its accent while the cell is active */
-  html body.nbskin-cyber .nbrail-own .jp-Cell ~ .jp-Cell ~ .jp-Cell.jp-mod-active .jp-InputArea-editor{
-      box-shadow:0 0 0 1px var(--nbskin-acc2),0 0 10px color-mix(in srgb,var(--nbskin-acc2) 45%%,transparent)!important;}
+  
 
   /* ======================================================================
      2026-09-29 — EILAUFTRAG E8.10 (Oberfläche, Skizze; Lage + Verlässlich-
@@ -413,42 +376,42 @@
       content:'＋';position:absolute;left:50%%;top:50%%;
       transform:translate(-50%%,-52%%) rotate(calc(-1 * var(--nbspin,0deg)));
       font-weight:800;font-size:calc(12px * var(--nbk,1));line-height:1;
-      color:var(--nbskin-acc,#1d5c8a);pointer-events:none;}
+      color:var(--nbs-acc,#1d5c8a);pointer-events:none;}
   html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node.cell .nbsect{
       position:relative;border-style:dashed!important;
-      border-color:var(--nbskin-acc,#1d5c8a)!important;}
+      border-color:var(--nbs-acc,#1d5c8a)!important;}
   html body #nbpanel-root#nbpanel-root.vert .nbmap-node.cell .nbmap-lab::before{
-      content:'＋ ';color:var(--nbskin-acc,#1d5c8a);font-weight:800;}
+      content:'＋ ';color:var(--nbs-acc,#1d5c8a);font-weight:800;}
   html body #nbpanel-root#nbpanel-root.vert .nbmap-node.cell .nbmap-lab{
-      color:var(--nbskin-acc,#1d5c8a)!important;}
+      color:var(--nbs-acc,#1d5c8a)!important;}
   html body :is([data-digichem],.nbrail-own) .jp-Notebook-footer{
       position:relative;box-sizing:border-box;min-height:44px;margin-top:14px;
-      border:2px dashed color-mix(in srgb,var(--nbskin-acc,#1d5c8a) 55%%,transparent)!important;
-      border-radius:min(var(--nbskin-r,10px),14px);
-      background:color-mix(in srgb,var(--nbskin-surf,#fff) 70%%,transparent)!important;
+      border:2px dashed color-mix(in srgb,var(--nbs-acc,#1d5c8a) 55%%,transparent)!important;
+      border-radius:min(var(--nbs-r,10px),14px);
+      background:color-mix(in srgb,var(--nbs-surf,#fff) 70%%,transparent)!important;
       color:transparent!important;font-size:0!important;cursor:pointer;
       transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;}
   html body :is([data-digichem],.nbrail-own) .jp-Notebook-footer::before{
       content:'＋  Add your own coding cell';position:absolute;inset:0;
       display:flex;align-items:center;justify-content:center;
       font-weight:700;font-size:calc(15px * var(--nbk,1));line-height:1.2;
-      font-family:var(--nbskin-font,sans-serif);letter-spacing:.3px;
-      color:var(--nbskin-acc,#1d5c8a);}
+      font-family:var(--nbs-font,sans-serif);letter-spacing:.3px;
+      color:var(--nbs-acc,#1d5c8a);}
   /* py-E23.1 (Inhalt) — the strip's words in German when the run is German
      (JS puts the run's language on our panel: [data-nblang], 19-rail dcMark) */
   html body [data-digichem][data-nblang="de"] .jp-Notebook-footer::before{content:'＋  Eigene Programmierzelle anlegen';}
   html body :is([data-digichem],.nbrail-own) .jp-Notebook-footer:hover{
-      border-style:solid!important;border-color:var(--nbskin-acc,#1d5c8a)!important;
-      background:color-mix(in srgb,var(--nbskin-acc,#1d5c8a) 9%%,var(--nbskin-surf,#fff))!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbskin-acc,#1d5c8a) 16%%,transparent);}
-  body.nbskin-retro :is([data-digichem],.nbrail-own) .jp-Notebook-footer{border-radius:0;}
+      border-style:solid!important;border-color:var(--nbs-acc,#1d5c8a)!important;
+      background:color-mix(in srgb,var(--nbs-acc,#1d5c8a) 9%%,var(--nbs-surf,#fff))!important;
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbs-acc,#1d5c8a) 16%%,transparent);}
+  
   /* 2026-10-05 — E22.7 (Struktur; Zustand JS 01-jump). Hover über die YOC-Marke der Timeline
      zeigt diesen Streifen wie sein eigener Hover: JS setzt `.nbyoc-hot`, solange der Zeiger auf
      der Marke steht. Sichtbar (JupyterLab blendet den Streifen außerhalb von :hover aus). */
   html body :is([data-digichem],.nbrail-own) .jp-Notebook-footer.nbyoc-hot{opacity:1!important;
-      border-style:solid!important;border-color:var(--nbskin-acc,#1d5c8a)!important;
-      background:color-mix(in srgb,var(--nbskin-acc,#1d5c8a) 9%%,var(--nbskin-surf,#fff))!important;
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbskin-acc,#1d5c8a) 16%%,transparent);}
+      border-style:solid!important;border-color:var(--nbs-acc,#1d5c8a)!important;
+      background:color-mix(in srgb,var(--nbs-acc,#1d5c8a) 9%%,var(--nbs-surf,#fff))!important;
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--nbs-acc,#1d5c8a) 16%%,transparent);}
 
   /* ======================================================================
      2026-09-30 — EILAUFTRAG E10.2 (Oberfläche). KEIN DOPPELTER TITEL.
@@ -468,14 +431,10 @@
      Text (concept, grey, viz, ex). Cyber behält dezente Kästen (Nutzer: „sehr
      nice“): halbdurchsichtig, dünner Rand, weiches Leuchten statt Versatz.
      Kernaussage (interp/key) und Warnung (warn) regelt E19.8. */
-  html body:not(.nbskin-cyber) .jp-Notebook .nbbox:is(.nbbox-concept,.nbbox-grey,.nbbox-viz,.nbbox-ex){
+  html body.nbstil .jp-Notebook .nbbox:is(.nbbox-concept,.nbbox-grey,.nbbox-viz,.nbbox-ex){
       background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
-  html body.nbskin-cyber .jp-Notebook .nbbox:is(.nbbox-concept,.nbbox-grey,.nbbox-viz,.nbbox-ex){
-      background:rgba(255,255,255,.55)!important;border:1px solid rgba(124,92,214,.28)!important;
-      border-radius:10px!important;box-shadow:0 0 18px rgba(120,60,200,.08)!important;}
-  html body.nbskin-cyber.nbdark .jp-Notebook .nbbox:is(.nbbox-concept,.nbbox-grey,.nbbox-viz,.nbbox-ex){
-      background:rgba(14,20,42,.78)!important;border-color:rgba(0,229,255,.22)!important;
-      box-shadow:0 0 18px rgba(0,229,255,.07)!important;}
+  
+  
 
   /* 2026-10-02 — EILAUFTRAG E21.14 (Oberfläche; Markup Python). DIE DREI
      PUNKTE UNTER DER ÜBERSCHRIFTSPILLE (Wappen `.nborn-crest` aus py-E19.9)

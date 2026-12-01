@@ -38,8 +38,8 @@ def _read_c03(a1=2.0, b1=4.0, a2=1.0, b2=3.0, op="z₁ + z₂"):
     z1 = complex(a1, b1); z2 = complex(a2, b2); plus = "+" in op
     z = z1 + z2 if plus else z1 - z2; sg = "+" if plus else "−"
     return (readout([("z₁", zs(z1, 1)), ("z₂", zs(z2, 1)), (op, zs(z, 1))])
-            + readout([("real", "%.1f %s %.1f = %.1f" % (a1, sg, a2, z.real)),
-                       ("imag", "%.1f %s %.1f = %.1f" % (b1, sg, b2, z.imag))]))
+            + readout([(_nbL("real", "Realteil"), "%.1f %s %.1f = %.1f" % (a1, sg, a2, z.real)),
+                       (_nbL("imag", "Imaginärteil"), "%.1f %s %.1f = %.1f" % (b1, sg, b2, z.imag))]))
 
 viz = [viz_intro_box("",
     "Switch between <b>z₁ + z₂</b> and <b>z₁ − z₂</b> and watch how the construction changes. For the "
@@ -53,7 +53,7 @@ viz += slider_plot(_render_c03, {
     "a2": FloatSlider(value=1.0, min=-6, max=6, step=0.5, description="a₂"),
     "b2": FloatSlider(value=3.0, min=-6, max=6, step=0.5, description="b₂"),
     "op": Dropdown(options=["z₁ + z₂", "z₁ − z₂"], value="z₁ + z₂", description="operation")},
-                   readout_fn=_read_c03)
+                   readout_fn=_read_c03, plan="cx3")
 
 _z1, _z2 = TV["z1"], TV["z2"]
 _SUM, _DIF = _z1 + _z2, _z1 - _z2

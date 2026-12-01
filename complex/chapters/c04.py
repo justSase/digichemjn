@@ -69,7 +69,7 @@ viz = [viz_intro_box("",
 viz += frame_player(_ipow_frames, _ipow_labels, description="power of i", n=5)
 viz += slider_plot(_render_conj, {"a": FloatSlider(value=3.0, min=-5, max=5, step=0.5, description="a"),
                                   "b": FloatSlider(value=2.0, min=-5, max=5, step=0.5, description="b")},
-                   readout_fn=_read_conj)
+                   readout_fn=_read_conj, plan="cx4")
 
 _PROD = TV["z1"] * TV["z2"]
 on_reseed(lambda: globals().update(_PROD=TV["z1"] * TV["z2"]))   # R2 · 13

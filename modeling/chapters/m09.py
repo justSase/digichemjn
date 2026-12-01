@@ -13,9 +13,13 @@ info = concept_box(_intro, r"$\pi \approx \dfrac{4\,r}{n}$",
 
 _m09th = np.linspace(0, np.pi/2, 100)
 
+# R5 (22.11.2026, Werkstatt R5-Notebooks) — ONE POOL OF 5 000 POINTS, THE FIRST n OF THEM. Raising n adds points
+# to the picture instead of drawing all of them anew (what Monte-Carlo does: one more sample, not a new experiment),
+# and every picture of the slider starts with the picture before it — the download carries the points once
+# (paketzelle: back-reference), not 13 150 times (Sase: ≤ 800 000 B; the six pictures were 87 kB of 253 kB).
 def _pts_m09(n):
-    rr = np.random.default_rng(0)
-    x = rr.random(int(n)); y = rr.random(int(n))
+    p = np.random.default_rng(0).random((2, 5000))
+    x, y = p[0, :int(n)], p[1, :int(n)]
     return x, y, x*x + y*y <= 1.0
 
 def _render_m09(n=500):
@@ -85,21 +89,24 @@ practice = [
       + formula_line(r"$\pi \approx 4\cdot\dfrac{r}{n}$")
       + "<div>Of <b>n = %d</b> random points in the unit square, <b>r = %d</b> fell inside the "
         "quarter circle. What does this sample estimate for π?</div>" % (_t9n, _t9r))),
-  numeric_answer([("pi", "π ≈")], _ans_t9, task="t9", columns=1),
+  numeric_answer([("pi", "π ≈")], _ans_t9, task="t9", answer=lambda: {"pi": (_T9, _tol_m(_T9))}, columns=1),
   hint_steps("t9", lambda: [
     "The quarter circle covers the fraction π/4 of the unit square. So the fraction of your points that "
     "fell inside it estimates π/4, and four times that fraction estimates π. The answer here is what your "
     "sample says, not the π you know.",
     "Your fraction is r / n = %d / %d: points inside divided by points thrown. Multiply it by 4." % (_t9r, _t9n),
   ], forbid=lambda: (_T9,)),
-  code_fold("def estimate_pi(x, y):\n    x = np.asarray(x, float); y = np.asarray(y, float)\n"
+  # R5: stub and solution import numpy themselves, as m01–m04 (the solution runs in a fresh cell too)
+  code_fold("import numpy as np\n\n"
+            "def estimate_pi(x, y):\n    x = np.asarray(x, float); y = np.asarray(y, float)\n"
             "    return 0.0\n",
             lambda g: _check_t9(g), task="t9", locked_by="t8",
             task_text=('Write <code>estimate_pi(x, y)</code> that takes the coordinates of random points in '
                        'the unit square (two arrays of the same length) and returns the Monte-Carlo '
                        'estimate of π: four times the fraction with x² + y² ≤ 1. '
                        'Example: 40 000 random points → about <code>3.14</code>.'),
-            solution="def estimate_pi(x, y):\n    x = np.asarray(x, float); y = np.asarray(y, float)\n"
+            solution="import numpy as np\n\n"
+                     "def estimate_pi(x, y):\n    x = np.asarray(x, float); y = np.asarray(y, float)\n"
                      "    inside = x**2 + y**2 <= 1.0\n    return 4.0 * float(np.mean(inside))\n"),
 ]
 

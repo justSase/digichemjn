@@ -50,13 +50,19 @@ _grid = ("<div style='display:grid;grid-template-columns:max-content 1fr;gap:9px
 _rows = "".join("<div style='font-weight:700'>%s:</div><div>%s</div>" % (t, d) for t, d in _terms)
 _grid = ("<div style='display:grid;grid-template-columns:max-content 1fr;gap:9px 18px;"
          "text-align:left;line-height:1.55;margin-top:10px'>%s</div>" % _rows)
+# R5 (23.11.2026): the glossary as a table like Complex — the reading window finds its terms there (margin notes,
+# r4_leser L11); the grid of divs was not recognised as a glossary
+def _table(rows, pad):
+    return ("<table style='border-collapse:collapse;margin:12px auto 0'>%s</table>" % "".join(
+        "<tr><td style='padding:%s 16px %s 0;vertical-align:top;white-space:nowrap'><b>%s</b></td>"
+        "<td style='padding:%s 0'>%s</td></tr>" % (pad, pad, a, pad, b) for a, b in rows))
 build_chapter(None, "Conclusion", info=info, icon="📋", anchor="conclusion",
-  body=[note_box("<b>Glossary</b>" + _grid, grey=True),
+  body=[note_box("<b>Glossary</b>" + _table(_terms, "4px"), grey=True),
         warn_box(
-    "<b>The locks in this notebook set your pace; they are not an assessment.</b> Everything runs in "
-    "your browser, the check functions sit in the same cell as the exercises, and the "
-    "<b>Skip for now</b> button is there on purpose. Treat the timeline as a note to yourself about "
-    "what to revisit."),
+    # R5: „Skip for now“/„timeline“ waren Wörter des Labs; im Leser heißt es Überspringen und Inhalt
+    "<b>The locks in this notebook set your pace; they are not an assessment.</b> The checks travel with "
+    "the notebook, and the <b>Skip</b> button is there on purpose. Treat the skipped exercises as a note to "
+    "yourself about what to revisit."),
         warn_box(
     "<b>The data are simulated.</b> The pharmacokinetic data in this notebook (drug concentrations "
     "over time) are generated from a fixed seed with realistic orders of magnitude and are meant "

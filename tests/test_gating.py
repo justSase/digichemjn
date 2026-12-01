@@ -13,6 +13,13 @@ src="\n".join(l for l in __import__("megasrc").expand("".join(max(json.load(open
 G={"__name__":"__main__","display":lambda *a,**k:None}
 with contextlib.redirect_stdout(io.StringIO()): exec(compile(src,"m","exec"),G)
 T,L = G["_TASKS"], G["_LOCKS"]
+# R5 (22.11.2026): a notebook without graded exercises (ML) has no lock chain — the claim is then: nothing is locked
+# R5 (23.11.2026): the same for coding-only tasks (ML): they lock no chapter, so there must be no lock at all
+if not [k for k in T["order"] if k not in T["noanswer"]]:
+    _bad = [k for k, e in L.items() if not e.get("open", True)]
+    print("no written exercise (%d coding-only): %d locks, %d closed" % (len(T["order"]), len(L), len(_bad)))
+    print("GATING OK (no written exercise: every chapter open)" if not L else "GATING FAILED: locks without written exercises")
+    sys.exit(1 if L else 0)
 # E28 (2026-10-12) — the late block below used Complex's t5/t6/t7 by name; the
 # template has five exercises: there it is the last two (no third one to stay locked)
 L5, L6, L7 = ("t5", "t6", "t7") if len(T["order"]) >= 7 else (T["order"][-2], T["order"][-1], None)

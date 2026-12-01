@@ -8,9 +8,7 @@
      than a ragged pile. */
   /* 2026-09-28b (K2.8) — centred between the cursor's end and the lane:
      `--nbvert-labx` is the column's left edge, computed with its width. */
-  #nbpanel-root.vert.nbnames .nbmap-node .nbmap-lab,
-  #nbpanel-root.vert.nbnames .nbmap-node .nbtasklab,
-  #nbpanel-root.vert.nbnames .nbmap-node.sect .nbmap-lab{
+  #nbpanel-root.vert.nbnames .nbmap-node .nbmap-lab,#nbpanel-root.vert.nbnames .nbmap-node .nbtasklab,#nbpanel-root.vert.nbnames .nbmap-node.sect .nbmap-lab{
       display:block!important;
       position:absolute!important;
       left:var(--nbvert-labx,44px)!important;right:auto!important;
@@ -25,16 +23,16 @@
       font-size:calc(.80em * var(--nbthick,1))!important;
       font-variant-numeric:tabular-nums;
       letter-spacing:.2px;
-      color:var(--nbskin-quiet,#55636f)!important;
+      color:var(--nbs-quiet,#55636f)!important;
       transition:color .18s ease, text-shadow .18s ease;}
   /* a section is the heading of the list it opens */
   #nbpanel-root.vert.nbnames .nbmap-node.sect .nbmap-lab{
       font-size:calc(.68em * var(--nbthick,1))!important;
       letter-spacing:2px;text-transform:uppercase;
       font-weight:800!important;
-      color:var(--nbskin-acc2,#2c6e91)!important;}
+      color:var(--nbs-acc2,#2c6e91)!important;}
   #nbpanel-root.vert.nbnames .nbmap-node.chap .nbmap-lab{
-      font-weight:700!important;color:var(--nbskin-ink,#1f2933)!important;}
+      font-weight:700!important;color:var(--nbs-ink,#1f2933)!important;}
   /* THE LINE THE READER IS ON LIGHTS UP WITH THE MARKER.
      Same colour and same light as the marker itself, so the name and the mark
      are one statement and not two things to compare. */
@@ -46,17 +44,14 @@
      4.5:1 on its rail; the glow stays --nbglow, so name and mark still carry
      the same light. Where the marker colour already reads (minimal, and every
      dark rail) --nbmark-ink is not set and the marker colour is used. */
-  body:not(.nbdark).nbskin-cyber{--nbmark-ink:#006d8a;}
-  body:not(.nbdark).nbskin-retro{--nbmark-ink:#9a4000;}
-  body:not(.nbdark).nbskin-fairy{--nbmark-ink:#7b32c2;}
-  #nbpanel-root.vert.nbnames .nbmap-node.here .nbmap-lab,
-  #nbpanel-root.vert.nbnames .nbmap-node.here .nbtasklab{
+  
+  
+  
+  #nbpanel-root.vert.nbnames .nbmap-node.here .nbmap-lab,#nbpanel-root.vert.nbnames .nbmap-node.here .nbtasklab{
       color:var(--nbmark-ink,var(--nbmark,#0d63e0))!important;font-weight:800!important;
       text-shadow:0 0 10px var(--nbglow,rgba(13,99,224,.55)),
                   0 0 22px var(--nbglow,rgba(13,99,224,.30))!important;}
-  #nbpanel-root.vert.nbnames .nbmap-node.nbsel .nbmap-lab,
-  #nbpanel-root.vert.nbnames .nbmap-node:hover .nbmap-lab,
-  #nbpanel-root.vert.nbnames .nbmap-node:hover .nbtasklab{
+  #nbpanel-root.vert.nbnames .nbmap-node.nbsel .nbmap-lab,#nbpanel-root.vert.nbnames .nbmap-node:hover .nbmap-lab,#nbpanel-root.vert.nbnames .nbmap-node:hover .nbtasklab{
       color:var(--nbmark-ink,var(--nbring,#0d63e0))!important;}
   /* a locked chapter's name steps back exactly as its pill does */
   /* 2026-09-26b — .76, not .72: fairy's ink at .72 on its light rail measured
@@ -70,10 +65,7 @@
       opacity:1;}
   /* the hover nudge pushed names 4px to the RIGHT, into the lane. With the
      column on the left it has to push the other way. */
-  #nbpanel-root.vert.nbnames .nbmap-node:hover .nbmap-lab,
-  #nbpanel-root.vert.nbnames .nbmap-node:hover .nbtasklab,
-  #nbpanel-root.vert.nbnames .nbmap-node.nbpop .nbmap-lab,
-  #nbpanel-root.vert.nbnames .nbmap-node.nbpop .nbtasklab{
+  #nbpanel-root.vert.nbnames .nbmap-node:hover .nbmap-lab,#nbpanel-root.vert.nbnames .nbmap-node:hover .nbtasklab,#nbpanel-root.vert.nbnames .nbmap-node.nbpop .nbmap-lab,#nbpanel-root.vert.nbnames .nbmap-node.nbpop .nbtasklab{
       transform:translateY(-50%%) translateX(-3px)!important;
       transform-origin:100%% 50%%;}
 
@@ -102,7 +94,7 @@
   #nbpanel-root.vert.nbnames .nbchapstat .ps.done{color:#27784f;}
   #nbpanel-root.vert.nbnames .nbchapstat .ps.skip{color:#b8860b;}
   #nbpanel-root.vert.nbnames .nbchapstat .ps.fail{color:#b4432c;}
-  #nbpanel-root.vert.nbnames .nbchapstat .ps.open{color:var(--nbskin-quiet,#55636f);}
+  #nbpanel-root.vert.nbnames .nbchapstat .ps.open{color:var(--nbs-quiet,#55636f);}
   #nbpanel-root.vert.nbnames .nbchapstat .ps.c.done{color:#7a37e6;}
   body.nbdark #nbpanel-root.vert.nbnames .nbchapstat .ps.done{color:#5fe0a8;}
   body.nbdark #nbpanel-root.vert.nbnames .nbchapstat .ps.skip{color:#e8b95c;}
@@ -121,16 +113,16 @@
   .nbseries-chap .ps.done{color:#27784f;}
   .nbseries-chap .ps.skip{color:#b8860b;}
   .nbseries-chap .ps.fail{color:#b4432c;}
-  .nbseries-chap .ps.open{color:var(--nbskin-quiet,#55636f);}
+  .nbseries-chap .ps.open{color:var(--nbs-quiet,#55636f);}
   .nbseries-chap .ps.c.done{color:#7a37e6;}
   body.nbdark .nbseries-chap .ps.done{color:#5fe0a8;}
   body.nbdark .nbseries-chap .ps.skip{color:#e8b95c;}
   body.nbdark .nbseries-chap .ps.fail{color:#f0907d;}
   body.nbdark .nbseries-chap .ps.c.done{color:#c7a8ff;}
   .nbseries-head{font-size:.78em;letter-spacing:1.6px;text-transform:uppercase;
-      font-weight:800;margin:10px 0 4px;color:var(--nbskin-quiet,#55636f);}
+      font-weight:800;margin:10px 0 4px;color:var(--nbs-quiet,#55636f);}
   .nbseries-key{font-size:.74em;margin-top:8px;display:flex;gap:10px;
-      flex-wrap:wrap;color:var(--nbskin-quiet,#55636f);}
+      flex-wrap:wrap;color:var(--nbs-quiet,#55636f);}
   .nbseries-key span{display:inline-flex;align-items:center;gap:4px;}
 
   /* ======================================================================
@@ -138,7 +130,7 @@
 
      „— INTRODUCTION —" was the last thing on the page that looked identical in
      all four skins: two flexing lines with `border-top:2px solid`, whatever the
-     notebook was made of. The colour already came from `--nbskin-quiet`; what
+     notebook was made of. The colour already came from `--nbs-quiet`; what
      was missing was the LINE — and a rule is exactly the kind of element whose
      character is its line.
 
@@ -151,27 +143,10 @@
      drawing changes. The outer ends are the ones that fade: `::before` is the
      left arm, `::after` the right, so fairy needs the two written separately —
      a symmetrical fade on both arms would put the soft end against the word. */
-  body.nbskin-cyber .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::before,
-  body.nbskin-cyber .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::after,
-  body.nbskin-cyber .acc-group>.lm-Collapse>.lm-Collapse-header::before,
-  body.nbskin-cyber .acc-group>.lm-Collapse>.lm-Collapse-header::after{
-      border-top:0!important;height:2px;opacity:.75!important;
-      background:repeating-linear-gradient(90deg,
-          currentColor 0 11px, transparent 11px 18px)!important;
-      box-shadow:0 0 9px var(--nbglow,rgba(0,229,255,.5));}
-  body.nbskin-retro .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::before,
-  body.nbskin-retro .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::after,
-  body.nbskin-retro .acc-group>.lm-Collapse>.lm-Collapse-header::before,
-  body.nbskin-retro .acc-group>.lm-Collapse>.lm-Collapse-header::after{
-      border-top:4px double currentColor!important;opacity:.60!important;}
-  body.nbskin-fairy .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::before,
-  body.nbskin-fairy .acc-group>.lm-Collapse>.lm-Collapse-header::before{
-      border-top:0!important;height:3px;border-radius:999px;opacity:.7!important;
-      background:linear-gradient(90deg,transparent,currentColor 78%%)!important;}
-  body.nbskin-fairy .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::after,
-  body.nbskin-fairy .acc-group>.lm-Collapse>.lm-Collapse-header::after{
-      border-top:0!important;height:3px;border-radius:999px;opacity:.7!important;
-      background:linear-gradient(90deg,currentColor 22%%,transparent)!important;}
+  
+  
+  
+  
 
   /* ---- the keyboard window -------------------------------------------
      One row per shortcut, built from the same table the handler reads, so a
@@ -181,12 +156,12 @@
       gap:10px;padding:3px 0;font-size:.84em;}
   .nbkeyrow kbd{font-family:var(--jp-code-font-family,ui-monospace,monospace);
       font-size:.92em;font-weight:700;text-align:center;
-      padding:3px 7px;border-radius:var(--nbskin-r,6px);
-      background:var(--nbskin-surf,#fff);color:var(--nbskin-acc,#1d5c8a);
-      border:1px solid var(--nbskin-line,#c3ced8);
-      box-shadow:0 1px 0 var(--nbskin-line,#c3ced8);}
-  .nbkeyrow .kt{font-weight:700;color:var(--nbskin-ink,#1f2933);}
-  .nbkeyrow .kd{color:var(--nbskin-quiet,#55636f);}
+      padding:3px 7px;border-radius:var(--nbs-r,6px);
+      background:var(--nbs-surf,#fff);color:var(--nbs-acc,#1d5c8a);
+      border:1px solid var(--nbs-line,#c3ced8);
+      box-shadow:0 1px 0 var(--nbs-line,#c3ced8);}
+  .nbkeyrow .kt{font-weight:700;color:var(--nbs-ink,#1f2933);}
+  .nbkeyrow .kd{color:var(--nbs-quiet,#55636f);}
   #nbpanel-root .nbdock .nbbtn.nbkeys{letter-spacing:0!important;}
 
   /* ---- who is looking -------------------------------------------------- */
@@ -199,23 +174,23 @@
   #nbpanel-root .nbbtn.nbseries{display:inline-flex;}
   .nbrolerow{display:flex;align-items:center;gap:8px;margin:8px 0 2px;
       font-size:.84em;}
-  .nbrolerow label{font-weight:700;color:var(--nbskin-ink,#1f2933);}
+  .nbrolerow label{font-weight:700;color:var(--nbs-ink,#1f2933);}
   .nbrolerow select{flex:1 1 auto;min-width:0;
-      background:var(--nbskin-surf,#fff);color:var(--nbskin-ink,#1f2933);
-      border:1px solid var(--nbskin-line,#c3ced8);
-      border-radius:var(--nbskin-r,6px);padding:4px 6px;
-      font-family:var(--nbskin-font,inherit);font-size:1em;}
+      background:var(--nbs-surf,#fff);color:var(--nbs-ink,#1f2933);
+      border:1px solid var(--nbs-line,#c3ced8);
+      border-radius:var(--nbs-r,6px);padding:4px 6px;
+      font-family:var(--nbs-font,inherit);font-size:1em;}
   body.nbdark .nbrolerow select{color-scheme:dark;}
   body:not(.nbdark) .nbrolerow select{color-scheme:light;}
 
   /* ---- the lock window ------------------------------------------------ */
   .nblockwin{text-align:center;padding:4px 6px 2px;}
   .nblockwin .nbwin-head{font-weight:800;margin:8px 0 4px;
-      color:var(--nbskin-acc,#1d5c8a);}
+      color:var(--nbs-acc,#1d5c8a);}
   .nblockwin .nbwin-say{line-height:1.5;font-size:.9em;max-width:480px;
-      margin:0 auto;color:var(--nbskin-ink,#1f2933);}
+      margin:0 auto;color:var(--nbs-ink,#1f2933);}
   .nblockwin .nbwin-note{margin-top:10px;font-size:.78em;
-      color:var(--nbskin-quiet,#55636f);}
+      color:var(--nbs-quiet,#55636f);}
   .nblockwin .nbwinkey{cursor:pointer;color:#3fa877;}
   body.nbdark .nblockwin .nbwinkey{color:#4fd39b;}
   .nblockwin .nbwinkey::before{transform:translate(calc(var(--nblk) * .30),
@@ -260,12 +235,12 @@
      the final pass checks >= 4.5 : 1 over the worst ground (lab_contrast). */
   body{--nbpanel-surf:#f6f8fa;--nbpanel-a:70%%;--nbpanel-blur:8px;}
   body.nbdark{--nbpanel-surf:#1d2228;--nbpanel-a:62%%;}
-  body:not(.nbdark).nbskin-cyber{--nbpanel-surf:#f2eeff;--nbpanel-a:70%%;}
-  body.nbdark.nbskin-cyber{--nbpanel-surf:#12162a;--nbpanel-a:62%%;}
-  body:not(.nbdark).nbskin-retro{--nbpanel-surf:#f0e2c8;--nbpanel-a:70%%;}
-  body.nbdark.nbskin-retro{--nbpanel-surf:#241e14;--nbpanel-a:62%%;}
-  body:not(.nbdark).nbskin-fairy{--nbpanel-surf:#fbf5ff;--nbpanel-a:70%%;}
-  body.nbdark.nbskin-fairy{--nbpanel-surf:#1b1426;--nbpanel-a:62%%;}
+  
+  
+  
+  
+  
+  
   html body #nbpanel-root#nbpanel-root.vert .nbrail{
       background:transparent!important;background-image:none!important;}
   html body #nbpanel-root#nbpanel-root.vert .nbrail::before{
@@ -293,12 +268,9 @@
      sign (sections, sub-chapters, figures, open chapters) keep their turn.
      Rest angles, measured: 45° for exercise and coding marks in minimal,
      cyber and fairy; 0° for every chapter square; retro never turns (26c). */
-  body:not(.nbskin-retro) #nbpanel-root.vert .nbmap-node:is(:hover,:focus,.nbpop) :is(.nbrail-dot,.nbcodemark),
-  body:not(.nbskin-retro) #nbpanel-root.vert .nbcodemark:hover{
+  body.nbstil #nbpanel-root.vert .nbmap-node:is(:hover,:focus,.nbpop) :is(.nbrail-dot,.nbcodemark),body.nbstil #nbpanel-root.vert .nbcodemark:hover{
       transform:translate(-50%%,-50%%) rotate(45deg) scale(1.14)!important;}
-  body.nbskin-fairy:not(.nbskin-retro) #nbpanel-root.vert .nbmap-node:is(:hover,:focus,.nbpop) :is(.nbrail-dot,.nbcodemark),
-  body.nbskin-fairy:not(.nbskin-retro) #nbpanel-root.vert .nbcodemark:hover{
-      transform:translate(-50%%,-50%%) rotate(45deg) scale(1.2)!important;}
+  
   /* (E15.1: the sign's turn back is 12-k3.css alone; this rule was always outranked there) */
   body #nbpanel-root.vert .nbmap-node.locked:is(:hover,:focus,.nbpop) .nbchapdot{
       transform:translate(-50%%,-50%%) scale(1.14)!important;}
@@ -307,9 +279,7 @@
      and the generic spin (1,4,0) outranked retro's upright rule (1,3,1): the
      marks swung round 360° and the tick with them (measured 174.8° off level
      mid-way). Named here, all marks, all three states. */
-  body.nbskin-retro #nbpanel-root.vert .nbmap-node:is(:hover,:focus,.nbpop) :is(.nbrail-dot,.nbcodemark,.nbchapdot,.nbvizmark,.nbsubdot,.nbsect),
-  body.nbskin-retro #nbpanel-root.vert .nbcodemark:hover{
-      transform:translate(-50%%,-50%%) scale(1.2)!important;}
+  
   /* …and it fits: level, the two skip arrows (⤼ 1.09 em wide, ⤳ .79) stood
      2.7 and 0.8 px out of their diamond (§3a asks for a share of the
      INSCRIBED area). The mark is a size container, so the arrow can be
@@ -351,10 +321,8 @@
      cell (a box-shadow; its left edge is the thin bar at the document's left)
      and the collapser strip beside it only ever say "this is the cell" —
      which is the whole page. Both go, in this notebook only. */
-  .jp-NotebookPanel.nbrail-own .jp-Notebook .jp-Cell,
-  .jp-Notebook.nbrail-own .jp-Cell{box-shadow:none!important;}
-  .jp-NotebookPanel.nbrail-own .jp-Cell .jp-Collapser,
-  .jp-Notebook.nbrail-own .jp-Cell .jp-Collapser{display:none!important;}
+  .jp-NotebookPanel.nbrail-own .jp-Notebook .jp-Cell,.jp-Notebook.nbrail-own .jp-Cell{box-shadow:none!important;}
+  .jp-NotebookPanel.nbrail-own .jp-Cell .jp-Collapser,.jp-Notebook.nbrail-own .jp-Cell .jp-Collapser{display:none!important;}
 
 
   /* ======================================================================
@@ -374,81 +342,65 @@
      deeper bottom edge, cyber a neon outline, retro a typewriter key with a
      hard shadow, fairy a round pill with a soft glow. */
   .nbhelp-back{position:fixed;inset:0;z-index:1470;pointer-events:none;opacity:0;
-      background:color-mix(in srgb,var(--nbskin-ink,#1f2933) 28%%,transparent);
+      background:color-mix(in srgb,var(--nbs-ink,#1f2933) 28%%,transparent);
       backdrop-filter:blur(2px);transition:opacity .2s ease;}
   .nbhelp-back.on{opacity:1;pointer-events:auto;}
   .nbhelp{position:fixed;z-index:1480;left:50%%;top:50%%;
       width:min(620px,calc(100vw - 48px));max-height:min(78vh,720px);
       display:flex;flex-direction:column;box-sizing:border-box;
-      background:var(--nbskin-surf,#fff);color:var(--nbskin-ink,#1f2933);
-      border:1px solid var(--nbskin-line,#c3ced8);
-      border-radius:min(var(--nbskin-r,12px),18px);
-      font-family:var(--nbskin-font,inherit);font-size:14px;line-height:1.5;
+      background:var(--nbs-surf,#fff);color:var(--nbs-ink,#1f2933);
+      border:1px solid var(--nbs-line,#c3ced8);
+      border-radius:min(var(--nbs-r,12px),18px);
+      font-family:var(--nbs-font,inherit);font-size:14px;line-height:1.5;
       box-shadow:0 18px 50px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.10);
       opacity:0;pointer-events:none;
       transform:translate(-50%%,-46%%) scale(.98);
       transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.3,1);}
   .nbhelp.on{opacity:1;pointer-events:auto;transform:translate(-50%%,-50%%);}
   .nbhelp-h{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;
-      border-bottom:1px solid var(--nbskin-line,#c3ced8);}
+      border-bottom:1px solid var(--nbs-line,#c3ced8);}
   .nbhelp-t{flex:1;font-weight:800;font-size:1.12em;letter-spacing:.3px;
-      color:var(--nbskin-acc,#1d5c8a);}
+      color:var(--nbs-acc,#1d5c8a);}
   .nbhelp-x{all:unset;cursor:pointer;width:28px;height:28px;line-height:28px;
-      text-align:center;border-radius:var(--nbskin-pill-r,50%%);font-size:18px;
-      color:var(--nbskin-quiet,#55636f);}
-  .nbhelp-x:hover,.nbhelp-x:focus-visible{background:var(--nbskin-track,#d7dfe7);
-      color:var(--nbskin-ink,#1f2933);}
+      text-align:center;border-radius:var(--nbs-pill-r,50%%);font-size:18px;
+      color:var(--nbs-quiet,#55636f);}
+  .nbhelp-x:hover,.nbhelp-x:focus-visible{background:var(--nbs-track,#d7dfe7);
+      color:var(--nbs-ink,#1f2933);}
   .nbhelp-body{overflow:auto;padding:6px 18px 12px;overscroll-behavior:contain;}
-  .nbhelp-sec{padding:10px 0;border-bottom:1px dashed var(--nbskin-line,#c3ced8);}
+  .nbhelp-sec{padding:10px 0;border-bottom:1px dashed var(--nbs-line,#c3ced8);}
   .nbhelp-sec:last-child{border-bottom:0;}
   .nbhelp-sec h4{margin:0 0 4px;font-size:.8em;font-weight:800;letter-spacing:1.6px;
-      text-transform:uppercase;color:var(--nbskin-acc2,#2c6e91);}
+      text-transform:uppercase;color:var(--nbs-acc2,#2c6e91);}
   .nbhelp-sec p{margin:2px 0 6px;}
   .nbhelp-keys{list-style:none;margin:4px 0 0;padding:0;display:grid;
       grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;}
   .nbhelp-keys li{display:flex;align-items:center;gap:8px;}
   .nbhelp-keys li > kbd:last-of-type{margin-right:4px;}
-  .nbhelp-f{padding:9px 18px 12px;font-size:.82em;color:var(--nbskin-quiet,#55636f);
-      border-top:1px solid var(--nbskin-line,#c3ced8);text-align:center;}
+  .nbhelp-f{padding:9px 18px 12px;font-size:.82em;color:var(--nbs-quiet,#55636f);
+      border-top:1px solid var(--nbs-line,#c3ced8);text-align:center;}
 
   /* the keycap, one rule for every place a key is written */
   html body :is(.nbhelp kbd,.nbkeyrow kbd,kbd.nbcap){
       display:inline-block;min-width:1.6em;box-sizing:border-box;
       font-family:var(--jp-code-font-family,ui-monospace,monospace)!important;
       font-size:.84em;font-weight:700;line-height:1.5;text-align:center;
-      padding:1px 7px 2px;border-radius:min(var(--nbskin-r,6px),7px);
-      background:var(--nbskin-surf,#fff);color:var(--nbskin-acc,#1d5c8a);
-      border:1px solid var(--nbskin-line,#c3ced8);
+      padding:1px 7px 2px;border-radius:min(var(--nbs-r,6px),7px);
+      background:var(--nbs-surf,#fff);color:var(--nbs-acc,#1d5c8a);
+      border:1px solid var(--nbs-line,#c3ced8);
       border-bottom-width:3px;box-shadow:none;
       transition:transform .08s ease,border-bottom-width .08s ease;}
   html body :is(.nbhelp kbd,.nbkeyrow kbd,kbd.nbcap).on{
       transform:translateY(2px);border-bottom-width:1px;}
-  html body.nbskin-cyber :is(.nbhelp kbd,.nbkeyrow kbd,kbd.nbcap){
-      background:transparent;border:1px solid var(--nbskin-acc,#00647f);
-      color:var(--nbskin-acc,#00647f);text-transform:uppercase;letter-spacing:.8px;
-      box-shadow:0 0 6px color-mix(in srgb,var(--nbskin-acc) 45%%,transparent),
-                 inset 0 0 6px color-mix(in srgb,var(--nbskin-acc) 25%%,transparent);}
-  html body.nbskin-retro :is(.nbhelp kbd,.nbkeyrow kbd,kbd.nbcap){
-      border-radius:3px;background:var(--nbskin-track,#dcc8a4);color:var(--nbskin-ink,#3a2f22);
-      border:1px solid var(--nbskin-acc2,#6d4f22);border-bottom-width:1px;
-      box-shadow:2px 2px 0 var(--nbskin-acc2,#6d4f22);font-family:"Courier New",monospace!important;}
-  html body.nbskin-fairy :is(.nbhelp kbd,.nbkeyrow kbd,kbd.nbcap){
-      border-radius:999px;padding:1px 10px 2px;border-bottom-width:1px;
-      background:color-mix(in srgb,var(--nbskin-acc) 10%%,var(--nbskin-surf));
-      border-color:color-mix(in srgb,var(--nbskin-acc) 40%%,transparent);
-      box-shadow:0 2px 8px color-mix(in srgb,var(--nbskin-acc) 25%%,transparent);}
+  
+  
+  
   /* the window itself per skin */
-  html body.nbskin-cyber .nbhelp{border-color:var(--nbskin-acc);
-      box-shadow:0 0 0 1px color-mix(in srgb,var(--nbskin-acc) 40%%,transparent),
-                 0 0 28px color-mix(in srgb,var(--nbskin-acc) 28%%,transparent),
-                 0 18px 50px rgba(0,0,0,.35);}
-  html body.nbskin-cyber .nbhelp-t{text-transform:uppercase;letter-spacing:2px;}
-  html body.nbskin-retro .nbhelp{border:2px solid var(--nbskin-acc2);
-      box-shadow:6px 6px 0 var(--nbskin-line);}
-  html body.nbskin-retro .nbhelp-h{border-bottom:2px double var(--nbskin-acc2);}
-  html body.nbskin-fairy .nbhelp{border-color:color-mix(in srgb,var(--nbskin-acc) 30%%,transparent);
-      box-shadow:0 18px 60px color-mix(in srgb,var(--nbskin-acc) 30%%,transparent);}
-  html body.nbskin-fairy .nbhelp-sec{border-bottom-style:dotted;}
+  
+  
+  
+  
+  
+  
   @media (prefers-reduced-motion:reduce){
       .nbhelp,.nbhelp-back,html body :is(.nbhelp kbd,.nbkeyrow kbd,kbd.nbcap){transition:none!important;}}
 
@@ -471,10 +423,10 @@
       display:flex;align-items:center;justify-content:flex-end;
       gap:calc(6px * var(--nbk,1));white-space:nowrap;}
   html body #nbpanel-root#nbpanel-root.vert .nbchapstat .nbpip-lab{
-      font-family:var(--nbskin-font,inherit);
+      font-family:var(--nbs-font,inherit);
       font-size:calc(10.5px * var(--nbk,1));line-height:1;font-weight:700;
       letter-spacing:.06em;text-transform:uppercase;
-      color:var(--nbskin-quiet,#55636f);}
+      color:var(--nbs-quiet,#55636f);}
   html body #nbpanel-root#nbpanel-root.vert.nbnames .nbchapstat .ps[data-kind]{
       width:var(--nbpp)!important;height:var(--nbpp)!important;
       flex:0 0 auto;position:relative;
@@ -537,8 +489,7 @@
      durchgezogen und voll deckend — gesperrt ≠ frei in Rand-Stil UND
      Deckkraft. Panel: `.st-lock`, `.cd-lock`, `.chap.locked`; Cover:
      `data-st="locked"` an Aufgabe oder Kapitel. */
-  html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node:not(:hover,.nbsel,.here) :is(.nbrail-dot.st-lock,.nbcodemark.cd-lock),
-  html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node.chap.locked:not(:hover,.nbsel,.here) .nbchapdot{
+  html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node:not(:hover,.nbsel,.here) :is(.nbrail-dot.st-lock,.nbcodemark.cd-lock),html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node.chap.locked:not(:hover,.nbsel,.here) .nbchapdot{
       border-color:#8a96a3!important;border-style:dashed!important;background:var(--nbrail-bg,#f6f8fa)!important;
       background-image:none!important;box-shadow:none!important;color:#8a96a3!important;opacity:.45!important;}
   html body #nbpanel-root#nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-node:not(:hover,.nbsel,.here) :is(.st-lock,.cd-lock) .nbdotg{color:#8a96a3!important;}

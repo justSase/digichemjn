@@ -12,7 +12,7 @@ def _fill_references():
                    "<b>[%d]</b>&emsp;%s</div>" % (_aid("ref%d" % _n), _n, BIB[_sid]))
     _refs_box.value = _refs_box.value.replace(
         "<!--REFS-->", "<div style='max-width:820px;margin:0 auto'>%s</div>" % _items)
-    set_metadata(objectives=OBJECTIVES)
+    set_metadata(objectives=goal_strings(), duration=time_budget_text())
     _meta_box.value = metadata_box().value
 
 _refs_box.value = _refs_box.value.replace("</div></div>", "<!--REFS--></div></div>")

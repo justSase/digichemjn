@@ -43,10 +43,10 @@ build_chapter(None, "Conclusion", icon="📋", chapter_open=False, anchor="concl
                   "script" + cite(1) + ".</div>"),
   body=[note_box("<b>Glossary</b>" + _table(_terms, "4px")),
         warn_box(
-    "<b>The locks in this notebook set your pace; they are not an assessment.</b> Everything runs in "
-    "your browser, the check functions sit in the same cell as the exercises, and the "
-    "<b>Skip for now</b> button is there on purpose. Treat the timeline as a note to yourself about "
-    "what to revisit."),
+    # R5: „Skip for now“/„timeline“ waren Wörter des Labs; im Leser heißt es Überspringen und Inhalt
+    "<b>The locks in this notebook set your pace; they are not an assessment.</b> The checks travel with "
+    "the notebook, and the <b>Skip</b> button is there on purpose. Treat the skipped exercises as a note to "
+    "yourself about what to revisit."),
         warn_box(
     "<b>Your numbers are not your neighbour's.</b> The exercise values are drawn from your seed. "
     "This makes copying pointless. It also means that your numbers differ from those on your "

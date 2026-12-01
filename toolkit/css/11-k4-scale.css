@@ -44,8 +44,7 @@
       height:calc(6px * var(--nbk,1))!important;
       margin-top:calc(-3px * var(--nbk,1))!important;
       border-radius:calc(3px * var(--nbk,1))!important;}
-  html body #nbpanel-root.vert .nbmap-cursor:hover::before,
-  html body #nbpanel-root.vert .nbmap-cursor.nbdragging::before{
+  html body #nbpanel-root.vert .nbmap-cursor:hover::before,html body #nbpanel-root.vert .nbmap-cursor.nbdragging::before{
       height:calc(10px * var(--nbk,1))!important;
       margin-top:calc(-5px * var(--nbk,1))!important;}
 
@@ -54,9 +53,7 @@
      lines are not enough. The column stays where K2.8 put it, centred. The
      pips of a chapter hang under the name's LAST line: --nblabh is half the
      name's height, set per node by fitNames(). */
-  html body #nbpanel-root.vert.nbnames .nbmap-node .nbmap-lab,
-  html body #nbpanel-root.vert.nbnames .nbmap-node .nbtasklab,
-  html body #nbpanel-root.vert.nbnames .nbmap-node.sect .nbmap-lab{
+  html body #nbpanel-root.vert.nbnames .nbmap-node .nbmap-lab,html body #nbpanel-root.vert.nbnames .nbmap-node .nbtasklab,html body #nbpanel-root.vert.nbnames .nbmap-node.sect .nbmap-lab{
       white-space:normal!important;overflow-wrap:normal!important;
       word-break:normal!important;hyphens:manual!important;
       display:-webkit-box!important;-webkit-box-orient:vertical!important;
@@ -69,18 +66,18 @@
      2026-09-29 (Eilauftrag E6.8, Oberfläche, Skizze) — THE SECOND XP BAR
      HAS THE STYLE'S OWN COLOUR. JS (E6.8) draws the stretch from "Own
      cell 1" down to "Your own cell" as .nbseg[data-s="own"] and fills it
-     with var(--nbxp2, var(--nbskin-acc2)). Here --nbxp2 is set per skin
+     with var(--nbxp2, var(--nbs-acc2)). Here --nbxp2 is set per skin
      and theme — a colour no other state on the lane uses (not green,
      violet, amber, red, nor the marker's blue) — and the stretch wears a
      light diagonal hatch, so it reads as "your own work", not as XP. */
   body{--nbxp2:#1f9aa8;}
   body.nbdark{--nbxp2:#4cc9d6;}
-  body.nbskin-cyber{--nbxp2:#ff4fd8;}
-  body.nbskin-cyber.nbdark{--nbxp2:#ff7be3;}
-  body.nbskin-retro{--nbxp2:#6f8a1f;}
-  body.nbskin-retro.nbdark{--nbxp2:#a9c24a;}
-  body.nbskin-fairy{--nbxp2:#e3649f;}
-  body.nbskin-fairy.nbdark{--nbxp2:#f59ac4;}
+  
+  
+  
+  
+  
+  
   html body #nbpanel-root#nbpanel-root.vert .nbseg[data-s="own"]{
       background-color:var(--nbxp2)!important;
       background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 3px,transparent 3px 7px)!important;
@@ -128,8 +125,7 @@
   html body #nbpanel-root#nbpanel-root.vert.nbnames .nbchapstat .ps[data-kind]{
       border-width:max(1px, calc(2px * var(--nbkz,1)))!important;}
   /* Lane und Füllungen */
-  html body #nbpanel-root#nbpanel-root.vert .nbmap-inner::before,
-  html body #nbpanel-root#nbpanel-root.vert .nbmap-fill{
+  html body #nbpanel-root#nbpanel-root.vert .nbmap-inner::before,html body #nbpanel-root#nbpanel-root.vert .nbmap-fill{
       width:calc(8px * var(--nbkz,1))!important;
       margin-left:calc(-4px * var(--nbkz,1))!important;}
   html body #nbpanel-root#nbpanel-root.vert .nbmap-fill.tail{
@@ -140,8 +136,7 @@
       margin-left:calc(-8px * var(--nbkz,1))!important;}
   /* Marker (Maße aus E8.13, 06-marks): die Breite; die Höhe setzt JS nach
      der Marke; das Leuchten: E16.3, 06-marks */
-  html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here,
-  html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here::before{
+  html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here,html body #nbpanel-root#nbpanel-root#nbpanel-root.vert .nbmap-here::before{
       width:calc(11px * var(--nbkz,1))!important;margin-left:calc(-5.5px * var(--nbkz,1))!important;}
   /* das Lesezeichen (JS schreibt 12px × K inline, ohne !important) */
   html body #nbpanel-root#nbpanel-root.vert .nbmap-node > .nbbm-ic{

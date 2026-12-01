@@ -19,8 +19,8 @@ saved with its outputs — what Lab, Lite and PyCharm keep. Then, measured in re
       start" visible, 0 buttons, contrast ≥ 4.5; the first run replaces it (no .nbstill among the run's outputs).
   A3  Python 3.9 (the kernel's install part run with a sys whose version_info is 3.9): no output in the notebook
       (v1.78: the box "Python 3.9 is out of support"), exactly one line on the kernel's console (sys.__stderr__).
-  B3  the window's preview (_nbrw_cover) holds the account container as in Lab: details.nbrw-acct >
-      .nbacct[data-where=reader] (JS fills it), summary in both languages.
+  B3  19.11. P0 (Sase): the window's preview (_nbrw_cover) holds NO account container any more (no log-in in
+      the notebooks) — behauptete bisher: details.nbrw-acct > .nbacct[data-where=reader], summary in both languages.
   D   the start line (markdown) has no HTML entity (VS Code's outline showed "&#9654;&ensp;…" raw); no output of
       the run is an empty text/plain alone (VS Code draws each as a 33-px "…" row: v1.78 had 8); every widget
       output carries an empty text/html. --vscode (DIGICHEM_CODE_SERVER): in code-server the outline text and the
@@ -291,9 +291,8 @@ def main():
     cv = info["cover"]
     m = re.search(r"<details class='nbrw-acct'>(.*?)</details>", cv, re.S)
     acc = m.group(1) if m else ""
-    row("B3 account container in the window", bool(re.search(r"class='nbacct'[^>]*data-where='reader'", acc))
-        and "data-nbrw-l='en'" in acc and "data-nbrw-l='de'" in acc,
-        "details.nbrw-acct %s · .nbacct[data-where=reader] %s" % (bool(m), "data-where='reader'" in acc))
+    row("B3 no account container in the window (P0)", not m and "nbacct" not in cv and "nbrw-acct" not in cv,
+        "details.nbrw-acct %s · .nbacct %s" % (bool(m), "nbacct" in cv))
 
     from lab_keys import CHROME
     from playwright.sync_api import sync_playwright

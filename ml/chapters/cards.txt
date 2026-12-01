@@ -1,0 +1,29 @@
+# E16.5 — the cover's cards (format: vorlage/chapters/cards.txt). Machine Learning, LLMs & AI — R5 (22.11.2026)
+sub_how_to_use_this_notebook: A short guide to how the notebook is built: an idea in every chapter, often a figure with sliders, six small coding exercises that check themselves, and no locks.
+sub_what_you_will_be_able_to_do: The learning goals of this notebook in one table.
+sub_topic_roadmap: Where this notebook sits in a planned series: what comes before it and which topics follow.
+ch1: What machine learning is: a model learns its parameters from data instead of being programmed rule by rule. The chapter sorts supervised and unsupervised learning and places language models in the picture.
+ch2: The simplest model is a straight line with a slope and an intercept. Every larger model is built from this block.
+fig2: A line you reshape with two sliders, on fixed axes.
+ch3: The loss is one number that says how wrong the model is. The mean squared error is the most common one.
+fig3: Data, your line and its loss. You move the line and watch the error.
+ch4: Gradient descent finds the best parameters by stepping downhill on the loss. The learning rate sets the size of each step.
+fig4: Training step by step: the line settles onto the data while the loss falls.
+ch5: The sigmoid turns a score into a probability. A line passed through a sigmoid is logistic regression, the simplest classifier.
+fig5: The sigmoid curve, stretched and shifted by two sliders.
+ch6: A model that is too simple misses the pattern, one that is too flexible memorises noise. Held-out test data shows the difference.
+fig6: A polynomial of growing degree, fitted to training data and judged on test data.
+ch7: Neurons with a non-linear activation, stacked into layers, form a neural network that can bend to complex patterns.
+fig7: The three most common activation functions.
+ch8: Unsupervised learning finds structure without labels. k-means groups points into k clusters.
+fig8: k-means on unlabelled points, with the cluster centres marked.
+ch9: Text becomes numbers: tokens, and embeddings that place similar meanings close together.
+fig9: The words of a sentence as vectors in a small two-dimensional space.
+ch10: Attention lets every token weigh how much the others matter. It is the core of the transformer.
+fig10: Attention weights for four tokens, set by a query you move.
+ch11: A language model predicts the next token. The temperature trades safety for variety when it samples.
+fig11: A tiny bigram model sampling the next word at a temperature you choose.
+ch12: What language models can and cannot do: fluent text is not the same as correct facts.
+ch13: How to evaluate a model well: held-out data, metrics that fit the question, and reproducible work.
+sub_conclusion: A summary of the whole notebook in four paragraphs, the glossary of terms and the remarks on the limits of machine learning and language models.
+sub_references_and_licence: The sources cited in the chapters, together with the licence of this notebook.

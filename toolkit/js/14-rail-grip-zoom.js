@@ -250,7 +250,7 @@
                            .replace(/\s+/g, ' ').trim()] = 1;
         });
         var key = document.body.className.split(/\s+/).filter(function(c){
-                    return c.indexOf('nbskin-') === 0; }).join(',')
+                    return c === 'nbstil'; }).join(',')
                 + '|' + cs.getPropertyValue('--nbsym') + '|' + cs.getPropertyValue('--nbcirc')
                 + '|' + Object.keys(kinds).sort().join(';');
         var C = window.__nbFloorCache;

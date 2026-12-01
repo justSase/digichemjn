@@ -65,7 +65,8 @@ print("@@E36@@" + _j36.dumps({
     "titles": globals().get("_NBRW_TITLES") or {},
     "meta": {k: v for k, v in META.items()},
     "p2": _nbrw_daten() if "_nbrw_daten" in globals() else None,
-    "env": kernel_env()}, ensure_ascii=False, default=str))
+    "env": kernel_env(),
+    "handy": {_k: _nbread_ids(_v) for _k, _v in (globals().get("_NBRW_HANDY") or {}).items()}}, ensure_ascii=False, default=str))
 '''
 
 
@@ -80,6 +81,7 @@ def _clean_env(home, lang):
                DIGICHEM_READ_ALL="1",            # die Bilder gesperrter Kapitel jetzt (sonst erst beim Entsperren)
                DIGICHEM_READ_PAGE="1",           # E38a P1: die Lesezeile spricht von lesen.html, nicht von JupyterLab
                DIGICHEM_NBRW_BUDGET="1e9",       # jeder Regler bekommt seine Bilder (kein Zeitbudget im Bau)
+               DIGICHEM_HANDY="1",               # R9: jede breite Abbildung zusätzlich als Handy-Fassung (handy.<sprache>.json)
                MPLBACKEND="module://matplotlib_inline.backend_inline",
                # E38 P3: die Zelle der Vorlage zeigt sonst das mitgelieferte Paket (toolkit/paketzelle.py) — der Bau
                # (und wer das Paket nachbaut: py_e36 R1) braucht das Dokument aus dem Kernel, den Weg des Labs
@@ -165,6 +167,8 @@ def split_huelle(h, nb_id, tkv):
             continue                                  # Daten des Dokuments: bleiben
         keep.append(h[last:a])
         last = b
+        if kind == "style" and "data-digichemjn-fonts" in (attrs or ""):
+            continue                                  # 20.11. (D3): die Schriften liegen als Dateien in der Hülle
         if kind == "style":
             css.append(body)
         else:
@@ -227,6 +231,28 @@ def live(f0, k):
             return {x: y for x, y in p.items() if x != "f0_sha8"}
     fehlt = [p for p in k.get("p4") or [] if "fehlt" in p]
     return fehlt[0] if fehlt and len(fehlt) == len(k.get("p4") or []) else None
+
+
+def handy(doc, reg):
+    """R9 (24.11.2026, Sase Punkt 10) — die Handy-Fassungen der Abbildungen, die in dieser Lesefassung vorkommen (feste Bilder und
+    die Bilder der Regler in data-z), über ihren Schlüssel data-hk: {"format", "anzahl", "z": base64(zlib(JSON {schlüssel: svg}))}.
+    Der Lader holt die Datei nur am Handy (≤ 760 px); der Leser tauscht dann das SVG (20-reader.js handyFassung). None = keine."""
+    ks = set(re.findall(r'data-hk="([0-9a-f]{10})"', doc))
+    for z in re.findall(r"data-z='([^']*)'", doc) + re.findall(r'data-z="([^"]*)"', doc):
+        try:
+            ks.update(re.findall(r'data-hk="([0-9a-f]{10})"', "".join(_b64json(z, z=True).get("f") or [])))
+        except Exception:
+            pass
+    for z in re.findall(r"data-tafel='([^']*)'", doc):     # Stufe 3: Rahmen der Tafel je Wert (z. B. Σ/Π) haben eigene Handy-Fassungen
+        try:
+            ks.update(re.findall(r'data-hk="([0-9a-f]{10})"', "".join(x.get("h", "") for x in (_b64json(z, z=True).get("f") or {}).values())))
+        except Exception:
+            pass
+    m = {k: reg[k] for k in sorted(ks) if k in reg}
+    if not m:
+        return None
+    z = base64.b64encode(zlib.compress(json.dumps(m, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9)).decode("ascii")
+    return json.dumps({"format": "digichemjn-handy/1", "anzahl": len(m), "z": z}, separators=(",", ":")).encode("utf-8")
 
 
 def daten(doc, k, k_other=None):
@@ -311,7 +337,7 @@ def meta(k, md, files, huelle_rel):
     m = k.get("meta") or {}
     oer = {f: m.get(f) for f in ("title", "subtitle", "authors", "institution", "licence", "licence_url",
                                  "version", "date", "doi", "repo", "keywords", "audience", "prerequisites",
-                                 "duration", "source", "objectives") if m.get(f) not in (None, "", [])}
+                                 "prerequisites_de", "duration", "source", "objectives") if m.get(f) not in (None, "", [])}
     return {"format": "digichemjn-meta/1", "id": k["id"], "nb_version": k["nb_version"], "toolkit": k["toolkit"],
             "langs": list(LANGS), "lang": LANGS[0],
             "title": {"en": k.get("title"), "de": (md or {}).get("title_de") or k.get("title")},
@@ -351,7 +377,7 @@ def pyodide_url(js, env=None):
 
 # ---------------------------------------------------------------------------
 # E38 P1 (2026-10-27, Python) — DIE SCHRIFTEN GEHÖREN ZUR HÜLLE.
-# lesen.html zeigte Systemschriften: das Lab bringt Unbounded als data:-URL in 07-skins.css mit, die Hülle
+# lesen.html zeigte Systemschriften: das Lab bringt Unbounded als data:-URL in 07-stil.css mit, die Hülle
 # nichts (manifest.fonts = []). Jetzt liegen die drei Schriften von digi als woff2 (Lateinisch-Teilmenge von
 # @fontsource 5.3.0 = Google Fonts; Unbounded 400 ist Byte für Byte die Schrift des Labs) in toolkit/fonts/
 # und gehen beim Bau in die Hülle: je Datei `<stamm>.<sha8>.woff2`, die OFL je Familie als
@@ -366,28 +392,46 @@ def pyodide_url(js, env=None):
 FONTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 LATIN = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,"
          "U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")       # @fontsource unicode.json "latin"
-FONTS = (  # (Familie, Gewicht, Stil, Datei in toolkit/fonts/, Lizenz in toolkit/fonts/, Quelle)
-    ("Unbounded", 400, "normal", "unbounded-latin-400-normal.woff2", "OFL-unbounded.txt", "@fontsource/unbounded 5.3.0"),
-    ("Instrument Sans", 400, "normal", "instrument-sans-latin-400-normal.woff2", "OFL-instrument-sans.txt",
-     "@fontsource/instrument-sans 5.3.0"),
-    ("Instrument Sans", 700, "normal", "instrument-sans-latin-700-normal.woff2", "OFL-instrument-sans.txt",
-     "@fontsource/instrument-sans 5.3.0"),
-    ("JetBrains Mono", 400, "normal", "jetbrains-mono-latin-400-normal.woff2", "OFL-jetbrains-mono.txt",
-     "@fontsource/jetbrains-mono 5.3.0"),
+LATIN_EXT = ("U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,"
+             "U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF")   # "latin-ext"
+# 20.11.2026 (Werkstatt D3, Gestaltung digi) — DIE SCHRIFTEN VON DIGI (digi-design.css, gleiche Dateien wie der Server
+# unter /fonts/): Newsreader (Serife: Titel und Lesetext), Instrument Sans (Bedienung), JetBrains Mono (Code). Variable
+# Schriften: ein Eintrag deckt einen Gewichtsbereich ("200 800"). Unbounded und die festen Gewichte 400/700 entfallen.
+# `einbetten` = auch als data:-URL in der .ipynb (Lab-Stylesheet, Paketzelle, Lesefassung in IDEs): nur die lateinische
+# Teilmenge, die der Text braucht (≈ 349 KB woff2) — latin-ext und Instrument Sans kursiv lädt nur die Hülle (Dateien,
+# der Browser holt sie erst, wenn ein Zeichen sie braucht).
+FONTS = (  # (Familie, Gewicht(e), Stil, Datei in toolkit/fonts/, unicode-range, Lizenz in toolkit/fonts/, Quelle, einbetten)
+    ("Newsreader", "200 800", "normal", "newsreader-latin-opsz-normal.woff2", LATIN, "OFL-newsreader.txt",
+     "@fontsource-variable/newsreader (opsz, wght)", True),
+    ("Newsreader", "200 800", "normal", "newsreader-latin-ext-opsz-normal.woff2", LATIN_EXT, "OFL-newsreader.txt",
+     "@fontsource-variable/newsreader (opsz, wght)", False),
+    ("Newsreader", "200 800", "italic", "newsreader-latin-opsz-italic.woff2", LATIN, "OFL-newsreader.txt",
+     "@fontsource-variable/newsreader (opsz, wght)", True),
+    ("Instrument Sans", "400 700", "normal", "instrument-sans-latin-wght-normal.woff2", LATIN, "OFL-instrument-sans.txt",
+     "@fontsource-variable/instrument-sans (wght)", True),
+    ("Instrument Sans", "400 700", "normal", "instrument-sans-latin-ext-wght-normal.woff2", LATIN_EXT,
+     "OFL-instrument-sans.txt", "@fontsource-variable/instrument-sans (wght)", False),
+    ("Instrument Sans", "400 700", "italic", "instrument-sans-latin-wght-italic.woff2", LATIN, "OFL-instrument-sans.txt",
+     "@fontsource-variable/instrument-sans (wght)", False),
+    ("JetBrains Mono", "100 800", "normal", "jetbrains-mono-latin-wght-normal.woff2", LATIN, "OFL-jetbrains-mono.txt",
+     "@fontsource-variable/jetbrains-mono (wght)", True),
 )
 
 
-def font_face(family, weight, style, url):
-    return ("@font-face{font-family:\"%s\";font-style:%s;font-weight:%d;font-display:swap;"
-            "src:url(%s) format(\"woff2\");unicode-range:%s;}" % (family, style, weight, url, LATIN))
+def font_face(family, weight, style, url, urange=LATIN):
+    return ("@font-face{font-family:\"%s\";font-style:%s;font-weight:%s;font-display:swap;"
+            "src:url(%s) format(\"woff2\");unicode-range:%s;}" % (family, style, weight, url, urange))
 
 
-def fonts(src=None):
+def fonts(src=None, eingebettet=False):
     """Die Schriften der Hülle aus toolkit/fonts/: [(Familie, Gewicht, Stil, Datei, woff2-Bytes, Lizenz, Lizenz-Bytes,
-    Quelle)]. Fehlt eine Datei oder ist sie kein woff2: Abbruch (eine Hülle ohne Schrift fiele still auf Systemschriften)."""
+    Quelle, unicode-range)]; eingebettet=True nur die, die auch in die .ipynb gehen. Fehlt eine Datei oder ist sie kein
+    woff2: Abbruch (eine Hülle ohne Schrift fiele still auf Systemschriften)."""
     d = src or FONTS_DIR
     out = []
-    for fam, w, st, fn, lic, q in FONTS:
+    for fam, w, st, fn, ur, lic, q, emb in FONTS:
+        if eingebettet and not emb:
+            continue
         p, lp = os.path.join(d, fn), os.path.join(d, lic)
         if not os.path.isfile(p) or not os.path.isfile(lp):
             raise RuntimeError("E38 P1: Schrift oder Lizenz fehlt: %s / %s" % (p, lp))
@@ -397,8 +441,15 @@ def fonts(src=None):
         lb = open(lp, "rb").read()
         if b"SIL Open Font License" not in lb:
             raise RuntimeError("E38 P1: %s ist nicht die OFL" % lp)
-        out.append((fam, w, st, fn, b, lic, lb, q))
+        out.append((fam, w, st, fn, b, lic, lb, q, ur))
     return out
+
+
+def fonts_css_data(src=None):
+    """@font-face der eingebetteten Schriften als data:-URLs (Lab-Stylesheet, Paketzelle, Lesefassung in IDEs)."""
+    import base64
+    return "".join(font_face(fam, w, st, "data:font/woff2;base64," + base64.b64encode(b).decode("ascii"), ur)
+                   for fam, w, st, fn, b, lic, lb, q, ur in fonts(src, eingebettet=True))
 
 
 def write_huelle(root, tkv, css, js, lesen_html=None, lader_js=None):
@@ -421,12 +472,12 @@ def write_huelle(root, tkv, css, js, lesen_html=None, lader_js=None):
     css = list(css) + ([open(_s, encoding="utf-8").read()] if os.path.exists(_s) else [])
     # E38 P1: die Schriften zuerst (woff2 + OFL mit sha8 im Namen, @font-face in schriften.<sha8>.css)
     faces, lics = [], {}
-    for fam, w, st, fn, b, lic, lb, q in fonts():
+    for fam, w, st, fn, b, lic, lb, q, ur in fonts():
         ff = put(fn[:-len(".woff2")], "woff2", b)
         if lic not in lics:
             lics[lic] = put(lic[:-len(".txt")].lower(), "txt", lb)
-        faces.append(font_face(fam, w, st, ff))
-        man["fonts"].append({"family": fam, "weight": w, "style": st, "file": ff, "unicode_range": LATIN,
+        faces.append(font_face(fam, w, st, ff, ur))
+        man["fonts"].append({"family": fam, "weight": w, "style": st, "file": ff, "unicode_range": ur,
                              "bytes": len(b), "sha8": _sha(b)[:8], "lizenz": lics[lic], "quelle": q})
     man["css"].append(put("schriften", "css", ("/* DigiChemJN — Schriften von digi (SIL Open Font License 1.1, "
                                                "Lizenzen: ofl-*.txt) */\n" + "\n".join(faces) + "\n").encode("utf-8")))
@@ -468,6 +519,10 @@ def ausgaenge(nb_path, md, dist="../dist", lesen_html="../toolkit/js/huelle/lese
         b = runs[lang][0].encode("utf-8")
         _write(os.path.join(out, "lesefassung.%s.html" % lang), b)
         files["lesefassung.%s.html" % lang] = _size(b)
+        b = handy(runs[lang][0], runs[lang][1].get("handy") or {})
+        if b:
+            _write(os.path.join(out, "handy.%s.json" % lang), b)
+            files["handy.%s.json" % lang] = _size(b)
     k_en = runs["en"][1]
     for lang in LANGS:                     # E39a K2: Lauf und .ipynb nennen dasselbe Thema, dieselben Kurse
         km = runs[lang][1].get("meta") or {}

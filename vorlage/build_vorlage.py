@@ -361,17 +361,10 @@ print("German: %d + %d table entries used%s" % (
 # block above Play), now an output of the cell; `nbcover-out` names it for
 # the page script and the stylesheet.
 # E25.k — tidied: card (+ language slot) · lead · "What you will learn" folded ·
-# timeline · (mode cards) · Play · "Sign in" folded · the series (card_facts.cover_order)
+# timeline · (mode cards) · Play · the series (card_facts.cover_order; 19.11. P0: no "Sign in" fold)
 from card_facts import cover_neutral, cover_order, COVER_WORDS
 COVER_OUT = cover_neutral(cover_order(TITLE)).replace('<div class="nbtitle"', '<div class="nbtitle nbcover-out"', 1)
-# E29 P5 — the feedback line at the foot of the cover (both languages via cover_two)
-from card_facts import feedback_note as _fb_note
-import ast as _ast
-_FB = _ast.literal_eval(re.search(r"^FEEDBACK = (\{.*?^\})", TEMPLATE, re.S | re.M).group(1))
-def _with_fb(c, lang):
-    assert c.endswith("</div></div>"), "cover: no foot"
-    return c[:-len("</div></div>")] + _fb_note(_FB, lang) + "</div></div>"
-COVER_OUT = _with_fb(COVER_OUT, "en")
+# E29 P5 (the feedback line at the foot of the cover) is gone since 19.11. P0 (Sase): feedback via the proposals
 assert MEGA.count(COVER_MARK) == 1 and "<!--NB" not in COVER_OUT
 # E24 Stufe 2 (2026-10-07, Python) — THE COVER SPEAKS THE LANGUAGE OF THE RUN.
 # The cover is the kernel's output now, so the kernel can write its words in
@@ -429,7 +422,7 @@ _tl_de = re.sub(r"(<span class='nbtl-nm'[^>]*>)Kapitel (\d+): ", r"\1<b>\2</b>&e
 _tl_de = re.sub(r">Timeline &middot; (\d+) chapters &middot; (\d+) exercises &middot; (\d+) coding<",
                 r">Zeitleiste &middot; \1 Kapitel &middot; \2 Aufgaben &middot; \3 Code<", _tl_de)
 _cdt = _TITLE_T.replace("<!--NBFACTS-->", _FACTS_HTML_DE).replace("<!--NBTIMELINE-->", _tl_de)
-COVER_OUT_DE = _with_fb(cover_neutral(cover_order(_cdt)).replace('<div class="nbtitle"', '<div class="nbtitle nbcover-out"', 1), "de")
+COVER_OUT_DE = cover_neutral(cover_order(_cdt)).replace('<div class="nbtitle"', '<div class="nbtitle nbcover-out"', 1)   # 19.11. P0: no feedback line
 for _a, _b in _COV_DE:
     COVER_OUT_DE = COVER_OUT_DE.replace(_a, _b)
 assert "<!--NB" not in COVER_OUT_DE and "nbtitle-h" in COVER_OUT_DE
@@ -521,6 +514,9 @@ nb["metadata"]["digichemjn"] = {"id": _NB_ID_EARLY, "class": "nbid-" + _NB_ID_EA
 from katalog import notebook as _kat
 _KAT = _kat("chapters"); assert _KAT["id"] == _NB_ID_EARLY, "set_notebook-id ≠ Bau-id"
 nb["metadata"]["digichemjn"].update(thema=_KAT["thema"], kurse=_KAT["kurse"])
+# Runde 6 (29.11.2026, Sase): Lizenz CC BY-SA 4.0 für Texte, Abbildungen und Code — auch in den Metadaten der .ipynb (wie META im Toolkit)
+nb["metadata"]["license"] = {"name": "CC BY-SA 4.0", "spdx": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                             "scope": "text, figures and code of this notebook"}
 OUT = "Vorlage_v" + NBV + ".ipynb"
 json.dump(nb, open(OUT, "w"), ensure_ascii=False, indent=1)
 print("formulas: %d typeset by the build, %d at run time (seed-dependent)" % (_n_pre, _n_rt))

@@ -89,7 +89,7 @@ practice = [
       + "<div>At three time points the assay measured <b>y = %s mg/L</b>; the model with the "
         "current guess of C₀ and k predicts <b>ŷ = %s mg/L</b>. What is F?</div>"
       % (", ".join(map(str, _t5o)), ", ".join(map(str, _t5p))))),
-  numeric_answer([("F", "F =")], _ans_t5, task="t5", columns=1),
+  numeric_answer([("F", "F =")], _ans_t5, task="t5", answer=lambda: {"F": (_T5, _tol_m(_T5))}, columns=1),
   hint_steps("t5", lambda: [
     "The objective collects every miss in one number. For each time point, take the residual (observed "
     "minus predicted) and square it. Squaring makes misses up and down both count, and big misses count "
@@ -97,7 +97,9 @@ practice = [
     "Your three residuals y − ŷ are %s. Square each of them and add the three squares."
     % ", ".join(("%d" % r).replace("-", "−") for r in _t5r),
   ], forbid=lambda: (_T5,)),
-  code_fold("def my_sse(y_true, y_pred):\n"
+  # R5: stub and solution import numpy themselves, as m01–m04 (the solution runs in a fresh cell too)
+  code_fold("import numpy as np\n\n"
+            "def my_sse(y_true, y_pred):\n"
             "    y_true = np.asarray(y_true, float); y_pred = np.asarray(y_pred, float)\n"
             "    return 0.0\n",
             lambda g: _check_t5(g), task="t5", locked_by="t4",
@@ -105,7 +107,8 @@ practice = [
                        'calibration: the sum of the squared differences between observed and predicted '
                        'values. '
                        'Example: <code>my_sse([0, 0], [1, 2])</code> → <code>5.0</code>.'),
-            solution="def my_sse(y_true, y_pred):\n"
+            solution="import numpy as np\n\n"
+                     "def my_sse(y_true, y_pred):\n"
                      "    y_true = np.asarray(y_true, float); y_pred = np.asarray(y_pred, float)\n"
                      "    return float(np.sum((y_true - y_pred)**2))\n"),
 ]

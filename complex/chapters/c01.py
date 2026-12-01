@@ -46,7 +46,7 @@ viz = [viz_intro_box("",
     "<i>on this line</i>. The roots have not vanished. The number line is just the wrong place to "
     "look for them. Chapter 2 gives them the plane they live in.")]
 viz += slider_plot(_render_c01, {"q": FloatSlider(value=4.0, min=-6, max=10, step=0.5,
-                                                  description="q")}, readout_fn=_read_c01)
+                                                  description="q")}, readout_fn=_read_c01, plan="cx1")
 
 _q = TV["q"]
 on_reseed(lambda: globals().update(_q=TV["q"]))   # R2 · 13: new seed, in place
@@ -74,7 +74,7 @@ practice = [
         "need is " + imath(r"\sqrt{%d}" % _q) + ". It is a whole number, so you need no calculator. "
         "The real part is the easy one: both roots are purely imaginary (a real number times i).</div>")),
   numeric_answer([("re", "Re(z) ="), ("im", "Im(z) =")], _ans_t1, task="t1",
-                 answer=lambda: {"re": 0.0, "im": float(np.sqrt(_q))}),   # E26 Teil 2: reading window
+                 answer=lambda: {"re": (0.0, 1e-6), "im": float(np.sqrt(_q))}),   # E26 Teil 2: reading window; R5: Re = 0 exactly, as _ans_t1 (py_e38_p2 D4)
   # 2026-09-27 (Inhalt), eingebaut R2 · 15, Zahlen seit R1 · 12 — hints: idea, then working.
   hint_steps("t1", lambda: [
     "You need a number whose <i>square</i> is −q. No real number can do that: every real square is "

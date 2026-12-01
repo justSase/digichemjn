@@ -47,26 +47,11 @@
      decoration but state: which theme is on, that the drawer is open, that the
      notebook is full screen. Those are restored here, in the rail's ink rather
      than the old blue, and from the same ID so they win. */
-  #nbpanel-root .nbdock .nbbtn.nbtheme{
-      box-shadow:inset -3px 0 0 0 #46535f!important;}          /* light is on */
-  body.nbdark #nbpanel-root .nbdock .nbbtn.nbtheme,
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdock .nbbtn.nbtheme{
-      box-shadow:inset 3px 0 0 0 #b7c3cd!important;}           /* dark is on  */
-  #nbpanel-root[data-page="diff"].open .nbgear,
-  #nbpanel-root[data-page="stats"].open .nbseries,
-  #nbpanel-root[data-page="code"].open .nbprofile,
-  #nbpanel-root.open .nbprofile,
-  #nbpanel-root.fs .nbfull,
-  #nbpanel-root.open .nbgear{
+  #nbpanel-root[data-page="diff"].open .nbgear,#nbpanel-root[data-page="stats"].open .nbseries,#nbpanel-root[data-page="code"].open .nbprofile,#nbpanel-root.open .nbprofile,#nbpanel-root.fs .nbfull,#nbpanel-root.open .nbgear{
       border-color:#46535f!important;color:#46535f!important;
       background:rgba(70,83,95,.10)!important;
       box-shadow:inset 0 0 0 1px #46535f!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root[data-page="diff"].open .nbgear,
-  body[data-jp-theme-light="false"] #nbpanel-root[data-page="stats"].open .nbseries,
-  body[data-jp-theme-light="false"] #nbpanel-root[data-page="code"].open .nbprofile,
-  body[data-jp-theme-light="false"] #nbpanel-root.open .nbprofile,
-  body[data-jp-theme-light="false"] #nbpanel-root.fs .nbfull,
-  body[data-jp-theme-light="false"] #nbpanel-root.open .nbgear{
+  body[data-jp-theme-light="false"] #nbpanel-root[data-page="diff"].open .nbgear,body[data-jp-theme-light="false"] #nbpanel-root[data-page="stats"].open .nbseries,body[data-jp-theme-light="false"] #nbpanel-root[data-page="code"].open .nbprofile,body[data-jp-theme-light="false"] #nbpanel-root.open .nbprofile,body[data-jp-theme-light="false"] #nbpanel-root.fs .nbfull,body[data-jp-theme-light="false"] #nbpanel-root.open .nbgear{
       border-color:#b7c3cd!important;color:#e6eef5!important;
       background:rgba(183,195,205,.14)!important;
       box-shadow:inset 0 0 0 1px #b7c3cd!important;}
@@ -162,13 +147,11 @@
                  0 0 11px 2px rgba(167,131,232,.88),
                  0 0 24px 8px rgba(167,131,232,.48)!important;}
   /* the pointer still lifts them, and the light grows with the lift */
-  #nbpanel-root.vert .nbmap-node.is-current:hover .nbrail-dot,
-  #nbpanel-root.vert .nbmap-node.is-current.nbpop .nbrail-dot{
+  #nbpanel-root.vert .nbmap-node.is-current:hover .nbrail-dot,#nbpanel-root.vert .nbmap-node.is-current.nbpop .nbrail-dot{
       box-shadow:0 0 0 max(2px, calc(3px * var(--nbthick,1))) var(--nbrail-bg,#f6f8fa),
                  0 0 13px 3px rgba(63,168,119,.90),
                  0 0 28px 10px rgba(63,168,119,.52)!important;}
-  #nbpanel-root.vert .nbmap-node:hover .nbcodemark.cd-current,
-  #nbpanel-root.vert .nbmap-node.nbpop .nbcodemark.cd-current{
+  #nbpanel-root.vert .nbmap-node:hover .nbcodemark.cd-current,#nbpanel-root.vert .nbmap-node.nbpop .nbcodemark.cd-current{
       box-shadow:0 0 0 max(2px, calc(3px * var(--nbthick,1))) var(--nbrail-bg,#f6f8fa),
                  0 0 13px 3px rgba(139,79,242,.88),
                  0 0 28px 10px rgba(139,79,242,.50)!important;}
@@ -192,8 +175,7 @@
   #nbpanel-root.vert .nbmap-here{
       background:transparent!important;border-color:transparent!important;
       box-shadow:none!important;overflow:visible!important;}
-  #nbpanel-root.vert .nbmap-here::before,
-  #nbpanel-root.vert .nbmap-here::after{
+  #nbpanel-root.vert .nbmap-here::before,#nbpanel-root.vert .nbmap-here::after{
       content:'';position:absolute;left:50%%;top:0;height:100%%;
       border-radius:5px;pointer-events:none;
       -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
@@ -257,8 +239,7 @@
      panel would be 560px of dead page. Only what the reader can press — the
      marks and their names, the marker, the cursor, the grip — catches it. */
   #nbpanel-root.vert .nbdock,#nbpanel-root.vert .nbdrawer{z-index:1420!important;}
-  #nbpanel-root.vert .nbrail,#nbpanel-root.vert .nbrail-row,
-  #nbpanel-root.vert .nbmap,#nbpanel-root.vert .nbmap-inner{
+  #nbpanel-root.vert .nbrail,#nbpanel-root.vert .nbrail-row,#nbpanel-root.vert .nbmap,#nbpanel-root.vert .nbmap-inner{
       pointer-events:none!important;}
   #nbpanel-root.vert .nbmap-node:not(.nbfolded):not(.nbgone){pointer-events:auto;}
 
@@ -266,38 +247,30 @@
   /* (drawn since E15.1, 14-e7.css: no type size, no text shadow) */
 
   /* ---- a solved exercise is drawn with a heavier line ------------------ */
-  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-ans,
-  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-both,
-  #nbpanel-root.vert .nbmap-node.passed .nbrail-dot{
+  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-ans,#nbpanel-root.vert .nbmap-node .nbrail-dot.st-both,#nbpanel-root.vert .nbmap-node.passed .nbrail-dot{
       border-width:max(3px, calc(4px * var(--nbthick,1)))!important;
       border-color:#3fa877!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node .nbrail-dot.st-ans,
-  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node .nbrail-dot.st-both,
-  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node.passed .nbrail-dot{
+  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node .nbrail-dot.st-ans,body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node .nbrail-dot.st-both,body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node.passed .nbrail-dot{
       border-color:#4fd39b!important;}
   /* ...and the coding route says so in its own colour, on its own mark */
   /* A solved coding mark was filled the SAME green as the written route
      (24u), so the rail said "solved" and hid which ladder it was solved on.
      Purple line, purple tick, and the mark stays hollow so the tick is what
      the eye lands on. */
-  #nbpanel-root.vert .nbcodemark.cd-done,
-  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-code{
+  #nbpanel-root.vert .nbcodemark.cd-done,#nbpanel-root.vert .nbmap-node .nbrail-dot.st-code{
       border-width:max(3px, calc(4px * var(--nbthick,1)))!important;
       border-color:#8b4ff2!important;
       background:var(--nbrail-bg,#f6f8fa)!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbcodemark.cd-done,
-  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node .nbrail-dot.st-code{
+  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbcodemark.cd-done,body[data-jp-theme-light="false"] #nbpanel-root.vert .nbmap-node .nbrail-dot.st-code{
       border-color:#b896ff!important;
       background:var(--nbrail-bg,#1d2228)!important;}
   #nbpanel-root.vert .nbcodemark.cd-done .nbdotg{color:#8b4ff2!important;}
   body[data-jp-theme-light="false"] #nbpanel-root.vert
       .nbcodemark.cd-done .nbdotg{color:#c7a8ff!important;}
   /* the written route's solved mark keeps its green tick on the same terms */
-  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-ans .nbdotg,
-  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-both .nbdotg{color:#2f8f63!important;}
+  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-ans .nbdotg,#nbpanel-root.vert .nbmap-node .nbrail-dot.st-both .nbdotg{color:#2f8f63!important;}
   body[data-jp-theme-light="false"] #nbpanel-root.vert
-      .nbmap-node .nbrail-dot.st-ans .nbdotg,
-  body[data-jp-theme-light="false"] #nbpanel-root.vert
+      .nbmap-node .nbrail-dot.st-ans .nbdotg,body[data-jp-theme-light="false"] #nbpanel-root.vert
       .nbmap-node .nbrail-dot.st-both .nbdotg{color:#5fe0a8!important;}
   /* the two ticks, each in the colour of the route that earned it */
   #nbpanel-root .nbdotg .ck.ok{color:#2f8f63!important;}
@@ -402,28 +375,19 @@
   body[data-jp-theme-light="false"] #nbpanel-root.vert
       .nbcodemark.cd-current{background:#2a2340!important;}
   /* ...and so are the two solved ones, for the same reason */
-  #nbpanel-root.vert .nbcodemark.cd-done,
-  #nbpanel-root.vert .nbmap-node .nbrail-dot.st-code{
+  #nbpanel-root.vert .nbcodemark.cd-done,#nbpanel-root.vert .nbmap-node .nbrail-dot.st-code{
       background:var(--nbrail-bg,#f6f8fa)!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbcodemark.cd-done,
-  body[data-jp-theme-light="false"] #nbpanel-root.vert
+  body[data-jp-theme-light="false"] #nbpanel-root.vert .nbcodemark.cd-done,body[data-jp-theme-light="false"] #nbpanel-root.vert
       .nbmap-node .nbrail-dot.st-code{background:var(--nbrail-bg,#1d2228)!important;}
 
   /* ---- the section rules, narrowed ------------------------------------ */
   /* They ran the full width of the reading column, which made three hairlines
      the widest thing on the page — louder than the chapter headings they were
      meant to separate. A rule is a separator, not a border. */
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,
-  body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header,body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header{
       width:520px!important;max-width:88%%!important;
       margin:34px auto 14px!important;gap:14px!important;}
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::before,
-  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::after,
-  body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header::before,
-  body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header::after,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header::before,
-  body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header::after{
+  body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::before,body.nbquiet .acc-group>.jupyter-widget-Collapse>.jupyter-widget-Collapse-header::after,body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header::before,body.nbquiet .acc-group>.p-Collapse>.p-Collapse-header::after,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header::before,body.nbquiet .acc-group>.lm-Collapse>.lm-Collapse-header::after{
       /* a hairline, and no more than a third of the label's width on each side:
          2px at 840px made three separators the loudest thing on the page */
       border-top-width:1px!important;opacity:.28!important;
@@ -442,10 +406,7 @@
      `.here` is added to the selector here, which puts these one class above
      the pair above, so the marker wins while it is level with the mark and
      hands the colour straight back when it moves on. */
-  #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot,
-  #nbpanel-root.vert .nbmap-node.here .nbrail-dot.st-code,
-  #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-current,
-  #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-done{
+  #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot,#nbpanel-root.vert .nbmap-node.here .nbrail-dot.st-code,#nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-current,#nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-done{
       background:var(--nbmark)!important;border-color:var(--nbmark)!important;}
 
   /* ---- and the marker's own light is the light those marks wear -------- */
@@ -474,23 +435,18 @@
      The reader met the reverse of it too: a cold tab showing Play while a
      panel from another tab sat above it. The class that decides this now goes
      on the NOTEBOOK PANEL that actually holds a running feed. */
-  .jp-NotebookPanel.nbrail-own .nbcover,
-  .jp-NotebookPanel.nbrail-own .nbtitle-fine,
-  .jp-Notebook.nbrail-own .nbcover,
-  .jp-Notebook.nbrail-own .nbtitle-fine{display:none!important;}
+  .jp-NotebookPanel.nbrail-own .nbcover,.jp-NotebookPanel.nbrail-own .nbtitle-fine,.jp-Notebook.nbrail-own .nbcover,.jp-Notebook.nbrail-own .nbtitle-fine{display:none!important;}
   /* the whole markdown cell goes with it: the heading is re-emitted at the top
      of the document cell, so keeping the cell as well would show it twice and
      leave JupyterLab's cell furniture — the input prompt, the hover toolbar,
      the blue selection bar — around a title. */
-  .jp-NotebookPanel.nbrail-own .jp-Cell.nbtitle-cell,
-  .jp-Notebook.nbrail-own .jp-Cell.nbtitle-cell{
+  .jp-NotebookPanel.nbrail-own .jp-Cell.nbtitle-cell,.jp-Notebook.nbrail-own .jp-Cell.nbtitle-cell{
       display:none!important;}
   /* and the cold cover ends where its last line ends. Stated at cell level so
      a stale stylesheet from an older build — another notebook in the same
      window, opened from an older file — cannot put its full-screen version
      back and leave five hundred pixels of nothing under the Appendix bar. */
-  .jp-Cell .nbtitle .nbcover,
-  .jp-Cell .nbcover{min-height:0!important;padding-bottom:20px!important;}
+  .jp-Cell .nbtitle .nbcover,.jp-Cell .nbcover{min-height:0!important;padding-bottom:20px!important;}
   /* the Play button, while it IS shown */
   .nbcover-play{transition:border-color .18s ease,color .18s ease,
                            transform .18s ease,box-shadow .18s ease;}
@@ -546,8 +502,7 @@
                  0 0 11px 2px rgba(167,131,232,.88),
                  0 0 24px 8px rgba(167,131,232,.48)!important;}
   /* the marker still fills them as it goes over (24aw) */
-  #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot,
-  #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-current{
+  #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot,#nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-current{
       background:var(--nbmark)!important;border-color:var(--nbmark)!important;}
 
   /* ======================================================================
@@ -591,37 +546,25 @@
      transparent control still has to sit on something. */
   body.nbforce-dark:where(.nb-dc-active){color-scheme:dark;}
   body.nbforce-light:where(.nb-dc-active){color-scheme:light;}
-  body.nbforce-dark :where([data-digichem],.nbrail-own) select,body.nbforce-dark :where([data-digichem],.nbrail-own) input,body.nbforce-dark :where([data-digichem],.nbrail-own) textarea,
-  body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-Toolbar select{
+  body.nbforce-dark :where([data-digichem],.nbrail-own) select,body.nbforce-dark :where([data-digichem],.nbrail-own) input,body.nbforce-dark :where([data-digichem],.nbrail-own) textarea,body.nbforce-dark :where([data-digichem],.nbrail-own) .jp-Toolbar select{
       background-color:#1b222b!important;color:#dbe4ec!important;
       border-color:#39424d!important;}
-  body.nbforce-light :where([data-digichem],.nbrail-own) select,body.nbforce-light :where([data-digichem],.nbrail-own) input,body.nbforce-light :where([data-digichem],.nbrail-own) textarea,
-  body.nbforce-light :where([data-digichem],.nbrail-own) .jp-Toolbar select{
+  body.nbforce-light :where([data-digichem],.nbrail-own) select,body.nbforce-light :where([data-digichem],.nbrail-own) input,body.nbforce-light :where([data-digichem],.nbrail-own) textarea,body.nbforce-light :where([data-digichem],.nbrail-own) .jp-Toolbar select{
       background-color:#ffffff!important;color:#33475b!important;}
 
   /* The settings drawer is a window outside the document too, and the widgets
      the panel BORROWS out of the notebook bring JupyterLab's own colours with
      them. In the dark drawer "Use this seed" was grey on grey and the two
      inputs stayed light. Stated once, for every control the drawer can hold. */
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer select,
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer input,
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer textarea,
-  body.nbdark #nbpanel-root .nbdrawer select,
-  body.nbdark #nbpanel-root .nbdrawer input,
-  body.nbdark #nbpanel-root .nbdrawer textarea{
+  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer select,body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer input,body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer textarea,body.nbdark #nbpanel-root .nbdrawer select,body.nbdark #nbpanel-root .nbdrawer input,body.nbdark #nbpanel-root .nbdrawer textarea{
       background:#1b222b!important;color:#dbe4ec!important;
       border:1px solid #39424d!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer button,
-  body.nbdark #nbpanel-root .nbdrawer button{
+  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer button,body.nbdark #nbpanel-root .nbdrawer button{
       background:#2a323a!important;color:#e8eef4!important;
       border:1px solid #46535f!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer button:hover,
-  body.nbdark #nbpanel-root .nbdrawer button:hover{
+  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer button:hover,body.nbdark #nbpanel-root .nbdrawer button:hover{
       background:#39424d!important;border-color:#8b98a5!important;}
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer .widget-label,
-  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer label,
-  body.nbdark #nbpanel-root .nbdrawer .widget-label,
-  body.nbdark #nbpanel-root .nbdrawer label{color:#c3d0da!important;}
+  body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer .widget-label,body[data-jp-theme-light="false"] #nbpanel-root .nbdrawer label,body.nbdark #nbpanel-root .nbdrawer .widget-label,body.nbdark #nbpanel-root .nbdrawer label{color:#c3d0da!important;}
 
   /* ======================================================================
      2026-09-24bg — "CLICK TO ADD CELL" STOPS AT THE PANEL.
@@ -661,16 +604,14 @@
                  0 0 12px 3px rgba(139,79,242,.85),
                  0 0 26px 9px rgba(139,79,242,.45)!important;}
   body[data-jp-theme-light="false"] #nbpanel-root.vert
-      .nbmap-node.here.is-current .nbrail-dot,
-  body.nbdark #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot{
+      .nbmap-node.here.is-current .nbrail-dot,body.nbdark #nbpanel-root.vert .nbmap-node.here.is-current .nbrail-dot{
       background:var(--nbmark)!important;
       border-color:#4fd39b!important;
       box-shadow:0 0 0 2px #4fd39b,
                  0 0 12px 3px rgba(79,211,155,.92),
                  0 0 26px 9px rgba(79,211,155,.55)!important;}
   body[data-jp-theme-light="false"] #nbpanel-root.vert
-      .nbmap-node.here .nbcodemark.cd-current,
-  body.nbdark #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-current{
+      .nbmap-node.here .nbcodemark.cd-current,body.nbdark #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-current{
       background:var(--nbmark)!important;
       border-color:#b896ff!important;
       box-shadow:0 0 0 2px #b896ff,
@@ -682,8 +623,7 @@
       box-shadow:0 0 0 2px #7b3fe4,
                  0 0 10px 2px rgba(139,79,242,.70)!important;}
   body[data-jp-theme-light="false"] #nbpanel-root.vert
-      .nbmap-node.here .nbcodemark.cd-done,
-  body.nbdark #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-done{
+      .nbmap-node.here .nbcodemark.cd-done,body.nbdark #nbpanel-root.vert .nbmap-node.here .nbcodemark.cd-done{
       border-color:#b896ff!important;
       box-shadow:0 0 0 2px #b896ff,
                  0 0 10px 2px rgba(167,131,232,.75)!important;}
@@ -742,10 +682,7 @@
      room to breathe. Nothing moves; everything grows. */
   #nbpanel-root .nbdock .nbbtn{font-size:1.02em!important;
       min-height:30px!important;padding:5px 11px!important;}
-  #nbpanel-root .nbdock .nbbtn.nbgear,
-  #nbpanel-root .nbdock .nbbtn.nbfull,
-  #nbpanel-root .nbdock .nbbtn.nbtheme,
-  #nbpanel-root .nbdock .nbbtn.nbskin{
+  #nbpanel-root .nbdock .nbbtn.nbgear,#nbpanel-root .nbdock .nbbtn.nbfull{
       font-size:1.18em!important;min-width:34px!important;padding:4px 8px!important;}
   #nbpanel-root .nbdock .nbstat{font-size:1.0em!important;letter-spacing:.2px!important;}
   #nbpanel-root .nbdock .nbpid{font-size:1em!important;letter-spacing:.4px!important;}
@@ -775,7 +712,7 @@
       width:84px!important;height:84px!important;font-size:30px!important;
       border:2px solid var(--nbcov-acc)!important;color:var(--nbcov-acc)!important;
       background:var(--nbcov-face)!important;
-      border-radius:var(--nbskin-pill-r,50%%)!important;
+      border-radius:var(--nbs-pill-r,50%%)!important;
       /* 2026-09-30 (E10.M3, Paket 11): nichts länger als 1,5 s und nichts
          ohne Ende — gemessen v1.38: 2,4 s × infinite (minimal, fairy). Drei
          Atemzüge à 1,5 s, 4,5 s, dann steht der Ring still. */
@@ -784,19 +721,16 @@
       box-shadow:0 0 0 6px color-mix(in srgb,var(--nbcov-acc) 16%%,transparent),
                  0 0 22px 6px color-mix(in srgb,var(--nbcov-acc) 26%%,transparent)!important;}
   html body .nbtitle .nbcover .nbcover-play-lab{color:var(--nbcov-acc)!important;
-      font-family:var(--nbskin-font,inherit)!important;}
-  html body .nbtitle .nbcover .nbcover-hint,
-  html body .nbtitle .nbcover .nbcover-bar{color:var(--nbcov-ink)!important;
-      font-family:var(--nbskin-font,inherit)!important;}
-  html body .nbtitle .nbtitle-lead{font-family:var(--nbskin-font,inherit)!important;}
-  html body .nbtitle .nbcover .nbcover-bar > span:first-child,
-  html body .nbtitle .nbcover .nbcover-bar > span:last-child{
+      font-family:var(--nbs-font,inherit)!important;}
+  html body .nbtitle .nbcover .nbcover-hint,html body .nbtitle .nbcover .nbcover-bar{color:var(--nbcov-ink)!important;
+      font-family:var(--nbs-font,inherit)!important;}
+  html body .nbtitle .nbtitle-lead{font-family:var(--nbs-font,inherit)!important;}
+  html body .nbtitle .nbcover .nbcover-bar > span:first-child,html body .nbtitle .nbcover .nbcover-bar > span:last-child{
       border-top:1px solid var(--nbcov-acc)!important;opacity:.55!important;
       /* JupyterLab's sanitizer drops the inline border, so the rule was never drawn */}
   /* the skins' own touches on Play are gone (E15.2: the cover is minimal);
      fairy's soft halo stays on the DOCUMENT's title card only */
-  html body.nbskin-fairy .nbtitle:not(:has(>.nbcover)) .nbtitle-card{
-      box-shadow:0 10px 40px color-mix(in srgb,var(--nbcov-acc) 22%%,transparent)!important;}
+  
   @media (prefers-reduced-motion:reduce){
       html body .nbtitle .nbcover .nbcover-play{animation:none!important;}}
 
@@ -818,23 +752,23 @@
      stylesheet is present (after a run, saved output, another tab). Colours
      from the cover's --nbcov-* (Paket 14), so Play and the field are one. */
   html body .nbmode{display:block;max-width:640px!important;margin:18px auto 22px!important;
-      text-align:center;font-family:var(--nbskin-font,inherit)!important;}
+      text-align:center;font-family:var(--nbs-font,inherit)!important;}
   html body .nbmode-t{font-size:.78em;font-weight:800;letter-spacing:2px;
       text-transform:uppercase;color:var(--nbcov-ink,#55636f)!important;margin-bottom:9px;}
   html body .nbmode-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
   html body .nbmode .nbmode-opt{all:unset;box-sizing:border-box;cursor:pointer;
       display:flex;flex-direction:column;align-items:center;gap:2px;
       flex:1 1 0;width:auto!important;min-width:120px;max-width:150px;padding:10px 8px 9px;
-      font-family:var(--nbskin-font,inherit)!important;
+      font-family:var(--nbs-font,inherit)!important;
       background:var(--nbcov-face,#fff)!important;color:var(--nbcov-ink,#55636f)!important;
       border:1.5px solid color-mix(in srgb,var(--nbcov-ink) 35%%,transparent)!important;
-      border-radius:min(var(--nbskin-r,12px),16px)!important;
+      border-radius:min(var(--nbs-r,12px),16px)!important;
       transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease,color .16s ease;}
   html body .nbmode .nbmode-opt:hover{transform:translateY(-2px);
       border-color:var(--nbcov-acc,#3fa877)!important;}
   html body .nbmode .nbmode-opt:focus-visible{outline:2px solid var(--nbring,#0d63e0);outline-offset:2px;}
   html body .nbmode .nbmode-ic{font-size:20px;line-height:1.2;}
-  html body .nbmode .nbmode-l{font-weight:800;font-size:.9em;color:var(--nbskin-ink,#1f2933)!important;}
+  html body .nbmode .nbmode-l{font-weight:800;font-size:.9em;color:var(--nbs-ink,#1f2933)!important;}
   html body .nbmode .nbmode-d{font-size:.74em;line-height:1.3;opacity:.9;}
   html body .nbmode .nbmode-opt:is([aria-checked="true"],.on){
       border-color:var(--nbcov-acc,#3fa877)!important;color:var(--nbcov-acc,#3fa877)!important;
@@ -957,7 +891,7 @@
      Jetzt:
        * Farbe --nbm-c: hell der Leseton des Stils (--nbmark-ink, sonst
          --nbmark, wie E21.9), dunkel die Stilfarbe (--nbmark); minimal
-         dunkel, wo --nbmark weiß ist, dessen Akzent (--nbskin-acc #8fc7e8).
+         dunkel, wo --nbmark weiß ist, dessen Akzent (--nbs-acc #8fc7e8).
          Dunkel nehmen Spur, Kreis und (minimal) der Strich sie; hell bleiben
          Kreis und Strich wie E21.9.
        * Form: ein weicher Schweif statt eines Streifens, gleich breit
@@ -996,12 +930,10 @@
       -webkit-mask-clip:no-clip;mask-clip:no-clip;mask-composite:add;-webkit-mask-composite:source-over;}
   html body.nbdark:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-here{
       --nbm-c:var(--nbmark,#8fc7e8);}
-  html body.nbdark:not([class*="nbskin-"]):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-here{
-      --nbm-c:var(--nbskin-acc,#8fc7e8);}
+  
   html body.nbdark:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-here::after{
       background:color-mix(in srgb,var(--nbm-c) 70%%,transparent)!important;}
-  html body.nbdark:not([class*="nbskin-"]):not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-here::before{
-      background:var(--nbm-c)!important;}
+  
   @media (prefers-reduced-motion:reduce){
       html body:not(#nbz#nbz#nbz#nbz#nbz#nbz#nbz) #nbpanel-root.vert .nbmap-here{border-image-source:none!important;}}
 
@@ -1031,22 +963,21 @@
      Tippen in ein Regler-Feld vor dem Senden an den Kernel (`lab_inputs` A,
      Grenze 0,5 s). Gleiche Spezifität (1,3,2); die Titelkarte im Dokument
      steht in einer Ausgabe, nicht in einer Markdown-Zelle, und bleibt im Stil. */
-  html body .nbtitle:has(>.nbcover):not(#nbz),
-  html body :is(.jp-RenderedMarkdown,.jp-MarkdownOutput) .nbtitle:not(#nbz) :not(.nbcover-tl,.nbcover-tl *){
-      font-family:var(--jp-content-font-family)!important;--nbskin-r:initial;--nbskin-pill-r:initial;}
+  html body .nbtitle:has(>.nbcover):not(#nbz),html body :is(.jp-RenderedMarkdown,.jp-MarkdownOutput) .nbtitle:not(#nbz) :not(.nbcover-tl,.nbcover-tl *){
+      font-family:var(--jp-content-font-family)!important;--nbs-r:initial;--nbs-pill-r:initial;}
   html body .nbtitle:has(>.nbcover):not(#nbz) .nbtitle-card{
       background:#f8fafb!important;border-color:#dde5ec!important;border-radius:16px!important;
       box-shadow:none!important;color:inherit!important;}
   html body .nbtitle:has(>.nbcover):not(#nbz) .nbtitle-h{color:#33475b!important;}
   html body .nbtitle:has(>.nbcover):not(#nbz) .nbtitle-rule{background:#cbd5de!important;}
   html body .nbtitle:has(>.nbcover):not(#nbz) :is(.nbtitle-sub,.nbtitle-lead){color:#4f5d6a!important;}
-  html body .nbtitle:has(>.nbcover):not(#nbz) .nbmode{--nbskin-ink:#1f2933;}
+  html body .nbtitle:has(>.nbcover):not(#nbz) .nbmode{--nbs-ink:#1f2933;}
   html body[data-jp-theme-light="false"] .nbtitle:has(>.nbcover):not(#nbz) .nbtitle-card{
       background:#1d2228!important;border-color:#33414f!important;}
   html body[data-jp-theme-light="false"] .nbtitle:has(>.nbcover):not(#nbz) .nbtitle-h{color:#dbe4ec!important;}
   html body[data-jp-theme-light="false"] .nbtitle:has(>.nbcover):not(#nbz) .nbtitle-rule{background:#3b4652!important;}
   html body.nbdark .nbtitle:has(>.nbcover):not(#nbz) :is(.nbtitle-sub,.nbtitle-lead){color:#7fb8dc!important;}
-  html body.nbdark .nbtitle:has(>.nbcover):not(#nbz) .nbmode{--nbskin-ink:#dbe2e9;}
+  html body.nbdark .nbtitle:has(>.nbcover):not(#nbz) .nbmode{--nbs-ink:#dbe2e9;}
 
   /* ======================================================================
      2026-10-02 — EILAUFTRAG E17.3 (Oberfläche; Verhalten JS, Markup JS/
@@ -1062,36 +993,15 @@
      2026-10-03 (rebase v1.62, Markup JS PAUSE-js): ebenso
      .nbacct-cover > .nbacct-cover-h (Überschrift außerhalb der Karte) +
      .nbacct[data-where="cover"][data-state] mit .nbacct-row (s. E19.5). */
-  html body .nbcover .nbacct,html body .nbtitle:has(>.nbcover) .nbacct{
-      --nbacct-acc:var(--nbcov-acc,#3fa877);--nbacct-ink:#1f2933;--nbskin-ink:#1f2933;
-      --nbskin-font:var(--jp-content-font-family);
-      --nbacct-face:var(--nbcov-face,#fff);--nbacct-quiet:#55636f;--nbacct-line:#c3ced8;--nbacct-ok:#1e7a4c;
-      max-width:640px!important;margin:0 auto 20px!important;padding:12px 14px 13px;
-      box-sizing:border-box;text-align:center;
-      border:1.5px solid color-mix(in srgb,var(--nbcov-ink,#55636f) 35%%,transparent);
-      border-radius:16px;background:var(--nbacct-face);
-      font-family:var(--jp-content-font-family)!important;}
-  html body.nbdark .nbtitle:has(>.nbcover) .nbacct,
-  html body[data-jp-theme-light="false"] .nbtitle:has(>.nbcover) .nbacct{
-      --nbacct-ink:#dbe2e9;--nbskin-ink:#dbe2e9;--nbacct-quiet:#9fb0bd;--nbacct-line:#3b4652;--nbacct-ok:#4fd39b;}
-  html body .nbtitle:has(>.nbcover) :is(.nbacct:not(#nbz) .nbacct-t,.nbacct-cover:not(#nbz) > .nbacct-cover-h){font-size:.78em;font-weight:800;letter-spacing:2px;
-      text-transform:uppercase;color:var(--nbcov-ink,#55636f)!important;margin:0 0 9px;}
-  html body .nbtitle:has(>.nbcover) .nbacct:not(#nbz) :is(.nbacct-form,.nbacct-me,.nbacct-row){justify-content:center;}
-  html body .nbtitle:has(>.nbcover) .nbacct:not(#nbz) :is(.nbacct-form,.nbacct-row) :is(input.nbacct-code,.nbacct-pwbox,input.nbacct-pw){flex:1 1 150px;}
   /* Hauptknopf auf dem Cover in der Farbe von Play/Modus-Wahl; Text dunkel
      auf dem hellen Grün (≥ 4,5 : 1), weiß gäbe nur 2,9 : 1 */
-  html body .nbtitle:has(>.nbcover) .nbacct:not(#nbz) button.nbacct-btn:is(.nbprimary,[data-do="in"],[data-do="create"],[data-do="code"]){color:#10251b!important;}
-  html body .nbtitle:has(>.nbcover) .nbacct:not(#nbz) :is(.nbacct-msg,.nbacct-note){text-align:left;}
-  html body .nbtitle:has(>.nbcover) .nbacct:is([data-in="1"],[data-state="in"]){padding-block:10px;}
-  html body .nbtitle:has(>.nbcover) .nbacct:is([data-in="1"],[data-state="in"]):not(#nbz) .nbacct-id{font-size:15px!important;}
   /* E24.3 (2026-10-06, Python): das Cover ist jetzt die letzte AUSGABE der
      Mega-Zelle (.nbtitle.nbcover-out), nicht mehr die Markdown-Zelle. In einem
      Notebook mit laufendem Dokument bleibt es weg wie bisher das kalte Cover
      (Regel oben fuer .nbcover); ohne diese Zeile staenden Karte und Lernziele
      des Covers als zweite Titelkarte ueber dem Dokument. Wann das Cover nach
      dem Lauf sichtbar ist (zuerst Cover, Play -> Dokument), entscheidet JS. */
-  .jp-NotebookPanel.nbrail-own .nbcover-out,
-  .jp-Notebook.nbrail-own .nbcover-out{display:none!important;}
+  .jp-NotebookPanel.nbrail-own .nbcover-out,.jp-Notebook.nbrail-own .nbcover-out{display:none!important;}
   /* 2026-10-07 — E24 Stufe 2 Rest (CSS; Hinweis aus dem js-E24.3-Lauf).
      DAS COVER UEBER DEM NOTEBOOK GEHOERT DEM STYLESHEET. Liegt das Ausgabe-
      Cover oben (JS setzt `[data-nbcov]` an `.nbcover-out`, 19-rail covLay),
@@ -1104,8 +1014,7 @@
      minimal (E15.2), nur die Cover-Timeline traegt den Stil. Lage, Groesse,
      Rollen und der Raum unter der letzten Zeile bleiben beim Skript.
      Spezifitaet (0,3,2) bzw. (0,4,2) ueber (0,3,0) der Sperren. */
-  html body .jp-NotebookPanel .nbcover-out[data-nbcov],
-  html body .jp-NotebookPanel .nbcover-out[data-nbcov] .nbcover{display:block!important;}
+  html body .jp-NotebookPanel .nbcover-out[data-nbcov],html body .jp-NotebookPanel .nbcover-out[data-nbcov] .nbcover{display:block!important;}
   html body .jp-NotebookPanel .nbcover-out[data-nbcov]{background:var(--jp-layout-color0,#fff)!important;}
 
   /* ======================================================================

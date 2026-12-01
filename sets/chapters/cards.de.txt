@@ -1,0 +1,34 @@
+# E16.5 — die Karten der Vorschau auf Deutsch (Format: vorlage/chapters/cards.txt). Mengen — R5 (22.11.2026)
+sub_how_to_use_this_notebook: Eine kurze Anleitung, wie das Notebook aufgebaut ist. Jedes Kapitel hat eine Idee mit ihrer Formel, eine Visualisierung und eine Aufgabe; der Programmierteil ist freiwillig. Du erfährst auch, wie die Hinweise funktionieren und warum sich die Kapitel nacheinander öffnen.
+sub_what_you_will_be_able_to_do: Die Lernziele dieses Notebooks in einer Tabelle. Jedes Ziel gehört zu einer Aufgabe, so kannst du jedes davon selbst überprüfen.
+sub_the_route_through_this_notebook: Ein Überblick über den Weg durch die sieben Kapitel: was eine Menge ist, wie man Mengen verknüpft und zählt, welche Regeln gelten, die Zahlenmengen und die Schreibweisen Σ, Π und n! bis zum Binomialkoeffizienten.
+ch1: Eine Menge ist eine Zusammenfassung von Dingen, und sie beantwortet nur eine Frage: Gehört etwas dazu oder nicht? Das Kapitel legt die Zeichen ∈, ∉, ⊂ und ∅ fest und zeigt, wie groß eine Menge sein kann: endlich, abzählbar oder überabzählbar.
+fig1: Eine Menge als Rand mit ihren Elementen darin. Du änderst die Zahl der Elemente und siehst, wie die Zahl der Teilmengen als Zweierpotenz wächst.
+t1: Du zählst die Elemente deiner eigenen Menge A und ihre Teilmengen, die leere Menge und A selbst eingeschlossen.
+code_t1: Du schreibst eine kurze Funktion, die die Zahl der Elemente einer Liste und die Zahl ihrer Teilmengen zurückgibt.
+ch2: Zwei Mengen lassen sich auf vier Arten verknüpfen: Schnitt, Vereinigung, Differenz und Komplement. Jede ist eine Frage nach der Zugehörigkeit, und das logische Und/Oder dahinter ist schon die ganze Definition.
+fig2: Zwei Kreise in einer Grundmenge. Du wählst eine Verknüpfung und ziehst die Kreise auseinander, bis sie disjunkt sind.
+t2: Du zählst Schnitt, Vereinigung und Differenz deiner beiden Mengen A und B und prüfst das Ergebnis mit #A + #B − #(A ∩ B).
+code_t2: Du schreibst eine Funktion, die diese drei Anzahlen für zwei beliebige Listen zurückgibt, auch für disjunkte und leere.
+ch3: Die Zahl der Elemente einer Menge heißt Mächtigkeit. Das kartesische Produkt sammelt alle geordneten Paare, und seine Größe ist das Produkt der beiden Größen.
+fig3: Das Produkt als Gitter aus Paaren. Ändere einen Faktor und sieh, wie das Gitter um eine ganze Zeile oder Spalte wächst.
+t3: Du gibst die Zahl der Ergebnisse von Würfel und Drehscheibe an und die von zwei Würfen mit demselben Würfel.
+code_t3: Du baust die Paare mit itertools und zählst sie, um zu sehen, dass die Zählregel wirklich stimmt.
+ch4: Die Verknüpfungen folgen Regeln: Kommutativ-, Assoziativ- und Distributivgesetz und vor allem De Morgan. Ein Komplement vertauscht Vereinigung und Schnitt, und das Kapitel zeigt es an einem Beispiel, statt es dir nur zu sagen.
+fig4: Beide Seiten der Regel von De Morgan, Schritt für Schritt gefüllt. Im letzten Schritt sind beide Bilder gleich.
+t4: Du zählst (A ∪ B)ᶜ für deine eigenen Mengen und entscheidest, ob (A ∩ B)ᶜ dieselbe Menge ist.
+code_t4: Du schreibst eine Funktion, die die Regel von De Morgan an drei beliebigen Mengen prüft.
+ch5: Die Zahlenmengen der Vorlesung: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ und was jeder Schritt hinzufügt. Auch Intervalle sind Mengen, und die Klammer sagt, ob der Randpunkt dazugehört.
+fig5: Die Zahlengerade mit den Punkten jeder Zahlenmenge. Vergrößere ℚ und sieh, dass √2 und π nie unter seinen Punkten sind.
+t5: Du entscheidest, in welcher der vier Zahlenmengen deine Zahl zum ersten Mal vorkommt.
+code_t5: Du schreibst eine Funktion, die die kleinste Zahlenmenge eines Bruchs oder einer Dezimalzahl nennt.
+ch6: Σ und Π schreiben lange Summen und Produkte in einer Zeile, und n! ist das Produkt der ersten n Zahlen. Beide Grenzen gehören zur Summe, also zählst du zuerst die Glieder.
+fig6: Die Glieder einer Summe als Balken, darüber die laufende Summe. Schalte auf das Produkt um und sieh, wie schnell die Fakultät wächst.
+t6: Du schreibst eine Summe von Quadraten Glied für Glied aus und berechnest eine Fakultät.
+code_t6: Du schreibst eine Funktion, die Summe und Fakultät für beliebige Grenzen zurückgibt.
+ch7: Wie viele Möglichkeiten gibt es, k Dinge aus n zu wählen, wenn die Reihenfolge egal ist? Der Binomialkoeffizient beantwortet es: die geordnete Anzahl geteilt durch k!, die Reihenfolgen, die du nicht beachtest.
+fig7: Das Pascalsche Dreieck mit deinem Koeffizienten markiert. Jeder Eintrag ist die Summe der zwei darüber, und das Dreieck ist symmetrisch.
+t7: Du gibst die geordnete und die ungeordnete Anzahl an, deine k Dinge aus n zu wählen.
+code_t7: Du schreibst eine Funktion, die beide Anzahlen ohne math.comb zurückgibt.
+sub_conclusion: Alle Regeln dieses Notebooks auf einer Seite, danach kurze Definitionen der Begriffe und die Bemerkungen zu Konventionen und Grenzen. Zwei Hinweise schließen es ab: Die Sperren geben dein Tempo vor und sind keine Bewertung, und deine Zahlen kommen aus deinem eigenen Seed.
+sub_references_and_licence: Die in den Kapiteln zitierten Quellen und die Lizenz dieses Notebooks. Die Lizenz erlaubt dir, das Notebook zu nutzen, weiterzugeben und zu verändern.

@@ -28,7 +28,7 @@ RULES FOR THE PIECES (they are cut out of Python string literals, verbatim):
     refuses a file without a marker, a marker without a file, and a piece that
     does not end in a newline.
 """
-import os, re
+import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _MARK = re.compile(r"^(?:/\*@include ([\w./-]+)\*/|//@include ([\w./-]+))\n", re.M)
@@ -52,6 +52,15 @@ def template(minify=True):
         return text
 
     out = _MARK.sub(put, src)
+    # 29.11.2026 (Werkstatt N, ein Stil): css/07-stil.css trägt die Zeile /*@labfonts*/ — dort stehen die Schriften des
+    # Lesers (paket.FONTS: Newsreader, Instrument Sans, JetBrains Mono) als data:-URLs im Lab-Stylesheet. Nur dort:
+    # die ausgelieferte .ipynb trägt kein Lab-Stylesheet (E40 P1), Downloads und Leser bleiben gleich.
+    if out.count("/*@labfonts*/\n") > 1:
+        raise SystemExit("assemble: /*@labfonts*/ more than once")
+    if "/*@labfonts*/\n" in out:
+        sys.path.insert(0, HERE)
+        import paket
+        out = out.replace("/*@labfonts*/\n", paket.fonts_css_data().replace("%", "%%") + "\n")
     if re.search(r"^[ \t]*(?:/\*|//)[ \t]*@include", out, re.M):
         raise SystemExit("assemble: a marker line was not understood (indented? typo?)")
     have = sorted("%s/%s" % (d, f) for d in ("css", "js")

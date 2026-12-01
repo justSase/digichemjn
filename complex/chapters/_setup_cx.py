@@ -26,6 +26,7 @@ set_metadata(
     audience="Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, "
              "Sustainable Materials — from the 7th semester",
     prerequisites="School algebra and trigonometry; no programming knowledge required",
+    prerequisites_de="Schulalgebra und Trigonometrie; Programmierkenntnisse nicht nötig",   # R9: Vorwissen auf Deutsch (Startseite der App)
     # duration: not typed — time_budget() counts it (refs.py writes it in)
     keywords=["complex numbers", "Argand plane", "Euler's relation", "polar form",
               "impedance", "biophysics", "OER", "Jupyter", "DigiChemJN"],

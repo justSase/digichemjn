@@ -25,7 +25,8 @@ set_metadata(
     audience="Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, "
              "Sustainable Materials — from the 7th semester",
     prerequisites="School algebra; no programming knowledge required",
-    duration="75–100 minutes",
+    prerequisites_de="Schulalgebra; Programmierkenntnisse nicht nötig",   # R9: Vorwissen auf Deutsch (Startseite der App)
+    # duration: not typed — time_budget() counts it (refs.py writes it in)
     keywords=["sets", "set operations", "De Morgan", "Cartesian product",
               "number sets", "binomial coefficient", "OER", "Jupyter", "DigiChemJN"],
     source="L. Heidinger, Principles of Biophysics & Computational methods, "
@@ -35,6 +36,7 @@ inject_style()
 
 # --- personal task values -------------------------------------------------
 SET_SEED = notebook_seed(int(_NBID, 16) % 100000)
+SET_MODE = notebook_mode()        # R3 · 18: calc / code / both, read once before the first chapter
 _rng = np.random.default_rng(SET_SEED)
 
 
@@ -81,18 +83,38 @@ _seed_html = (
     "write down stays reproducible — you can pin or change it in the ⚙ drawer of the "
     "panel.</div>" % SET_SEED)
 
-# --- the tasks, declared up front so the progress strip is complete --------
-register_tasks([
-    ("t1", "1 · what a set is",   "ch1"),
-    ("t2", "2 · ∩ ∪ and \\",      "ch2"),
-    ("t3", "3 · how many",        "ch3"),
-    ("t4", "4 · De Morgan",       "ch4"),
-    ("t5", "5 · number sets",     "ch5"),
-    ("t6", "6 · Σ and Π",         "ch6"),
-    ("t7", "7 · choose",          "ch7"),
-    ("q1", "8 · multiple choice", "quiz"),
-    ("b1", "9 · own data",        "byod"),
+# --- learning goals: (K level, level, text) — title card, the table in teaches.py and the OER record (R5: were in
+# teaches.py; one source now, as in Complex)
+register_goals([
+ ("K3", "basic", "state what a set is and decide whether a given set is finite, "
+                 "countably infinite or uncountable"),
+ ("K3", "basic", "read and write the symbols ∈, ∉, ⊂, ∩, ∪, \\, ᶜ, ∅ and # correctly"),
+ ("K4", "intermediate", "compute intersection, union, difference and complement of "
+                        "concrete sets and say which of them are disjoint"),
+ ("K4", "intermediate", "count the elements of a Cartesian product and explain why the "
+                        "counts multiply"),
+ ("K5", "intermediate", "apply the commutative, associative, distributive and De Morgan "
+                        "rules, and verify one of them on an example rather than trusting it"),
+ ("K3", "advanced", "place a number in ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ and name what each step adds, "
+                    "and write an interval as a set with the right kind of bracket"),
+ ("K4", "advanced", "evaluate Σ, Π, n! and the binomial coefficient, and explain why "
+                    "'6 from 49' divides by 6! — that is, when order does not count"),
 ])
+
+# --- the tasks, declared up front so the progress strip is complete: (key, short label, chapter anchor, name on
+# the timeline). E25.l as in Complex: multiple choice and own data are not built for now (quiz.py, byod.py stay).
+register_tasks([
+    ("t1", "1 · what a set is",   "ch1", "Elements and subsets of A"),
+    ("t2", "2 · ∩ ∪ and \\",      "ch2", "Counting ∩, ∪ and \\"),
+    ("t3", "3 · how many",        "ch3", "Size of a Cartesian product"),
+    ("t4", "4 · De Morgan",       "ch4", "A complement by De Morgan"),
+    ("t5", "5 · number sets",     "ch5", "The smallest number set"),
+    ("t6", "6 · Σ and Π",         "ch6", "A sum and a factorial"),
+    ("t7", "7 · choose",          "ch7", "Ordered and unordered choices"),
+])
+
+# --- minutes per element for the time budget (title card, OER): the standard values
+set_time_rule(chapter=3, task=5, figure=2, coding=10)
 
 # --- bibliography ---------------------------------------------------------
 BIB = {

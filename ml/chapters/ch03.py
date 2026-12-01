@@ -35,4 +35,4 @@ interp = interpretation_box(
     "runs, while the bias <b><i>b</i></b> slides it vertically. A model 'learns' by choosing exactly "
     "these two numbers so that the line runs through the data, which is the whole game, simply scaled up.")
 
-build_chapter(2, "The building block: A line", info=info, viz=viz, interp=interp)
+build_chapter(2, "The building block: A line", figure="A line you can reshape", info=info, viz=viz, interp=interp)

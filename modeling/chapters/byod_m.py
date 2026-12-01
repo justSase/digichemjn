@@ -16,11 +16,11 @@ _intro = note_box(
   "reproducible and <b>FAIR</b>" + cite(9) + ".", grey=True)
 
 def _step(n, title, text):
-    body = ("<div style='color:var(--nbskin-ink,#1a1a1a);line-height:1.6;margin-top:3px'>%s</div>" % text) if text else ""
+    body = ("<div style='color:var(--nbs-ink,#1a1a1a);line-height:1.6;margin-top:3px'>%s</div>" % text) if text else ""
     return HTML(layout=_w(), value=(
       # lab_center (02.10.): centred like every other exercise text (K2.4)
       "<div style='max-width:760px;margin:8px auto 0;text-align:center'>"
-      "<div style='color:var(--nbskin-acc,#2c6e91);font-weight:800;font-size:1.06em'>Step %s &middot; %s</div>%s</div>"
+      "<div style='color:var(--nbs-acc,#2c6e91);font-weight:800;font-size:1.06em'>Step %s &middot; %s</div>%s</div>"
       % (n, title, body)))
 
 _s1 = _step("1", "Load the data",
@@ -61,9 +61,9 @@ def _fit_loglin(t, c):
 def _metrics_box(k, C0, r2):
     thalf = np.log(2)/k if k > 0 else float("inf")
     return HTML(layout=_w(), value=(
-        "<div style='background:var(--nbskin-surf,#eef4fb);border:2px solid var(--nbskin-line,#7fb0cd);"
+        "<div style='background:var(--nbs-surf,#eef4fb);border:2px solid var(--nbs-line,#7fb0cd);"
         "border-radius:14px;padding:14px 22px;margin:8px auto;max-width:520px;text-align:center;"
-        "font-family:monospace;font-size:1.02em;line-height:1.9;color:var(--nbskin-ink,#1a1a1a)'>"
+        "font-family:monospace;font-size:1.02em;line-height:1.9;color:var(--nbs-ink,#1a1a1a)'>"
         "k = %s /h &nbsp;·&nbsp; C0 = %s mg/L<br>half-life = %s h &nbsp;·&nbsp; R&sup2; = %s</div>"
         % (fnum(k), fnum(C0), fnum(thalf), fnum(r2))))
 
@@ -74,7 +74,7 @@ def _analyse(_=None):
         ti = cols.index(_xdd.value) if _xdd.value in cols else 0
         ci = cols.index(_ydd.value) if _ydd.value in cols else (len(cols) - 1)
         if ti == ci:
-            display(IHTML("<div class='nberr' style='text-align:center;color:var(--nbskin-bad,#a3352b);font-weight:600'>"
+            display(IHTML("<div class='nberr' style='text-align:center;color:var(--nbs-bad,#a3352b);font-weight:600'>"
                           "Please pick two different columns for time and concentration.</div>")); return
         t = data[:, ti]; c = data[:, ci]; n = len(t)
         order = np.argsort(t); t, c = t[order], c[order]

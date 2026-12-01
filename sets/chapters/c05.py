@@ -65,9 +65,9 @@ def _render_c05(zoom=1.0, kind=0):
 
 def _read_c05(zoom=1.0, kind=0):
     kind = int(kind)
-    rows = [("showing", ["ℕ", "ℤ", "ℚ", "ℝ"][kind]),
-            ("adds", ["counting", "subtraction", "division", "no gaps"][kind]),
-            ("is √2 in it?", "yes" if kind == 3 else "no"),
+    rows = [(_nbL("showing", "zeigt"), ["ℕ", "ℤ", "ℚ", "ℝ"][kind]),
+            (_nbL("adds", "bringt dazu"), [_nbL("counting", "Zählen"), _nbL("subtraction", "Subtraktion"), _nbL("division", "Division"), _nbL("no gaps", "keine Lücken")][kind]),
+            ("is √2 in it?", _nbL("yes", "ja") if kind == 3 else _nbL("no", "nein")),
             ("countable?", "yes" if kind < 3 else "no — uncountable")]
     return readout(rows)
 
@@ -81,7 +81,7 @@ viz += slider_plot(_render_c05,
                    {"kind": IntSlider(value=0, min=0, max=3, step=1, description="set"),
                     "zoom": FloatSlider(value=1.0, min=0.0, max=1.0, step=0.05,
                                         description="density")},
-                   readout_fn=_read_c05)
+                   readout_fn=_read_c05, plan="mg5")
 
 _CH = [
   ("−7",              "Z"),
@@ -104,7 +104,12 @@ practice = [
                .replace("π", r"\pi")) + " first appear?</b>")
       + "<div>Every one of these numbers is in ℝ — the question is the <i>smallest</i> of the "
         "four sets that already contains it. Pick the step at which it arrives.</div>"),
-  choice_answer("", _OPTS, lambda i, lab: _ans_t5(i, lab), task="t5"),
+  choice_answer("", _OPTS, lambda i, lab: _ans_t5(i, lab), task="t5", answer=lambda: _WANT),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t5", lambda: [
+    "Go up the ladder ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ and stop at the first set that contains the number. ℕ counts things (1, 2, 3, …), ℤ adds zero and the negatives, ℚ adds every fraction p/q, and ℝ adds the numbers that are no fraction at all.",
+    "Ask three questions about %s, in this order. Is it a whole number of at least 1? Is it a whole number at all? Can it be written as a fraction of two whole numbers? The first yes tells you the step; if all three are no, it is irrational." % _val,
+  ], forbid=lambda: (_OPTS[_WANT],)),
   code_fold("from fractions import Fraction\n\n"
             "def smallest_home(x):\n"
             "    # x is a Fraction or a float; return one of 'N', 'Z', 'Q', 'R'\n"
@@ -164,5 +169,5 @@ interp = interpretation_box(
   "endpoint is allowed at all — which is the difference between a constraint you can reach and "
   "one you can only approach.")
 
-build_chapter(5, "ℕ, ℤ, ℚ, ℝ — and intervals",
+build_chapter(5, "ℕ, ℤ, ℚ, ℝ — and intervals", figure="The number sets on the line",
               info=info, viz=viz, practice=practice, interp=interp, locked_by="t4", task="t5")

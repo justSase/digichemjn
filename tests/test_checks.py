@@ -117,6 +117,21 @@ elif "Sets" in _which:
     SOL = _SETS_SOL
 elif "Modeling" in _which:
     SOL = _MOD_SOL
+elif "Machine_Learning" in _which:
+    # R5 (23.11.2026): ML's six coding tasks (code_fold, coding only): the solution passes, a typical slip fails
+    SOL = {
+     "t1": ("_check_t1", "def my_mse(y_true, y_pred):\n    y_true = np.asarray(y_true); y_pred = np.asarray(y_pred)\n    return float(np.mean((y_true - y_pred)**2))\n",
+                         "def my_mse(y_true, y_pred):\n    return float(np.sum((np.asarray(y_true) - np.asarray(y_pred))**2))\n"),
+     "t2": ("_check_t2", "def gd_step(p, g, lr):\n    return p - lr * g\n", "def gd_step(p, g, lr):\n    return p + lr * g\n"),
+     "t3": ("_check_t3", "def my_sigmoid(z):\n    z = np.asarray(z, dtype=float)\n    return 1.0 / (1.0 + np.exp(-z))\n",
+                         "def my_sigmoid(z):\n    return 1.0 / (1.0 + np.exp(np.asarray(z, dtype=float)))\n"),
+     "t4": ("_check_t4", "def cosine(a, b):\n    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)\n    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n",
+                         "def cosine(a, b):\n    return float(np.asarray(a, dtype=float) @ np.asarray(b, dtype=float))\n"),
+     "t5": ("_check_t5", "def my_softmax(z):\n    z = np.asarray(z, dtype=float)\n    e = np.exp(z - z.max())\n    return e / e.sum()\n",
+                         "def my_softmax(z):\n    return np.exp(np.asarray(z, dtype=float))\n"),
+     "t6": ("_check_t6", "def apply_temperature(logits, T):\n    return softmax(np.asarray(logits, dtype=float) / T)\n",
+                         "def apply_temperature(logits, T):\n    return softmax(np.asarray(logits, dtype=float) * T)\n"),
+    }
 
 # A task is gradeable when it has a code-fold checker, a completion button, OR a
 # no-code answer widget bound to it. The biophysics standard makes the last one
@@ -140,6 +155,7 @@ for key,(chk,good,bad) in SOL.items():
 
 # ---- gating: detailed behaviour lives in test_gating.py; here only the wiring ----
 T = G["_TASKS"]; L = G["_LOCKS"]
+print("seed of this run: %s" % (G.get("SEED") or {}).get("value"))   # R5: 50 runs, 50 seeds (werkzeuge/checks50.sh)
 
 # Every registered exercise must be gradeable one way or the other: either it has
 # a check function, or it is a self-reported section (quiz / own data) whose
@@ -149,6 +165,9 @@ print("self-reported sections:", sorted(SELF))
 print("answer-widget tasks:", sorted(_ANS))
 for key in T["order"]:
     if key in SOL or key in SELF or key in _ANS:
+        continue
+    # R5 (23.11.2026): a coding-only task (no written part, ML) is graded by its code check
+    if key in T["noanswer"] and key in G.get("_PRUEFE", {}):
         continue
     fails.append("%s: neither a check function nor a completion_button" % key)
 for key in SELF:
@@ -164,8 +183,11 @@ if any(k[1] not in T["order"] for k in L):
     fails.append("a lock refers to an unknown task")
 if any(k[0] not in ("content", "practice", "chapter", "code") for k in L):
     fails.append("a lock has an unknown kind")
-if not [k for k in L if k[0] == "chapter"]:
+# R5: only tasks with a written part lock chapters (behauptete bisher: jede Aufgabe; ML hat nur Programmieraufgaben)
+if [k for k in T["order"] if k not in T["noanswer"]] and not [k for k in L if k[0] == "chapter"]:
     fails.append("no chapter-level locks were created")
+if not T["order"] and L:          # R5: without an exercise nothing may be locked (ML: every chapter open)
+    fails.append("no exercise, yet %d lock(s)" % len(L))
 
 # ---- the stylesheet must actually be built AND injected --------------------
 _grab = {}
@@ -190,9 +212,11 @@ for _probe in ('.nbpanel-host{position:fixed',
                ".nbmap-fill", ".nbmap-inner", ".st-fail",
                ".nbrail-dot.st-ans", ".nbrail-dot.st-code", ".nbrail-dot.st-both",
                "transition:width", "@keyframes nbopen", "prefers-reduced-motion",
-               # the skin palette: six named values, twice per skin
-               "--nbskin-surf", "--nbskin-acc2", "body.nbdark.nbskin-retro{",
-               "body:not(.nbdark).nbskin-cyber{",
+               # 20.11.2026 (D3, digi) — behauptete bisher: the skin palette, six named values twice per skin
+               # (body.nbdark.nbskin-retro{, body:not(.nbdark).nbskin-cyber{). Now: the tokens of digi, light on
+               # <body>, dark on body.nbdark, and the toolkit's names pointing at them.
+               "--nbs-surf", "--nbs-acc2", "body.nbdark{--grund:#101318", "--grund:#f6f7f9",
+               "--nbs-surf:var(--flaeche)",   # 29.11.2026 (ein Stil): --nbskin-* heißt --nbs-*
                # the controls inside the exercises follow it — the REAL
                # ipywidgets 8 class names, taken from a census of the running
                # notebook rather than from memory (`.ui-slider` does not exist)
@@ -212,54 +236,30 @@ if _leak:
 # skin's light rules simply never apply under a dark front end (measured: that
 # was the leak the :not(.nbforce-light) guard never covered, because it looks
 # for `body[` and these are spelled `body:not([`)
-if 'body:not(.nbdark).nbskin-' not in _css:
-    fails.append("the skins' light halves are not keyed on :not(.nbdark)")
+# 20.11.2026 (D3): behauptete bisher the skins' light halves are keyed on :not(.nbdark). Now: no style class is
+# ever needed by a rule (a selector may still say :not(.nbskin-x), which is always true)
+# 29.11.2026 (Sase: keine Skins mehr): kein nbskin mehr im Stylesheet, auch nicht in :not(…)
+_pos = [m.start() for m in _re2.finditer(r"nbskin", _css)]
+if _pos:
+    fails.append("%d rules still need a style class (.nbskin-…), first at …%s…"
+                 % (len(_pos), _css[max(0, _pos[0] - 60):_pos[0] + 30].replace("\n", " ")))
 # 2026-09-26b — B · THE PAGE FOLLOWS THE SKIN. Six token sets (three skins
 # x light/dark; minimal is the absence of a class and must have none), and the
 # texture may be painted on ONE element only: the notebook's own scroller.
 # A rule that put var(--nbskin-tex) on <body> or a JupyterLab frame would pass
 # every contrast check and still texture the whole application.
 import re as _re3
-for _sk in ("cyber", "retro", "fairy"):
-    for _half in ("body:not(.nbdark).nbskin-%s{--nbskin-page:" % _sk,
-                  "body.nbdark.nbskin-%s{--nbskin-page:" % _sk):
-        if _half not in _css:
-            fails.append("texture tokens missing: %r" % _half)
-if "nbskin-minimal" in _css and "--nbskin-page" in _css.split("nbskin-minimal", 1)[1][:200]:
-    fails.append("minimal carries a page texture — minimal is the absence of a skin")
-for _m in _re3.finditer(r"([^{}]*)\{[^{}]*var\(--nbskin-tex\)", _css):
-    for _sel in _m.group(1).split(","):
-        _sel = _sel.strip()
-        # 2026-09-30 (E10, CSS) — behauptete bisher: NUR der Dokument-Scroller.
-        # E9.12 legt die Textur auch aufs eigene Panel (#nbpanel-root: Rail,
-        # Dock, Schublade — gibt es nur in unserem Notebook). Verboten bleibt,
-        # was die Regel meinte: <body> oder ein JupyterLab-Rahmen.
-        if not (_sel.endswith(".nbrail-own .jp-WindowedPanel-outer")
-                or _re3.search(r"#nbpanel-root\s+\.nb[\w-]+$", _sel)):
-            fails.append("the texture is painted outside the document scroller: %r" % _sel)
-if not _re3.search(r"@media print\{[^}]*nbskin-retro \.nbrail-own \.jp-WindowedPanel-outer[^}]*background-image:none", _css):
-    fails.append("print does not take the texture off")
+# 20.11.2026 (D3): behauptete bisher six texture token sets (cyber/retro/fairy x light/dark) and print taking the
+# retro texture off. Now: no texture anywhere — the page is --grund of digi.
+if _re3.search(r"--nbs-tex:(?!none)", _css):
+    fails.append("a page texture is still defined (digi has none)")
 # 2026-09-26c — C2. (1) Retro never turns a mark: the general "turn under the
 # pointer" rules outrank retro's upright rule, so retro must name :hover and
 # :focus for every mark kind itself, with a transform that has no rotate().
 # (2) The keyboard mode is visible on the panel: .nbkbd draws an outline.
-for _k in ("hover .nbchapdot", "hover .nbsubdot", "focus .nbchapdot",
-           "focus .nbsubdot", "focus .nbrail-dot", "focus .nbcodemark",
-           "focus .nbvizmark"):
-    _m = _re3.search(r"body\.nbskin-retro #nbpanel-root\.vert \.nbmap-node:" + _re3.escape(_k)
-                     + r"[^{]*\{([^}]*)\}", _css)
-    if not _m:
-        fails.append("retro does not name :%s — the general rule turns it" % _k)
-    elif "rotate" in _m.group(1):
-        fails.append("retro turns the mark on :%s" % _k)
-# 2026-09-27c — G1. The loop above passed while retro still spun on .nbpop
-# (the marker passing a mark): it asked only for :hover and :focus. Measured in
-# the real Lab: 174.8° off level mid-way. Retro names .nbpop now, without rotate;
-# and in every other skin a mark that carries a sign grows but does not turn.
-_m = _re3.search(r"body\.nbskin-retro #nbpanel-root\.vert \.nbmap-node:is\(:hover,:focus,\.nbpop\)[^{]*\{([^}]*)\}", _css)
-if not _m or "rotate" in _m.group(1):
-    fails.append("retro does not hold its marks upright on .nbpop")
-_m = _re3.search(r"body:not\(\.nbskin-retro\) #nbpanel-root\.vert \.nbmap-node:is\(:hover,:focus,\.nbpop\) :is\(\.nbrail-dot,\.nbcodemark\)[^{]*\{([^}]*)\}", _css)
+# 20.11.2026 (D3): behauptete bisher retro names :hover/:focus/.nbpop for every mark kind (retro is gone)
+# 29.11.2026 (ein Stil): :not(.nbskin-retro) war immer wahr und heißt jetzt .nbstil (gleiche Spezifität)
+_m = _re3.search(r"body\.nbstil #nbpanel-root\.vert \.nbmap-node:is\(:hover,:focus,\.nbpop\) :is\(\.nbrail-dot,\.nbcodemark\)[^{]*\{([^}]*)\}", _css)
 if not _m or "rotate(45deg)" not in _m.group(1) or "360" in _m.group(1):
     fails.append("a mark with a sign still turns when hovered, focused or passed")
 # scs3 and the panel's face
@@ -277,13 +277,7 @@ if not (_re3.search(r"\.nbrail::before\{[^}]*backdrop-filter:blur\(var\(--nbpane
 # ein Block (sonst zentriert margin:auto nicht).
 if "data-nbretro" in _css:
     fails.append("retro still has the A/B switch html[data-nbretro]")
-# (the last rule wins: older token sets stand above it in the sheet)
-_m = _re3.findall(r"body:not\(\.nbdark\)\.nbskin-retro\{--nbskin-page:[^}]*\}", _css)
-if not _m or "63deg" not in _m[-1]:
-    fails.append("retro light is not linen (B)")
-_m = _re3.findall(r"body\.nbdark\.nbskin-retro\{--nbskin-page:[^}]*\}", _css)
-if not _m or "ellipse at 70%" not in _m[-1] or "63deg" in _m[-1]:
-    fails.append("retro dark is not laid paper (A)")
+# 20.11.2026 (D3): behauptete bisher retro light = linen, retro dark = laid paper (retro is gone)
 if not _re3.search(r"\.acc-title\.acc-root>\.jupyter-widget-Collapse>\.jupyter-widget-Collapse-header\{display:none", _css):
     fails.append("the title accordion still shows its header (double title)")
 if not _re3.search(r"\.nbmap \.nbprobe\{--nbsym:2\.9", _css):
@@ -342,19 +336,18 @@ if _inc:
 # three marker-heights tall, stated twice (`[data-dir="up"]::after`,
 # `height:300%`). The user replaced it: one round light under the marker,
 # no trail. Those two fingerprints became these two.
-for _probe in ("--nbskin-quiet", ".nbmap-trail{display:none!important",
+for _probe in ("--nbs-quiet", ".nbmap-trail{display:none!important",
                "border-radius:50%!important;-webkit-mask-image:none", ".noUi-handle", "button.widget-button",
-               "nbskin-fairy #nbpanel-root.vert .nbrail-dot",
-               "nbskin-cyber #nbpanel-root.vert .nbrail-dot",
+               # 20.11.2026 (D3): behauptete bisher the fairy and cyber rail-dot rules (styles are gone)
                "width:fit-content", ".nblocked-head{color:"):
     if _probe not in _css:
         fails.append("CSS is missing %r" % _probe)
 # 2026-09-28d (K3, rebased onto 28c): each part leaves a fingerprint. What they
-# DO is measured in the real JupyterLab by tests/lab_k3.py; this only says the
+# DO is measured in the real JupyterLab by tests/alt/lab_k3.py (29.11.2026 dorthin verschoben); this only says the
 # rules shipped. K3.8 ("no tail") is not among them — replaced by the trail
 # behind the movement (28c), whose fingerprints above stay.
 for _probe in ("calc(12px * var(--nbk,1))",                 # K3.1 pips 12 px
-               "color-mix(in srgb,#3aa06f 46.7%",            # K3.2 fills into the panel
+               "color-mix(in srgb,var(--ok) 46.7%",          # K3.2 fills into the panel (20.11. D3: --ok; was #3aa06f)
                "--nbrail-edge",                              # K3.3 tab = panel
                "content:'Locked'", "cursor:not-allowed",     # K3.4 locked / waiting
                "button.widget-button.nbskipnow",             # K3.4 skip is a button
@@ -573,7 +566,9 @@ try:
         m = re.search(r'data-target="([^"]+)"', attrs)
         if m: _tgt.setdefault(m.group(1), []).append(cls)
     for _k in G["_TASKS"]["order"]:
-        _own = [a for c, a, b in _nodes if ' data-task="%s"' % _k in a and re.search(r"(^| )task( |$)", c)]
+        # R5: a coding-only task (noanswer) has no circle — its one mark is the purple coding mark
+        _cls = r"(^| )codetask( |$)" if _k in G["_TASKS"]["noanswer"] else r"(^| )task( |$)"
+        _own = [a for c, a, b in _nodes if ' data-task="%s"' % _k in a and re.search(_cls, c)]
         if len(_own) != 1:
             fails.append("K2.3: %s has %d exercise marks" % (_k, len(_own))); continue
         _t = re.search(r'data-target="([^"]+)"', _own[0]).group(1)
@@ -634,6 +629,19 @@ elif "Modeling" in _which:
              "t7": (_m7, _m7 - _tv["ov_tr"]),
              "t8": (2 * _tv["sn_a"] * _tv["sn_mu"],),
              "t9": (4.0 * _tv["mc_r"] / _tv["mc_n"],)}
+    # R5 (22.11.2026, Werkstatt R5-Notebooks) — WHAT THE HINT IS GIVEN IS NOT A RESULT. The second hint of t7 quotes the
+    # three test errors y − ŷ (the data of the exercise, one decimal). With the seed of the run one of them lay within
+    # ±0.05 of the test MSE or of the gap, and the check below read that as "states a result": red in 7 of 12 runs
+    # (R4, with R2 the same), never a leak. A number of the hint that IS one of these given values, at its own
+    # precision, is exempt; every other number is still compared with the results.
+    # The same holds for every exercise: its hint may quote what the exercise gives (t6: k, lr and the slope — red
+    # in 8 of 50 runs after the t7 fix, "0.3" = k quoted at one decimal, the result 0.34), so all given values count.
+    _fl = lambda *xs: [float(v) for x in xs for v in (x if isinstance(x, (list, tuple)) else [x])]
+    _GIVEN = {"t1": _fl(_tv["sc_fast"], _tv["sc_slow"]), "t2": _fl(list(_tv["ob_y"])),
+              "t3": _fl(_tv["wb_C0"], _tv["wb_C2"], _tv["wb_T"]), "t4": _fl(_tv["pk_C0"], _tv["pk_k"], _tv["pk_t"]),
+              "t5": _fl(list(_tv["sse_obs"]), list(_tv["sse_pred"])), "t6": _fl(_tv["gd_k"], _tv["gd_lr"], _tv["gd_g"]),
+              "t7": _fl([float(e) for e in _e7], _tv["ov_tr"]), "t8": _fl(_tv["sn_a"], _tv["sn_mu"]),
+              "t9": _fl(_tv["mc_r"], _tv["mc_n"])}
     if sorted(_HW) != ["t%d" % _i for _i in range(1, 10)]:
         fails.append("Modeling should carry hints on t1–t9, found %r" % sorted(_HW))
     for _hk in sorted(_HW):
@@ -641,6 +649,7 @@ elif "Modeling" in _which:
             fails.append("hint %s: %d steps, the standard is two" % (_hk, len(_HW[_hk][2])))
 else:
     _TRUE = {}
+_GIVEN = globals().get("_GIVEN", {})
 # E17.1 (02.10.): the step label is the reader's language ("Hint" / "Hinweis")
 _HWD = G["_nbL"]("Hint", "Hinweis") if "_nbL" in G else "Hint"
 for _hk, (_hb, _hbody, _hs) in sorted(_HW.items()):
@@ -666,6 +675,8 @@ for _hk, (_hb, _hbody, _hs) in sorted(_HW.items()):
     _plain = re.sub(r"(?<=\d),(?=\d)", ".", _plain)    # E22.2: a German 0,2 is a 0.2
     for _num in re.findall(r"\d+\.\d+", _plain):
         _dp = len(_num.split(".")[1])
+        if any(abs(float(_num) - abs(_g)) <= 0.5 * 10 ** -_dp + 1e-12 for _g in _GIVEN.get(_hk, ())):
+            continue                                   # R5: a value the hint hands over (see _GIVEN)
         for _t in _TRUE.get(_hk, ()):
             if not isinstance(_t, str) and abs(float(_num) - abs(_t)) <= 0.5 * 10 ** -_dp + 1e-12:
                 fails.append("hint %s states a result: %s" % (_hk, _num))

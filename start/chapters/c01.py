@@ -1,105 +1,103 @@
+# R5 (22.11.2026, Werkstatt R5-Notebooks) — REWRITTEN FOR THE READING WINDOW (R4 reader, toolkit 2026-11-22b).
+# The old text described the Lab document: Pyodide building every widget on Run All, the panel appearing last,
+# "Loading widget…" after a reload. The download cell now carries the package — the document, built in advance —
+# and the reading window opens it. Same two cells, same idea, true again.
 _intro = note_box(
-  "Open this notebook's file in a text editor and you will find <b>two cells</b>. One is a "
-  "markdown cell holding the title card. The other is a single collapsed code cell holding "
-  "everything else — the toolkit, every chapter, every exercise, the panel. That is not "
-  "laziness; it is the only shape that makes the rest of the format possible.")
+  "Open this notebook's file in a text editor and you find <b>two cells</b>. The first is one line that "
+  "says what to run. The second is a single code cell. Everything you read here comes out of that one cell.")
 
 info = note_box(
-  "A classical teaching notebook is a long ladder of small cells, and the reader is expected to "
-  "run them in order. It fails in three ordinary situations: somebody runs cell 12 before cell 7 "
-  "and gets an error that has nothing to do with the subject; somebody edits a cell by accident "
-  "and cannot get it back; somebody closes the tab and returns to a document whose state is "
-  "scattered over forty cells, half of which now have to be re-run in the right order.<br><br>"
-  "<b>Two cells remove all three at once.</b> There is no order to get wrong, because there is "
-  "one cell. There is nothing to edit by accident, because the cell is collapsed and marked "
-  "non-editable. And <i>Run All Cells</i> is a complete, unambiguous recovery instruction that "
-  "works from any state the notebook can be in.<br><br>"
-  "What it costs is the thing readers expect from notebooks — typing into cells — and that is "
-  "given back deliberately in two places: the optional code fold under each exercise, and the "
-  "empty cell at the very bottom, which is yours (chapter 7).<br><br>"
-  "The price of the design is paid by the author, not the reader: the chapters live in separate "
-  "Python files and a build script concatenates them into the one cell. The reader never sees "
-  "that seam, which is the point.")
+  "A classical teaching notebook is a long ladder of small cells, and you are expected to run them in "
+  "order. It goes wrong in three ordinary ways. Somebody runs cell 12 before cell 7 and gets an error "
+  "that has nothing to do with the subject. Somebody changes a cell by accident and cannot get it back. "
+  "Somebody closes the tab and comes back to a document whose state is spread over forty cells.<br><br>"
+  "<b>Two cells remove all three problems.</b> There is no order to get wrong, because there is one "
+  "cell. There is nothing to change by accident, because the cell is folded away and locked. And "
+  "<i>run the cell</i> is a complete repair instruction from any state.<br><br>"
+  "<b>What the cell does.</b> It carries this notebook as a finished package: the text, the figures, the "
+  "exercises and the checks, all built in advance. Running it unpacks the package and opens the "
+  "<b>reading window</b> you are looking at. Nothing is downloaded and nothing is installed, so it takes "
+  "a second, not a minute.<br><br>"
+  "<b>Your progress is not in the cell.</b> It lives in the storage of your browser (chapter 6). That is "
+  "why running the cell again never loses anything.")
 
 def _render_c01(step=4):
     stages = [
-      ("the .ipynb file", "two cells on disk:\ntitle card + one code cell"),
-      ("Run All Cells", "the browser starts Pyodide\nand hands it the cell"),
-      ("the toolkit runs", "boxes, folds, checks,\nstylesheet, panel script"),
-      ("the chapters run", "each build_chapter() call\nregisters itself and draws"),
-      ("the panel appears", "the structure is complete,\nso the timeline is complete"),
+      ("the .ipynb file", "two cells on disk:\na start line and one code cell"),
+      ("run the cell", "or Run ▸ Run All Cells;\nthe same thing here"),
+      ("the package unpacks", "text, figures and exercises,\nbuilt before you got the file"),
+      ("the window opens", "at the place where\nyou stopped last time"),
+      ("your progress appears", "read from this browser,\nnot from the file"),
     ]
-    fig, ax = fixed_canvas(figsize=(7.2, 4.4), left=.02, right=.98, top=.95, bottom=.04)
+    fig, ax = fixed_canvas(figsize=(7.2, 4.6), left=.02, right=.98, top=.97, bottom=.03)
     ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
-    y = 8.6
+    y = 9.7
     for i, (head, body) in enumerate(stages):
         on = i <= step
-        face = PAL["z"] if on else "#d9dee3"
-        ink = "#ffffff" if on else "#8b98a5"
-        ax.add_patch(plt.Rectangle((1.1, y - 1.25), 7.8, 1.35, facecolor=face,
-                                   edgecolor="none", zorder=2,
-                                   alpha=1.0 if on else .55))
-        ax.text(1.45, y - .40, "%d. %s" % (i + 1, head), color=ink, fontsize=11,
-                fontweight="bold", va="center", zorder=3)
-        ax.text(5.3, y - .62, body, color=ink, fontsize=8.4, va="center", zorder=3,
-                linespacing=1.45)
-        if i < len(stages) - 1:
-            ax.annotate("", xy=(5.0, y - 1.45), xytext=(5.0, y - 1.25),
-                        arrowprops=dict(arrowstyle="-|>", color="#b6bfc8", lw=1.6))
-        y -= 1.72
+        ax.add_patch(plt.Rectangle((0.4, y - 1.5), 9.2, 1.62, facecolor=PAL["z2"],
+                                   alpha=.22 if on else .06, edgecolor="none", zorder=1))
+        ax.add_patch(plt.Rectangle((0.4, y - 1.5), 9.2, 1.62, fill=False,
+                                   edgecolor=PAL["z2"] if on else PAL["ghost"], lw=2.0 if i == step else 1.0, zorder=2))
+        ax.text(0.7, y - .69, "%d  %s" % (i + 1, head), color=PLOT_INK, fontsize=13,
+                fontweight="bold" if on else "normal", va="center", zorder=3)
+        ax.text(5.25, y - .69, body, color=PLOT_INK, fontsize=12.5, va="center", zorder=3,
+                linespacing=1.3, alpha=1.0 if on else .55)
+        y -= 1.92
     return fig
 
 def _read_c01(step=4):
-    left = 4 - step
-    return readout([("step", "%d of 5" % (step + 1)),
-                    ("still to come", "%d" % left),
+    return readout([(_nbL("step", "Schritt"), "%d of 5" % (step + 1)),
+                    ("still to come", "%d" % (4 - step)),
                     ("cells involved", "1"),
-                    ("state on disk", "unchanged")])
+                    ("file changed", _nbL("no", "nein"))])
 
 viz = [viz_intro_box("",
-    "Drag <b>step</b> through what happens when you press <i>Run All Cells</i>. Note that the "
-    "file on disk never changes: the entire document you are reading is produced anew each "
-    "time, from the same two cells. That is why the recovery instruction is so short — there "
-    "is no accumulated state to repair.")]
+    "Move <b>step</b> through what happens when you run the cell. Note that the file never changes: the "
+    "document is unpacked anew each time from the same two cells. That is why the repair instruction is "
+    "so short — there is no stored state to fix.")]
 viz += slider_plot(_render_c01, {"step": IntSlider(value=4, min=0, max=4, step=1,
                                                    description="step")},
                    readout_fn=_read_c01)
 
 def _ans_c01(idx, label):
     if idx == 0:
-        return True, ("Correct. The widgets are handles to objects in a Python process that "
-                      "ended with the tab; your answers were never in that process.")
+        return True, ("Correct. The window is unpacked anew from the cell; your answers were never in the "
+                      "cell, they are in the browser's storage.")
     if idx == 1:
-        return False, ("The saved output is there, but a widget without its kernel is an empty "
-                       "frame. Look again at what survives and what does not.")
+        return False, ("The saved output of the file is only a still preview, without buttons. The window "
+                       "comes back only when the cell runs.")
     if idx == 2:
-        return False, ("Nothing is lost: the file is untouched and your answers are in the "
-                       "browser's storage, not in the kernel.")
-    return False, ("The seed is redrawn on a fresh run, but that is not what the question asks "
-                   "about — it asks what you must DO.")
+        return False, ("Nothing is lost: the file is unchanged, and your answers are kept by the browser, "
+                       "not by the cell.")
+    return False, ("Your numbers come from the same seed every time. Look at what the question asks: what "
+                   "happens to your answers?")
 
 practice = [
   exercise_box("", taskline(
-    "<b>Try it for real before you answer.</b> Reload this page (F5). The interactive parts "
-    "come back as placeholders. Run all cells again, then come back here and say what happened "
-    "to your progress.")
-    + "<div>If you would rather not reload right now, reason it through: which of the two — the "
-      "live widgets, or your recorded answers — lives in the Python kernel?</div>"),
-  choice_answer("After a reload and a fresh <i>Run All Cells</i>:",
-    ["My answers are still recorded; only the widgets had to be rebuilt.",
-     "Everything was restored from the saved output; nothing had to run again.",
-     "My answers were lost together with the widgets.",
-     "Only the exercise numbers were lost."],
-    _ans_c01, task="t1"),
+    "<b>What happens to your answers when you reload the page and run the cell again?</b>")
+    + "<div>Think about where each part lives: the window comes out of the cell, your answers are kept "
+      "by the browser.</div>"),
+  choice_answer("After a reload and running the cell again:",
+    ["My answers are still there; only the window had to start again.",
+     "Everything came back from the saved output; nothing had to run.",
+     "My answers were lost together with the window.",
+     "Only the numbers of the exercises were lost."],
+    _ans_c01, task="t1", answer=lambda: 0),
+  # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
+  hint_steps("t1", [
+    "Think about where your answers are kept: in the window, or somewhere that outlives the window?",
+    "This chapter says it: the browser keeps your progress under the notebook's name, and the cell only builds the window anew. What is lost on a reload, and what is not?",
+  ], forbid=("My answers are still there; only the window had to start again.",)),
   code_fold(
-    "# The notebook keeps its record under one key per notebook.\n"
-    "# Write a function that returns the number of cells this document has.\n"
+    "# How many cells does the file of this notebook have?\n"
     "\n"
     "def cell_count():\n"
     "    return ...\n",
     lambda g: _check_c01(g), task="t1",
+    task_text="Write <code>cell_count()</code> that returns the number of cells in the file of this "
+              "notebook (not the number of chapters).",
     solution="def cell_count():\n"
-             "    return 2      # a markdown title card and one collapsed code cell\n"),
+             "    return 2      # the start line and the one code cell\n"),
 ]
 
 def _check_c01(g):
@@ -111,17 +109,16 @@ def _check_c01(g):
     except Exception as e:
         return False, "cell_count() raised %r." % (e,)
     if v == 2:
-        return True, "Two: the markdown title card and the one collapsed code cell."
+        return True, "Two: the start line and the one code cell."
     if isinstance(v, int) and v > 2:
-        return False, ("You are counting the chapters, not the cells. Everything below the "
-                       "title is produced by a single cell.")
+        return False, ("You are counting the chapters, not the cells. Everything you read comes out of a "
+                       "single cell.")
     return False, "Not quite — count what is in the .ipynb file, not what is on the screen."
 
 interp = interpretation_box(
-  "The document you are reading is <b>rendered, not stored</b>. That one decision is what makes "
-  "<i>Run All Cells</i> a complete repair instruction, what makes the notebook safe to hand to "
-  "someone who has never seen Jupyter, and what lets the timeline in chapter 5 know the whole "
-  "structure — because by the time it is drawn, every chapter has already announced itself.")
+  "The document you are reading is <b>unpacked, not stored as you left it</b>. That one decision makes "
+  "<i>run the cell</i> a complete repair instruction, and it makes the notebook safe to hand to someone "
+  "who has never seen Jupyter.")
 
-build_chapter(1, "Two cells, and why", info=info, intro=_intro, viz=viz,
+build_chapter(1, "Two cells, and why", figure="What running the cell does", info=info, intro=_intro, viz=viz,
               practice=practice, interp=interp, task="t1")

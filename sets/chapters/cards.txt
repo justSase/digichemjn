@@ -1,0 +1,35 @@
+# E16.5 — the cover's cards: one per timeline mark, 2–3 sentences (format: vorlage/chapters/cards.txt).
+# Sets — R5 (22.11.2026, Werkstatt R5-Notebooks)
+sub_how_to_use_this_notebook: A short guide to how the notebook is built. Every chapter has an idea with its formula, a visualisation and one exercise, and the coding part is optional. You also learn how hints work and why the chapters open one after another.
+sub_what_you_will_be_able_to_do: The learning goals of this notebook in one table. Each goal belongs to an exercise, so you can check every one of them yourself.
+sub_the_route_through_this_notebook: An overview of the path through the seven chapters: what a set is, how sets combine and how they are counted, the rules they obey, the number sets, and the notation Σ, Π and n! up to the binomial coefficient.
+ch1: A set is a collection of things, and the only question it answers is whether something is in it or not. This chapter fixes the symbols ∈, ∉, ⊂ and ∅ and says how big a set can be: finite, countable or uncountable.
+fig1: A set drawn as a boundary with its elements inside. You change the number of elements and watch the number of subsets grow as a power of two.
+t1: You count the elements of your own set A and the number of its subsets, the empty set and A itself included.
+code_t1: You write a short function that returns the number of elements of a list and the number of its subsets.
+ch2: Two sets can be combined in four ways: intersection, union, difference and complement. Each one is a question about membership, and the logical and/or behind them is the whole definition.
+fig2: Two discs inside a surrounding set. You pick an operation and pull the discs apart until they are disjoint.
+t2: You count the intersection, the union and the difference of your two sets A and B, and check the result with #A + #B − #(A ∩ B).
+code_t2: You write a function that returns these three counts for any two lists, including the disjoint and the empty case.
+ch3: The number of elements of a set is its cardinality. The Cartesian product collects all ordered pairs, and its size is the product of the two sizes.
+fig3: The product drawn as a grid of pairs. Change either factor and see the grid grow by a whole row or column.
+t3: You give the number of outcomes of a die and a marker, and of rolling the same die twice.
+code_t3: You build the pairs with itertools and count them, to see that the counting rule is really what happens.
+ch4: The operations obey rules: commutative, associative, distributive, and De Morgan above all. A complement swaps union and intersection, and the chapter shows it on an example instead of asking you to believe it.
+fig4: Both sides of De Morgan's rule, filled step by step. At the last step the two pictures are the same.
+t4: You count (A ∪ B)ᶜ for your own sets and decide whether (A ∩ B)ᶜ is the same set.
+code_t4: You write a function that checks De Morgan's rule on any three sets.
+ch5: The number sets of the course: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, and what each step adds. Intervals are sets as well, and the bracket says whether the endpoint belongs to them.
+fig5: The number line with the points of each number set. Zoom into ℚ and see that √2 and π are never among its points.
+t5: You decide in which of the four number sets your number appears first.
+code_t5: You write a function that names the smallest number set of a fraction or a decimal number.
+ch6: Σ and Π write long sums and products in one line, and n! is the product of the first n numbers. Both limits belong to the sum, so counting the terms comes first.
+fig6: The terms of a sum as bars, with the running total drawn on top. Switch to the product and watch how fast the factorial grows.
+t6: You write out a sum of squares term by term and work out a factorial.
+code_t6: You write a function that returns the sum and the factorial for any limits.
+ch7: How many ways are there to choose k things from n when the order does not matter? The binomial coefficient answers it: the ordered count divided by k!, the orders you ignore.
+fig7: Pascal's triangle with your coefficient marked. Each entry is the sum of the two above it, and the triangle is symmetric.
+t7: You give the ordered and the unordered number of ways to choose your k items out of n.
+code_t7: You write a function that returns both counts without using math.comb.
+sub_conclusion: All the rules of this notebook on one page, followed by short definitions of the terms and the remarks on conventions and limits. Two notes close it: the locks set your pace and are no assessment, and your numbers come from your own seed.
+sub_references_and_licence: The sources cited in the chapters, together with the licence of this notebook. The licence allows you to use, share and change the notebook.
