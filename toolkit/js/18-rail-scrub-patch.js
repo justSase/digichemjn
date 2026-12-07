@@ -641,8 +641,7 @@
       var PREF_OPT = {
         lang: [['en', 'English', 'English'], ['de', 'Deutsch', 'Deutsch']],
         mode: [['', 'ask on the cover', 'auf dem Cover fragen'], ['both', 'calculate and code', 'rechnen und programmieren'],
-               ['calc', 'only calculating', 'nur rechnen'], ['code', 'only coding', 'nur programmieren'],
-               ['plain', 'text and figures', 'Text und Abbildungen']]};
+               ['calc', 'only calculating', 'nur rechnen'], ['code', 'only coding', 'nur programmieren']]};   // R27: ohne "plain"
       var PREF_LAB = {lang: ['Language', 'Sprache'], mode: ['Default content', 'Standardinhalt']};
       function acctPanel(host){
         var A = window.__nbAcct, grid = host.querySelector('.nbdrawer-grid');

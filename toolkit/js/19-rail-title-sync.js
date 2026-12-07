@@ -313,12 +313,12 @@
       //      once per 90 s, so a store that fails cannot loop.
       // E16.11: the fourth, "plain" — text and figures, no exercises (Python
       // builds it; ⚙ "Content" says "Plain — text and figures only")
-      var MODE_TXT = {calc: 'Only calculating', code: 'Only coding', both: 'Both — calculate and code',
-                      plain: 'Plain — text and figures only'};
+      // R27 (07.12.2026): "plain" steht nicht mehr zur Auswahl; ein gespeichertes "plain" (auch als
+      // Standardinhalt) ist kein Wert von MODE_TXT mehr und fällt still auf den Standard zurück (modeWanted → null)
+      var MODE_TXT = {calc: 'Only calculating', code: 'Only coding', both: 'Both — calculate and code'};
       // 2026-10-02 (E21.11, Struktur) — plain first: the cards read from
       // "just read it" to "do everything" (Nutzer: plain ganz links)
       var MODE_OPT = [
-        ['plain', '¶', 'Plain', 'text and figures only'],
         ['calc', '✎', 'Pen & paper', 'only the calculating exercises'],
         ['code', '⌨', 'Code', 'only the coding exercises'],
         ['both', '✎⌨', 'Both', 'calculate and code']];

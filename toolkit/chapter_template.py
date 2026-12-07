@@ -925,8 +925,8 @@ def _nbrw_gate():
 # (f-strings: the build's German table must not turn the English half into _nbL)
 # E33 B3 (details.nbrw-acct, the log-in in the window) is gone since 19.11. P0 (Sase): no account in the
 # notebooks — accounts live in the digi app. Settings and progress stay in this browser.
-_NBRW_MODES = (("plain", "¶", (f"Plain", "Nur lesen"), (f"text and figures only", "nur Text und Abbildungen")),
-               ("calc", "✎", (f"Pen & paper", "Stift & Papier"),
+# R27: ohne "plain" (nicht mehr zur Auswahl)
+_NBRW_MODES = (("calc", "✎", (f"Pen & paper", "Stift & Papier"),
                 (f"only the calculating exercises", "nur die Rechenaufgaben")),
                ("code", "⌨", (f"Code", "Code"), (f"only the coding exercises", "nur die Programmieraufgaben")),
                ("both", "✎⌨", (f"Both", "Beides"), (f"calculate and code", "rechnen und programmieren")))
@@ -4478,7 +4478,12 @@ def _progress_resume():
 # The figures stay; they belong to the text. Chosen like the other three
 # (cover card, ⚙ "Content", DIGICHEM_MODE=plain); its progress record is its
 # own (".plain"), which stays empty.
-MODES = ("both", "calc", "code", "plain")
+# R27 (07.12.2026, Planung „weil ihn niemand braucht“): "plain" steht nicht mehr zur Auswahl (Deckblatt, ⚙ "Content",
+# Standardinhalt). MODES sind die wählbaren Inhalte; ein gespeichertes "plain" gilt nicht mehr und fällt still auf den
+# Standard zurück (mode_stored → None → "both"). Bauen lässt sich "plain" nur noch über DIGICHEM_MODE (Tests, Kursserver):
+# BAUBAR; dann steht er für diesen Lauf auch im ⚙-Feld, damit es seinen eigenen Wert zeigen kann.
+MODES = ("both", "calc", "code")
+BAUBAR = MODES + ("plain",)
 MODE = {"value": "both", "source": "default"}
 _MODE_NS = "digichemjn.mode."
 
@@ -4613,8 +4618,10 @@ def notebook_mode(nb_id=None):
     first chapter is built — a later change needs a new run."""
     import os
     env = (os.environ.get("DIGICHEM_MODE") or "").strip().lower()
-    if env in MODES:
+    if env in BAUBAR:
         MODE.update(value=env, source="env")
+        if env not in MODES:                 # R27: nur dieser Lauf (DIGICHEM_MODE=plain) zeigt "plain" im ⚙-Feld
+            globals()["MODES"] = MODES + (env,)
     else:
         st = mode_stored(nb_id)
         MODE.update(value=st or "both", source="stored" if st else "default")
