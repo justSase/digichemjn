@@ -137,7 +137,7 @@
   }
 
   function neu(C) {
-    var D = C.D, an = false, aktiv = false, hover = null, wahl = null, panel = null, hinweis = null, knoepfe = [];
+    var D = C.D, an = false, aktiv = false, hover = null, wahl = null, panel = null, hinweis = null, knoepfe = [], zurueck = false;
     function waehlbar(t) {
       if (!t || !t.closest || !C.wrap.contains(t)) return null;
       if (t.closest('[data-vorschlag="nein"],.l-wahl-panel,.l-wahl-hinweis')) return null;
@@ -157,19 +157,33 @@
       ev.preventDefault(); ev.stopPropagation();
       if (panel) { schliessePanel(); }
       if (!e) return;
-      setHover(null); oeffne(e);
+      setHover(null);
+      if (zurueck) { stelleZurueck(e); return; }     // R28 C: kein eigenes Feld; die Stelle geht mit Bild an das Ideen-Fenster der App
+      oeffne(e);
     }
-    function taste(ev) { if (aktiv && ev.key === 'Escape') { ev.preventDefault(); ende(); } }
+    function taste(ev) { if (aktiv && ev.key === 'Escape') { ev.preventDefault(); abbruch(); } }
+    // R28 C (Sase 07.12. 06:48): im Weg „zurück“ meldet ein Abbruch (Esc, „Abbrechen“) der App {digiVorschlagBeendet} — ihr Fenster kommt zurück
+    function abbruch() { var z = zurueck; ende(); if (z) C.anApp({ digiVorschlagBeendet: true }); }
+    function stelleZurueck(e) {
+      wahl = e; e.classList.add('l-wahl-an');
+      var ort = C.ort(e), text = C.txt(e).replace(/[\u0000-\u001f\u007f<]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500);
+      var bs = baustein(e, C.lang ? C.lang() : 'de');
+      var st = { ort: ort.slice(0, 300), selektor: cssPfad(e, C.wrap).replace(/[<]/g, ''), text: text, baustein: bs.key, name: bs.name, output: 'Notebook (Leser)' };
+      var fertig = false, schick = function (bild) { if (fertig) return; fertig = true; if (bild && bild.indexOf('data:image/png;base64,') === 0) st.bild = bild;
+        C.anApp({ digiVorschlagStelle: st }); ende(); };
+      W.setTimeout(function () { schick(null); }, 6000);      // ohne Bild, wenn das Bild nicht fertig wird
+      bildVon(e, schick);
+    }
     function start(opt) {
       if (!an || aktiv) return;
-      aktiv = true; C.wrap.setAttribute('data-auswahl', '1');
+      aktiv = true; C.wrap.setAttribute('data-auswahl', '1'); zurueck = !!(opt && opt.zurueck);
       markiere();
       // Runde 6 (29.11.2026): der Hinweis steht IM KOPF des Lesers (statt unten schwebend über dem Text), kurz und in einer Zeile;
       // kommt der Start von der App mit {hinweis: false}, zeigt die App ihren eigenen und der Leser keinen (nicht doppelt)
       if (!opt || opt.hinweis !== false) {
         hinweis = C.mk('div', 'l-wahl-hinweis'); hinweis.setAttribute('role', 'status'); hinweis.setAttribute('data-vorschlag', 'nein');
         hinweis.appendChild(C.mk('span', 'l-wahl-hinweis-t', C.w('vorschlagHinweis')));
-        hinweis.appendChild(C.btn('l-link', C.esc(C.w('abbrechen')), function () { ende(); }));
+        hinweis.appendChild(C.btn('l-link', C.esc(C.w('abbrechen')), function () { abbruch(); }));
         var kopf = C.wrap.querySelector('.l-kopf');
         (kopf || C.wrap).appendChild(hinweis);
       }
@@ -192,7 +206,7 @@
       });
     }
     function ende() {
-      aktiv = false; C.wrap.removeAttribute('data-auswahl'); setHover(null); schliessePanel();
+      aktiv = false; zurueck = false; C.wrap.removeAttribute('data-auswahl'); setHover(null); schliessePanel();
       if (hinweis) { hinweis.remove(); hinweis = null; }
       D.removeEventListener('pointerover', ueber, true); D.removeEventListener('click', klick, true); D.removeEventListener('keydown', taste, true);
       knoepfe.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
@@ -247,7 +261,7 @@
     return {
       knopf: knopf,
       setze: function (x) { an = !!x; knoepfe.forEach(function (b) { b.hidden = !an; }); if (!an) ende(); },
-      an: function () { return an; }, aktiv: function () { return aktiv; }, start: start, ende: ende,
+      an: function () { return an; }, aktiv: function () { return aktiv; }, zurueck: function () { return aktiv && zurueck; }, start: start, ende: ende,
       antwort: function (ok, grund) { if (!panel) return; var fm = panel.querySelector('.l-wahl-fm'); if (!fm) return; fm.hidden = false; fm.className = 'l-wahl-fm ' + (ok ? 'l-ok' : 'l-no'); fm.textContent = ok ? C.w('vorschlagDanke') : C.w('vorschlagFehler') + (grund ? ' (' + String(grund).slice(0, 80) + ')' : ''); },
       bildVon: bildVon, cssPfad: cssPfad, markiere: markiere, hinweisEl: function () { return aktiv && hinweis ? hinweis : null; }, baustein: function (e) { return baustein(e, C.lang ? C.lang() : 'de'); }, waehlbar: waehlbar
     };

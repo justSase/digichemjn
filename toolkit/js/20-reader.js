@@ -2573,7 +2573,9 @@
     if ('digiStift' in d) STIFT = !!d.digiStift;
     if (AUSW && 'digiVorschlagAn' in d) { AUSW.setze(d.digiVorschlagAn === true); malKopf(); }     // Stufe 3: nur mit Konto (die App weiß es)
     // Runde 5 (29.11.2026): der Stift der App startet die Auswahl (wie der eigene Knopf), nur nach {digiVorschlagAn: true}
-    if (AUSW && d.digiVorschlagStart && AUSW.an()) AUSW.start({ hinweis: !(typeof d.digiVorschlagStart === 'object' && d.digiVorschlagStart.hinweis === false) });   // Runde 6: {hinweis: false} = die App zeigt ihren eigenen
+    if (AUSW && d.digiVorschlagStart && AUSW.an()) AUSW.start({ hinweis: !(typeof d.digiVorschlagStart === 'object' && d.digiVorschlagStart.hinweis === false),
+      zurueck: typeof d.digiVorschlagStart === 'object' && d.digiVorschlagStart.zurueck === true });   // R28 C: Weg „zurück“ = die Stelle geht an das Ideen-Fenster der App
+    if (AUSW && d.digiVorschlagEnde && AUSW.aktiv()) AUSW.ende();     // R28 C: die App beendet das Zeigen (Fenster zu, Stift)   // Runde 6: {hinweis: false} = die App zeigt ihren eigenen
     if (AUSW && d.digiVorschlagOk) AUSW.antwort(true);
     if (AUSW && d.digiVorschlagFehler) AUSW.antwort(false, typeof d.digiVorschlagFehler === 'object' ? d.digiVorschlagFehler.grund : '');
     if (d.digiLernen && typeof d.digiLernen === 'object') {
@@ -2659,7 +2661,7 @@
   // Runde 5 (29.11.2026): in der App meldet der Leser, dass er {digiVorschlagStart} versteht — die App zeigt dann ihren Stift
   // auch im Lesemodus, und der eigene Knopf „Vorschlag machen“ im Kopf entfällt (ein Vorschlagsweg). Ohne App (Download, Lab,
   // IDE) gibt es weder Meldung noch Knopf: dort kommt nie {digiVorschlagAn: true}, es gibt keinen Server.
-  if (APPO && AUSW) { anApp({ digiVorschlagStartOk: true }); STARTOK = true; malKopf(); }
+  if (APPO && AUSW) { anApp({ digiVorschlagStartOk: true, zurueck: true }); STARTOK = true; malKopf(); }   // R28 C: kennt den Weg „zurück“
   wrap.setAttribute('data-bereit', '1');
 
   // Lab später doch da (ein Frontend, das unsere Widgets spät zeichnet): der Leser tritt zurück
