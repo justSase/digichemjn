@@ -1,0 +1,154 @@
+/* 07.12.2026 (Werkstatt N, Auftrag Sase 07:40: „im Leser ist noch viel abgeschnitten, man muss noch viel scrollen, nicht alles hat einen
+   schönen Platz“). Eine Schicht über 15-reader.css und 17-gestalt.css, Plain CSS (wie 15), alles an .nbrw.l-app.
+   1. Abbildung: Bild und Regler passen zusammen ins Fenster. Das Bild ist höchstens so hoch wie das Fenster minus Kopf (60 px), Bildtitel
+      und Regler (vorher 1920 in der App: 700 px Bild, der Regler erst nach Scrollen); die Karte ist nie breiter als nötig.
+   2. Übung und Programmieraufgabe: Karten in der Lesebreite + Rand, die Knopfzeile bricht nicht in Einzelzeilen.
+   3. Großer Monitor: die Leseschrift wächst mit (wie Zentrale/App: clamp).
+   4. Inhalt (Blatt) bei niedrigem Fenster: Zeilen dichter, damit „Fazit und Glossar“ und „Quellen und Lizenz“ nicht unten angeschnitten sind
+      (vorher 1366 × 768: 6 Zeilen im Scrollkasten ohne Hinweis); reicht es trotzdem nicht, blendet der Rand weich aus.
+   5. Handy: die Leiste unten ist deckend (vorher 95 %: der Text schien durch), der Text endet über ihr. */
+.nbrw.l-app{--l-bildmax:calc(var(--l-vh) - var(--kopf) - 360px)}
+.nbrw.l-app .l-abb-bild svg.l-plot:not([data-handy]),.nbrw.l-app .l-abb-bild>img{max-height:max(220px,var(--l-bildmax))!important}
+.nbrw.l-app .l-text>.l-abb,.nbrw.l-app .l-tor>.l-abb,.nbrw.l-app .l-seite>.l-abb{max-width:min(100%,calc(max(220px,var(--l-bildmax)) * 1.75 + 66px))!important}
+.nbrw.l-app .l-karte .l-aktionen{flex-wrap:wrap;row-gap:8px}
+@media (max-height:900px){
+  .nbrw.l-app .l-blatt-inhalt{padding:14px 16px 12px}
+  .nbrw.l-app .l-blatt-inhalt .l-blatt-kopf{margin-bottom:6px}
+  .nbrw.l-app .l-blatt-inhalt .l-toc-a{min-height:36px;padding:5px 8px;gap:10px}
+  .nbrw.l-app .l-blatt-inhalt .l-nr{width:24px;height:24px}
+  .nbrw.l-app .l-blatt-inhalt .l-unter-a{min-height:30px;padding-top:3px;padding-bottom:3px}
+}
+@media (max-width:760px){
+  .nbrw.l-app .l-unten{background:var(--grund);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nbrw.l-app .l-lesen{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media (min-width:2300px){
+  .nbrw.l-app{--l-lese:clamp(20px,calc(20px + (100vw - 2300px) * .006),22px);--l-lead:clamp(23px,calc(23px + (100vw - 2300px) * .006),25px)}
+}
+/* ---------------------------------------------------------------- Runde 2 (09.12.2026); Merksatz und Randnotizen wieder wie Runde 1 (R3, Sase 23:10) */
+/* Blätter (Inhalt, Suche, Darstellung): rollt der Inhalt, blendet der untere Rand weich aus, und das Ende hat Luft */
+.nbrw.l-app .l-blatt{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);padding-bottom:36px}
+/* ---------------------------------------------------------------- Runde 3 (09.12.2026, Sase 23:10)
+   1. Kopf ruhig wie die App: Zurück, Titel, rechts runde Symbolknöpfe (40 px, Rand --linie); keine Wörter, kein „Kapitel 1 von 5“.
+   2. Keine Überzeilen über Titeln (.l-kicker: „Kapitel 1 von 5“, „Bevor es losgeht“, „Am Ende“).
+   (R3-Schiene in Runde 4 wieder entfernt, Sase 09.12. 23:59.) */
+.nbrw.l-app .l-kopf{gap:6px;padding:0 12px}
+.nbrw.l-app .l-titel small{display:none}
+.nbrw.l-app .l-titel-t{font:500 20px/1.2 var(--f-titel);color:var(--ink)}
+.nbrw.l-app .l-kopf .l-wz{position:relative;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--linie);color:var(--ink-2);background:transparent}
+.nbrw.l-app .l-kopf .l-wz:hover,.nbrw.l-app .l-kopf .l-wz[aria-expanded=true]{background:var(--flaeche-2);border-color:var(--linie-stark);color:var(--ink)}
+.nbrw.l-app .l-kopf .l-wz .l-wort{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nbrw.l-app .l-kopf .l-aa-z{font-size:16px}
+.nbrw.l-app .l-kicker{display:none!important}
+/* ---------------------------------------------------------------- Runde 4 (10.12.2026, Sase 09.12. 23:59)
+   „So wie davor mit Quellen und Notizen daneben war gut, gerne auch den Fortschritt an den Aufgaben … möglichst die gesamte Seite nutzen.“
+   Ab 761 px: zwei Spalten. Links der Inhalt über die ganze freie Breite: Fließtext bis 80 Zeichen, Formeln, Abbildungen, Übungen und Code
+   über die volle Breite der Spalte. Rechts die Randspalte wie in Runde 1: Quellen, eigene Notizen (24-rand.js) und der Stand jeder Übung,
+   jeweils auf Höhe ihrer Stelle. Ersetzt die festen Breiten von 15-reader (680 px Text, Seite 976 px) und die Sonderlayouts von
+   17-gestalt (Abbildung rechts ab 1280 px, Buchspalten ab 2200 px). Handy: eine Spalte, wie bisher. */
+@media (min-width:761px){
+  .nbrw.nbrw.l-app{--r4-rand:clamp(220px,18vw,340px);--r4-gap:clamp(28px,3vw,56px);--r4-text:80ch}
+  .nbrw.nbrw.l-app .l-lesen{padding-left:clamp(24px,3vw,56px)!important;padding-right:clamp(24px,3vw,56px)!important}
+  .nbrw.nbrw.l-app .l-seite{max-width:none!important;margin:0!important}
+  .nbrw.nbrw.l-app :is(.l-kap-kopf,.l-zu-seite){max-width:calc(100% - var(--r4-rand) - var(--r4-gap))!important}
+  .nbrw.nbrw.l-app .l-ende{max-width:min(var(--r4-text),calc(100% - var(--r4-rand) - var(--r4-gap)))!important}
+  .nbrw.nbrw.l-app .l-text{display:grid!important;columns:auto!important;column-rule:none!important;grid-auto-flow:row!important;
+    grid-template-columns:minmax(0,1fr) var(--r4-rand)!important;column-gap:var(--r4-gap)!important}
+  .nbrw.nbrw.l-app .l-text>.l-tor{display:contents!important}
+  .nbrw.nbrw.l-app :is(.l-text,.l-tor)>*{grid-column:1!important;grid-row:auto!important;max-width:var(--r4-text)!important;margin-left:0!important;margin-right:0!important}
+  .nbrw.nbrw.l-app :is(.l-text,.l-tor)>:is(.l-abb,.l-karte,.l-formel,.l-begriffe,.l-merk,table,.l-code,.l-wahl-panel,.l-vorschau){max-width:none!important;width:auto!important}
+  /* Abbildungen, Übungen und Code über die ganze Breite (Inhalt + Rand); Formeln, Größen und Merksatz über die Inhaltsspalte */
+  .nbrw.nbrw.l-app :is(.l-text,.l-tor)>:is(.l-abb,.l-karte,.l-code,.l-wahl-panel,.l-vorschau){grid-column:1/-1!important}
+  .nbrw.nbrw.l-app :is(.l-text,.l-tor)>.l-rand{grid-column:2!important;display:block!important;align-self:start;max-width:none!important;margin:0 0 16px!important;padding:6px 0 0!important;background:none!important;border:0!important}
+  .nbrw.nbrw.l-app .l-rand .l-notiz-g{display:block}
+  .nbrw.nbrw.l-app .l-abb-bild svg.l-plot:not([data-handy]){max-height:max(260px,calc(var(--l-vh) - var(--kopf) - 330px))!important}
+}
+@media (min-width:2300px){.nbrw.nbrw.l-app{--r4-text:84ch}}
+/* Randspalte: Stand der Übung, eigene Notizen */
+.nbrw.l-app .l-rand-stand-h{margin:0 0 6px;font:600 var(--s-xs)/1.3 var(--f-text);color:var(--ink-2)}
+.nbrw.l-app .l-rand-stand{display:flex!important;margin:0 0 6px;align-items:center;gap:8px;font:500 var(--s-xs)/1.35 var(--f-text);color:var(--ink-2)}
+.nbrw.l-app .l-rand-stand .l-st-ic{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--linie-stark);display:grid;place-items:center}
+.nbrw.l-app .l-rand-stand[data-st=solved]{color:var(--ok)}
+.nbrw.l-app .l-rand-stand[data-st=solved] .l-st-ic{background:var(--ok);border-color:var(--ok)}
+.nbrw.l-app .l-rand-stand[data-st=solved] .l-st-ic::after{content:'';width:7px;height:4px;border:solid var(--grund);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.nbrw.l-app .l-rand-stand:is([data-st=wrong],[data-st=fail]){color:var(--warn)}
+.nbrw.l-app .l-rand-stand:is([data-st=wrong],[data-st=fail]) .l-st-ic{border-color:var(--warn)}
+.nbrw.l-app .l-rand-stand:is([data-st=skipped],[data-st=skip]) .l-st-ic{border-style:dashed;border-color:var(--warn)}
+.nbrw.l-app .l-rand-stand[data-st=locked] .l-st-ic{border-style:dashed}
+.nbrw.l-app .l-rand-notiz{margin-top:10px}
+.nbrw.l-app .l-rand-notiz-k{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px;font:600 var(--s-xs)/1.3 var(--f-text);color:var(--pf-app)}
+.nbrw.l-app .l-rand-notiz-k button{all:unset;cursor:pointer;padding:2px 6px;border-radius:var(--r1);color:var(--ink-2);font-weight:500}
+.nbrw.l-app .l-rand-notiz-k button:hover{background:var(--flaeche-2);color:var(--ink)}
+.nbrw.l-app .l-rand-notiz-t{white-space:pre-wrap;font:400 var(--s-xs)/1.5 var(--f-text);color:var(--ink);cursor:text}
+.nbrw.l-app .l-rand-notiz textarea{width:100%;min-height:84px;resize:vertical;padding:8px 10px;border-radius:var(--r1);border:1px solid var(--rand);background:var(--flaeche-2);color:var(--ink);font:400 var(--s-xs)/1.5 var(--f-text)}
+.nbrw.l-app .l-notiz-knopf{position:fixed;z-index:26;width:32px;height:32px;border-radius:50%;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--ink-2);display:grid;place-items:center;padding:0;cursor:pointer}
+.nbrw.l-app .l-notiz-knopf:hover{color:var(--ink);background:var(--flaeche-2)}
+@media (max-width:760px){
+  .nbrw.l-app .l-rand.l-rand-stand-box{display:none!important}
+  .nbrw.l-app .l-rand.l-rand-eigen{display:block!important;margin:-8px 0 22px;padding:12px 14px;border-radius:var(--r2);background:var(--flaeche);border:1px solid var(--linie)}
+  .nbrw.l-app .l-rand.l-rand-eigen:not([data-auf]) .l-notiz{display:none}
+}
+.nbrw.l-app button.l-rand-stand{all:unset;box-sizing:border-box;display:flex!important;align-items:center;gap:8px;width:100%;margin:0 0 4px;padding:4px 6px;margin-left:-6px;border-radius:var(--r1);cursor:pointer;font:500 var(--s-xs)/1.35 var(--f-text);color:var(--ink-2)}
+.nbrw.l-app button.l-rand-stand:hover{background:var(--flaeche-2);color:var(--ink)}
+.nbrw.l-app button.l-rand-stand:focus-visible{outline:2px solid var(--fokus)}
+.nbrw.l-app button.l-rand-stand[data-st=solved]{color:var(--ok)}
+.nbrw.l-app .l-rand-stand-box{margin:0 0 14px}
+/* Der Rand macht die Zeile nicht höher: Randnotizen hängen an ihrer Zeile und dürfen nach unten in die freie Randspalte reichen
+   (sonst schob ein langer Rand die Formel unter dem ersten Absatz nach unten) */
+@media (min-width:761px){
+  .nbrw.nbrw.l-app :is(.l-text,.l-tor)>.l-rand{height:0!important;overflow:visible!important;margin-bottom:0!important}
+}
+/* ---------------------------------------------------------------- Runde 6 (10.12.2026, Sase: „hab vergessen dass links noch die
+   inhaltsverzeichnis steht, dann passt das doch wenn der inhalt mittig ist und die quellen etc rechts davon angepinnt sind“; Vorschau
+   Runde 5, Variante A). Der Leser nutzt die ganze Breite: links das Inhaltsverzeichnis am Fensterrand (mit dem Stand jeder Übung,
+   24-rand.js), daneben mittig in der freien Fläche der Text und rechts davon der Rand mit Quellen und Notizen an ihrer Stelle;
+   Abbildungen, Übungen und Code über Text + Rand. Die Zeilen bleiben lesbar lang (Text 600–820 px, großer Monitor bis 900 px).
+   In der App zeigt die App ihren Kopf (wie auf dem Schreibtisch), der Leser keinen ({digiKopfApp} → .l-appkopf, 20-reader.js);
+   „Inhalt“ im Kopf der App klappt das Verzeichnis ein (.l-ohne-inhalt), dann steht der Stand der Übungen wieder am Rand. */
+.nbrw.nbrw.l-app.l-appkopf{--kopf:0px}
+.nbrw.nbrw.l-app.l-appkopf .l-kopf{display:none!important}
+.nbrw.nbrw.l-app.l-appkopf .l-blatt{top:12px}
+.nbrw.nbrw.l-app .l-rechts{margin-left:auto}
+@media (min-width:761px){
+  .nbrw.nbrw.l-app:not(.l-appkopf){--kopf:68px}
+  .nbrw.nbrw.l-app .l-kopf{height:68px;padding:0 clamp(16px,3.5vw,48px)}
+}
+@media (min-width:2300px){
+  .nbrw.nbrw.l-app{--s-xs:15px;--s-sm:16px;--s-ui:17px;--s-text:18px;--s-t3:23px;--s-t2:31px;--s-t1:48px;--l-lese:22px;--l-lead:26px}
+}
+@media (min-width:761px){
+  .nbrw.nbrw.nbrw.l-app{--r6-gap:clamp(36px,3vw,72px);--r6-pad:clamp(32px,3vw,72px);--r6-rand:clamp(220px,20vw,420px);--r6-text:clamp(600px,46vw,820px);
+    --r6-blk:calc(var(--r6-text) + var(--r6-gap) + var(--r6-rand))}
+  .nbrw.nbrw.nbrw.l-app .l-lesen{padding:44px var(--r6-pad) 140px!important}
+  .nbrw.nbrw.nbrw.l-app .l-seite{max-width:var(--r6-blk)!important;margin:0 auto!important}
+  .nbrw.nbrw.nbrw.l-app .l-text{grid-template-columns:minmax(0,1fr) var(--r6-rand)!important;column-gap:var(--r6-gap)!important}
+  .nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor)>*{max-width:none!important}
+  .nbrw.nbrw.nbrw.l-app :is(.l-kap-kopf,.l-zu-seite,.l-ende){max-width:calc(var(--r6-blk) - var(--r6-rand) - var(--r6-gap))!important}
+  .nbrw.nbrw.nbrw.l-app .l-kap-kopf{margin-bottom:28px}
+}
+@media (min-width:1181px){
+  .nbrw.nbrw.nbrw.l-app{--leiste:clamp(264px,15vw,340px)}
+  .nbrw.nbrw.nbrw.l-app .l-raster{grid-template-columns:var(--leiste) minmax(0,1fr)}
+  .nbrw.nbrw.nbrw.l-app.l-ohne-inhalt .l-raster{grid-template-columns:minmax(0,1fr)}
+  .nbrw.nbrw.nbrw.l-app.l-ohne-inhalt .l-inhalt{display:none}
+  .nbrw.nbrw.nbrw.l-app:not(.l-ohne-inhalt) .l-rand-stand-box{display:none!important}
+  .nbrw.nbrw.nbrw.l-app .l-inhalt{padding:28px 20px 20px max(20px,calc(var(--r6-pad) - 12px))}
+  .nbrw.nbrw.nbrw.l-app .l-unter{margin-left:36px}
+}
+@media (min-width:2300px){.nbrw.nbrw.nbrw.l-app{--r6-text:clamp(760px,36vw,900px);--r6-rand:clamp(320px,17vw,440px)}}
+/* Stand der Übung im Inhaltsverzeichnis (Kreis offen, Haken gelöst, gestrichelt übersprungen/gesperrt) */
+.nbrw.l-app .l-unter-a[data-l-st]{display:flex;align-items:center;gap:10px}
+.nbrw.l-app .l-unter-a .l-toc-st{flex:none;order:-1;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--linie-stark);display:grid;place-items:center}
+.nbrw.l-app .l-unter-a[data-l-st=solved] .l-toc-st{background:var(--ok);border-color:var(--ok)}
+.nbrw.l-app .l-unter-a[data-l-st=solved] .l-toc-st::after{content:'';width:6px;height:3px;border:solid var(--grund);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.nbrw.l-app .l-unter-a:is([data-l-st=wrong],[data-l-st=fail]) .l-toc-st{border-color:var(--warn)}
+.nbrw.l-app .l-unter-a:is([data-l-st=skipped],[data-l-st=skip]) .l-toc-st{border-style:dashed;border-color:var(--warn)}
+.nbrw.l-app .l-unter-a[data-l-st=locked] .l-toc-st{border-style:dashed}
+/* Nur für Screenreader (Wörter in Symbolknöpfen, „noch zu:“ im Inhalt): unsichtbar über clip-path statt Überlauf-Kasten. Gleich
+   unsichtbar und gleich vorlesbar, aber kein Text läuft mehr in einem 1-px-Kasten über (zählte bisher als „abgeschnitten“). */
+.nbrw.nbrw.l-app :is(.l-sr,.l-wort){overflow:visible!important;clip:auto!important;-webkit-clip-path:inset(50%)!important;clip-path:inset(50%)!important}
+/* Handy: die Abbildung läuft von Rand zu Rand (vorher 16 px nach links verrückt, rechts 32 px frei) */
+@media (max-width:760px){.nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor,.l-seite)>.l-abb{max-width:none!important;width:auto!important}}
+/* Runde 7 (10.12.2026): „Lösung zeigen“ erst nach dem letzten Hinweis; bis dahin steht dieser Satz an seiner Stelle (20-reader.js) */
+.nbrw.l-app .l-aktionen .l-sol-zu{align-self:center;font:400 var(--s-xs)/1.4 var(--f-text);color:var(--ink-2);padding:0 4px}
+@media (max-width:760px){.nbrw.l-app .l-aktionen .l-sol-zu{flex:1 1 100%;text-align:center;padding:8px 4px}}

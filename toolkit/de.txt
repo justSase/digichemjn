@@ -419,3 +419,10 @@ de: <a class="nbjump nbmap-node sect end" data-mark="nbend"%s title="%s — aber
 # E30 A1 — conclusion(): the heading of the outlook
 en: Outlook
 de: Ausblick
+
+# Runde 7 (10.12.2026, Werkstatt N): die Lösung hinter den Hinweisen (_loesung_zeile)
+en: <div class='nbink nbsol-zu' style='text-align:center;font-size:.9em;opacity:.8;margin:6px auto'>Look at the hints first.</div>
+de: <div class='nbink nbsol-zu' style='text-align:center;font-size:.9em;opacity:.8;margin:6px auto'>Erst die Hinweise ansehen.</div>
+
+en: <div class='nbink nbsol-wert' style='text-align:center;margin:8px auto 0'><b>Solution:</b> %s</div>
+de: <div class='nbink nbsol-wert' style='text-align:center;margin:8px auto 0'><b>Lösung:</b> %s</div>

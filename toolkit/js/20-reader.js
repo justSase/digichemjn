@@ -80,7 +80,7 @@
       uebung: 'Übung', rechnen: 'Rechnen', auswahl: 'Auswahl', offen: 'Offen', geloest: 'Gelöst', ueberspr: 'Übersprungen', falsch: 'Noch nicht gelöst',
       deineZahl: 'Deine Zahl: %s', deineZahlen: 'Deine Zahlen: %s', jede: 'Jede Person bekommt eigene Werte.',
       pruefen: 'Prüfen', hinweisN: 'Hinweis %d von %d', hinweis: 'Hinweis %d', hinweiseZu: 'Hinweise verbergen', hinweiseAuf: 'Hinweise zeigen',
-      ueberspringen: 'Überspringen', loesung: 'Lösung zeigen', loesungZu: 'Lösung verbergen',
+      ueberspringen: 'Überspringen', loesung: 'Lösung zeigen', loesungZu: 'Lösung verbergen', erstHinweise: 'Erst die Hinweise ansehen.',
       stimmt: 'Stimmt', stimmtNicht: 'Stimmt noch nicht', leer: 'Noch leer', keineZahl: 'Keine Zahl',
       richtig: 'Richtig.', richtigS: 'Alle Felder stimmen.', richtigC: 'Diese Antwort stimmt.', jetztOffen: 'Kapitel %d ist jetzt offen.', anteilT: '%d % geschafft',
       nichtGanz: 'Noch nicht ganz.', unterJedem: 'Unter jedem Feld steht, ob es schon stimmt.', hinweisHilft: 'Hinweis 1 zeigt dir, wie du anfangen kannst.',
@@ -185,7 +185,7 @@
       uebung: 'Exercise', rechnen: 'Calculate', auswahl: 'Choice', offen: 'Open', geloest: 'Solved', ueberspr: 'Skipped', falsch: 'Not solved yet',
       deineZahl: 'Your number: %s', deineZahlen: 'Your numbers: %s', jede: 'Everyone gets their own values.',
       pruefen: 'Check', hinweisN: 'Hint %d of %d', hinweis: 'Hint %d', hinweiseZu: 'Hide hints', hinweiseAuf: 'Show hints',
-      ueberspringen: 'Skip', loesung: 'Show solution', loesungZu: 'Hide solution',
+      ueberspringen: 'Skip', loesung: 'Show solution', loesungZu: 'Hide solution', erstHinweise: 'Look at the hints first.',
       stimmt: 'Correct', stimmtNicht: 'Not right yet', leer: 'Still empty', keineZahl: 'Not a number',
       richtig: 'Correct.', richtigS: 'Every box is right.', richtigC: 'That answer is right.', jetztOffen: 'Chapter %d is open now.', anteilT: '%d % done',
       nichtGanz: 'Not quite.', unterJedem: 'Under each box it says whether it is right yet.', hinweisHilft: 'Hint 1 shows you how to start.',
@@ -420,7 +420,7 @@
     var o = { top: Math.max(0, y), behavior: sanft && !RM ? 'smooth' : 'auto' };
     if (SC) SC.scrollTo(o); else W.scrollTo(o);
   }
-  function kopfH() { return kopf.offsetHeight || 56; }
+  function kopfH() { return wrap.classList.contains('l-appkopf') ? 0 : (kopf.offsetHeight || 56); }   // 10.12.2026: in der App ist der Kopf der App oben, der Leser hat keinen
   function zuEl(el, sanft) {
     if (!el) return;
     var r = el.getBoundingClientRect(), base = SC ? SC.getBoundingClientRect().top : 0;
@@ -1275,6 +1275,7 @@
     akt.appendChild(mk('span', 'l-abstand'));
     t.kb = btn('l-knopf l-leise nbrw-skipbtn', esc(w('ueberspringen')), function () { ueberspringe(t, true); }); akt.appendChild(t.kb);
     t.sb = btn('l-knopf l-leise nbrw-solbtn', esc(w('loesung')), function () { loesungKlick(t); }); akt.appendChild(t.sb);
+    t.sz = mk('span', 'l-sol-zu', w('erstHinweise'));     // 10.12.2026 (Sase, Runde 7): an der Stelle des Knopfs, solange Hinweise fehlen
     el.appendChild(akt);
     t.fb = el.querySelector('.nbrw-fb') || mk('span', 'nbrw-fb'); t.fb.className = 'nbrw-fb l-sr';
     t.rueck = mk('div', 'l-rueck'); t.rueck.setAttribute('role', 'status'); t.rueck.setAttribute('aria-live', 'polite'); t.rueck.hidden = true;
@@ -1405,6 +1406,12 @@
     t.hbox.hidden = !(t.hintAuf && n);
     t.kb.hidden = s === 'solved' || s === 'skipped';
     t.sb.innerHTML = esc(t.sol ? w('loesungZu') : w('loesung')); t.sb.setAttribute('aria-expanded', String(t.sol));
+    // 10.12.2026 (Sase, Runde 7: „Lösung zeigen erst nach dem letzten Hinweis“): mit Hinweisen ist der Knopf erst da, wenn alle
+    // Hinweise offen waren (t.hint, gemerkt wie der Fortschritt) oder die Aufgabe gelöst ist; vorher ist er NICHT in der Seite
+    // (nicht nur versteckt), an seiner Stelle steht ein ruhiger Satz. Ohne Hinweise (auch „streng“) wie bisher.
+    var frei = !n || t.hint >= n || s === 'solved' || t.sol;
+    if (frei && t.sz.parentNode) t.sz.parentNode.replaceChild(t.sb, t.sz);
+    else if (!frei && t.sb.parentNode) t.sb.parentNode.replaceChild(t.sz, t.sb);
     t.sbox.innerHTML = '';
     if (t.sol) {
       var LD = loesungDaten(t), lt = loesungText(t);
@@ -2571,6 +2578,15 @@
     if (d.digiThema === 'dark' || d.digiThema === 'light') { thMsg = d.digiThema; paint(); }
     if (d.digiSprache === 'de' || d.digiSprache === 'en') { if (d.digiSprache !== lg) setLang(d.digiSprache, false); }
     if ('digiStift' in d) STIFT = !!d.digiStift;
+    // 10.12.2026 (Sase, Runde 6, Werkstatt N): die App zeigt beim Lesen ihren eigenen Kopf (wie auf dem Schreibtisch); der Leser blendet
+    // seinen Kopf aus und bestätigt mit {digiKopfAppOk} (erst dann lässt die App ihren Kopf stehen). Die Knöpfe Suchen, Inhalt, Aa im Kopf
+    // der App kommen als {digiLeserOeffne}: Inhalt klappt das Verzeichnis links ein/aus, wenn es zu sehen ist, sonst das Blatt.
+    if (d.digiKopfApp === true) { wrap.classList.add('l-appkopf'); anApp({ digiKopfAppOk: true }); }
+    if (d.digiLeserOeffne === 'suche' || d.digiLeserOeffne === 'aa') oeffne(d.digiLeserOeffne);
+    if (d.digiLeserOeffne === 'inhalt') {
+      if (wrap.classList.contains('l-ohne-inhalt') || (nav.offsetParent !== null && W.getComputedStyle(nav).display !== 'none')) { schliesse(); wrap.classList.toggle('l-ohne-inhalt'); }
+      else oeffne('inhalt');
+    }
     if (AUSW && 'digiVorschlagAn' in d) { AUSW.setze(d.digiVorschlagAn === true); malKopf(); }     // Stufe 3: nur mit Konto (die App weiß es)
     // Runde 5 (29.11.2026): der Stift der App startet die Auswahl (wie der eigene Knopf), nur nach {digiVorschlagAn: true}
     if (AUSW && d.digiVorschlagStart && AUSW.an()) AUSW.start({ hinweis: !(typeof d.digiVorschlagStart === 'object' && d.digiVorschlagStart.hinweis === false),

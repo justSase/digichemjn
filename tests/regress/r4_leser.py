@@ -151,6 +151,9 @@ with sync_playwright() as P:
     pg.click('.nbrw-task[data-task=t1] .nbrw-skipbtn'); pg.wait_for_timeout(300)
     s7 = [pg.evaluate(K, 'task.t1'), pg.evaluate("() => __nbReader.kapOffen(1)")]
     pg.evaluate("() => __nbReader.geh('k2', 'uebung')"); pg.wait_for_timeout(300)
+    for _i in range(6):                     # Runde 7 (10.12.2026): „Lösung zeigen“ erst nach dem letzten Hinweis
+        if pg.query_selector('.nbrw-task[data-task=t2] .nbrw-solbtn'): break
+        pg.click('.nbrw-task[data-task=t2] .nbrw-hintbtn'); pg.wait_for_timeout(200)
     pg.click('.nbrw-task[data-task=t2] .nbrw-solbtn'); pg.wait_for_timeout(300)
     s7b = [pg.evaluate(K, 'task.t2'), pg.evaluate("() => { const s = document.querySelector('.nbrw-task[data-task=t2] .l-loesung'); return s && !s.hidden ? s.innerText.slice(0, 60) : null; }")]
     row('L7', s7 == ['skipped', True] and s7b[0] == 'skipped' and bool(s7b[1]), [s7, s7b])

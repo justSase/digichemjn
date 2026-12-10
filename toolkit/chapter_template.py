@@ -176,7 +176,8 @@ def _nbread_widget(mid):
         except Exception:
             return None
 
-_NBREAD_SKIP = ('class="nbrail', "class='nbrail", 'class="nbfeed', "class='nbfeed", "nbyoc-list",
+_NBREAD_SKIP = ("nbsol-zu", "nbsol-wert",   # Runde 7: die Lösungszeile des Labs gehört nicht in die Lesefassung (der Leser hat seine eigene)
+                'class="nbrail', "class='nbrail", 'class="nbfeed', "class='nbfeed", "nbyoc-list",
                 'class="nbcell', 'nbctl-', 'class="nbprog')
 
 def _nbread_w(w, lvl, out):
@@ -1212,6 +1213,7 @@ _NBREAD_CSS = (
 _NBREAD_CSS = _NBREAD_CSS[:-len("</style>")] + r"""
 /*@include css/15-reader.css*/
 /*@include css/17-gestalt.css*/
+/*@include css/19-leser3o.css*/
 """ + "</style>"
 
 def _nbread_ids(h):
@@ -1686,6 +1688,7 @@ def _nbread_js():
 //@include js/22-plaene.js
 //@include js/23-auswahl.js
 //@include js/20-reader.js
+//@include js/24-rand.js
 """
     return "<script>%s</script>" % (_NBRW_REHYD + js).replace("__NBREADV__", TOOLKIT_VERSION).replace(
         "__NBREADID__", str(NOTEBOOK.get("id") or "nb")).replace("</", "<\\/")
@@ -3121,6 +3124,108 @@ def solution_box(intro, code, task=None, route="answer"):
     return VBox([center(btn), center(hint), center(body)], layout=Layout(width="100%"))
 
 # ======================================================================
+# 10.12.2026 (Sase, Runde 7: „Lösung zeigen erst nach dem letzten Hinweis“ — „ja klingt nice“; Werkstatt N) — DIE LÖSUNG HINTER
+# DEN HINWEISEN. Eine Rechen- oder Auswahlaufgabe mit `answer` bekommt „💡  Solution“ (die Werte aus `answer`, zählt wie das
+# Aufdecken einer Lösung als ⤳, task_solution_opened). Hat die Aufgabe Hinweise (hint_steps), ist der Knopf erst DA, wenn alle
+# Hinweise offen waren oder die Aufgabe gelöst ist — vorher steht an seiner Stelle ein ruhiger Satz (der Knopf ist dann nicht nur
+# versteckt, er ist gar nicht in der Seite). Ohne Hinweise (auch „strict“) ist er gleich da. Wie weit die Hinweise offen waren,
+# bleibt über das Neuladen erhalten: wie der Fortschritt in localStorage (JupyterLite) bzw. ~/.digichemjn/<id>.hints (Server-
+# Kernel), nur in einem echten Kernel (_persist_ok). Der Leser (20-reader.js) macht dasselbe mit seinem eigenen Speicher.
+# ======================================================================
+_SOLGATE = {}                       # task -> {"need": Zahl der Hinweise, "fns": [Lösungszeile neu zeichnen]}
+_HINTS_KEPT = {}                    # task -> Hinweise, die in einem früheren Lauf offen waren
+_HINTS_READ = {"done": False}
+
+def _hints_key():
+    return _seed_key().replace(_SEED_NS, "digichemjn.hints.")
+
+def _hints_path():
+    return _seed_path()[:-len(".seed")] + ".hints"
+
+def _hints_kept(key):
+    import json as _json
+    if not _HINTS_READ["done"]:
+        _HINTS_READ["done"] = True
+        if _persist_ok():
+            try:
+                ls = _ls()
+                raw = ls.getItem(_hints_key()) if ls is not None else open(_hints_path()).read()
+                d = _json.loads(str(raw)) if raw not in (None, "", "null") else {}
+                if isinstance(d, dict):
+                    _HINTS_KEPT.update({str(k): int(v) for k, v in d.items() if isinstance(v, (int, float))})
+            except Exception:
+                pass
+    return _HINTS_KEPT.get(str(key), 0)
+
+def _hints_keep():
+    import json as _json
+    if not _persist_ok():
+        return
+    try:
+        d = dict(_HINTS_KEPT); d.update({str(k): int(v) for k, v in _HINTS.items()})
+        txt = _json.dumps(d, sort_keys=True); ls = _ls()
+        if ls is not None:
+            ls.setItem(_hints_key(), txt)
+        else:
+            _fput(_hints_path(), txt)
+    except Exception:
+        pass
+
+def _sol_frei(key):
+    g = _SOLGATE.get(str(key)); need = g["need"] if g else 0
+    if not need or _TASKS["state"].get(key) == "done":
+        return True
+    return max(_HINTS.get(key, 0), _hints_kept(key)) >= need
+
+def _sol_tor(key):
+    for fn in (_SOLGATE.get(str(key)) or {}).get("fns", []):
+        try:
+            fn()
+        except Exception:
+            pass
+
+def _loesung_zeile(task, text):
+    """„💡  Solution“ unter einer Aufgabe; `text()` gibt die Lösung als kurzen Satz (y = 27)."""
+    g = _SOLGATE.setdefault(str(task), {"need": 0, "fns": []})
+    sb = Button(description="💡  Solution", layout=Layout(width="220px", height="42px"))
+    try: sb.style.button_color = "#3fa877"; sb.style.text_color = "#ffffff"; sb.style.font_weight = "800"
+    except Exception: pass
+    sb.add_class("sol-btn"); sb.add_class("nbsol-zeigen")
+    zu = HTML(layout=_w(), value="<div class='nbink nbsol-zu' style='text-align:center;font-size:.9em;opacity:.8;margin:6px auto'>Look at the hints first.</div>")
+    out = HTML(layout=_w(), value="")
+    csb, czu = center(sb), center(zu)
+    row = VBox([], layout=Layout(width="100%"))
+    st = {"open": False}
+    def _mal():
+        want = (csb,) if (_sol_frei(task) or st["open"]) else (czu,)
+        if tuple(row.children) != want:
+            row.children = want
+    def _klick(_b):
+        st["open"] = not st["open"]
+        if st["open"]:
+            try:
+                body = text()
+            except Exception as e:
+                body = "⚠ %r" % (e,)
+            out.value = "<div class='nbink nbsol-wert' style='text-align:center;margin:8px auto 0'><b>Solution:</b> %s</div>" % body
+            sb.description = "💡  Hide solution"
+            task_solution_opened(task)
+        else:
+            out.value = ""; sb.description = "💡  Solution"
+    sb.on_click(_klick)
+    def _zu():
+        st["open"] = False; out.value = ""; sb.description = "💡  Solution"; _mal()
+    _RESEED["clear"].append(_zu)
+    g["fns"].append(_mal); g.setdefault("rows", []).append(row); _mal()
+    return VBox([row, center(out)], layout=Layout(width="100%"))
+
+def _loesung_wert(v):
+    v = v[0] if isinstance(v, (tuple, list)) else v
+    if isinstance(v, float):
+        return ("%.4f" % v).rstrip("0").rstrip(".")
+    return str(v)
+
+# ======================================================================
 # 2026-09-27 (Inhalt), eingebaut R2 · Paket 15 (2026-09-28) — HINTS BEFORE THE
 # SOLUTION: two steps, on request. Step 1 names the idea, step 2 lays out the
 # working with the reader's own numbers — and neither states the answer. That
@@ -3188,6 +3293,10 @@ def hint_steps(key, steps, forbid=()):
                                 forbid() if callable(forbid) else forbid))
     _HINT_SRC[key] = _get
     st = {"seen": 0, "open": False, "steps": _get()}
+    _SOLGATE.setdefault(str(key), {"need": 0, "fns": []})["need"] = len(st["steps"])     # Runde 7: Lösung hinter den Hinweisen
+    st["seen"] = min(len(st["steps"]), _hints_kept(key))
+    if st["seen"]:
+        _HINTS[key] = max(_HINTS.get(key, 0), st["seen"])
     body = HTML(layout=_w(), value="")
     btn = Button(description="💬  Hint 1 of %d" % len(st["steps"]),
                  layout=Layout(width="220px", height="42px"))
@@ -3215,8 +3324,10 @@ def hint_steps(key, steps, forbid=()):
             st["open"] = False
         _HINTS[key] = max(_HINTS.get(key, 0), st["seen"])
         _show()
+        _hints_keep(); _sol_tor(key)                     # Runde 7: merken, und nach dem letzten Hinweis ist die Lösung da
     btn.on_click(_click)
     _HINT_WIDGETS[key] = (btn, body, st["steps"])
+    _show(); _sol_tor(key)
     if callable(steps) and isinstance(globals().get("_RESEED"), dict):
         def _renew():                    # new numbers: new hints, folded shut
             st["steps"] = _get(); st["open"] = False; st["seen"] = 0
@@ -6074,6 +6185,7 @@ def task_solved(key):
     _unlock_next(key, refresh=False)
     _goto_next(key, "a")
     _refresh_progress()
+    _sol_tor(key)                                        # Runde 7: gelöst → „Lösung“ ist da
 
 def task_code_solved(key):
     """Correct on the CODE route.
@@ -6412,6 +6524,12 @@ def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=N
     _RESEED["clear"].append(_clear)
     kids = ([center(hint)] if hint else []) + [center(r) for r in rows]
     box = VBox(kids + [center(btn), center(out)], layout=Layout(width="100%"))
+    if answer is not None and task:                      # Runde 7: „💡  Solution“ hinter den Hinweisen
+        _lab = dict(fields)
+        def _txt(_a=answer):
+            a = _a() if callable(_a) else _a
+            return " · ".join("%s %s" % (_lab.get(k, k + " =").strip(), _loesung_wert(v)) for k, v in a.items())
+        box.children = tuple(box.children) + (_loesung_zeile(task, _txt),)
     # E26 Teil 2: answer = {field: value | (value, tolerance[, period])} or a
     # function returning it (asked at the end of the run, the reader's seed);
     # tolerance None = tol(). The reading window checks with it (_nbrw_calc).
@@ -6446,6 +6564,11 @@ def choice_answer(prompt, options, check, task=None, answer=None):
         _r.value = None; _o.clear_output()
     _RESEED["clear"].append(_clear)
     box = VBox([center(head), center(rb), center(btn), center(out)], layout=Layout(width="100%"))
+    if answer is not None and task:                      # Runde 7: „💡  Solution“ hinter den Hinweisen
+        def _txt(_a=answer, _o=list(options)):
+            i = _a() if callable(_a) else _a
+            return str(_o[int(i)])
+        box.children = tuple(box.children) + (_loesung_zeile(task, _txt),)
     if answer is not None:                   # E26 Teil 2: the index of the right option
         _nbrw_reg(rb, "choice", task=task, options=list(options), answer=answer, check=check)
         _nbrw_reg(btn, "skip")

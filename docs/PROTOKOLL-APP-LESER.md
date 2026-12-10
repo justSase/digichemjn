@@ -128,3 +128,15 @@ bekommt am Handy `_NBRW_HANDY_JETZT = True` und gibt gleich die Handy-Fassung zu
 - Das Feld sieht aus wie im Katalog (Werkstatt K): Kopf „Vorschlag machen“, darunter nur der Typ der Stelle („Absatz“, „Abbildung“,
   „Übung“ … = allgemeiner Name des Bausteins), Platzhalter „Was soll sich hier ändern?“, Knöpfe rechts: Abbrechen, Senden.
 - Kein Schalter hell/dunkel im Leser; der Leser folgt `{digiThema}` der App (Runde 4). Der Schalter der App darf im Lesemodus bleiben.
+
+## Runde 6 Leser (10.12.2026, Werkstatt N): der Kopf der App beim Lesen
+
+Sase 10.12.: Der Leser nutzt die ganze Seitenbreite, der Kopf sieht aus wie auf dem Schreibtisch (gleiche Höhe, Stift, Thema, Konto rechts am Rand), ✕ in der Ecke führt zum Schreibtisch. Den Kopf zeigt die App (Werkstatt A, stufe3v-app); der Leser blendet seinen eigenen dann aus.
+
+| Richtung | Nachricht | Wirkung |
+|---|---|---|
+| App → Leser | `{digiKopfApp: true}` | Der Leser blendet seinen Kopf aus (`.l-appkopf`, `--kopf: 0`) und nutzt die ganze Höhe. Mehrfach schicken schadet nicht. |
+| Leser → App | `{digiKopfAppOk: true}` | Antwort darauf. Erst dann lässt die App ihren Kopf im Lesemodus stehen (ein älterer Leser antwortet nicht → kein doppelter Kopf). |
+| App → Leser | `{digiLeserOeffne: 'suche' \| 'inhalt' \| 'aa'}` | Die Knöpfe Suchen, Inhalt und Aa im Kopf der App. `suche` öffnet die Suche, `aa` Schrift und Erscheinung. `inhalt`: ist das Inhaltsverzeichnis links zu sehen (ab 1181 px), klappt es ein bzw. wieder auf (`.l-ohne-inhalt`); sonst öffnet sich das Inhalt-Blatt. Andere Werte werden ignoriert. |
+
+Geprüft wie alle Nachrichten: nur vom Elternfenster aus App-Herkunft (`vonApp`). Keine neuen Daten, keine Server-API.
