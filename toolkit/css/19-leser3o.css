@@ -152,3 +152,55 @@
 /* Runde 7 (10.12.2026): „Lösung zeigen“ erst nach dem letzten Hinweis; bis dahin steht dieser Satz an seiner Stelle (20-reader.js) */
 .nbrw.l-app .l-aktionen .l-sol-zu{align-self:center;font:400 var(--s-xs)/1.4 var(--f-text);color:var(--ink-2);padding:0 4px}
 @media (max-width:760px){.nbrw.l-app .l-aktionen .l-sol-zu{flex:1 1 100%;text-align:center;padding:8px 4px}}
+/* ---------------------------------------------------------------- Runde 9 · stufe4-leser (10.12.2026, Sase 22:55)
+   1. Eine Spalte für alles, links bündig auf jeder Seite (Kapitel, Einführung, Fazit, Quellen): Die Seite ist ein Raster
+      (Inhalt | Rand), der Text darin ein Subgrid, alle Kanten kommen aus denselben Spalten.
+   2. Breiter: Abbildungen, Formeln, Tabellen, Merksätze, Übungen, Code, Kopf und Kapitelende füllen die Inhaltsspalte (--r9-breit).
+      Der Fließtext (Absätze, Listen, Zwischenüberschriften) endet bei --r9-fliess (36 × Leseschrift, etwa 75–80 Zeichen), damit die Zeilen
+      lesbar bleiben. Weg A „alles bündig“: --r9-fliess auf none setzen (eine Zeile, siehe Tafeln und BERICHT).
+   3. Die Quellen-Spalte (--r9-rand) ist schmaler als in Runde 8.
+   Handy (bis 760 px) bleibt einspaltig wie bisher. */
+@media (min-width:761px){
+  .nbrw.nbrw.nbrw.l-app{--r9-luft:clamp(24px,2.4vw,40px);--r9-gap:32px;--r9-rand:240px;--r9-breit:1fr;--r9-fliess:calc(var(--l-lese) * 36)}
+  .nbrw.nbrw.nbrw.l-app .l-lesen{padding:44px var(--r9-luft) 140px!important}
+  .nbrw.nbrw.nbrw.l-app .l-seite:not([hidden]){display:grid!important;grid-template-columns:minmax(0,var(--r9-breit)) var(--r9-rand);
+    column-gap:var(--r9-gap);max-width:none!important;margin:0!important;align-items:start;justify-content:start}
+  .nbrw.nbrw.nbrw.l-app .l-seite>*{grid-column:1;max-width:none!important;min-width:0}
+  .nbrw.nbrw.nbrw.l-app .l-seite>.l-text{grid-column:1/-1!important;display:grid!important;grid-template-columns:subgrid!important;column-gap:var(--r9-gap)!important}
+  .nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor)>*{grid-column:1!important;max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+  .nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor)>.l-rand{grid-column:2!important}
+  .nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor,.l-teil)>:is(p,ul,ol,h2,h3,h4){max-width:var(--r9-fliess)!important}
+  .nbrw.nbrw.nbrw.l-app :is(.l-kap-kopf,.l-zu-seite,.l-ende,.l-teil){max-width:none!important}
+  .nbrw.nbrw.nbrw.l-app .l-text table{width:100%}
+  .nbrw.nbrw.nbrw.l-app .l-text>:is(.l-abb,.l-formel,.l-merk,.l-begriffe,.l-karte,.l-code){box-sizing:border-box}
+  .nbrw.nbrw.nbrw.l-app .l-abb .l-abb-bild svg.l-plot:not([data-handy]){max-width:100%}
+}
+@media (min-width:1181px){
+  .nbrw.nbrw.nbrw.l-app{--r9-luft:36px;--r9-gap:32px;--r9-rand:220px}
+  .nbrw.nbrw.nbrw.l-app .l-inhalt{padding-right:16px}
+}
+@media (min-width:1600px){.nbrw.nbrw.nbrw.l-app{--r9-luft:48px;--r9-gap:48px;--r9-rand:280px;--r9-breit:1180px}}
+@media (min-width:2300px){.nbrw.nbrw.nbrw.l-app{--r9-luft:64px;--r9-gap:56px;--r9-rand:340px;--r9-breit:1480px}}
+/* Breite Abbildung (ab 1600 px, eine Grafik): die Grafik links, Ablesewerte, Legende und Regler rechts daneben; so bleibt die Grafik
+   lesbar groß (die Schrift im SVG wächst mit seiner Breite) und der Kasten füllt die Spalte */
+@media (min-width:1600px){
+  .nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor)>.l-abb:not(.l-abb-frei):has(>.l-abb-bild):not(:has(>.l-abb-bild~.l-abb-bild)){display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(260px,32%);grid-template-rows:repeat(6,auto) 1fr;column-gap:40px;align-items:start;grid-auto-flow:row dense}
+  .nbrw.nbrw.nbrw.l-app .l-abb:not(.l-abb-frei):not(:has(>.l-abb-bild~.l-abb-bild))>*{grid-column:2}
+  .nbrw.nbrw.nbrw.l-app .l-abb:not(.l-abb-frei):not(:has(>.l-abb-bild~.l-abb-bild))>.l-kopfz{grid-column:1/-1}
+  .nbrw.nbrw.nbrw.l-app .l-abb:not(.l-abb-frei):not(:has(>.l-abb-bild~.l-abb-bild))>.l-abb-bild{grid-column:1;grid-row:2/-1;align-self:start}
+  .nbrw.nbrw.nbrw.l-app .l-abb:not(.l-abb-frei):not(:has(>.l-abb-bild~.l-abb-bild))>.l-ablesen{margin-top:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+  .nbrw.nbrw.nbrw.l-app .l-abb:not(.l-abb-frei):not(:has(>.l-abb-bild~.l-abb-bild))>.l-ablesen>*{margin:0!important;justify-self:start}
+}
+/* „Quellen und Lizenz“: ein ruhiger Kasten (Feld | Angabe); leere Angaben grau „noch offen“ (24-rand.js) */
+.nbrw.l-app .l-steckbrief{margin:24px 0 28px;border:1px solid var(--linie);border-radius:var(--r3);background:var(--flaeche);overflow:hidden}
+.nbrw.l-app .l-steckbrief dl{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);margin:0}
+.nbrw.l-app .l-steckbrief :is(dt,dd){margin:0;padding:12px 18px;border-top:1px solid var(--linie)}
+.nbrw.l-app .l-steckbrief :is(dt,dd):nth-of-type(1){border-top:0}
+.nbrw.l-app .l-steckbrief dt{font:600 var(--s-xs)/1.45 var(--f-text);color:var(--ink-2);padding-top:14px}
+.nbrw.l-app .l-steckbrief dd{font:400 var(--s-ui)/1.5 var(--f-text);color:var(--ink)}
+.nbrw.l-app .l-steckbrief dd>p{margin:0}
+.nbrw.l-app .l-steckbrief dd ul{margin:0;padding-left:18px}
+.nbrw.l-app .l-steckbrief dd :is(p,span,b,i,a,em,strong,li){font-family:var(--f-text)!important;font-size:var(--s-ui)!important;line-height:1.5}
+.nbrw.l-app .l-steckbrief dd.l-offen{color:var(--ink-3);font-style:italic}
+@media (max-width:760px){.nbrw.l-app .l-steckbrief dl{grid-template-columns:1fr}.nbrw.l-app .l-steckbrief dd{border-top:0;padding-top:0}}

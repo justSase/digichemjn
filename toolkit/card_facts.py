@@ -331,7 +331,7 @@ SERIES = {
     "using": {
         "name": ("Using the notebooks", "Notebooks benutzen"),
         "items": [
-            {"id": "start-here", "name": ["Start here", "Hier beginnen"],
+            {"id": "start-here", "name": ["Start here", "Einführung in digi Notebooks"],
              "file": "Start_Here_How_These_Notebooks_Work", "lite": ""},
         ]},
     "biophysics": {

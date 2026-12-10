@@ -15,7 +15,7 @@ set_metadata(
     kurse=[],
     title="Start here",
     subtitle="How a DigiChemJN notebook works — the first notebook of the catalogue",
-    authors=["… Autor:innen bitte eintragen …"],
+    authors=["Samuel Wiese"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",

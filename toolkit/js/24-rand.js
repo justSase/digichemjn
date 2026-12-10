@@ -11,14 +11,43 @@
   var W = window, D = document;
   var T = {
     de: { aufgaben: 'Aufgaben in diesem Kapitel', uebung: 'Übung', code: 'Programmieraufgabe', offen: 'offen', geloest: 'gelöst', falsch: 'noch nicht gelöst', ueber: 'übersprungen',
-          frei: 'freiwillig', zu: 'noch gesperrt', notiz: 'Deine Notiz', weg: 'Löschen', neu: 'Notiz an dieser Stelle', ph: 'Was willst du dir hier merken?' },
+          frei: 'freiwillig', zu: 'noch gesperrt', offenFeld: 'noch offen', notiz: 'Deine Notiz', weg: 'Löschen', neu: 'Notiz an dieser Stelle', ph: 'Was willst du dir hier merken?' },
     en: { aufgaben: 'Exercises in this chapter', uebung: 'Exercise', code: 'Coding exercise', offen: 'open', geloest: 'solved', falsch: 'not solved yet', ueber: 'skipped',
-          frei: 'optional', zu: 'still locked', notiz: 'Your note', weg: 'Delete', neu: 'Note at this place', ph: 'What do you want to remember here?' }
+          frei: 'optional', zu: 'still locked', offenFeld: 'not filled in yet', notiz: 'Your note', weg: 'Delete', neu: 'Note at this place', ph: 'What do you want to remember here?' }
   };
   var STIFT = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h3.2L16 7.2 12.8 4 4 12.8z"/><path d="m11 5.8 3.2 3.2"/></svg>';
   function mk(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var app, L, key, NOT = {}, knopf, ziel = null;
-  // ---------------------------------------------------------------- Stand jeder Übung im Inhaltsverzeichnis (Runde 6)
+  // ---------------------------------------------------------------- Runde 9 (Sase 10.12.): „Quellen und Lizenz“ als ruhiger Kasten
+  // (Feld | Angabe). Leere Angaben und Platzhalter („… Autor:innen bitte eintragen …“, „noch nicht veröffentlicht“, DOI „wird bei der
+  // Veröffentlichung vergeben“) stehen grau als „noch offen“.
+  var LABEL = /^(Titel|Title|Autor:innen|Autorinnen und Autoren|Authors?|Einrichtung|Institution|Lizenz|Licen[cs]e|Version|DOI|Repositorium|Repository|Notebook-Id|Notebook id|Zielgruppe|Audience|Target group|Voraussetzungen|Prerequisites|Bearbeitungszeit|Time|Working time|Schlagwörter|Keywords|Inhaltliche Quelle|Content source|Source of the content|Lernziele|Learning (goals|objectives)|Zitieren als|Cite as|Kontakt|Contact|Förderung|Funding)$/i;
+  var OFFEN = /(…|\.\.\.)\s*\S.*(eintragen|enter|ergänzen|add)\b|eintragen\s*…|Platzhalter|placeholder|\(Studiengang, Semester\)|^Stichwort \d|^Lernziel \d|^Quelle der Inhalte|^Source of the content|^Vorkenntnisse \(|^—$|^-$|^noch nicht veröffentlicht|^not published yet|^wird bei der Veröffentlichung vergeben|^reserved on publication/i;
+  function sprachText(e) {          // nur die Wörter der eingestellten Sprache (beide Sprachen stehen im Markup)
+    var lg = app.getAttribute('data-nbrw-lang') || 'de', c = e.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('[data-nbrw-l]'), function (x) { if (x.getAttribute('data-nbrw-l') !== lg) x.remove(); });
+    return (c.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function steckbrief(s) {
+    if (s.__sb) return; s.__sb = true;
+    var teil = s.querySelector('.l-teil') || s.querySelector('.l-text'); if (!teil) return;
+    var kids = [].slice.call(teil.children), rows = [], i, erst = null, offen = [];
+    for (i = 0; i < kids.length - 1; i++) {
+      var k = kids[i];
+      if (k.matches('p.l-lt') && LABEL.test(sprachText(k))) { rows.push([k, kids[i + 1]]); if (!erst) erst = k; i++; }
+    }
+    if (rows.length < 3) return;
+    var box = mk('div', 'l-steckbrief'), dl = mk('dl'); box.appendChild(dl);
+    teil.insertBefore(box, erst);
+    rows.forEach(function (r) {
+      var leer = OFFEN.test(sprachText(r[1])), dt = mk('dt'), dd = mk('dd', leer ? 'l-offen' : '');
+      if (leer) offen.push(sprachText(r[0]));
+      while (r[0].firstChild) dt.appendChild(r[0].firstChild);
+      if (leer) { dd.textContent = L.offenFeld; r[1].remove(); } else dd.appendChild(r[1]);
+      dl.appendChild(dt); dl.appendChild(dd); r[0].remove();
+    });
+    s.setAttribute('data-offen-felder', offen.join(' | '));
+  }
   function tocStand() {
     [].forEach.call(app.querySelectorAll('.l-inhalt .l-unter-a[data-ziel]'), function (b) {
       var z = D.getElementById(b.getAttribute('data-ziel')), k = z && (z.classList.contains('l-karte') ? z : z.closest('.l-karte') || (z.nextElementSibling && z.nextElementSibling.classList.contains('l-karte') ? z.nextElementSibling : null));
@@ -90,6 +119,8 @@
     L = T[app.getAttribute('data-nbrw-lang')] || T.de;
     key = 'nbrw.stellen.' + (app.getAttribute('data-nbrw-id') || (app.querySelector('[id^="nbrw-lesen-"]') || {}).id || 'nb');
     laden(); stand(); tocStand();
+    var sq = app.querySelector('.l-seite[data-seite=quellen]');
+    try { if (sq) steckbrief(sq); } catch (e) { }
     var nv = app.querySelector('.l-inhalt'), tn = 0;
     if (nv) new MutationObserver(function () { W.clearTimeout(tn); tn = W.setTimeout(tocStand, 60); }).observe(nv, { childList: true, subtree: true });
     [].forEach.call(app.querySelectorAll('.l-seite'), function (s) { stellen(s).forEach(function (e) { if (NOT[stelleKey(s, e)]) notiz(s, e, false); }); });

@@ -1638,12 +1638,11 @@
     var hd = mk('header', 'l-kap-kopf'); hd.id = 'l-' + ID + '-k' + nr + '-text'; hd.setAttribute('data-abschnitt', 'text');
     hd.appendChild(mk('p', 'l-kicker', f('kapVon', nr, N)));
     var h1 = mk('h1', 'l-kap-titel', s.titel); h1.setAttribute('tabindex', '-1'); hd.appendChild(h1);
-    var meta = mk('div', 'l-kap-meta'); hd.appendChild(meta);
-    s.el.appendChild(hd);
+    s.el.appendChild(hd);   // Runde 9: keine Meta-Zeile (Minuten, Abbildungen, Übungen) unter dem Kapiteltitel
     var text = mk('div', 'l-text'); s.el.appendChild(text);
     var holder = mk('div'); [].slice.call(det.childNodes).forEach(function (c) { if (c.tagName !== 'SUMMARY') holder.appendChild(c); });
     bloecke(holder, text, ctx);
-    kc.tor = ctx.tor || null; kc.text = text; kc.meta = meta;
+    kc.tor = ctx.tor || null; kc.text = text;
     if (kc.tor) { kc.tor.setAttribute('data-st', 'open'); }
     // Kapitelanfang: Abschnitt „Text“ zuerst
     ctx.abschnitte.unshift({ id: hd.id, art: 'text', name: w('text') });
@@ -1767,7 +1766,7 @@
     var hd = mk('header', 'l-kap-kopf'); hd.id = 'l-' + ID + '-' + id + '-text'; hd.setAttribute('data-abschnitt', 'text');
     hd.appendChild(mk('p', 'l-kicker', id === 'einf' ? w('einfK') : w('amEnde')));
     var h1 = mk('h1', 'l-kap-titel', titel); h1.setAttribute('tabindex', '-1'); hd.appendChild(h1);
-    hd.appendChild(mk('div', 'l-kap-meta l-meta-satz', satz)); s.el.appendChild(hd);
+    s.el.appendChild(hd);   // Runde 9: kein Erklärsatz unter dem Titel
     var text = mk('div', 'l-text'); s.el.appendChild(text);
     s.abschnitte = [{ id: hd.id, art: 'text', name: w('text') }];
     return { s: s, text: text };
@@ -1879,21 +1878,13 @@
       var offen = kapOffen(kc.i);
       if (kc.tor) { kc.tor.setAttribute('data-st', offen ? 'open' : 'locked'); kc.tor.style.setProperty('display', offen ? '' : 'none', 'important'); }
       kc.seite.el.setAttribute('data-offen', offen ? '1' : '0');
-      malSperre(kc, offen); malEnde(kc); malMeta(kc);
+      malSperre(kc, offen); malEnde(kc);
     });
     malToc(); malKopf();
     W.clearTimeout(gateT); gateT = W.setTimeout(function () { fpDiff(); }, 0);
   }
   function uebenSichtbar() {
     wrap.setAttribute('data-rechnen', ST.rechnen ? '1' : '0'); wrap.setAttribute('data-code', ST.code ? '1' : '0');
-  }
-  function malMeta(kc) {
-    var a = kc.abschnitte, nA = a.filter(function (x) { return x.art === 'abbildung'; }).length;
-    var h = '<span>' + ic('uhr') + esc(f('etwa', kc.min)) + '</span>';
-    if (nA) h += '<span>' + ic('abb') + esc(nA === 1 ? w('abb1') : f('abbN', nA)) + '</span>';
-    if (ST.rechnen && a.some(function (x) { return x.art === 'uebung'; })) h += '<span>' + ic('stift') + esc(w('ueb1')) + '</span>';
-    if (ST.code && a.some(function (x) { return x.art === 'code'; })) h += '<span>' + ic('code') + esc(w('code1')) + '</span>';
-    kc.meta.innerHTML = h;
   }
   function malSperre(kc, offen) {
     kc.sperre.hidden = offen; kc.text.hidden = !offen; kc.ende.hidden = !offen;
@@ -1975,11 +1966,8 @@
       bz.appendChild(mkh('div', '', '<b>' + ic('uhr') + esc(f('etwa', kc.min)) + '</b><span>' + esc(w('fuerKap')) + '</span>'));
       e.appendChild(bz);
     }
-    var nid = 'l-' + ID + '-notiz-' + kc.nr;
-    var lab = mk('label', 'l-label l-notiz-l', f('notiz', kc.nr)); lab.htmlFor = nid; e.appendChild(lab);
-    var ta = mk('textarea', 'l-notizfeld'); ta.id = nid; ta.placeholder = w('notizPh'); ta.value = load('notiz.' + kc.nr, ''); ta.rows = 3;
-    ta.addEventListener('input', function () { if (ta.value.trim()) save('notiz.' + kc.nr, ta.value.slice(0, 4000)); else del('notiz.' + kc.nr); });
-    e.appendChild(ta); e.appendChild(mk('p', 'l-notiz-klein', w('notizLokal')));
+    // Runde 9 (Sase 10.12.): keine Notiz zum Kapitel mehr am Kapitelende. Alte Notizen („notiz.<n>“) bleiben im Browser und gehen
+    // mit „Fortschritt zurücksetzen“ weg; die Notizen an Stellen (Randspalte, 24-rand.js) bleiben.
     if (nx && kapOffen(nx.i)) {
       var a = btn('l-naechstes', '<span><span class="l-klein">' + esc(f('weiterMit', nx.nr)) + '</span><b>' + esc(nx.titel) + '</b></span>' + ic('pfeilr'), function () { geh('k' + nx.nr, null, { fokus: true }); });
       e.appendChild(a);

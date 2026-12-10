@@ -15,7 +15,7 @@ set_metadata(
     kurse=[("ALU · Einführung in die Biophysik", "1.2")],
     title="Complex Numbers",
     subtitle="Principles of Biophysics & Computational methods, section 1.2",
-    authors=["… Autor:innen bitte eintragen …"],
+    authors=["Samuel Wiese"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",

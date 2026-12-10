@@ -149,7 +149,7 @@ set_metadata(
     thema="ml.ml-llm-ai", kurse=[],   # E39a: Katalog-Schlüssel (vorläufig, Nutzer entscheidet)
     title="Machine Learning, LLMs & AI",
     subtitle="Explained step by step",
-    authors=["… Autor:innen bitte eintragen …"],
+    authors=["Samuel Wiese"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",

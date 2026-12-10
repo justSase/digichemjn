@@ -4208,12 +4208,18 @@ def metadata_box():
         rows.append(_meta_row("Learning objectives",
                     "<ul style='margin:0;padding-left:18px'>%s</ul>"
                     % "".join("<li style='margin:2px 0'>%s</li>" % o for o in m["objectives"])))
-    cite = ("%s: <i>%s</i>%s. %s%s. %s%s"
-            % (authors, m["title"] or NOTEBOOK["title"],
-               (" — " + m["subtitle"]) if m["subtitle"] else "",
-               m["institution"] + ", " if m["institution"] else "",
-               m["date"] or "", m["licence"],
-               (". DOI: " + m["doi"]) if m["doi"] else ""))
+    # Runde 9 (Sase 10.12.): „Zitieren als“ im üblichen Format, nur aus den Angaben oben gebaut, z. B.
+    # Wiese, S. (2026). Komplexe Zahlen. DigiChemJN, Fakultät …, Albert-Ludwigs-Universität Freiburg. Version 1.89. CC BY-SA 4.0. DOI folgt.
+    # Ein Platzhalter bei den Autor:innen bleibt im Zitat stehen (der Leser zeigt das Feld dann grau „noch offen“).
+    def _zit_name(a):
+        t = a.split()
+        return a if len(t) < 2 or "…" in a else "%s, %s" % (t[-1], " ".join(x[0] + "." for x in t[:-1]))
+    cite = ("%s (%s). <i>%s</i>. DigiChemJN%s. Version %s. %s. %s"
+            % (", ".join(_zit_name(a) for a in m["authors"]) if m["authors"] else "—",
+               (m["date"] or "")[:4] or "n.d.", m["title"] or NOTEBOOK["title"],
+               (", " + m["institution"]) if m["institution"] else "",
+               m["version"] or "—", m["licence"],
+               ("DOI: " + m["doi"]) if m["doi"] else "DOI to follow."))
     rows.append(_meta_row("Cite as",
                 "<div style='font-size:.94em;line-height:1.5'>%s</div>" % cite))
     body = ("<div style='display:table;margin:0 auto;text-align:left;max-width:820px'>%s</div>"

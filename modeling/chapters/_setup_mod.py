@@ -24,7 +24,7 @@ set_metadata(
     kurse=[("ALU · Vertiefende Methoden der Bioinformatik", "1")],
     title="Introduction to Modeling",
     subtitle="Perception, calibration, validation and sensitivity",
-    authors=["… Autor:innen bitte eintragen …"],
+    authors=["Samuel Wiese"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",

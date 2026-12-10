@@ -363,7 +363,7 @@ en: Solved, skipped, not solved yet
 de: Gelöst, übersprungen, noch nicht gelöst
 
 en: Start here
-de: Hier beginnen
+de: Einführung in digi Notebooks
 
 en: Strict
 de: Streng

@@ -198,6 +198,9 @@ de: Lernziele
 en: Cite as
 de: Zitieren als
 
+en: DOI to follow.
+de: DOI folgt.
+
 en: <div style='display:table;margin:0 auto;text-align:left;max-width:820px'>%s</div><div style='max-width:820px;margin:14px auto 0;text-align:center;font-size:.9em;opacity:.85'>This notebook is an Open Educational Resource. You may share and adapt it, including commercially, as long as you credit the authors and pass it on under the same licence.</div>
 de: <div style='display:table;margin:0 auto;text-align:left;max-width:820px'>%s</div><div style='max-width:820px;margin:14px auto 0;text-align:center;font-size:.9em;opacity:.85'>Dieses Notebook ist eine offene Bildungsressource (OER). Du darfst es teilen und bearbeiten, auch kommerziell, solange du die Autor:innen nennst und es unter derselben Lizenz weitergeben.</div>
 
