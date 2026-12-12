@@ -8,12 +8,12 @@
 
 use_profile("biophysics")
 use_style("quiet")
-set_notebook("start-here", "Start here")
+set_notebook("start-here", "Introduction to digi Notebooks")
 
 set_metadata(
     thema="start.start-here",                # E39a: Katalog-Schlüssel (vorläufig, Nutzer entscheidet)
     kurse=[],
-    title="Start here",
+    title="Introduction to digi Notebooks",
     subtitle="How a DigiChemJN notebook works — the first notebook of the catalogue",
     authors=["Samuel Wiese"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
@@ -22,7 +22,7 @@ set_metadata(
     version=NB_VERSION,
     date="2026-09",
     doi="",
-    repo="",
+    repo="https://github.com/justSase/digichemjn",
     audience="Everyone opening a DigiChemJN notebook for the first time — "
              "students and teaching staff alike",
     prerequisites="None. No mathematics, no programming, no account.",

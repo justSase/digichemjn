@@ -381,7 +381,7 @@ _COV_DE += [('>%s</summary>' % a, '>%s</summary>' % b) for a, b in COVER_WORDS[:
 _COV_DE += [('>The series &middot; ', '>Die Reihe &middot; '), ('(this notebook)', '(dieses Notebook)'),
             ('Principles of Biophysics &amp; Computational methods</div>',
              'Grundlagen der Biophysik &amp; computergest\u00fctzte Methoden</div>'),
-            ('>Sets</li>', '>Mengen</li>'), ('>Start here</li>', '>Einführung in digi Notebooks</li>'),
+            ('>Sets</li>', '>Mengen</li>'), ('>Introduction to digi Notebooks</li>', '>Einführung in digi Notebooks</li>'),
             ('>Complex Numbers <span', '>Komplexe Zahlen <span')]
 # hw-E25.int (08.10.): the "not running yet" line of py-E25.h in a German run
 # only in German (the kernel knows the language; py_e23_1: 0 English segments)

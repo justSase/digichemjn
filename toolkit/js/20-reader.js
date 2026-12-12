@@ -120,7 +120,7 @@
       wichtig: 'Das Wichtigste', deineUeb: 'Deine Übungen', uebGeloest: 'Übung gelöst', uebUeber: 'Übung übersprungen', uebOffen: 'Übung offen',
       codeGeloest: 'Programmieraufgabe gelöst', codeUeber: 'Programmieraufgabe übersprungen', codeOffen: 'Programmieraufgabe offen', codeFalsch: 'Programmieraufgabe noch nicht gelöst',
       ersterV: 'beim ersten Versuch', nterV: 'beim %d. Versuch', nachholen: 'du kannst sie jederzeit nachholen', freiw: 'freiwillig', allePr: 'alle Prüfungen bestanden',
-      fuerKap: 'für dieses Kapitel', notiz: 'Deine Notiz zu Kapitel %d', notizPh: 'Was willst du dir merken oder später fragen?',
+      zumSchreib: 'Schreibtisch', fuerKap: 'für dieses Kapitel', notiz: 'Deine Notiz zu Kapitel %d', notizPh: 'Was willst du dir merken oder später fragen?',
       notizLokal: 'Die Notiz bleibt in diesem Browser.', weiterMit: 'Weiter mit Kapitel %d', weiterFazit: 'Weiter mit dem Fazit',
       oeffnetNach: 'Kapitel %d öffnet sich nach der Übung', oeffnetNachC: 'Kapitel %d öffnet sich nach der Programmieraufgabe', kapZurueck: 'Kapitel %d',
       // gesperrt
@@ -222,7 +222,7 @@
       wichtig: 'Key points', deineUeb: 'Your exercises', uebGeloest: 'Exercise solved', uebUeber: 'Exercise skipped', uebOffen: 'Exercise open',
       codeGeloest: 'Coding exercise solved', codeUeber: 'Coding exercise skipped', codeOffen: 'Coding exercise open', codeFalsch: 'Coding exercise not solved yet',
       ersterV: 'at the first try', nterV: 'at try %d', nachholen: 'you can come back to it any time', freiw: 'optional', allePr: 'every check passed',
-      fuerKap: 'for this chapter', notiz: 'Your note on chapter %d', notizPh: 'What do you want to remember or ask later?',
+      zumSchreib: 'Desk', fuerKap: 'for this chapter', notiz: 'Your note on chapter %d', notizPh: 'What do you want to remember or ask later?',
       notizLokal: 'The note stays in this browser.', weiterMit: 'On with chapter %d', weiterFazit: 'On with the summary',
       oeffnetNach: 'Chapter %d opens after the exercise', oeffnetNachC: 'Chapter %d opens after the coding exercise', kapZurueck: 'Chapter %d',
       darum: 'What it is about', sperrT: 'This chapter opens after the exercise in chapter %d', sperrTc: 'This chapter opens after the coding exercise in chapter %d',
@@ -1984,6 +1984,7 @@
 
   // ---------------------------------------------------------------- Kopf, Inhaltsverzeichnis, Unten-Leiste
   var AKT = null;         // aktuelle Seite
+  var ZUSCHREIB = false;  // Runde 10 (Werkstatt A, stufe5-app): „‹ Schreibtisch“ oben im Inhalt, wenn die App es anbietet
   var ZURUECK = false;    // ‹ Übersicht nur, wenn die App sie anbietet (digiLernen kam)
   function schmal() { return (wrap.clientWidth || W.innerWidth) <= 760; }
   var kopfSig = '';
@@ -2068,6 +2069,7 @@
   function balken(z) { var b = mk('div', 'l-balken'); b.setAttribute('aria-hidden', 'true'); KS.forEach(function (kc) { var i = mk('i'); if (kapFertig(kc.i) && kapOffen(kc.i)) i.className = 'l-f'; b.appendChild(i); }); return b; }
   function malToc() {
     nav.innerHTML = ''; nav.setAttribute('aria-label', w('inhaltT'));
+    if (ZUSCHREIB) nav.appendChild(btn('l-zur-app', ic('links') + '<span>' + esc(w('zumSchreib')) + '</span>', function () { anApp({ digiZurueck: 'schreibtisch' }); }));
     nav.appendChild(mk('h2', 'l-inhalt-h', w('inhalt')));
     nav.appendChild(tocListe(true));
     var z = zaehlen(), fu = mk('div', 'l-inhalt-fuss');
@@ -2569,7 +2571,13 @@
     // 10.12.2026 (Sase, Runde 6, Werkstatt N): die App zeigt beim Lesen ihren eigenen Kopf (wie auf dem Schreibtisch); der Leser blendet
     // seinen Kopf aus und bestätigt mit {digiKopfAppOk} (erst dann lässt die App ihren Kopf stehen). Die Knöpfe Suchen, Inhalt, Aa im Kopf
     // der App kommen als {digiLeserOeffne}: Inhalt klappt das Verzeichnis links ein/aus, wenn es zu sehen ist, sonst das Blatt.
-    if (d.digiKopfApp === true) { wrap.classList.add('l-appkopf'); anApp({ digiKopfAppOk: true }); }
+    // Runde 10 (Werkstatt A, stufe5-app): {unten:false} = am Handy zeigt die App ihre eigene Leiste unten, der Leser keine;
+    // {zurueck:'schreibtisch'} = oben im Inhalt „‹ Schreibtisch“, ein Klick schickt {digiZurueck:'schreibtisch'}
+    if (d.digiKopfApp === true) {
+      wrap.classList.add('l-appkopf'); if (d.unten === false) wrap.classList.add('l-ohne-unten');
+      if (d.zurueck === 'schreibtisch' && !ZUSCHREIB) { ZUSCHREIB = true; malToc(); }
+      anApp({ digiKopfAppOk: true });
+    }
     if (d.digiLeserOeffne === 'suche' || d.digiLeserOeffne === 'aa') oeffne(d.digiLeserOeffne);
     if (d.digiLeserOeffne === 'inhalt') {
       if (wrap.classList.contains('l-ohne-inhalt') || (nav.offsetParent !== null && W.getComputedStyle(nav).display !== 'none')) { schliesse(); wrap.classList.toggle('l-ohne-inhalt'); }
@@ -2650,8 +2658,9 @@
   var startSeite = null, startAb = null;
   (function () {
     var h = (W.location.hash || '').replace(/^#/, ''), m = /^(k\d+|fazit|quellen|einf)(?:-(text|abbildung|uebung|code|ende))?$/.exec(h);
-    if (HULL && m && SB[m[1]]) { startSeite = m[1]; startAb = m[2] || null; return; }
-    if (ORT && ORT.seite && SB[ORT.seite]) { startSeite = ORT.seite; startAb = ORT.abschnitt || null; return; }
+    if (HULL && m && SB[m[1]] && m[1] !== 'einf') { startSeite = m[1]; startAb = m[2] || null; return; }
+    // Runde 10 (Sase 11.12.): der Leser startet im Kapitel; „Über dieses Notebook“ bleibt im Inhalt, ist aber nie die Seite beim Öffnen
+    if (ORT && ORT.seite && SB[ORT.seite] && ORT.seite !== 'einf') { startSeite = ORT.seite; startAb = ORT.abschnitt || null; return; }
     startSeite = KS.length ? 'k1' : SEITEN[0] && SEITEN[0].id;
   })();
   // Runde 6 (29.11.2026): ohne Silbentrennung brach der Browser Seitenangaben der Quellen nach dem Strich um („54–“ / „59.“);

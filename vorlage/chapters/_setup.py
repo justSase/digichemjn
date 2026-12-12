@@ -11,7 +11,7 @@ set_metadata(
     kurse=[],                   # ("<HS> · <Vorlesung>", "<platz>"), …
     title="Notebook title",
     subtitle="Series, section (placeholder)",
-    authors=["Samuel Wiese"],
+    authors=["… enter the authors …"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",

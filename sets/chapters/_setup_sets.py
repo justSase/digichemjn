@@ -21,7 +21,7 @@ set_metadata(
     version=NB_VERSION,
     date="2026-09",
     doi="",
-    repo="",
+    repo="https://github.com/justSase/digichemjn",
     audience="Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, "
              "Sustainable Materials — from the 7th semester",
     prerequisites="School algebra; no programming knowledge required",

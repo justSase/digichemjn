@@ -22,7 +22,7 @@ set_metadata(
     version=NB_VERSION,
     date="2026-09",
     doi="",                     # reserved on the Zenodo deposit
-    repo="",                    # GitHub URL once the module is published
+    repo="https://github.com/justSase/digichemjn",
     audience="Master Chemie, Biochemie & Biophysik, Pharmazeutische Wissenschaften, "
              "Sustainable Materials — from the 7th semester",
     prerequisites="School algebra and trigonometry; no programming knowledge required",

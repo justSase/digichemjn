@@ -5,13 +5,15 @@
   S2 „Quellen und Lizenz“ ist ein Kasten (Feld | Angabe) mit Titel, Autor:innen, Einrichtung, Lizenz, Version, DOI, Repositorium;
      keine losen Feldzeilen mehr; kein Platzhalter („… eintragen …“) sichtbar, leere Angaben stehen grau als „noch offen“
   S3 keine Meta-Zeile unter den Kapiteltiteln und kein Erklärsatz unter den Titeln von Einführung, Fazit, Quellen
-  S4 Breite je Bildschirm (1366, 1920, 2560): alle Blöcke links bündig; Abbildung, Formel, Merksatz, Begriffe, Tabelle, Übung, Code,
-     Kopf und Kapitelende rechts bündig und breit (≥ 760 / 1100 / 1400 px); Fließtext endet nicht später und hat höchstens 90 Zeichen
-     je Zeile; die Quellen-Spalte ist schmal (≤ 230 / 290 / 350 px)
-  S5 „Hier beginnen“ heißt in den Quellen „Einführung in digi Notebooks“ (de.txt, card_facts.py, build_*.py)
+  S4 Breite je Bildschirm (1366, 1920, 2560): Abbildung, Formel, Merksatz, Begriffe, Tabelle, Übung, Code, Kopf und Kapitelende links
+     und rechts bündig und breit (≥ 760 / 1100 / 1400 px); der Fließtext bleibt innerhalb dieser Breite (Runde 10: mittig, leser_r10 T1)
+     und hat höchstens 90 Zeichen je Zeile; die Quellen-Spalte ist schmal (≤ 230 / 290 / 350 px)
+  S5 „Hier beginnen“ heißt in den Quellen „Einführung in digi Notebooks“ (de.txt, card_facts.py, build_*.py); englisch seit Runde 10
+     „Introduction to digi Notebooks“
   S6 keine Seitenfehler (Schutz)
-  S7 (Nachtrag Sase 23:16) Autor in allen sechs Notebook-Quellen „Samuel Wiese“; im Leser steht er bei Autor:innen, und „Zitieren als“
-     hat das übliche Format: Wiese, S. (Jahr). Titel. DigiChemJN, Einrichtung. Version x. CC BY-SA 4.0. DOI folgt.
+  S7 (Nachtrag Sase 23:16; Runde 10: die Vorlage behält Platzhalter) Autor in den fünf Fach-Notebooks „Samuel Wiese“; im Leser eines
+     Fach-Notebooks steht er bei Autor:innen, und „Zitieren als“ hat das übliche Format: Wiese, S. (Jahr). Titel. DigiChemJN,
+     Einrichtung. Version x. CC BY-SA 4.0. DOI folgt. (Mit --nb vorlage prüft S7 nur die Quellen; die Vorlage prüft leser_r10 T6.)
 exit 0 = LESER R9 OK."""
 import sys, os, json, glob, re, threading, functools, http.server, socketserver
 A = sys.argv[1:]
@@ -52,7 +54,7 @@ def quelltext():
         if "Hier beginnen" in t: bad.append(os.path.relpath(p, ROOT))
         if "Einführung in digi Notebooks" in t: good.append(os.path.relpath(p, ROOT))
     de = open(os.path.join(ROOT, "start/chapters/de.txt"), encoding="utf-8").read()
-    return bad, good, bool(re.search(r"en: Start here\nde: Einführung in digi Notebooks\n", de))
+    return bad, good, bool(re.search(r"en: (Start here|Introduction to digi Notebooks)\nde: Einführung in digi Notebooks\n", de))
 def main():
     v = json.load(open(os.path.join(DIST, "inhalt", NB, "aktuell.json")))["v"]
     tv = os.path.basename(os.path.dirname(sorted(glob.glob(os.path.join(DIST, "huelle", "*", "lesen.html")))[-1]))
@@ -112,11 +114,11 @@ def main():
                     g = f.evaluate(GEO, [BREIT, FLIESS]); d["seiten"] += 1
                     alle = list(g["breit"].values()) + list(g["fliess"].values())
                     if not alle: continue
-                    L = [x for k in alle for x in k[:2]]; d["links"] = max(d["links"], max(L) - min(L))
+                    L = [x for k in (list(g["breit"].values()) or alle) for x in k[:2]]; d["links"] = max(d["links"], max(L) - min(L))
                     if g["breit"]:
                         R = [x for k in g["breit"].values() for x in k[2:]]; d["rechts_breit"] = max(d["rechts_breit"], max(R) - min(R))
                         d["breite"] = min(d["breite"], max(R) - min(L))
-                        if g["fliess"]: d["fliess_ueber"] = max(d["fliess_ueber"], max(x[3] for x in g["fliess"].values()) - max(R))
+                        if g["fliess"]: d["fliess_ueber"] = max(d["fliess_ueber"], max(x[3] for x in g["fliess"].values()) - max(R), min(L) - min(x[0] for x in g["fliess"].values()))
                     d["zeichen"] = max(d["zeichen"], g["zeichen"]); d["rand"] = max(d["rand"], g["rand"])
                 ctx.close()
             ok = d["links"] <= 1 and d["rechts_breit"] <= 1 and d["fliess_ueber"] <= 1 and d["breite"] >= mind and d["zeichen"] <= 90 and d["rand"] <= rmax
@@ -127,10 +129,11 @@ def main():
     bad, good, de_ok = quelltext()
     row("S5", not bad and de_ok and len(good) >= 3, {"noch alt": bad, "neu": len(good), "de.txt": de_ok})
     row("S6", not fehler, fehler[:3])
-    quellen = sorted(glob.glob(os.path.join(ROOT, "*", "chapters", "_setup*.py")))
+    quellen = [q for q in sorted(glob.glob(os.path.join(ROOT, "*", "chapters", "_setup*.py"))) if not q.replace(os.sep, "/").endswith("vorlage/chapters/_setup.py")]
     ohne = [os.path.relpath(q, ROOT) for q in quellen if 'authors=["Samuel Wiese"]' not in open(q, encoding="utf-8").read()]
     zit = re.fullmatch(r"Wiese, S\. \(20\d\d\)\. .+\. DigiChemJN, .+\. Version \d+\.\d+\. CC BY-SA 4\.0\. DOI folgt\.", s7["zitat"] or "")
-    row("S7", len(quellen) == 6 and not ohne and s7["autor"] == "Samuel Wiese" and bool(zit), {"quellen": len(quellen), "ohne Autor": ohne, **s7})
+    leser = NB == "vorlage" or (s7["autor"] == "Samuel Wiese" and bool(zit))
+    row("S7", len(quellen) == 5 and not ohne and leser, {"quellen": len(quellen), "ohne Autor": ohne, **s7})
     if fails: print("FAILURES: " + ", ".join(fails)); sys.exit(1)
     print("LESER R9 OK")
 if __name__ == "__main__":

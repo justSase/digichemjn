@@ -155,7 +155,7 @@ set_metadata(
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",
     version=NB_VERSION,
     date="2026-09",
-    doi="", repo="",
+    doi="", repo="https://github.com/justSase/digichemjn",
     audience="Chemistry, biochemistry and pharmaceutical sciences students",
     prerequisites="School mathematics; reading simple Python helps but is not required",
     prerequisites_de="Schulmathematik; einfaches Python lesen zu können hilft, ist aber nicht nötig",   # R9: Vorwissen auf Deutsch (Startseite der App)

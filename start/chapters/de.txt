@@ -362,7 +362,7 @@ de: Überspringen ist einer der zwei Wege, auf denen sich ein gesperrtes Kapitel
 en: Solved, skipped, not solved yet
 de: Gelöst, übersprungen, noch nicht gelöst
 
-en: Start here
+en: Introduction to digi Notebooks
 de: Einführung in digi Notebooks
 
 en: Strict

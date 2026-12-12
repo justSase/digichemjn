@@ -204,3 +204,34 @@
 .nbrw.l-app .l-steckbrief dd :is(p,span,b,i,a,em,strong,li){font-family:var(--f-text)!important;font-size:var(--s-ui)!important;line-height:1.5}
 .nbrw.l-app .l-steckbrief dd.l-offen{color:var(--ink-3);font-style:italic}
 @media (max-width:760px){.nbrw.l-app .l-steckbrief dl{grid-template-columns:1fr}.nbrw.l-app .l-steckbrief dd{border-top:0;padding-top:0}}
+/* ---------------------------------------------------------------- Runde 10 · stufe5-leser (11.12.2026, Sase 00:43/01:29)
+   1. Der Fließtext (Absätze, Listen, Zwischenüberschriften) steht MITTIG in der Breite der Abbildungen und Kästen: gleiche Mitte,
+      Zeilen weiter bei etwa 80 Zeichen (--r9-fliess).
+   8. „Quellen und Lizenz“: Werte im Kasten brechen immer um, der Kasten schneidet nichts ab. Seitenende ruhig: kein Scroll-Anchoring
+      und kein Weiterreichen des Rollens an die App (Sases Video: die Seite sprang am Ende in Firefox hin und her).
+   9. Weniger Leerraum unter dem Inhalt (vorher 140 px): kurze Seiten passen öfter ganz ins Bild, nichts rutscht knapp unter die Falz.
+  11. Handy: Fußnoten-Ziffern mit einer Tippfläche von 40 × 40 px; breite Formeln passen sich der Breite an statt quer zu rollen. */
+@media (min-width:761px){
+  .nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor,.l-teil)>:is(p,ul,ol,h2,h3,h4){justify-self:center;width:100%;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important}
+  .nbrw.nbrw.nbrw.l-app .l-lesen{padding-bottom:48px!important}
+}
+.nbrw.l-app .l-steckbrief{overflow:visible}
+.nbrw.l-app .l-steckbrief :is(dt,dd){min-width:0;overflow-wrap:break-word}
+.nbrw.l-app .l-steckbrief dd,.nbrw.l-app .l-steckbrief dd *{white-space:normal!important;max-width:100%}
+:root:has(.nbrw.l-app[data-bereit]){overflow-anchor:none;overscroll-behavior-y:none}
+.nbrw.l-app,.nbrw.l-app[data-host=ausgabe]{overflow-anchor:none}
+@media (max-width:760px){
+  .nbrw.l-app a.nbr-nbjump{position:relative}
+  .nbrw.l-app a.nbr-nbjump::after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+  .nbrw.l-app .l-formel svg.l-formel-svg{max-width:100%;height:auto}
+}
+/* Runde 10 (Werkstatt A, stufe5-app): „‹ Schreibtisch“ oben im Inhalt; am Handy ohne eigene Leiste, wenn die App ihre zeigt */
+.nbrw.l-app .l-zur-app{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:40px;margin:0 0 10px;padding:0 10px 0 6px;
+  border-radius:var(--r1);cursor:pointer;font:500 var(--s-ui)/1.2 var(--f-text);color:var(--ink-2)}
+.nbrw.l-app .l-zur-app:hover{color:var(--ink);background:var(--flaeche)}
+.nbrw.l-app .l-zur-app:focus-visible{outline:2px solid var(--fokus,var(--ink-2));outline-offset:2px}
+.nbrw.l-app .l-zur-app .l-ic{width:18px;height:18px}
+.nbrw.l-app.l-ohne-unten .l-unten{display:none!important}
+/* Runde 10, Punkt 9: die Ansage für Screenreader (.l-sr, unsichtbar) stand am Ende des Lesers; ihre Textzeile hing seit Runde 6
+   (overflow sichtbar) 25 px unter dem Kasten und machte jede Seite 25 px länger als ihr Inhalt, auch kurze Seiten. Jetzt oben. */
+.nbrw.nbrw.l-app .l-sr{top:0;left:0}

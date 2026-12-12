@@ -79,7 +79,7 @@ TITLE = (
   'border:1px solid #dde5ec;border-radius:16px;padding:32px 56px;'
   'max-width:94%;box-sizing:border-box">'
   '<div class="nbtitle-h" style="font-size:2.05em;font-weight:800;color:#33475b;'
-  'line-height:1.15;letter-spacing:.2px">Start here</div>'
+  'line-height:1.15;letter-spacing:.2px">Introduction to digi Notebooks</div>'
   '<div class="nbtitle-rule" style="width:62px;height:2px;border-radius:2px;'
   'background:#cbd5de;margin:13px auto 11px"></div>'
   '<div class="nbtitle-sub" style="color:#7a8794;font-size:.78em;font-weight:700;'
@@ -383,7 +383,7 @@ _COV_DE += [('>%s</summary>' % a, '>%s</summary>' % b) for a, b in COVER_WORDS[:
 _COV_DE += [('>The series &middot; ', '>Die Reihe &middot; '), ('(this notebook)', '(dieses Notebook)'),
             ('Principles of Biophysics &amp; Computational methods</div>',
              'Grundlagen der Biophysik &amp; computergest\u00fctzte Methoden</div>'),
-            ('>Sets</li>', '>Mengen</li>'), ('>Start here</li>', '>Einführung in digi Notebooks</li>'),
+            ('>Sets</li>', '>Mengen</li>'), ('>Introduction to digi Notebooks</li>', '>Einführung in digi Notebooks</li>'),
             ('>Complex Numbers <span', '>Komplexe Zahlen <span')]
 # hw-E25.int (08.10.): the "not running yet" line of py-E25.h in a German run
 # only in German (the kernel knows the language; py_e23_1: 0 English segments)
