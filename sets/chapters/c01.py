@@ -7,7 +7,9 @@ _intro = (
   "sets, and every rule in this notebook applies to all of them equally. The only question a set "
   "answers is <b>is this thing in it, yes or no</b>.")
 
-info = concept_box(_intro, r"$M = \{\,\text{the elements of } M\,\} \qquad x \in M \;\text{ or }\; x \notin M$",
+# Runde 12 (12.12.2026, Sase): die Wörter in der Formel je Sprache (die Formel ist ein Bild aus dem Bau, je Sprache ein Lauf)
+info = concept_box(_intro, _nbL(r"$M = \{\,\text{the elements of } M\,\} \qquad x \in M \;\text{ or }\; x \notin M$",
+                                r"$M = \{\,\text{die Elemente von } M\,\} \qquad x \in M \;\text{ oder }\; x \notin M$"),
     variables=[("M", "a set"),
                ("x ∈ M", "x is an element (a member) of M"),
                ("x ∉ M", "x is not an element of M"),

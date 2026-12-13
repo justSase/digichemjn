@@ -13,7 +13,7 @@ Kernaussage). `k03`–`k05` = der Baukasten (alle weiteren Aufgabenformen, Käst
 
 1. Ordner `vorlage/` kopieren, z. B. nach `bioinfo/`. `build_vorlage.py` umbenennen (`build_bioinfo.py`), darin
    `nbid-vorlage` → `nbid-bioinfo`, Ausgabename `"Vorlage_v"` → `"Bioinformatics_v"`, Titel/Untertitel/Leitsatz der Titelkarte.
-2. `chapters/_setup.py`: `set_notebook("bioinfo", "Titel")`, `set_metadata(...)`, persönliche Zahlen in `_draw_tv`,
+2. `chapters/_setup.py`: `set_notebook("bioinfo", "Titel")`, `set_metadata(...)` (die Zeilen `katalog_titel`/`katalog_titel_de` löschen: sie gelten nur für die Vorlage selbst), persönliche Zahlen in `_draw_tv`,
    Lernziele `register_goals`, Aufgaben `register_tasks` (je Kapitel eine: t1, t2, …), Literatur `BIB`.
 3. Kapitel: die Kapitel behalten, die passen (Grundform `k01`), nicht gebrauchte Baukasten-Kapitel aus `CONTENT` nehmen,
    neue als `k06.py` … anlegen und in `build_*.py` unter `CONTENT` eintragen. Ab Kapitel 2: `locked_by="t<vorige>"` am

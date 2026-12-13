@@ -4152,6 +4152,9 @@ META = {
     # E39a K1 — the catalogue: thema = "bereich.thema" (one per notebook, no duplicates),
     # kurse = [("<HS> · <Vorlesung>", "<platz>"), …] (toolkit/katalog.py reads them from the source)
     "thema": "", "kurse": [],
+    # Runde 12 (12.12.2026, Sase): eigener Titel im Katalog (meta.json "title", metadata.digichemjn katalog_titel*), wenn er vom
+    # Titel des Deckblatts abweicht — die Vorlage: Deckblatt „Notebook title“ (Platzhalter), Katalog „Vorlage für eigene Notebooks“
+    "katalog_titel": "", "katalog_titel_de": "",
 }
 
 def set_metadata(**fields):

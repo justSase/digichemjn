@@ -340,7 +340,9 @@ def meta(k, md, files, huelle_rel):
                                  "prerequisites_de", "duration", "source", "objectives") if m.get(f) not in (None, "", [])}
     return {"format": "digichemjn-meta/1", "id": k["id"], "nb_version": k["nb_version"], "toolkit": k["toolkit"],
             "langs": list(LANGS), "lang": LANGS[0],
-            "title": {"en": k.get("title"), "de": (md or {}).get("title_de") or k.get("title")},
+            # Runde 12: der Katalog-Titel (set_metadata katalog_titel / katalog_titel_de) vor dem Titel des Deckblatts
+            "title": {"en": m.get("katalog_titel") or k.get("title"),
+                      "de": m.get("katalog_titel_de") or m.get("katalog_titel") or (md or {}).get("title_de") or k.get("title")},
             "huelle": huelle_rel, "seed": k["seed"], "modus": k["mode"], "oer": oer, "dateien": files,
             # E39a K2 — Katalog (Felder ergänzt, claude/VERTRAG-E36.md): aus dem Lauf, gleich der .ipynb
             "thema": m.get("thema"), "kurse": m.get("kurse") or []}

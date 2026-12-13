@@ -38,7 +38,6 @@
 .nbrw.l-app .l-kopf .l-wz{position:relative;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--linie);color:var(--ink-2);background:transparent}
 .nbrw.l-app .l-kopf .l-wz:hover,.nbrw.l-app .l-kopf .l-wz[aria-expanded=true]{background:var(--flaeche-2);border-color:var(--linie-stark);color:var(--ink)}
 .nbrw.l-app .l-kopf .l-wz .l-wort{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nbrw.l-app .l-kopf .l-aa-z{font-size:16px}
 .nbrw.l-app .l-kicker{display:none!important}
 /* ---------------------------------------------------------------- Runde 4 (10.12.2026, Sase 09.12. 23:59)
    „So wie davor mit Quellen und Notizen daneben war gut, gerne auch den Fortschritt an den Aufgaben … möglichst die gesamte Seite nutzen.“
@@ -104,7 +103,7 @@
    24-rand.js), daneben mittig in der freien Fläche der Text und rechts davon der Rand mit Quellen und Notizen an ihrer Stelle;
    Abbildungen, Übungen und Code über Text + Rand. Die Zeilen bleiben lesbar lang (Text 600–820 px, großer Monitor bis 900 px).
    In der App zeigt die App ihren Kopf (wie auf dem Schreibtisch), der Leser keinen ({digiKopfApp} → .l-appkopf, 20-reader.js);
-   „Inhalt“ im Kopf der App klappt das Verzeichnis ein (.l-ohne-inhalt), dann steht der Stand der Übungen wieder am Rand. */
+   Stufe 7: das Einklappen des Verzeichnisses („Inhalt“ im Kopf der App) gibt es nicht mehr. */
 .nbrw.nbrw.l-app.l-appkopf{--kopf:0px}
 .nbrw.nbrw.l-app.l-appkopf .l-kopf{display:none!important}
 .nbrw.nbrw.l-app.l-appkopf .l-blatt{top:12px}
@@ -129,9 +128,7 @@
 @media (min-width:1181px){
   .nbrw.nbrw.nbrw.l-app{--leiste:clamp(264px,15vw,340px)}
   .nbrw.nbrw.nbrw.l-app .l-raster{grid-template-columns:var(--leiste) minmax(0,1fr)}
-  .nbrw.nbrw.nbrw.l-app.l-ohne-inhalt .l-raster{grid-template-columns:minmax(0,1fr)}
-  .nbrw.nbrw.nbrw.l-app.l-ohne-inhalt .l-inhalt{display:none}
-  .nbrw.nbrw.nbrw.l-app:not(.l-ohne-inhalt) .l-rand-stand-box{display:none!important}
+  .nbrw.nbrw.nbrw.l-app .l-rand-stand-box{display:none!important}
   .nbrw.nbrw.nbrw.l-app .l-inhalt{padding:28px 20px 20px max(20px,calc(var(--r6-pad) - 12px))}
   .nbrw.nbrw.nbrw.l-app .l-unter{margin-left:36px}
 }
@@ -235,3 +232,58 @@
 /* Runde 10, Punkt 9: die Ansage für Screenreader (.l-sr, unsichtbar) stand am Ende des Lesers; ihre Textzeile hing seit Runde 6
    (overflow sichtbar) 25 px unter dem Kasten und machte jede Seite 25 px länger als ihr Inhalt, auch kurze Seiten. Jetzt oben. */
 .nbrw.nbrw.l-app .l-sr{top:0;left:0}
+/* ---------------------------------------------------------------- Runde 11 · stufe6-leser (12.12.2026, Sase 06:34)
+   Handy: das Inhaltsverzeichnis ist ein Seitenpanel links (dasselbe wie am PC, mit „‹ Schreibtisch“ und Fortschritt). Ein kleiner Griff
+   am linken Rand öffnet es (20-reader.js: tippen oder wischen). Deckend, ohne weiches Ausblenden. Die Blätter (Suche, Darstellung)
+   blenden unten nicht mehr aus: vorher schimmerte der Text dahinter durch (Fund Werkstatt A). */
+.nbrw.l-app .l-inhalt-griff,.nbrw.l-app .l-inhalt-schleier{display:none}
+@media (max-width:760px){
+  .nbrw.nbrw.nbrw.l-app .l-inhalt{display:flex!important;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:48;width:min(86vw,360px);height:auto;
+    box-sizing:border-box;padding:max(16px,env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)) 14px;margin:0;overflow:auto;overscroll-behavior:contain;
+    background:var(--grund);border-right:1px solid var(--linie);box-shadow:0 0 40px rgba(0,0,0,.28);transform:translateX(-102%);visibility:hidden;
+    transition:transform .22s ease,visibility 0s linear .22s;-webkit-mask-image:none!important;mask-image:none!important}
+  .nbrw.nbrw.nbrw.l-app[data-l-inhalt-auf] .l-inhalt{transform:none;visibility:visible;transition:transform .22s ease}
+  .nbrw.l-app .l-inhalt-schleier{display:block;position:fixed;inset:0;z-index:47;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .nbrw.l-app[data-l-inhalt-auf] .l-inhalt-schleier{opacity:1;pointer-events:auto}
+  .nbrw.l-app .l-inhalt-griff{all:unset;box-sizing:border-box;display:flex;align-items:center;position:fixed;left:0;top:50%;z-index:46;width:16px;height:76px;
+    margin-top:-38px;padding-left:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nbrw.l-app .l-griff-strich{display:block;width:5px;height:44px;border-radius:3px;background:var(--ink-3);opacity:.55;box-shadow:0 0 0 2px var(--grund)}
+  .nbrw.l-app .l-inhalt-griff:focus-visible .l-griff-strich{opacity:1;outline:2px solid var(--ink-2);outline-offset:3px}
+  .nbrw.l-app[data-l-inhalt-auf] .l-inhalt-griff{opacity:0;pointer-events:none}
+  .nbrw.l-app[data-l-blatt] .l-inhalt-griff{display:none}
+  .nbrw.nbrw.l-app .l-blatt{-webkit-mask-image:none;mask-image:none}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.nbrw.nbrw.nbrw.l-app .l-inhalt,.nbrw.l-app .l-inhalt-schleier{transition:none}}
+/* ---------------------------------------------------------------- Runde 12 · stufe6-leser (12.12.2026, Sase)
+   2. Knappe Seiten rücken zusammen: geht eine Seite nur wenig über das Fenster (bis 240 px), setzt 20-reader.js data-l-dicht="1"
+      oder "2" (weniger Luft zwischen den Blöcken, Zeilen im Kasten „Quellen und Lizenz“ enger, Stufe 2 auch etwas engere Zeilen).
+      Geprüft wird nur beim Seitenwechsel, bei anderer Breite oder Fensterhöhe (über die Schwelle) und nach dem Laden der Schriften,
+      nie beim Rollen — so entsteht keine Schleife.
+   6. Ruhiges Seitenende: die Höhen im Fluss hängen nicht mehr an 100vh/100dvh, sondern an --l-vh in ganzen Pixeln (20-reader.js;
+      neu nur bei anderer Breite oder ≥ 100 px anderer Höhe). Der Halter (.l-halter) am Ende hält die Rollposition, wenn die Seite
+      unter dem Lesenden kürzer oder das Fenster höher wird. */
+.nbrw.l-app[data-host=seite]{min-height:var(--l-vh)}
+.nbrw.l-app .l-halter{display:block;height:0;margin:0;padding:0;border:0;pointer-events:none;overflow-anchor:none}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-lesen{padding-top:26px!important;padding-bottom:24px!important}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-kap-kopf{margin-bottom:16px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] :is(.l-text,.l-tor,.l-teil)>:is(p,ul,ol){margin-bottom:12px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-zw2{margin-top:28px;margin-bottom:10px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-teil:first-child .l-zw2{margin-top:0}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-begriffe{margin-bottom:22px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-ziele{margin-bottom:14px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-quelle{margin-bottom:8px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-steckbrief{margin:16px 0 18px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-steckbrief :is(dt,dd){padding-top:8px;padding-bottom:8px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht] .l-steckbrief dt{padding-top:10px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-lesen{padding-top:16px!important;padding-bottom:16px!important}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] :is(.l-text,.l-tor,.l-teil)>:is(p,ul,ol){margin-bottom:8px;line-height:1.45}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-zw2{margin-top:20px;margin-bottom:8px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-quelle{margin-bottom:4px;line-height:1.45}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-steckbrief :is(dt,dd){padding-top:5px;padding-bottom:5px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-steckbrief dt{padding-top:7px}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-steckbrief dd,.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-steckbrief dd *{line-height:1.4}
+.nbrw.nbrw.nbrw.nbrw.l-app[data-l-dicht="2"] .l-begriffe{margin-bottom:14px}
+/* 1. Der Griff ist 16 px breit (vorher 20): er endet am linken Rand des Textes (16 px) und deckt keinen Buchstaben (runde6 T1/H1) */
+/* 6. Protokoll für Sase (nur mit localStorage digi.lesen.protokoll = 1): ein kleiner Kasten unten rechts zählt, was sich am Seitenende bewegt */
+.nbrw.l-app .l-protokoll{position:fixed;right:8px;bottom:8px;z-index:60;max-width:min(92vw,420px);padding:8px 10px;border:1px solid var(--linie-stark);
+  border-radius:var(--r2);background:var(--flaeche);color:var(--ink);font:500 12px/1.4 var(--f-mono,ui-monospace,monospace);white-space:pre-wrap;pointer-events:none}

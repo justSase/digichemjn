@@ -50,7 +50,7 @@ def quelle(setup):
             nb = [ast.literal_eval(a) for a in c.args[:2]]
         elif name == "set_metadata":
             for k in c.keywords:
-                if k.arg in ("thema", "kurse"):
+                if k.arg in ("thema", "kurse", "katalog_titel", "katalog_titel_de"):
                     kw[k.arg] = ast.literal_eval(k.value)
                 elif k.arg == "version" and "version" not in kw:
                     kw["version"] = (ast.literal_eval(k.value) if isinstance(k.value, ast.Constant)
@@ -59,8 +59,10 @@ def quelle(setup):
     if nb is None:
         return None
     wo = os.path.relpath(setup)
-    return {"id": nb[0], "titel": nb[1] if len(nb) > 1 else nb[0], "version": kw.get("version") or _nbv(),
-            "thema": kw.get("thema"), "kurse_roh": kw.get("kurse"), "wo": wo}
+    # Runde 12: titel = Katalog-Titel (katalog_titel), sonst der Titel aus set_notebook
+    return {"id": nb[0], "titel": kw.get("katalog_titel") or (nb[1] if len(nb) > 1 else nb[0]), "version": kw.get("version") or _nbv(),
+            "thema": kw.get("thema"), "kurse_roh": kw.get("kurse"), "wo": wo,
+            "katalog_titel": kw.get("katalog_titel") or "", "katalog_titel_de": kw.get("katalog_titel_de") or ""}
 
 
 def notebook(chapters_dir):

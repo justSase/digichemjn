@@ -112,8 +112,7 @@ with sync_playwright() as P:
                 setze(pg, {('code.' if t['kind'] == 'code' else 'task.') + t['key']: 'skipped' for t in tk}); pg.reload()
                 pg.wait_for_selector('.l-app[data-bereit]', state='attached'); pg.wait_for_timeout(500)
                 kap = pg.evaluate("() => [...document.querySelectorAll('.l-seite')].map(s => s.dataset.seite).filter(x => /^k\\d+$/.test(x))")
-                for stufe in (2, 4):
-                    pg.evaluate("(n) => __nbReader.schrift(n)", stufe)
+                for stufe in (2,):          # Stufe 7 (13.12.2026): keine Schriftgröße mehr im Leser, nur noch Normal (2)
                     for k in kap:
                         pg.evaluate("(k) => __nbReader.geh(k)", k); pg.wait_for_timeout(260)
                         m = pg.evaluate(MESS); ges['seiten'] += 1; ges['n'] += m['n']

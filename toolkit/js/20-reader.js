@@ -56,10 +56,12 @@
   // ---------------------------------------------------------------- Wörter (du)
   var WT = {
     de: {
-      uebersicht: 'Übersicht', uebersichtT: 'Zur Übersicht des Notebooks in der App', suchen: 'Suchen', suchenT: 'Im Notebook suchen (Taste /)',
-      inhalt: 'Inhalt', inhaltT: 'Inhaltsverzeichnis', aa: 'Darstellung', aaT: 'Darstellung: Schriftgröße und Erscheinung',
+      uebersicht: 'Übersicht', uebersichtT: 'Zur Übersicht des Notebooks auf der digiChemJN Webseite', suchen: 'Suchen', suchenT: 'Im Notebook suchen (Taste /)',
+      inhalt: 'Inhalt', inhaltT: 'Inhaltsverzeichnis', inhaltAuf: 'Inhalt öffnen', inhaltZu: 'Inhalt schließen', aa: 'Einstellungen', aaT: 'Einstellungen: Üben, Sprache, Fortschritt',
       kapVon: 'Kapitel %d von %d', kap: 'Kapitel %d', etwa: 'etwa %d Minuten', abb1: '1 Abbildung', abbN: '%d Abbildungen',
       ueb1: '1 Übung', code1: '1 Programmieraufgabe', text: 'Text', abbN1: 'Abbildung %s', uebN: 'Übung %d', codeN: 'Programmieraufgabe %d',
+      protKopf: 'Rollen %d · Höhe %d · gehalten %d · vh %d · dicht %d', protZeile: 'y %d / %d · Fenster %d · Halter %d',
+      protW: { start: 'Start', nach: 'später', Fenster: 'Fenster', Schriften: 'Schriften', seite: 'Seite', rollt: 'rollt', 'Größe': 'Größe', gehalten: 'gehalten', dicht: 'dicht', vorher: 'vorher', Halter: 'Halter' },
       ende: 'Kapitelende', fazit: 'Fazit und Glossar', quellen: 'Quellen und Lizenz', einf: 'Über dieses Notebook', einfK: 'Bevor es losgeht',
       amEnde: 'Am Ende', anhang: 'Anhang', fertigVon: 'von %d Kapiteln fertig', geloestVon: '%d von %d Aufgaben gelöst',
       lokal: 'Ohne Konto bleibt dein Fortschritt in diesem Browser.', fertig: 'fertig', zu: 'noch zu', hier: 'hier bist du',
@@ -134,7 +136,7 @@
       soLiestL: ['Jedes Kapitel erklärt eine Idee: mit Text, Formeln und einer Abbildung, an der du drehen kannst.',
         'Am Ende eines Kapitels steht eine Übung. Löse sie oder überspringe sie, dann öffnet sich das nächste Kapitel.',
         'Programmieraufgaben sind freiwillig. Sie laufen direkt hier im Browser.',
-        'Oben findest du das Inhaltsverzeichnis, die Suche und unter „Aa“ die Schriftgröße und Dunkel oder Hell.'],
+        'Über das Inhaltsverzeichnis kommst du zu jedem Kapitel, die Suche findet jedes Wort.'],
       lernziele: 'Was du danach kannst', losGehts: 'Mit Kapitel 1 beginnen', weiterLesen: 'Weiterlesen bei Kapitel %d',
       stufen: { K1: 'Erinnern', K2: 'Verstehen', K3: 'Anwenden', K4: 'Analysieren', K5: 'Bewerten', K6: 'Erschaffen' },
       niveau: { basic: 'Grundlagen', intermediate: 'Mittel', advanced: 'Fortgeschritten' },
@@ -144,8 +146,7 @@
       sucheLeer: 'Tippe ein Wort. Treffer erscheinen beim Tippen, mit Kapitel und Stelle.',
       artText: 'Text', artMerk: 'Merksatz', artBegr: 'Begriffe', artAbb: 'Abbildung', artUeb: 'Übung', artCode: 'Programmieraufgabe', artTitel: 'Titel', artGlossar: 'Glossar', artFazit: 'Fazit',
       // Aa
-      schrift: 'Schriftgröße', schriftK: 'Schrift kleiner', schriftG: 'Schrift größer', schriftN: ['Klein', 'Normal', 'Groß', 'Sehr groß'],
-      ueben: 'Üben', uebenS: 'Ohne digi-App stellst du hier ein, welche Aufgaben du sehen willst. Beides aus heißt: nur lesen.',
+      ueben: 'Üben', uebenS: 'Ohne die digiChemJN Webseite stellst du hier ein, welche Aufgaben du sehen willst. Beides aus heißt: nur lesen.',
       rechenA: 'Rechenaufgaben', rechenAS: 'Mit Stift und Papier rechnen und das Ergebnis eintippen', progA: 'Programmieraufgaben', progAS: 'Kleine Python-Aufgaben, die direkt im Browser laufen',
       genau: 'Wie genau wird geprüft?', genauS: 'Wie nah eine Zahl am Ergebnis sein muss. „Streng“ zeigt keine Hinweise.', lv: { gentle: 'Großzügig', standard: 'Normal', strict: 'Streng' },
       sprache: 'Sprache', fortschritt: 'Fortschritt', fortS: 'Dein Fortschritt bleibt in diesem Browser. Mit dem Fortschrittscode nimmst du ihn auf ein anderes Gerät mit.',
@@ -156,17 +157,18 @@
       cOk: 'Wiederhergestellt: %d Aufgaben wie im Code.', cInsec: 'Fortschrittscodes brauchen eine sichere Seite (https oder localhost). Diese Seite ist keine.',
       vonVorn: 'Dieses Notebook zurücksetzen', vonVornS: 'Löscht Antworten, Hinweise und Notizen dieses Notebooks in diesem Browser und sperrt die Kapitel wieder.',
       sicher: 'Wirklich zurücksetzen?', ja: 'Ja, zurücksetzen', nein: 'Abbrechen', zurueckgesetzt: 'Zurückgesetzt. Alle Aufgaben sind wieder offen.',
-      konto: 'Mit einem digi-Konto wird der Fortschritt von selbst auf allen Geräten gespeichert.',
-      inApp: 'Sprache, Übungen und Konto stellst du in der App ein.',
+      konto: 'Mit einem Konto auf der digiChemJN Webseite wird der Fortschritt von selbst auf allen Geräten gespeichert.',
       // sonst
       geladen: 'Kapitel %d', sprung: 'Springe zu %s', imKapitel: 'Kapitel %d, %s', nochZuS: 'noch zu',
       tasten: 'Tasten: ← und → blättern die Kapitel, / öffnet die Suche, Esc schließt.'
     },
     en: {
-      uebersicht: 'Overview', uebersichtT: 'Back to the notebook\'s page in the app', suchen: 'Search', suchenT: 'Search this notebook (key /)',
-      inhalt: 'Contents', inhaltT: 'Table of contents', aa: 'Display', aaT: 'Display: text size and appearance',
+      uebersicht: 'Overview', uebersichtT: 'Back to the notebook\'s page on the digiChemJN Website', suchen: 'Search', suchenT: 'Search this notebook (key /)',
+      inhalt: 'Contents', inhaltT: 'Table of contents', inhaltAuf: 'Open contents', inhaltZu: 'Close contents', aa: 'Settings', aaT: 'Settings: practice, language, progress',
       kapVon: 'Chapter %d of %d', kap: 'Chapter %d', etwa: 'about %d minutes', abb1: '1 figure', abbN: '%d figures',
       ueb1: '1 exercise', code1: '1 coding exercise', text: 'Text', abbN1: 'Figure %s', uebN: 'Exercise %d', codeN: 'Coding exercise %d',
+      protKopf: 'Scroll %d · height %d · held %d · vh %d · dense %d', protZeile: 'y %d / %d · window %d · holder %d',
+      protW: { start: 'start', nach: 'later', Fenster: 'window', Schriften: 'fonts', seite: 'page', rollt: 'scrolls', 'Größe': 'size', gehalten: 'held', dicht: 'dense', vorher: 'before', Halter: 'holder' },
       ende: 'End of chapter', fazit: 'Summary and glossary', quellen: 'Sources and licence', einf: 'About this notebook', einfK: 'Before you start',
       amEnde: 'At the end', anhang: 'Appendix', fertigVon: 'of %d chapters done', geloestVon: '%d of %d exercises solved',
       lokal: 'Without an account your progress stays in this browser.', fertig: 'done', zu: 'still locked', hier: 'you are here',
@@ -234,7 +236,7 @@
       soLiestL: ['Each chapter explains one idea: with text, formulas and a figure you can move.',
         'Each chapter ends with an exercise. Solve it or skip it, then the next chapter opens.',
         'Coding exercises are optional. They run right here in the browser.',
-        'At the top you find the contents, the search, and under “Aa” the text size and dark or light.'],
+        'The contents take you to any chapter, and the search finds any word.'],
       lernziele: 'What you can do afterwards', losGehts: 'Start with chapter 1', weiterLesen: 'Continue with chapter %d',
       stufen: { K1: 'Remember', K2: 'Understand', K3: 'Apply', K4: 'Analyse', K5: 'Evaluate', K6: 'Create' },
       niveau: { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced' },
@@ -242,8 +244,7 @@
       nichts: 'Nothing found. Try another word.', mehrTreffer: 'There are %d more results. Make the search word more precise.',
       sucheLeer: 'Type a word. Results appear as you type, with chapter and place.',
       artText: 'Text', artMerk: 'Key point', artBegr: 'Terms', artAbb: 'Figure', artUeb: 'Exercise', artCode: 'Coding exercise', artTitel: 'Title', artGlossar: 'Glossary', artFazit: 'Summary',
-      schrift: 'Text size', schriftK: 'Smaller text', schriftG: 'Larger text', schriftN: ['Small', 'Normal', 'Large', 'Very large'],
-      ueben: 'Practice', uebenS: 'Without the digi app you choose here which exercises you see. Both off means: reading only.',
+      ueben: 'Practice', uebenS: 'Without the digiChemJN Website you choose here which exercises you see. Both off means: reading only.',
       rechenA: 'Calculating exercises', rechenAS: 'Work it out with pen and paper and type the result', progA: 'Coding exercises', progAS: 'Small Python exercises that run right in the browser',
       genau: 'How strictly is it checked?', genauS: 'How close a number must be to the result. “Strict” shows no hints.', lv: { gentle: 'Generous', standard: 'Normal', strict: 'Strict' },
       sprache: 'Language', fortschritt: 'Progress', fortS: 'Your progress stays in this browser. With the progress code you take it to another device.',
@@ -254,8 +255,7 @@
       cOk: 'Restored: %d exercises as in the code.', cInsec: 'Progress codes need a secure page (https or localhost). This page is not one.',
       vonVorn: 'Reset this notebook', vonVornS: 'Clears answers, hints and notes of this notebook in this browser and locks the chapters again.',
       sicher: 'Really reset?', ja: 'Yes, reset', nein: 'Cancel', zurueckgesetzt: 'Reset. Every exercise is open again.',
-      konto: 'With a digi account your progress is saved by itself on all your devices.',
-      inApp: 'Language, exercises and account are set in the app.',
+      konto: 'With an account on the digiChemJN Website your progress is saved by itself on all your devices.',
       geladen: 'Chapter %d', sprung: 'Go to %s', imKapitel: 'Chapter %d, %s', nochZuS: 'still locked',
       tasten: 'Keys: ← and → turn the chapters, / opens the search, Esc closes.'
     } };
@@ -289,6 +289,7 @@
     buch: '<path d="M4 4.5h4.5a2 2 0 0 1 1.5 1v11a2 2 0 0 0-1.5-1H4zM16 4.5h-4.5a2 2 0 0 0-1.5 1v11a2 2 0 0 1 1.5-1H16z"/>',
     warn: '<path d="M10 3.5 17 16H3z"/><path d="M10 8.5v3.5M10 14v.1"/>'
   };
+  IC.einst = '<circle cx="10" cy="10" r="2.6"/><path d="M10 2.8v2.4M10 14.8v2.4M2.8 10h2.4M14.8 10h2.4M4.9 4.9l1.7 1.7M13.4 13.4l1.7 1.7M4.9 15.1l1.7-1.7M13.4 6.6l1.7-1.7"/>';   // Runde 12: Einstellungen (statt „Aa“)
   function ic(n, k) { return '<svg class="l-ic' + (k ? ' ' + k : '') + '" viewBox="0 0 20 20" aria-hidden="true" focusable="false">' + (IC[n] || '') + '</svg>'; }
   function now() { return Date.now(); }
   function zahlTxt(x, nd) {
@@ -358,7 +359,7 @@
 
   // ---------------------------------------------------------------- Einstellungen (App oder hier)
   // ohne App: rechnen/code je Notebook (K.rechnen, K.code), alte Modus-Wahl einmal umsetzen; Genauigkeit K.diff (wie bisher);
-  // Schrift global digi.lesen.schrift (1–4); Erscheinung digi.thema; Sprache K.lang.
+  // Erscheinung digi.thema; Sprache K.lang. (Stufe 7: keine Schriftgröße mehr)
   (function () {
     var m = load('mode', '');
     if (m && load('rechnen', '') === '' && load('code', '') === '') {
@@ -371,16 +372,17 @@
   var ST = {
     rechnen: load('rechnen', '1') !== '0', code: load('code', '1') !== '0',
     genauigkeit: LV.indexOf(load('diff', '')) >= 0 ? load('diff', '') : 'standard',
-    schrift: Math.max(1, Math.min(4, parseInt(gload('digi.lesen.schrift', '2'), 10) || 2)),
     app: false
   };
+  // Stufe 7 (13.12.2026): keine Schriftgröße mehr — die App schickt digiLernen.schrift nicht mehr; gemerkte Werte werden verworfen
+  gsave('digi.lesen.schrift', null);
+  if (APPL && 'schrift' in APPL) { delete APPL.schrift; try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify(APPL)); } catch (e) {} }
   if (APPL && APPO) { ST.app = true; uebernehme(APPL, false); }
   function uebernehme(o, merken) {
     if (typeof o.rechnen === 'boolean') ST.rechnen = o.rechnen;
     if (typeof o.code === 'boolean') ST.code = o.code;
     if (LV.indexOf(o.genauigkeit) >= 0) ST.genauigkeit = o.genauigkeit;
-    if (o.schrift >= 1 && o.schrift <= 4) ST.schrift = Math.round(o.schrift);
-    if (merken) { try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify({ rechnen: ST.rechnen, code: ST.code, genauigkeit: ST.genauigkeit, schrift: ST.schrift })); } catch (e) {} }
+    if (merken) { try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify({ rechnen: ST.rechnen, code: ST.code, genauigkeit: ST.genauigkeit })); } catch (e) {} }
   }
   function diffLv() { return ST.genauigkeit; }
 
@@ -398,6 +400,7 @@
   var schwebe = mk('div', 'l-schwebe'), live = mk('div', 'l-sr'), fort = mk('span', 'l-lesefort');
   live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
   main.setAttribute('tabindex', '-1'); main.id = 'nbrw-lesen-' + (ID || 'nb');
+  var halter = mk('div', 'l-halter'); halter.setAttribute('aria-hidden', 'true');   // Runde 12: hält die Rollposition am Seitenende
   raster.appendChild(nav); raster.appendChild(main);
   wrap.appendChild(kopf); wrap.appendChild(raster); wrap.appendChild(unten); wrap.appendChild(schwebe); wrap.appendChild(live);
   root.parentNode.insertBefore(wrap, root);
@@ -2000,15 +2003,15 @@
     re.appendChild(btn('l-wz l-nur-breit', ic('suche') + '<span class="l-wort">' + esc(w('suchen')) + '</span>', function () { oeffne('suche'); }, w('suchenT')));
     re.appendChild(btn('l-wz l-nur-mittel', ic('liste') + '<span class="l-wort">' + esc(w('inhalt')) + '</span>', function () { oeffne('inhalt'); }, w('inhaltT')));
     if (AUSW && AUSW.an() && !STARTOK) re.appendChild(AUSW.knopf('l-wz l-nur-breit l-vorschlag', ic('stift') + '<span class="l-wort">' + esc(w('vorschlag')) + '</span>', w('vorschlagT')));
-    re.appendChild(btn('l-wz l-nur-breit l-aa', '<span class="l-aa-z">Aa</span>', function () { oeffne('aa'); }, w('aaT')));
+    if (!APPO && !ST.app) re.appendChild(btn('l-wz l-nur-breit l-einst', ic('einst') + '<span class="l-wort">' + esc(w('aa')) + '</span>', function () { oeffne('aa'); }, w('aaT')));   // Runde 12: kein „Aa“; Einstellungen nur ohne App
     kopf.appendChild(re); kopf.appendChild(fort);
     if (AUSW && AUSW.hinweisEl()) kopf.appendChild(AUSW.hinweisEl());      // Runde 6: der Hinweis steht im Kopf (verdeckt nichts)
     [].forEach.call(re.children, function (b) { b.setAttribute('aria-expanded', 'false'); });
-    // unten (Handy): Inhalt · Suchen · Aa — im Daumenbereich
+    // unten (Handy): Inhalt · Suchen · Einstellungen (nur ohne App) — im Daumenbereich
     unten.innerHTML = '';
     unten.setAttribute('aria-label', w('inhalt'));
-    [['inhalt', 'liste', w('inhalt')], ['suche', 'suche', w('suchen')], ['aa', null, w('aa')]].forEach(function (x) {
-      var b = btn('l-ub', (x[1] ? ic(x[1]) : '<span class="l-aa-z">Aa</span>') + '<span>' + esc(x[2]) + '</span>', function () { oeffne(x[0]); });
+    [['inhalt', 'liste', w('inhalt')], ['suche', 'suche', w('suchen')]].concat(!APPO && !ST.app ? [['aa', 'einst', w('aa')]] : []).forEach(function (x) {
+      var b = btn('l-ub', ic(x[1]) + '<span>' + esc(x[2]) + '</span>', function () { oeffne(x[0]); });
       b.setAttribute('aria-expanded', 'false'); b.setAttribute('data-was', x[0]); unten.appendChild(b);
     });
     if (AUSW && AUSW.an() && !STARTOK) unten.appendChild(AUSW.knopf('l-ub l-vorschlag', ic('stift') + '<span>' + esc(w('vorschlagKurz')) + '</span>', w('vorschlagT')));
@@ -2090,10 +2093,10 @@
     if (!s) return;
     var neu = AKT !== s;
     if (neu && AKT && AKT.art === 'kapitel' && s.art === 'kapitel' && s.kap && AKT.kap && s.kap.i === AKT.kap.i + 1) alsGelesen(AKT.kap);   // R7: weitergeblättert = gelesen
-    if (neu) { SEITEN.forEach(function (x) { x.el.hidden = x !== s; }); AKT = s; malKopf(); malToc(); }
+    if (neu) { ruheNeu(); SEITEN.forEach(function (x) { x.el.hidden = x !== s; }); AKT = s; malKopf(); malToc(); }
     if (neu && AUSW && AUSW.aktiv()) AUSW.markiere();      // Runde 5: auch die neue Seite trägt data-baustein
     W.requestAnimationFrame(function () {
-      abbAlle();
+      abbAlle(); if (neu) dichtPruefen('seite');
       var ziel = abschnitt ? s.el.querySelector('[data-abschnitt="' + abschnitt + '"]:not([hidden])') : null;
       if (ziel && ziel.offsetParent !== null) zuEl(ziel, !neu && !o.still); else if (neu || o.oben) scrollTo(0, false);
       if (o.fokus) { var h = ziel ? (ziel.querySelector('h2,h3,.l-frage') || ziel) : s.el.querySelector('h1'); if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} } }
@@ -2180,7 +2183,60 @@
       if (e.shiftKey && D.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && D.activeElement === z) { e.preventDefault(); a.focus(); }
     });
   }
+  // ---------------------------------------------------------------- Runde 11 (Sase 12.12.): am Handy gehört das Inhaltsverzeichnis in den
+  // Leser, als Seitenpanel links. Ein kleiner Griff am linken Rand öffnet es (tippen oder nach rechts wischen); nach links wischen, ein Tipp
+  // daneben, Esc oder die Wahl eines Eintrags schließen es. Es ist dasselbe Verzeichnis wie am PC (mit „‹ Schreibtisch“, Fortschritt).
+  // An die App: {digiInhalt:'auf'|'zu'}; von der App: {digiLeserZu:true} (alles schließen). Stufe 7: {digiLeserOeffne:'inhalt'} gibt es nicht mehr.
+  if (!nav.id) nav.id = 'l-' + ID + '-inhalt';
+  var griff = btn('l-inhalt-griff', '<span class="l-griff-strich" aria-hidden="true"></span>', function () { inhaltPanel(!wrap.hasAttribute('data-l-inhalt-auf')); }, w('inhaltAuf'));
+  griff.setAttribute('aria-label', w('inhaltAuf')); griff.setAttribute('aria-expanded', 'false'); griff.setAttribute('aria-controls', nav.id);
+  var nSchleier = mk('div', 'l-inhalt-schleier'); nSchleier.setAttribute('aria-hidden', 'true');
+  nSchleier.addEventListener('click', function () { inhaltPanel(false); });
+  wrap.appendChild(nSchleier); wrap.appendChild(griff);
+  var vorFokusI = null, zeigerZeit = 0;
+  wrap.addEventListener('pointerdown', function () { zeigerZeit = now(); }, { passive: true, capture: true });
+  wrap.addEventListener('touchstart', function () { zeigerZeit = now(); }, { passive: true, capture: true });
+  function inhaltAuf() { return wrap.hasAttribute('data-l-inhalt-auf'); }
+  function inhaltPanel(auf, ohneFokus) {
+    if (auf && !schmal()) return;
+    if (!!auf === inhaltAuf()) return;
+    if (auf) {
+      schliesse(); vorFokusI = D.activeElement;
+      wrap.setAttribute('data-l-inhalt-auf', ''); nav.setAttribute('role', 'dialog'); nav.setAttribute('aria-modal', 'true'); nav.setAttribute('aria-label', w('inhaltT'));
+      W.setTimeout(function () { var cur = nav.querySelector('[aria-current=page]') || nav.querySelector('button'); if (cur) { try { cur.focus({ preventScroll: true, focusVisible: now() - zeigerZeit > 900 }); cur.scrollIntoView({ block: 'center' }); } catch (e) {} } }, 30);   // Runde 12: nach Tipp/Wischen ohne Fokusrahmen
+    } else {
+      wrap.removeAttribute('data-l-inhalt-auf'); nav.removeAttribute('role'); nav.removeAttribute('aria-modal');
+      if (!ohneFokus) { var z = vorFokusI && vorFokusI.isConnected && !nav.contains(vorFokusI) ? vorFokusI : griff; try { z.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    griff.setAttribute('aria-expanded', auf ? 'true' : 'false'); griff.setAttribute('aria-label', auf ? w('inhaltZu') : w('inhaltAuf'));
+    [].forEach.call(wrap.querySelectorAll('.l-ub[data-was="inhalt"]'), function (b) { b.setAttribute('aria-expanded', auf ? 'true' : 'false'); });
+    anApp({ digiInhalt: auf ? 'auf' : 'zu' });
+  }
+  // ein Eintrag gewählt (Kapitel, Abschnitt, „‹ Schreibtisch“): das Panel geht zu, der Leser springt
+  nav.addEventListener('click', function (e) { if (inhaltAuf() && e.target.closest && e.target.closest('button')) W.setTimeout(function () { inhaltPanel(false, true); }, 0); });
+  nav.addEventListener('keydown', function (e) {          // Fokus bleibt im offenen Panel
+    if (!inhaltAuf()) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); inhaltPanel(false); return; }
+    if (e.key !== 'Tab') return;
+    var fs = [].filter.call(nav.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])'), function (x) { return !x.disabled && x.offsetParent !== null; });
+    if (!fs.length) return;
+    if (e.shiftKey && D.activeElement === fs[0]) { e.preventDefault(); fs[fs.length - 1].focus(); } else if (!e.shiftKey && D.activeElement === fs[fs.length - 1]) { e.preventDefault(); fs[0].focus(); }
+  });
+  // Wischen: vom Griff oder vom linken Rand (24 px) nach rechts öffnet, auf dem Panel oder daneben nach links schließt
+  var wx0 = null, wy0 = 0, wAuf = false;
+  wrap.addEventListener('touchstart', function (e) {
+    wx0 = null; if (!schmal() || e.touches.length !== 1) return;
+    var t = e.touches[0], auf = inhaltAuf(), z = e.target.closest ? e.target : null;
+    if ((!auf && (t.clientX <= 24 || (z && z.closest('.l-inhalt-griff')))) || (auf && z && (z.closest('.l-inhalt') || z.closest('.l-inhalt-schleier')))) { wx0 = t.clientX; wy0 = t.clientY; wAuf = auf; }
+  }, { passive: true });
+  wrap.addEventListener('touchend', function (e) {
+    if (wx0 === null) return; var t = e.changedTouches[0], dx = t.clientX - wx0, dy = t.clientY - wy0; wx0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    if (!wAuf && dx > 0) inhaltPanel(true); else if (wAuf && dx < 0) inhaltPanel(false);
+  }, { passive: true });
+  W.addEventListener('resize', function () { if (inhaltAuf() && !schmal()) inhaltPanel(false, true); });
   function oeffne(was, wort) {
+    if (was === 'inhalt' && schmal()) { inhaltPanel(!inhaltAuf()); return; }     // Runde 11: am Handy das Seitenpanel statt des Blatts
     if (OFFEN === was) { schliesse(); return; }
     var war = OFFEN; schliesse(); if (!war) vorFokus = D.activeElement;
     OFFEN = was; wrap.setAttribute('data-l-blatt', was);
@@ -2238,13 +2294,6 @@
   var CODEUI = { code: '', msg: '', ok: false, frage: false, rmsg: '' };
   function aaInhalt(dlg) {
     var bd = mk('div', 'l-aa');
-    var z1 = mk('div', 'l-zeile'); z1.appendChild(mk('b', '', w('schrift')));
-    var gr = mk('div', 'l-groesse');
-    gr.appendChild(btn('l-klein', 'A', function () { setSchrift(ST.schrift - 1, true); aaNeu(); }, w('schriftK')));
-    var stp = mk('div', 'l-stufen'); stp.setAttribute('aria-hidden', 'true'); for (var i = 1; i <= 4; i++) stp.appendChild(mk('i', i <= ST.schrift ? 'l-an' : ''));
-    gr.appendChild(stp);
-    gr.appendChild(btn('l-gross', 'A', function () { setSchrift(ST.schrift + 1, true); aaNeu(); }, w('schriftG')));
-    z1.appendChild(gr); var gt = mk('div', 'l-groesse-t', w('schriftN')[ST.schrift - 1]); gt.setAttribute('aria-live', 'polite'); z1.appendChild(gt); bd.appendChild(z1);
     // 29.11.2026 (Sase 04:48): keine Zeile „Erscheinung“ mehr — hell/dunkel bestimmt die Umgebung bzw. die App
     if (!ST.app) {
       var z3 = mk('div', 'l-zeile'); z3.appendChild(mk('b', '', w('ueben'))); z3.appendChild(mk('p', 'l-erkl', w('uebenS')));
@@ -2281,7 +2330,7 @@
       if (CODEUI.rmsg) z7.appendChild(mk('p', 'l-meldung l-ok', CODEUI.rmsg));
       bd.appendChild(z7);
       bd.appendChild(mk('p', 'l-notiz-klein', w('konto')));
-    } else bd.appendChild(mk('p', 'l-notiz-klein', w('inApp')));
+    }
     bd.appendChild(mk('p', 'l-notiz-klein l-nur-breit', w('tasten')));
     dlg.appendChild(bd);
   }
@@ -2291,12 +2340,6 @@
     var bd = dlg.querySelector('.l-aa'), y = dlg.scrollTop; if (bd) bd.remove(); aaInhalt(dlg); dlg.scrollTop = y;
     var h = dlg.querySelector('h2'); if (h) h.textContent = w('aa');
     if (sel) { var x = dlg.querySelector(sel); if (x) x.focus(); }
-  }
-  function setSchrift(n, merken) {
-    ST.schrift = Math.max(1, Math.min(4, n));
-    wrap.setAttribute('data-schrift', String(ST.schrift));
-    if (merken) { gsave('digi.lesen.schrift', ST.schrift === 2 ? null : ST.schrift); }
-    W.clearTimeout(abbT); abbT = W.setTimeout(abbAlle, 60);
   }
   function einstellungenNeu() { uebenSichtbar(); tasks.forEach(function (t) { malAufgabe(t); }); gate(); fpVoll(); }
 
@@ -2422,7 +2465,7 @@
     tasks.forEach(function (t) { if (t.rueck && !t.rueck.hidden && stOf(t) !== 'solved') t.rueck.hidden = true; });
     gate(); malKopf(); malToc();
   }
-  W.addEventListener('storage', function (e) { if (e.key === TK || e.key === null) { thMsg = ''; paint(); } if (e.key === 'digi.lesen.schrift') { setSchrift(parseInt(e.newValue || '2', 10) || 2, false); } });
+  W.addEventListener('storage', function (e) { if (e.key === TK || e.key === null) { thMsg = ''; paint(); } });
   W.addEventListener('digi-thema', function () { thMsg = ''; paint(); });
   try { var mq = W.matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { paint(); }); } catch (e) {}
   // Wechsel zur Laufzeit: das Theme der Umgebung am eigenen Dokument und an der Elternseite (JupyterLab: Ausgabe-iframe)
@@ -2578,11 +2621,8 @@
       if (d.zurueck === 'schreibtisch' && !ZUSCHREIB) { ZUSCHREIB = true; malToc(); }
       anApp({ digiKopfAppOk: true });
     }
-    if (d.digiLeserOeffne === 'suche' || d.digiLeserOeffne === 'aa') oeffne(d.digiLeserOeffne);
-    if (d.digiLeserOeffne === 'inhalt') {
-      if (wrap.classList.contains('l-ohne-inhalt') || (nav.offsetParent !== null && W.getComputedStyle(nav).display !== 'none')) { schliesse(); wrap.classList.toggle('l-ohne-inhalt'); }
-      else oeffne('inhalt');
-    }
+    if (d.digiLeserZu === true) { inhaltPanel(false, true); schliesse(); }     // Runde 11: die App schließt Panel und Blatt (z. B. Zurück-Taste)
+    if (d.digiLeserOeffne === 'suche') oeffne('suche');     // Stufe 7: nur noch die Suche ('inhalt' macht der Griff im Leser, 'aa' gibt es nicht)
     if (AUSW && 'digiVorschlagAn' in d) { AUSW.setze(d.digiVorschlagAn === true); malKopf(); }     // Stufe 3: nur mit Konto (die App weiß es)
     // Runde 5 (29.11.2026): der Stift der App startet die Auswahl (wie der eigene Knopf), nur nach {digiVorschlagAn: true}
     if (AUSW && d.digiVorschlagStart && AUSW.an()) AUSW.start({ hinweis: !(typeof d.digiVorschlagStart === 'object' && d.digiVorschlagStart.hinweis === false),
@@ -2597,7 +2637,6 @@
       if (AUSW && 'vorschlag' in L0) { AUSW.setze(L0.vorschlag === true); malKopf(); }
       if (L0.thema === 'dark' || L0.thema === 'light') { thMsg = L0.thema; paint(); }
       if (L0.sprache === 'de' || L0.sprache === 'en') { if (L0.sprache !== lg) setLang(L0.sprache, false); }
-      setSchrift(ST.schrift, false);
       einstellungenNeu(); malKopf(); if (OFFEN === 'aa') aaNeu();
       if (!war) malToc();
     }
@@ -2636,7 +2675,7 @@
     if (a && a.getAttribute('href') && /^https?:/.test(a.getAttribute('href'))) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); }
   });
   wrap.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (OFFEN) { e.preventDefault(); schliesse(); return; } }
+    if (e.key === 'Escape') { if (inhaltAuf()) { e.preventDefault(); inhaltPanel(false); return; } if (OFFEN) { e.preventDefault(); schliesse(); return; } }
     var t = e.target, tip = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
     if (tip || e.altKey || e.ctrlKey || e.metaKey || OFFEN) return;
     if (e.key === '/') { e.preventDefault(); oeffne('suche'); return; }
@@ -2649,7 +2688,7 @@
 
   // ---------------------------------------------------------------- Start: dort öffnen, wo man aufgehört hat
   ABB.forEach(function (A) { if (A.sl) regler(A); });
-  uebenSichtbar(); setSchrift(ST.schrift, false); paint(); malKopf();
+  uebenSichtbar(); paint(); malKopf();
   if (einfPlatz) {
     einfPlatz.appendChild(btn('l-knopf l-haupt', esc(w('losGehts')) + ic('rechts', 'l-k'), function () { geh('k1', null, { fokus: true }); }));
   }
@@ -2669,12 +2708,83 @@
     var tw = D.createTreeWalker(q, 4, null), n;
     while ((n = tw.nextNode())) if (/\d[\u2013\u2014-]\d/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(\d[\u2013\u2014-])(?=\d)/g, '$1\u2060');
   });
+  // ---------------------------------------------------------------- Runde 12 (12.12.2026, Sase): ruhiges Seitenende, knappe Seiten
+  // 6. Sprung am Seitenende (Firefox, Handy): (a) Höhen im Fluss hängen an --l-vh in ganzen Pixeln, nicht an 100vh/100dvh (Bruchteile,
+  //    Handy-Leisten). Neu gesetzt bei anderer Breite; bei anderer Höhe am PC sofort (höchstens alle 0,5 s), mit Touch erst ab 100 px.
+  //    (b) Der Halter am Ende von main: wird die Seite unter dem Lesenden kürzer oder das Fenster höher, wächst er um genau so viel, dass
+  //    die Rollposition bleibt (sonst klemmt der Browser sie, die Seite springt). Er schrumpft nur um den Teil, der unter dem Fenster liegt
+  //    — das ändert die Rollposition nie. Keine Nachricht an die App, keine Höhe nach Inhalt (die App gibt dem Rahmen eine feste Größe).
+  // 2. Knappe Seiten (bis 240 px über dem Fenster) rücken zusammen (data-l-dicht 1|2, 19-leser3o.css) — nur wenn es dann passt.
+  //    Geprüft nur beim Seitenwechsel, bei anderer Breite/--l-vh und nach den Schriften, nie beim Rollen: keine Schleife.
+  main.appendChild(halter);
+  var VH = 0, VB = 0, vhZeit = 0, vhT = 0, HH = 0, TL = 0, DICHT_MAX = 240, PROT = HULL && gload('digi.lesen.protokoll', '') === '1', protEl = null, protN = { roll: 0, hoehe: 0, halter: 0, klemm: 0, vh: 0, dicht: 0 };
+  function grob() { try { return W.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
+  function dokEl() { return D.documentElement; }
+  function vhSetzen(warum) {
+    if (!HULL) return false;
+    var h = Math.floor(dokEl().clientHeight || W.innerHeight || 0), b = Math.floor(dokEl().clientWidth || W.innerWidth || 0), t = now();
+    if (!h) return false;
+    var anders = b !== VB, dh = Math.abs(h - VH);
+    if (VH && !anders && (dh === 0 || (grob() ? dh < 100 : t - vhZeit < 500))) { if (!grob() && dh) { W.clearTimeout(vhT); vhT = W.setTimeout(function () { vhSetzen('nach'); }, 520); } return false; }
+    VH = h; VB = b; vhZeit = t; wrap.style.setProperty('--l-vh', h + 'px'); protN.vh++; prot('vh ' + h + ' (' + warum + ')');
+    return true;
+  }
+  function halterSetzen(hh) { hh = Math.max(0, Math.round(hh)); if (hh === HH) return; HH = hh; halter.style.height = hh ? hh + 'px' : ''; protN.halter++; }
+  function ruheNeu() { halterSetzen(0); TL = 0; }
+  function maxRoll() { return SC ? SC.scrollHeight - SC.clientHeight : dokEl().scrollHeight - dokEl().clientHeight; }
+  function ruheNachLayout() {          // nach jeder Größenänderung (Inhalt oder Fenster): Klemmen verhindern
+    var m = maxRoll(), y = scrollTop();
+    if (TL > m + 0.5) {
+      halterSetzen(HH + (TL - m)); protN.klemm++;
+      if (Math.abs(scrollTop() - TL) > 0.5) scrollTo(TL, false);
+      prot('gehalten ' + Math.round(TL) + ' (Halter ' + HH + ')');
+    } else { TL = y; if (HH) halterKuerzen(); }
+  }
+  function halterKuerzen() {           // nur der Teil unter dem Fenster geht weg (die Rollposition bleibt)
+    var r = halter.getBoundingClientRect(), un = SC ? SC.getBoundingClientRect().bottom : (W.innerHeight || dokEl().clientHeight);
+    var sicht = Math.max(0, Math.min(HH, un - r.top));
+    if (sicht < HH) halterSetzen(sicht);
+  }
+  function ruheNachRollen() {          // der Teil des Halters unter dem Fenster geht weg (die Rollposition bleibt)
+    TL = scrollTop(); protN.roll++;
+    if (HH) halterKuerzen();
+  }
+  function dichtPruefen(warum) {
+    if (!AKT) return;
+    var hh = HH; halterSetzen(0);
+    var vor = wrap.getAttribute('data-l-dicht') || '', u = function () { return Math.round(maxRoll()); }, stufe = '';
+    wrap.removeAttribute('data-l-dicht');
+    var ueber = u();
+    if (ueber > 0 && ueber <= DICHT_MAX) {
+      wrap.setAttribute('data-l-dicht', '1'); if (u() > 0) { wrap.setAttribute('data-l-dicht', '2'); if (u() > 0) wrap.removeAttribute('data-l-dicht'); else stufe = '2'; } else stufe = '1';
+    }
+    if (hh) halterSetzen(hh);
+    if (stufe !== vor) { protN.dicht++; prot('dicht ' + (stufe || '0') + ' (' + warum + ', vorher ' + ueber + ' px)'); }
+  }
+  function pw(x) { var m = w('protW'); return (m && m[x]) || x; }
+  function prot(t) {
+    if (!PROT) return;
+    t = String(t).replace(/[A-Za-zÄÖÜäöüß]+/g, pw);
+    if (!protEl) { protEl = mk('div', 'l-protokoll'); protEl.setAttribute('aria-hidden', 'true'); wrap.appendChild(protEl); protEl.__z = []; }
+    protEl.__z.unshift(new Date().toISOString().slice(14, 22) + ' ' + t); protEl.__z.length = Math.min(protEl.__z.length, 6);
+    protEl.textContent = f('protKopf', protN.roll, protN.hoehe, protN.klemm, protN.vh, protN.dicht) +
+      '\n' + f('protZeile', Math.round(scrollTop()), Math.round(maxRoll()), dokEl().clientHeight, HH) + '\n' + protEl.__z.join('\n');
+  }
+  if (HULL) {
+    vhSetzen('start');
+    var ruheRO = W.ResizeObserver ? new W.ResizeObserver(function () { protN.hoehe++; ruheNachLayout(); prot('Größe'); }) : null;
+    if (ruheRO) ruheRO.observe(main);
+    W.addEventListener('resize', function () { var b = Math.floor(dokEl().clientWidth || 0), neuB = b !== VB; if (vhSetzen('Fenster') || neuB) dichtPruefen('Fenster'); ruheNachLayout(); }, { passive: true });
+    W.addEventListener('scroll', function () { ruheNachRollen(); if (PROT) prot('rollt'); }, { passive: true });
+    try { if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { dichtPruefen('Schriften'); }); } catch (e) {}
+  }
   geh(startSeite, startAb && startAb !== 'text' ? startAb : null, { still: true });
   if (APPO) { fpVoll(); anApp({ digiBereit: { nb: ID, version: root.getAttribute('data-nbrw-v') || (W.DIGICHEMJN && W.DIGICHEMJN.v) || '', kapitel: N, protokoll: 1 } }); }
   // Runde 5 (29.11.2026): in der App meldet der Leser, dass er {digiVorschlagStart} versteht — die App zeigt dann ihren Stift
   // auch im Lesemodus, und der eigene Knopf „Vorschlag machen“ im Kopf entfällt (ein Vorschlagsweg). Ohne App (Download, Lab,
   // IDE) gibt es weder Meldung noch Knopf: dort kommt nie {digiVorschlagAn: true}, es gibt keinen Server.
   if (APPO && AUSW) { anApp({ digiVorschlagStartOk: true, zurueck: true }); STARTOK = true; malKopf(); }   // R28 C: kennt den Weg „zurück“
+
   wrap.setAttribute('data-bereit', '1');
 
   // Lab später doch da (ein Frontend, das unsere Widgets spät zeichnet): der Leser tritt zurück
@@ -2685,7 +2795,7 @@
   [1500, 4000].forEach(function (t) { W.setTimeout(back, t); });
   var api = {
     v: V, id: ID, root: root, wrap: wrap, geh: geh, seite: function () { return AKT && AKT.id; }, einstellungen: function () { return JSON.parse(JSON.stringify(ST)); },
-    lang: function () { return lg; }, schrift: function (n) { if (n != null) setSchrift(n, true); return ST.schrift; }, oeffne: oeffne, schliesse: schliesse,
+    lang: function () { return lg; }, oeffne: oeffne, schliesse: schliesse,
     gate: gate, kapOffen: kapOffen, tasks: function () { return tasks.map(function (t) { return { kind: t.kind, key: t.key, kap: t.kap + 1, st: t.el.getAttribute('data-st') }; }); },
     abb: function () { return ABB.length; }, ort: function () { return ORT; },
     tafel: function (figId) {     // Stufe 3 (Tests): Zustand einer Tafel und wo ihre Griffe liegen

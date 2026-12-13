@@ -514,6 +514,9 @@ nb["metadata"]["digichemjn"] = {"id": _NB_ID_EARLY, "class": "nbid-" + _NB_ID_EA
 from katalog import notebook as _kat
 _KAT = _kat("chapters"); assert _KAT["id"] == _NB_ID_EARLY, "set_notebook-id ≠ Bau-id"
 nb["metadata"]["digichemjn"].update(thema=_KAT["thema"], kurse=_KAT["kurse"])
+# Runde 12 (12.12.2026, Sase): der Katalog-Titel als eigenes Feld (das Deckblatt behält seinen Platzhalter); der Server zeigt ihn
+if _KAT.get("katalog_titel"):
+    nb["metadata"]["digichemjn"].update(katalog_titel=_KAT["katalog_titel"], katalog_titel_de=_KAT.get("katalog_titel_de") or _KAT["katalog_titel"])
 # Runde 6 (29.11.2026, Sase): Lizenz CC BY-SA 4.0 für Texte, Abbildungen und Code — auch in den Metadaten der .ipynb (wie META im Toolkit)
 nb["metadata"]["license"] = {"name": "CC BY-SA 4.0", "spdx": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/",
                              "scope": "text, figures and code of this notebook"}

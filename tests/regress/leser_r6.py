@@ -7,7 +7,8 @@ Test erzeugt, keine Datei in dist/):
   P2 Quellen rechts angepinnt: die Randnotiz „Quelle“ steht rechts neben ihrem Absatz, Oberkante höchstens 12 px daneben
   P3 Stand jeder Übung im Inhaltsverzeichnis (Kreis/Haken bei „Übung 1“ und „Programmieraufgabe 1“)
   P4 Kopf der App: auf {digiKopfApp} blendet der Leser seinen Kopf aus und antwortet {digiKopfAppOk}
-  P5 Knöpfe im Kopf der App: {digiLeserOeffne} 'suche' und 'aa' öffnen das Blatt, 'inhalt' klappt das Verzeichnis ein und wieder auf
+  P5 Knöpfe im Kopf der App: {digiLeserOeffne} 'suche' öffnet das Blatt; 'inhalt' lässt das Verzeichnis stehen (Stufe 7: kein Einklappen mehr);
+     'aa' öffnet nichts mehr (Runde 12, Sase 12.12.: „Aa“ ganz weg)
   P6 nichts läuft über: Wörter nur für Screenreader (.l-sr, .l-wort) laufen in keinem Kasten über
   P7 Handy (390 px): die Abbildung geht von Rand zu Rand
   P8 kein „Kapitel 1 von 5“ sichtbar (Kopf, über dem Titel)
@@ -84,7 +85,7 @@ def main():
                 vis = "() => { const n = document.querySelector('.l-inhalt'); return !!n && getComputedStyle(n).display !== 'none' }"
                 a0 = f.evaluate(vis); pg.evaluate("() => an({digiLeserOeffne: 'inhalt'})"); pg.wait_for_timeout(400); a1 = f.evaluate(vis)
                 pg.evaluate("() => an({digiLeserOeffne: 'inhalt'})"); pg.wait_for_timeout(400); a2 = f.evaluate(vis)
-                blatt["inhalt"] = a0 and not a1 and a2
+                blatt["inhalt"] = a0 and a1 and a2          # Stufe 7: 'inhalt' tut nichts mehr, das Verzeichnis bleibt
             ctx.close()
         ctx, pg, f, fe = oeffnen(390, 844)
         f.evaluate("() => { const a = [...document.querySelectorAll('.l-seite')].find(x => x.offsetParent).querySelector('.l-abb'); a && a.scrollIntoView({block: 'center'}); }"); pg.wait_for_timeout(400)
@@ -94,7 +95,7 @@ def main():
     row("P2", all(g["quelle"] and g["quelle"]["dx"] > 0 and abs(g["quelle"]["dy"]) <= 12 for g in G), "Quelle neben ihrem Absatz (dx, dy) " + ", ".join("%d: %s" % (g["W"], g["quelle"]) for g in G))
     row("P3", all(g["stand"] and all(g["stand"]) for g in G), "Stand im Inhaltsverzeichnis " + str(G[0]["stand"]))
     row("P4", all(g["ok"] and not g["kopf"] for g in G), "Antwort digiKopfAppOk %s, Kopf des Lesers sichtbar %s" % ([g["ok"] for g in G], [g["kopf"] for g in G]))
-    row("P5", all(blatt.values()), "Knöpfe " + str(blatt))
+    row("P5", blatt.get("suche") and blatt.get("inhalt") and blatt.get("aa") is False, "Knöpfe " + str(blatt))   # Runde 12: aa = False erwartet
     row("P6", all(g["ueber"] == 0 for g in G + [hg]), "überlaufende Screenreader-Wörter " + str([g["ueber"] for g in G + [hg]]))
     row("P7", bool(hg["abb"]) and hg["abb"][0] <= 0 and hg["abb"][1] >= hg["W"], "Handy Abbildung %s von %d" % (hg["abb"], hg["W"]))
     row("P8", all(g["kap"] == 0 for g in G + [hg]), "„Kapitel n von m“ sichtbar " + str([g["kap"] for g in G + [hg]]))

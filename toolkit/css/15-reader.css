@@ -27,9 +27,6 @@
 @supports (height:100dvh){.nbrw.l-app{--l-vh:100dvh}}
 @media (prefers-color-scheme:light){.nbrw.l-app:not([data-nbrw-theme=dark]){--code:#fbfbfc;--hl-k:#5d3fd0;--hl-s:#0b6b5d;--hl-n:#9a4a08;--hl-f:#1f53cc}}
 .nbrw.l-app[data-nbrw-theme=light]{--code:#fbfbfc;--hl-k:#5d3fd0;--hl-s:#0b6b5d;--hl-n:#9a4a08;--hl-f:#1f53cc}
-.nbrw.l-app[data-schrift="1"]{--l-lese:18px;--l-lead:21px;--l-k:.95}
-.nbrw.l-app[data-schrift="3"]{--l-lese:22px;--l-lead:25px;--l-k:1.06}
-.nbrw.l-app[data-schrift="4"]{--l-lese:25px;--l-lead:28px;--l-k:1.14}
 .nbrw.l-app[data-host=ausgabe]{height:var(--nbrw-h,720px);min-height:0;overflow:auto;overscroll-behavior:contain;--l-vh:var(--nbrw-h,720px);
   border:1px solid var(--linie);border-radius:var(--r3)}
 .nbrw.l-app *,.nbrw.l-app *::before,.nbrw.l-app *::after{box-sizing:border-box}
@@ -97,7 +94,6 @@ body.l-body{margin:0;background:var(--grund,#101318)}
 .nbrw.l-app .l-titel-t{font:500 21px/1.2 var(--f-titel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .nbrw.l-app .l-titel small{font:500 var(--s-xs)/1 var(--f-text);color:var(--ink-2);white-space:nowrap;flex:none}
 .nbrw.l-app .l-rechts{display:flex;align-items:center;gap:4px;flex:none}
-.nbrw.l-app .l-aa-z{font:600 19px/1 var(--f-titel);letter-spacing:-.02em}
 .nbrw.l-app .l-lesefort{position:absolute;left:0;bottom:-1px;height:2px;background:var(--ink-2);width:0}
 
 /* ---------------------------------------------------------------- Raster, Inhaltsverzeichnis */
@@ -403,14 +399,6 @@ body.l-body{margin:0;background:var(--grund,#101318)}
 .nbrw.l-app .l-aa .l-zeile:first-child{border-top:0;padding-top:4px}
 .nbrw.l-app .l-aa .l-zeile>b{display:block;font:600 var(--s-ui)/1.3 var(--f-text);margin-bottom:10px}
 .nbrw.l-app .l-erkl{font:400 var(--s-xs)/1.45 var(--f-text);color:var(--ink-2);margin:-4px 0 12px}
-.nbrw.l-app .l-groesse{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px}
-.nbrw.l-app .l-groesse button{height:48px;border-radius:var(--r1);border:1px solid var(--linie-stark);background:transparent;font-family:var(--f-titel);color:var(--ink)}
-.nbrw.l-app .l-groesse button:hover{background:var(--flaeche-2)}
-.nbrw.l-app .l-groesse .l-klein{font-size:16px}.nbrw.l-app .l-groesse .l-gross{font-size:25px}
-.nbrw.l-app .l-stufen{display:flex;gap:8px;justify-content:center}
-.nbrw.l-app .l-stufen i{width:10px;height:10px;border-radius:50%;background:var(--flaeche-3);border:1px solid var(--rand)}
-.nbrw.l-app .l-stufen i.l-an{background:var(--ink);border-color:var(--ink)}
-.nbrw.l-app .l-groesse-t{text-align:center;font:500 var(--s-xs)/1 var(--f-text);color:var(--ink-2);margin-top:10px}
 .nbrw.l-app .l-knopf-reihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .nbrw.l-app .l-pcode{margin:8px 0;padding:12px;border-radius:var(--r1);background:var(--flaeche-2);font:400 var(--s-xs)/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-all;user-select:all}
 .nbrw.l-app .l-eingabe{display:block;width:100%;height:48px;margin:10px 0 8px;padding:0 14px;border-radius:var(--r2);border:1px solid var(--rand);background:var(--flaeche-2);color:var(--ink);font:400 var(--s-ui)/1 var(--f-mono)}
@@ -431,9 +419,6 @@ body.l-body{margin:0;background:var(--grund,#101318)}
 /* ---------------------------------------------------------------- Handy (bis 760 px): Kopf schlank, Bedienung unten im Daumenbereich */
 @media (max-width:760px){
   .nbrw.l-app{--kopf:56px;--l-lese:19px;--l-lead:21px}
-  .nbrw.l-app[data-schrift="1"]{--l-lese:17px;--l-lead:19px}
-  .nbrw.l-app[data-schrift="3"]{--l-lese:21px;--l-lead:23px}
-  .nbrw.l-app[data-schrift="4"]{--l-lese:23px;--l-lead:25px}
   .nbrw.l-app .l-kopf{padding:0 12px 0 4px;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .nbrw.l-app .l-rechts,.nbrw.l-app .l-nur-breit{display:none!important}
   .nbrw.l-app .l-zurueck .l-wort{display:none}
@@ -487,7 +472,6 @@ body.l-body{margin:0;background:var(--grund,#101318)}
     font:500 var(--s-xs)/1 var(--f-text)}
   .nbrw.l-app .l-ub[aria-expanded=true]{color:var(--ink);background:var(--flaeche-2)}
   .nbrw.l-app .l-ub .l-ic{width:22px;height:22px}
-  .nbrw.l-app .l-ub .l-aa-z{font-size:21px;line-height:22px}
   /* Blätter von unten mit Griff */
   .nbrw.l-app .l-blatt,.nbrw.l-app .l-blatt-inhalt,.nbrw.l-app .l-blatt-suche,.nbrw.l-app .l-blatt-aa{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:88vh;
     border-radius:var(--r3) var(--r3) 0 0;border-bottom:0;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}

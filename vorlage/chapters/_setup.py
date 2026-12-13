@@ -10,6 +10,8 @@ set_metadata(
     thema="vorlage.vorlage",                # E39a: Katalog-Schlüssel bereich.thema (eindeutig)
     kurse=[],                   # ("<HS> · <Vorlesung>", "<platz>"), …
     title="Notebook title",
+    katalog_titel="Template for your own notebooks",   # Runde 12: nur die Vorlage selbst — in deiner Kopie diese zwei Zeilen löschen
+    katalog_titel_de="Vorlage für eigene Notebooks",   #   (dann gilt im Katalog der Titel des Deckblatts)
     subtitle="Series, section (placeholder)",
     authors=["… enter the authors …"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
