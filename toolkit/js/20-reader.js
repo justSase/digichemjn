@@ -64,7 +64,7 @@
       protW: { start: 'Start', nach: 'später', Fenster: 'Fenster', Schriften: 'Schriften', seite: 'Seite', rollt: 'rollt', 'Größe': 'Größe', gehalten: 'gehalten', dicht: 'dicht', vorher: 'vorher', Halter: 'Halter' },
       ende: 'Kapitelende', fazit: 'Fazit und Glossar', quellen: 'Quellen und Lizenz', einf: 'Über dieses Notebook', einfK: 'Bevor es losgeht',
       amEnde: 'Am Ende', anhang: 'Anhang', fertigVon: 'von %d Kapiteln fertig', geloestVon: '%d von %d Aufgaben gelöst',
-      lokal: 'Ohne Konto bleibt dein Fortschritt in diesem Browser.', fertig: 'fertig', zu: 'noch zu', hier: 'hier bist du',
+      lokal: 'Ohne Konto bleibt dein Fortschritt in diesem Browser.', gastHin: 'Prüfen und Fortschritt mit Konto', nurAusf: 'Ausführen', fertig: 'fertig', zu: 'noch zu', hier: 'hier bist du',
       zuT: 'Öffnet sich nach der Übung in Kapitel %d', zuTc: 'Öffnet sich nach der Programmieraufgabe in Kapitel %d',
       schliessen: 'Schließen', merksatz: 'Merksatz', achtung: 'Achtung', begriffe: 'Begriffe', hinweisK: 'Gut zu wissen',
       quelle: 'Quelle %s', glossar: 'Glossar', glossarT: 'Erklärung im Glossar',
@@ -171,7 +171,7 @@
       protW: { start: 'start', nach: 'later', Fenster: 'window', Schriften: 'fonts', seite: 'page', rollt: 'scrolls', 'Größe': 'size', gehalten: 'held', dicht: 'dense', vorher: 'before', Halter: 'holder' },
       ende: 'End of chapter', fazit: 'Summary and glossary', quellen: 'Sources and licence', einf: 'About this notebook', einfK: 'Before you start',
       amEnde: 'At the end', anhang: 'Appendix', fertigVon: 'of %d chapters done', geloestVon: '%d of %d exercises solved',
-      lokal: 'Without an account your progress stays in this browser.', fertig: 'done', zu: 'still locked', hier: 'you are here',
+      lokal: 'Without an account your progress stays in this browser.', gastHin: 'Checking and progress with an account', nurAusf: 'Run', fertig: 'done', zu: 'still locked', hier: 'you are here',
       zuT: 'Opens after the exercise in chapter %d', zuTc: 'Opens after the coding exercise in chapter %d',
       schliessen: 'Close', merksatz: 'Key point', achtung: 'Watch out', begriffe: 'Terms', hinweisK: 'Good to know',
       quelle: 'Source %s', glossar: 'Glossary', glossarT: 'Explanation in the glossary',
@@ -378,11 +378,18 @@
   gsave('digi.lesen.schrift', null);
   if (APPL && 'schrift' in APPL) { delete APPL.schrift; try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify(APPL)); } catch (e) {} }
   if (APPL && APPO) { ST.app = true; uebernehme(APPL, false); }
+  // Stufe 9e (17.12.2026, Sase): GAST. Öffentlich: lesen, „Lösung zeigen“, im Browser ausführen, herunterladen; nichts geht an den Server.
+  // Ohne Konto keine automatische Prüfung, kein Fortschritt, keine Kapitelsperre; dort steht je eine Zeile mit Link zur Registrierung der
+  // Webseite (/app#registrieren). Gast ist: in der Webseite {digiLernen} mit konto:false (gemerkt gegen Flackern), allein lesen.html über
+  // das Netz (ohne Rahmen der Webseite). Wie bisher (mit allem): {digiLernen} ohne konto (ältere Webseite) oder konto:true, am PC selbst
+  // (localhost), offline (file:) und in Jupyter/VS Code (keine Hülle).
+  function lokal() { try { return W.location.protocol === 'file:' || /^(localhost|127(\.\d{1,3}){3}|\[::1\])$/.test(W.location.hostname); } catch (e) { return true; } }
+  var GAST = HULL && (APPO ? !!(APPL && APPL.konto === false) : !lokal());
   function uebernehme(o, merken) {
     if (typeof o.rechnen === 'boolean') ST.rechnen = o.rechnen;
     if (typeof o.code === 'boolean') ST.code = o.code;
     if (LV.indexOf(o.genauigkeit) >= 0) ST.genauigkeit = o.genauigkeit;
-    if (merken) { try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify({ rechnen: ST.rechnen, code: ST.code, genauigkeit: ST.genauigkeit })); } catch (e) {} }
+    if (merken) { try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify({ rechnen: ST.rechnen, code: ST.code, genauigkeit: ST.genauigkeit, konto: !GAST })); } catch (e) {} }
   }
   function diffLv() { return ST.genauigkeit; }
 
@@ -406,6 +413,7 @@
   root.parentNode.insertBefore(wrap, root);
   root.style.setProperty('display', 'none', 'important');
   if (HULL) D.body.classList.add('l-body');
+  if (GAST) wrap.setAttribute('data-l-gast', '');
   // Stufe 3: „Vorschlag machen“ (23-auswahl.js) — der Knopf erscheint erst, wenn die App ein Konto meldet
   var AUSW = W.__nbAuswahl ? W.__nbAuswahl.neu({ D: D, W: W, wrap: wrap, ID: ID, mk: mk, esc: esc, txt: txt, w: function (k) { return w(k); }, lang: function () { return lg; },
     btn: function (c, h, fn, t) { return btn(c, h, fn, t); }, anApp: function (m) { anApp(m); },
@@ -1202,6 +1210,7 @@
     return ['anders', w('fAnders')];
   }
   function pille(st, kind) {
+    if (GAST) return '';
     var cls = st === 'solved' ? 'ok' : st === 'skipped' ? 'warn' : '', h;
     if (st === 'solved') h = ic('haken') + esc(w('geloest'));
     else if (st === 'skipped') h = esc(w('ueberspr'));
@@ -1279,7 +1288,7 @@
     t.kb = btn('l-knopf l-leise nbrw-skipbtn', esc(w('ueberspringen')), function () { ueberspringe(t, true); }); akt.appendChild(t.kb);
     t.sb = btn('l-knopf l-leise nbrw-solbtn', esc(w('loesung')), function () { loesungKlick(t); }); akt.appendChild(t.sb);
     t.sz = mk('span', 'l-sol-zu', w('erstHinweise'));     // 10.12.2026 (Sase, Runde 7): an der Stelle des Knopfs, solange Hinweise fehlen
-    el.appendChild(akt);
+    el.appendChild(akt); el.appendChild(gastZeile());
     t.fb = el.querySelector('.nbrw-fb') || mk('span', 'nbrw-fb'); t.fb.className = 'nbrw-fb l-sr';
     t.rueck = mk('div', 'l-rueck'); t.rueck.setAttribute('role', 'status'); t.rueck.setAttribute('aria-live', 'polite'); t.rueck.hidden = true;
     el.appendChild(t.rueck); el.appendChild(t.fb);
@@ -1308,6 +1317,13 @@
     t.fb.textContent = (art === 'ok' ? '\u2713 ' : '') + titel + (satz ? ' ' + plain(satz) : '');
     if (art === 'ok') t.fb.setAttribute('data-ok', '1'); else if (art === 'no') t.fb.setAttribute('data-ok', '0'); else t.fb.removeAttribute('data-ok');
   }
+  function gastZeile() {      // Stufe 9e: eine Zeile, ein Link (die Seite oben wechselt zur Webseite, Teil Registrieren)
+    // Ohne Rahmen ein normaler Link; im Rahmen der Webseite springt er nicht (der Rahmen bleibt dicht), sondern meldet {digiKonto:'registrieren'}
+    // an die Webseite (nur an ihre Herkunft) — sie entscheidet, wohin es geht.
+    var p = mk('p', 'l-gast-hin'), a = mk('a', '', w('gastHin') + ' \u203a'); a.href = '/app#registrieren'; a.target = '_top'; p.appendChild(a);
+    a.addEventListener('click', function (e) { var rahmen = true; try { rahmen = W.top !== W; } catch (x) {} if (!rahmen) return; e.preventDefault(); anApp({ digiKonto: 'registrieren' }); });
+    return p;
+  }
   function naechsterKnopf(t) {
     var box = mk('div', 'l-aktionen');
     var ni = t.kap + 1;
@@ -1317,7 +1333,7 @@
     return box;
   }
   function pruefe(t) {
-    if (t.el.getAttribute('data-st') === 'locked') return;
+    if (GAST || t.el.getAttribute('data-st') === 'locked') return;       // Stufe 9e: Prüfen nur mit Konto
     zeitStart(t);
     var a = t.a || {}, ok, was = stOf(t);
     if (a.c != null) {
@@ -1418,7 +1434,7 @@
     t.sbox.innerHTML = '';
     if (t.sol) {
       var LD = loesungDaten(t), lt = loesungText(t);
-      t.sbox.appendChild(mkh('div', 'l-rueck l-sol', ic('auge') + '<div><b>' + esc(f('loesungIst', lt)) + '</b>' + (LD && LD.intro ? '<p>' + LD.intro + '</p>' : '') + (s !== 'solved' ? '<p>' + esc(w('loesungZaehlt')) + '</p>' : '') + '</div>'));
+      t.sbox.appendChild(mkh('div', 'l-rueck l-sol', ic('auge') + '<div><b>' + esc(f('loesungIst', lt)) + '</b>' + (LD && LD.intro ? '<p>' + LD.intro + '</p>' : '') + (s !== 'solved' && !GAST ? '<p>' + esc(w('loesungZaehlt')) + '</p>' : '') + '</div>'));
       t.sbox.setAttribute('tabindex', '-1');
     }
     t.sbox.hidden = !t.sol;
@@ -1510,7 +1526,7 @@
     t.kb = btn('l-knopf l-leise nbrw-skipbtn', esc(w('ueberspringen')), function () { ueberspringe(t, true); }); akt.appendChild(t.kb);
     t.sb = btn('l-knopf l-leise nbrw-solbtn', esc(w('loesung')), function () { loesungKlick(t); }); akt.appendChild(t.sb);
     t.cb = btn('l-knopf l-leise', ic('kopie', 'l-k') + esc(w('kopieren')), function () { kopiere(t); }); t.cb.hidden = true; akt.appendChild(t.cb);
-    el.appendChild(akt);
+    el.appendChild(akt); el.appendChild(gastZeile());
     t.aus = mk('div', 'l-ausgabe'); t.aus.hidden = true; el.appendChild(t.aus);
     t.out = mk('pre', 'nbrw-out'); t.out.hidden = true;
     t.fb = el.querySelector('.nbrw-fb') || mk('span', 'nbrw-fb'); t.fb.className = 'nbrw-fb l-sr';
@@ -1525,6 +1541,7 @@
   }
   function malCode(t) {
     var s = t.el.getAttribute('data-st') || 'open', lk0 = s === 'locked';
+    var rl = ic('start', 'l-k') + esc(w(GAST ? 'nurAusf' : 'ausfuehren')); if (t.rb.__l !== rl) { t.rb.innerHTML = rl; t.rb.__l = rl; }   // Stufe 9e
     t.rb.disabled = lk0 || !!t.busy; t.ta.disabled = lk0; t.kb.disabled = lk0; t.sb.disabled = lk0;
     t.kb.hidden = s === 'solved' || s === 'skipped';
     t.sperr.hidden = !lk0;
@@ -1540,7 +1557,7 @@
     if (t.sol && LD && LD.code) {
       var box = mk('div', 'l-editor l-sanft-box'); box.appendChild(mkh('div', 'l-ek', '<span>' + ic('auge', 'l-k') + esc(w('loesung').replace(/ zeigen| solution/i, '') ) + '</span>'));
       box.appendChild(zeilenBox(LD.code.replace(/\s+$/, ''), false)); t.sbox.appendChild(box);
-      t.sbox.appendChild(mk('p', 'l-notiz-klein', w('loesungCode')));
+      if (!GAST) t.sbox.appendChild(mk('p', 'l-notiz-klein', w('loesungCode')));
     }
     t.sbox.hidden = !t.sol;
   }
@@ -1552,6 +1569,7 @@
   function said(t, s) { t.rs.textContent = s; }
   function ausgabe(t, txt0, err, pr) {
     t.aus.hidden = false; t.aus.innerHTML = '';
+    if (!pr) { t.aus.appendChild(mkh('div', 'l-ek', '<span>' + esc(w('ausgabe')) + '</span>')); t.out.textContent = txt0 || ''; t.out.hidden = !txt0; t.out.className = 'nbrw-out l-out' + (err ? ' l-err' : ''); t.aus.appendChild(t.out); return; }   // Stufe 9e: Gast
     var n = pr.filter(function (p) { return p[0] === true; }).length;
     var ek = mkh('div', 'l-ek', '<span>' + esc(w('ausgabe')) + '</span><span>' + esc(f('vonPr', n, pr.length)) + '</span>');
     t.aus.appendChild(ek);
@@ -1582,6 +1600,7 @@
         var ns = P.globals.get('dict')();
         var fnName = t.cname || '';
         return P.runPythonAsync(src, { globals: ns }).then(function () {
+          if (GAST) { ausgabe(t, buf.join('\n'), false, null); said(t, w('pyFertig')); return; }   // Stufe 9e: ohne Konto keine Prüfung
           var hat = null;
           if (fnName && /^[A-Za-z_]\w*$/.test(fnName)) { try { var o = ns.get(fnName); hat = !!o && (typeof o === 'function' || (o.type && /function|builtin/.test(String(o.type)))); if (o && o.destroy) o.destroy(); } catch (x) { hat = false; } }
           if (!chk) {
@@ -1605,6 +1624,7 @@
           });
         }, function (e) {
           var m = trim(e && e.message), typ = (/(\w+(?:Error|Exception))/.exec(m) || [])[1] || 'Fehler';
+          if (GAST) { ausgabe(t, (buf.length ? buf.join('\n') + '\n' : '') + m, true, null); said(t, ''); return; }
           ausgabe(t, (buf.length ? buf.join('\n') + '\n' : '') + m, true, [[false, w('prLaeuftNicht'), typ]].concat(t.cname ? [[null, f('prFn', t.cname), w('prNicht')]] : []).concat(chk ? [[null, w('prErg'), w('prNicht')]] : []));
           zaehle(t, typ, false);
           said(t, '');
@@ -1842,7 +1862,7 @@
   // (behauptete bisher: jede Antwort — auch eine falsche — öffnet das nächste Kapitel, DONE = solved|wrong|skipped)
   var FREI = { solved: 1, skipped: 1 };
   function torOffen(t) { return t.kind === 'calc' ? !!FREI[stOf(t)] : !!DONE[stOf(t)]; }
-  function kapOffen(i) { var kc = KS[i]; if (!kc) return true; var t = torKey(kc); return !t || torOffen(t); }
+  function kapOffen(i) { if (GAST) return true; var kc = KS[i]; if (!kc) return true; var t = torKey(kc); return !t || torOffen(t); }
   // R7 (23.11.2026): ein Kapitel ohne Rechenaufgabe zählt nicht mehr von selbst als fertig (ML zeigte beim ersten Öffnen
   // „13 von 13 Kapiteln fertig“). Reihenfolge: Aufgabe der Route (wie bisher, wie im Lab) → sonst alle Programmieraufgaben des
   // Kapitels (wenn „Programmieren“ an ist) → sonst gelesen (Kapitelende im Bild oder zum nächsten Kapitel weitergeblättert).
@@ -1858,7 +1878,7 @@
   // (behauptete bisher, R7: nur die Aufgabe der Route zählt, eine falsche Antwort machte das Kapitel fertig, nur lesen = nie fertig)
   var FERTIG = { solved: 1, skipped: 1 };
   function kapFertig(i) {
-    if (!kapOffen(i)) return false;
+    if (GAST || !kapOffen(i)) return false;
     var ts = tasks.filter(function (x) { return x.kap === i && ((x.kind === 'calc' && ST.rechnen) || (x.kind === 'code' && ST.code)); });
     if (ts.length) return ts.every(function (x) { return !!FERTIG[stOf(x)]; });
     return gelesen(i);
@@ -1929,11 +1949,11 @@
     return parts;
   }
   function malEnde(kc) {
-    var e = kc.ende, r = route(), nx = KS[kc.i + 1];
+    var e = kc.ende, r = GAST ? null : route(), nx = KS[kc.i + 1];
     var tCalc = tasks.filter(function (t) { return t.kap === kc.i && t.kind === 'calc'; })[0], tCode = tasks.filter(function (t) { return t.kap === kc.i && t.kind === 'code'; })[0];
     var haupt = r === 'calc' ? tCalc : r === 'code' ? tCode : null;
     var fertig = !r || !haupt || torOffen(haupt), ueb = haupt && stOf(haupt) === 'skipped', fal = haupt && stOf(haupt) === 'wrong';
-    var sig = [r, haupt ? stOf(haupt) : '', tCode ? stOf(tCode) : '', nx ? kapOffen(nx.i) : '', lg].join('|');
+    var sig = [r, haupt ? stOf(haupt) : '', tCode ? stOf(tCode) : '', nx ? kapOffen(nx.i) : '', lg, GAST].join('|');
     if (e.__sig === sig) return; e.__sig = sig;
     e.innerHTML = '';
     if (fertig && r) {
@@ -2023,6 +2043,7 @@
   // Stufe 3 (28.11.2026, Sase): DER FORTSCHRITT ALS RING um die Nummer des Kapitels — Anteil der Aufgaben der Einstellung, die gelöst
   // oder übersprungen sind (Rechnen und/oder Programmieren); ein Kapitel ohne solche Aufgabe: gelesen = voll. Voll = fertig (Haken).
   function kapAnteil(i) {
+    if (GAST) return 0;
     var ts = tasks.filter(function (x) { return x.kap === i && ((x.kind === 'calc' && ST.rechnen) || (x.kind === 'code' && ST.code)); });
     if (!ts.length) return gelesen(i) ? 1 : 0;
     return ts.filter(function (x) { return !!FERTIG[stOf(x)]; }).length / ts.length;
@@ -2076,6 +2097,7 @@
     nav.appendChild(mk('h2', 'l-inhalt-h', w('inhalt')));
     nav.appendChild(tocListe(true));
     var z = zaehlen(), fu = mk('div', 'l-inhalt-fuss');
+    if (GAST) { fu.appendChild(gastZeile()); nav.appendChild(fu); spy(); return; }   // Stufe 9e: kein Fortschritt, keine Sperre
     // R9: Kapitel zählen auch bei „nur lesen“ (gelesen), wie in der App; die Zeile „gelöst“ nur, wenn Aufgaben an sind
     fu.appendChild(mkh('p', 'l-fort', '<b>' + z.nf + '</b> <span>' + esc(f('fertigVon', N)) + '</span>'));
     fu.appendChild(balken(z));
@@ -2089,6 +2111,7 @@
   function abschnittVon(id) { var el = wrap.querySelector('[id="' + id + '"]'); return el; }
   function geh(id, abschnitt, o) {
     o = o || {};
+    if (typeof o.y !== 'number') HOLEN = null;      // Stufe 9e: ein anderer Sprung beendet das Nachholen der Rollhöhe
     var s = SB[id]; if (!s) s = SEITEN.filter(function (x) { return x.art === 'kapitel'; })[0] || SEITEN[0];
     if (!s) return;
     var neu = AKT !== s;
@@ -2098,7 +2121,8 @@
     W.requestAnimationFrame(function () {
       abbAlle(); if (neu) dichtPruefen('seite');
       var ziel = abschnitt ? s.el.querySelector('[data-abschnitt="' + abschnitt + '"]:not([hidden])') : null;
-      if (ziel && ziel.offsetParent !== null) zuEl(ziel, !neu && !o.still); else if (neu || o.oben) scrollTo(0, false);
+      if (typeof o.y === 'number') scrollTo(o.y, false);      // Stufe 9e: Rollhöhe vom letzten Mal
+      else if (ziel && ziel.offsetParent !== null) zuEl(ziel, !neu && !o.still); else if (neu || o.oben) scrollTo(0, false);
       if (o.fokus) { var h = ziel ? (ziel.querySelector('h2,h3,.l-frage') || ziel) : s.el.querySelector('h1'); if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} } }
       spy(); ortMerken(true, ziel && ziel.offsetParent !== null ? abschnitt : null);
     });
@@ -2114,6 +2138,10 @@
 
   // Lesestelle: Abschnitt im Blick (Scrollspy), Fortschrittslinie im Kopf, Ort merken + an die App melden
   var spyT = 0, ORT = jload('ort', null), ortT = 0, ortZuletzt = '';
+  // Stufe 9e: HOLEN = die Rollhöhe, die beim Öffnen wiederkommen soll (bis der Lesende selbst rollt, tippt oder klickt: NUTZER)
+  var HOLEN = null, NUTZER = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { D.addEventListener(ev, function () { NUTZER = true; }, { passive: true, capture: true }); });
+  W.addEventListener('pagehide', function () { ortMerken(true); });
   function aktAbschnitt() {
     if (!AKT) return null;
     var y = kopfH() + 40 + (SC ? SC.getBoundingClientRect().top : 0), best = null;
@@ -2138,11 +2166,11 @@
   function ortMerken(sofort, ab0) {
     if (!AKT) return;
     var a = aktAbschnitt(), ab = ab0 || (a ? a.getAttribute('data-abschnitt') : 'text');
-    var o = { seite: AKT.id, kapitel: AKT.art === 'kapitel' ? AKT.kap.nr : null, abschnitt: ab, zeit: now() };
+    var o = { seite: AKT.id, kapitel: AKT.art === 'kapitel' ? AKT.kap.nr : null, abschnitt: ab, zeit: now(), y: Math.round(HOLEN && !NUTZER && HOLEN.seite === AKT.id ? HOLEN.y : scrollTop()) };
     var sig = o.seite + '|' + o.abschnitt;
+    save('ort', JSON.stringify(o)); ORT = o;          // Stufe 9e: immer, mit Rollhöhe (zum Neuladen); nur in diesem Browser
     if (sig === ortZuletzt) return;
     ortZuletzt = sig;
-    save('ort', JSON.stringify(o)); ORT = o;
     W.clearTimeout(ortT);
     ortT = W.setTimeout(function () { anApp({ digiOrt: { nb: ID, version: root.getAttribute('data-nbrw-v') || (W.DIGICHEMJN && W.DIGICHEMJN.v) || '', kapitel: o.kapitel, seite: o.seite, abschnitt: o.abschnitt, titel: AKT ? AKT.titel : '', von: N } }); }, sofort ? 300 : 1000);
   }
@@ -2300,12 +2328,13 @@
       z3.appendChild(schalter(w('rechenA'), w('rechenAS'), ST.rechnen, function (v) { ST.rechnen = v; save('rechnen', v ? '1' : '0'); einstellungenNeu(); aaNeu(); }));
       z3.appendChild(schalter(w('progA'), w('progAS'), ST.code, function (v) { ST.code = v; save('code', v ? '1' : '0'); einstellungenNeu(); aaNeu(); }));
       bd.appendChild(z3);
-      var z4 = mk('div', 'l-zeile'); z4.appendChild(mk('b', '', w('genau'))); z4.appendChild(mk('p', 'l-erkl', w('genauS')));
+      if (GAST) bd.appendChild(gastZeile());   // Stufe 9e: Genauigkeit und Fortschritts-Code nur mit Konto
+      var z4 = mk('div', 'l-zeile'); if (GAST) z4.hidden = true; z4.appendChild(mk('b', '', w('genau'))); z4.appendChild(mk('p', 'l-erkl', w('genauS')));
       z4.appendChild(seg(w('genau'), LV.map(function (l) { return [l, w('lv')[l]]; }), ST.genauigkeit, function (v) { ST.genauigkeit = v; if (v === 'standard') del('diff'); else save('diff', v); einstellungenNeu(); aaNeu(); }));
       bd.appendChild(z4);
       var z5 = mk('div', 'l-zeile'); z5.appendChild(mk('b', '', w('sprache')));
       z5.appendChild(seg(w('sprache'), [['de', 'Deutsch'], ['en', 'English']], lg, function (v) { setLang(v, true); aaNeu(); })); bd.appendChild(z5);
-      var z6 = mk('div', 'l-zeile'); z6.appendChild(mk('b', '', w('fortschritt'))); z6.appendChild(mk('p', 'l-erkl', w('fortS')));
+      var z6 = mk('div', 'l-zeile'); if (GAST) z6.hidden = true; z6.appendChild(mk('b', '', w('fortschritt'))); z6.appendChild(mk('p', 'l-erkl', w('fortS')));
       var row = mk('div', 'l-knopf-reihe');
       row.appendChild(btn('l-knopf', esc(w('codeZeigen')), function () { pcCode().then(function (c) { CODEUI.code = c; CODEUI.msg = ''; }, function () { CODEUI.code = ''; CODEUI.msg = w('cInsec'); CODEUI.ok = false; }).then(aaNeu); }));
       z6.appendChild(row);
@@ -2329,7 +2358,7 @@
       }
       if (CODEUI.rmsg) z7.appendChild(mk('p', 'l-meldung l-ok', CODEUI.rmsg));
       bd.appendChild(z7);
-      bd.appendChild(mk('p', 'l-notiz-klein', w('konto')));
+      if (!GAST) bd.appendChild(mk('p', 'l-notiz-klein', w('konto')));
     }
     bd.appendChild(mk('p', 'l-notiz-klein l-nur-breit', w('tasten')));
     dlg.appendChild(bd);
@@ -2340,6 +2369,10 @@
     var bd = dlg.querySelector('.l-aa'), y = dlg.scrollTop; if (bd) bd.remove(); aaInhalt(dlg); dlg.scrollTop = y;
     var h = dlg.querySelector('h2'); if (h) h.textContent = w('aa');
     if (sel) { var x = dlg.querySelector(sel); if (x) x.focus(); }
+  }
+  function gastSetzen(b) {
+    b = !!b; if (b === GAST) return; GAST = b; wrap.toggleAttribute('data-l-gast', GAST);
+    KS.forEach(function (kc) { kc.ende.__sig = null; }); tasks.forEach(function (t) { t.sol = false; }); gate(); malToc(); if (OFFEN === 'aa') aaNeu();
   }
   function einstellungenNeu() { uebenSichtbar(); tasks.forEach(function (t) { malAufgabe(t); }); gate(); fpVoll(); }
 
@@ -2501,7 +2534,7 @@
     return out;
   }
   function fpSend(stand, voll) {
-    if (!APPO || (!Object.keys(stand).length && !voll)) return;
+    if (GAST || !APPO || (!Object.keys(stand).length && !voll)) return;
     anApp({ digiFortschritt: { nb: ID, version: root.getAttribute('data-nbrw-v') || (W.DIGICHEMJN && W.DIGICHEMJN.v) || '', stand: stand, voll: !!voll,
       gesamt: tasks.filter(function (t) { return (t.kind === 'calc' && ST.rechnen) || (t.kind === 'code' && ST.code); }).length } });
   }
@@ -2633,6 +2666,7 @@
     if (d.digiLernen && typeof d.digiLernen === 'object') {
       var L0 = d.digiLernen, war = ST.app;
       ST.app = true; ZURUECK = true;
+      gastSetzen(L0.konto === false);      // Stufe 9e: fehlt konto (ältere Webseite) = mit Konto
       uebernehme(L0, true);
       if (AUSW && 'vorschlag' in L0) { AUSW.setze(L0.vorschlag === true); malKopf(); }
       if (L0.thema === 'dark' || L0.thema === 'light') { thMsg = L0.thema; paint(); }
@@ -2778,8 +2812,19 @@
     W.addEventListener('scroll', function () { ruheNachRollen(); if (PROT) prot('rollt'); }, { passive: true });
     try { if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { dichtPruefen('Schriften'); }); } catch (e) {}
   }
-  geh(startSeite, startAb && startAb !== 'text' ? startAb : null, { still: true });
-  if (APPO) { fpVoll(); anApp({ digiBereit: { nb: ID, version: root.getAttribute('data-nbrw-v') || (W.DIGICHEMJN && W.DIGICHEMJN.v) || '', kapitel: N, protokoll: 1 } }); }
+  // Stufe 9e: Neuladen — gleiche Seite wie zuletzt, dazu ungefähr die gleiche Rollhöhe; spätes Layout (Schriften, Abbildungen) holt sie nach
+  if (ORT && ORT.seite === startSeite && typeof ORT.y === 'number' && ORT.y > 0) HOLEN = { seite: startSeite, y: ORT.y };
+  geh(startSeite, startAb && startAb !== 'text' ? startAb : null, HOLEN ? { still: true, y: HOLEN.y } : { still: true });
+  if (HOLEN) {
+    var holT = [150, 500, 1200, 2500].map(function (ms) { return W.setTimeout(function () {
+      if (!HOLEN || NUTZER || !AKT || AKT.id !== HOLEN.seite) return;
+      if (Math.abs(scrollTop() - HOLEN.y) > 4) scrollTo(HOLEN.y, false);
+      if (ms === 2500) { HOLEN = null; ortMerken(false); }
+    }, ms); });
+    try { if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (HOLEN && !NUTZER && AKT && AKT.id === HOLEN.seite) scrollTo(HOLEN.y, false); }); } catch (e) {}
+  }
+  // Stufe 9e: den ganzen Stand erst schicken, wenn klar ist, dass ein Konto da ist (sonst kommt er mit {digiLernen}, einstellungenNeu)
+  if (APPO) { if (APPL && APPL.konto === true) fpVoll(); anApp({ digiBereit: { nb: ID, version: root.getAttribute('data-nbrw-v') || (W.DIGICHEMJN && W.DIGICHEMJN.v) || '', kapitel: N, protokoll: 1 } }); }
   // Runde 5 (29.11.2026): in der App meldet der Leser, dass er {digiVorschlagStart} versteht — die App zeigt dann ihren Stift
   // auch im Lesemodus, und der eigene Knopf „Vorschlag machen“ im Kopf entfällt (ein Vorschlagsweg). Ohne App (Download, Lab,
   // IDE) gibt es weder Meldung noch Knopf: dort kommt nie {digiVorschlagAn: true}, es gibt keinen Server.

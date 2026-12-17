@@ -287,3 +287,12 @@
 /* 6. Protokoll für Sase (nur mit localStorage digi.lesen.protokoll = 1): ein kleiner Kasten unten rechts zählt, was sich am Seitenende bewegt */
 .nbrw.l-app .l-protokoll{position:fixed;right:8px;bottom:8px;z-index:60;max-width:min(92vw,420px);padding:8px 10px;border:1px solid var(--linie-stark);
   border-radius:var(--r2);background:var(--flaeche);color:var(--ink);font:500 12px/1.4 var(--f-mono,ui-monospace,monospace);white-space:pre-wrap;pointer-events:none}
+
+/* Stufe 9e (17.12.2026, Sase): Gast — kein „Prüfen“, kein „Überspringen“; je Übung eine Zeile mit Link zur Registrierung der Webseite */
+.nbrw .l-gast-hin{display:none}
+.nbrw.l-app[data-l-gast] .l-gast-hin{display:block;margin:12px 0 0;font:400 var(--s-xs)/1.5 var(--f-text);color:var(--ink-2)}
+.nbrw.l-app[data-l-gast] .l-gast-hin a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.nbrw.l-app[data-l-gast] .l-gast-hin a:hover{color:var(--ink)}
+.nbrw.l-app[data-l-gast] .l-inhalt-fuss .l-gast-hin{margin:0}
+.nbrw.l-app[data-l-gast] .l-aa > .l-gast-hin{margin:0 0 14px}
+.nbrw[data-l-gast] .nbrw-check,.nbrw[data-l-gast] .nbrw-skipbtn,.nbrw[data-l-gast] .l-pille-platz:empty,.nbrw[data-l-gast] .l-unter-a .l-toc-st{display:none!important}
