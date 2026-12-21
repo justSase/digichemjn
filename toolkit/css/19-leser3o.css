@@ -295,4 +295,8 @@
 .nbrw.l-app[data-l-gast] .l-gast-hin a:hover{color:var(--ink)}
 .nbrw.l-app[data-l-gast] .l-inhalt-fuss .l-gast-hin{margin:0}
 .nbrw.l-app[data-l-gast] .l-aa > .l-gast-hin{margin:0 0 14px}
-.nbrw[data-l-gast] .nbrw-check,.nbrw[data-l-gast] .nbrw-skipbtn,.nbrw[data-l-gast] .l-pille-platz:empty,.nbrw[data-l-gast] .l-unter-a .l-toc-st{display:none!important}
+.nbrw[data-l-gast] .nbrw-skipbtn,.nbrw[data-l-gast] .l-pille-platz:empty,.nbrw[data-l-gast] .l-unter-a .l-toc-st{display:none!important}
+/* Stufe 9g (20.12.2026): Gäste prüfen wieder; die Zeile steht einmal je Notebook, unten im Inhalt. Am PC bleibt sie unten in der
+   Leiste stehen, auch wenn das Inhaltsverzeichnis rollt (ohne Ausblenden am Rand, damit sie lesbar bleibt). */
+.nbrw.l-app[data-l-gast] .l-inhalt{-webkit-mask-image:none;mask-image:none;padding-bottom:0!important}
+.nbrw.l-app[data-l-gast] .l-inhalt .l-gast-fuss{position:sticky;bottom:0;margin-top:auto;padding:12px 8px 14px;background:var(--grund);border-top:1px solid var(--linie);z-index:1}

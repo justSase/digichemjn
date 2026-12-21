@@ -29,9 +29,13 @@
 
   // ---------------------------------------------------------------- Speicher
   var K = 'digichemjn.' + (ID || 'nb') + '.reader';
-  function load(k, d) { try { var v = W.localStorage.getItem(K + '.' + k); return v == null ? d : v; } catch (e) { return d; } }
-  function save(k, v) { try { W.localStorage.setItem(K + '.' + k, String(v)); } catch (e) {} if (/^(task|code|hint|dset|zahl)\./.test(k)) fpSoon(); }
-  function del(k) { try { W.localStorage.removeItem(K + '.' + k); } catch (e) {} if (/^(task|code|hint|dset|zahl)\./.test(k)) fpSoon(); }
+  // Stufe 9g (20.12.2026, Sase): Gäste prüfen im Browser; Ergebnis, Hinweise, Eingaben und „gelesen“ bleiben nur bis zum Neuladen
+  // (MEM, nicht localStorage). Die Lesestelle (ort), eigener Code (src) und Einstellungen bleiben im Browser wie bisher.
+  var MEM = null;
+  function nurSpeicher(k) { return !!MEM && /^(task|code|hint|dset|zahl|eingabe|gelesen)\./.test(k); }
+  function load(k, d) { if (nurSpeicher(k)) return k in MEM ? MEM[k] : d; try { var v = W.localStorage.getItem(K + '.' + k); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { if (nurSpeicher(k)) { MEM[k] = String(v); fpSoon(); return; } try { W.localStorage.setItem(K + '.' + k, String(v)); } catch (e) {} if (/^(task|code|hint|dset|zahl)\./.test(k)) fpSoon(); }
+  function del(k) { if (nurSpeicher(k)) { delete MEM[k]; fpSoon(); return; } try { W.localStorage.removeItem(K + '.' + k); } catch (e) {} if (/^(task|code|hint|dset|zahl)\./.test(k)) fpSoon(); }
   function gload(k, d) { try { var v = W.localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
   function gsave(k, v) { try { if (v == null) W.localStorage.removeItem(k); else W.localStorage.setItem(k, String(v)); } catch (e) {} }
   function jload(k, d) { try { var v = JSON.parse(load(k, '')); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } }
@@ -64,7 +68,7 @@
       protW: { start: 'Start', nach: 'später', Fenster: 'Fenster', Schriften: 'Schriften', seite: 'Seite', rollt: 'rollt', 'Größe': 'Größe', gehalten: 'gehalten', dicht: 'dicht', vorher: 'vorher', Halter: 'Halter' },
       ende: 'Kapitelende', fazit: 'Fazit und Glossar', quellen: 'Quellen und Lizenz', einf: 'Über dieses Notebook', einfK: 'Bevor es losgeht',
       amEnde: 'Am Ende', anhang: 'Anhang', fertigVon: 'von %d Kapiteln fertig', geloestVon: '%d von %d Aufgaben gelöst',
-      lokal: 'Ohne Konto bleibt dein Fortschritt in diesem Browser.', gastHin: 'Prüfen und Fortschritt mit Konto', nurAusf: 'Ausführen', fertig: 'fertig', zu: 'noch zu', hier: 'hier bist du',
+      lokal: 'Ohne Konto bleibt dein Fortschritt in diesem Browser.', gastHin: 'Fortschritt und Kurse mit Konto', gastHinK: 'Mit Konto: Fortschritt', fertig: 'fertig', zu: 'noch zu', hier: 'hier bist du',
       zuT: 'Öffnet sich nach der Übung in Kapitel %d', zuTc: 'Öffnet sich nach der Programmieraufgabe in Kapitel %d',
       schliessen: 'Schließen', merksatz: 'Merksatz', achtung: 'Achtung', begriffe: 'Begriffe', hinweisK: 'Gut zu wissen',
       quelle: 'Quelle %s', glossar: 'Glossar', glossarT: 'Erklärung im Glossar',
@@ -171,7 +175,7 @@
       protW: { start: 'start', nach: 'later', Fenster: 'window', Schriften: 'fonts', seite: 'page', rollt: 'scrolls', 'Größe': 'size', gehalten: 'held', dicht: 'dense', vorher: 'before', Halter: 'holder' },
       ende: 'End of chapter', fazit: 'Summary and glossary', quellen: 'Sources and licence', einf: 'About this notebook', einfK: 'Before you start',
       amEnde: 'At the end', anhang: 'Appendix', fertigVon: 'of %d chapters done', geloestVon: '%d of %d exercises solved',
-      lokal: 'Without an account your progress stays in this browser.', gastHin: 'Checking and progress with an account', nurAusf: 'Run', fertig: 'done', zu: 'still locked', hier: 'you are here',
+      lokal: 'Without an account your progress stays in this browser.', gastHin: 'Progress and courses with an account', gastHinK: 'With an account: progress', fertig: 'done', zu: 'still locked', hier: 'you are here',
       zuT: 'Opens after the exercise in chapter %d', zuTc: 'Opens after the coding exercise in chapter %d',
       schliessen: 'Close', merksatz: 'Key point', achtung: 'Watch out', begriffe: 'Terms', hinweisK: 'Good to know',
       quelle: 'Source %s', glossar: 'Glossary', glossarT: 'Explanation in the glossary',
@@ -385,6 +389,7 @@
   // (localhost), offline (file:) und in Jupyter/VS Code (keine Hülle).
   function lokal() { try { return W.location.protocol === 'file:' || /^(localhost|127(\.\d{1,3}){3}|\[::1\])$/.test(W.location.hostname); } catch (e) { return true; } }
   var GAST = HULL && (APPO ? !!(APPL && APPL.konto === false) : !lokal());
+  if (GAST) MEM = {};
   function uebernehme(o, merken) {
     if (typeof o.rechnen === 'boolean') ST.rechnen = o.rechnen;
     if (typeof o.code === 'boolean') ST.code = o.code;
@@ -1288,7 +1293,7 @@
     t.kb = btn('l-knopf l-leise nbrw-skipbtn', esc(w('ueberspringen')), function () { ueberspringe(t, true); }); akt.appendChild(t.kb);
     t.sb = btn('l-knopf l-leise nbrw-solbtn', esc(w('loesung')), function () { loesungKlick(t); }); akt.appendChild(t.sb);
     t.sz = mk('span', 'l-sol-zu', w('erstHinweise'));     // 10.12.2026 (Sase, Runde 7): an der Stelle des Knopfs, solange Hinweise fehlen
-    el.appendChild(akt); el.appendChild(gastZeile());
+    el.appendChild(akt);
     t.fb = el.querySelector('.nbrw-fb') || mk('span', 'nbrw-fb'); t.fb.className = 'nbrw-fb l-sr';
     t.rueck = mk('div', 'l-rueck'); t.rueck.setAttribute('role', 'status'); t.rueck.setAttribute('aria-live', 'polite'); t.rueck.hidden = true;
     el.appendChild(t.rueck); el.appendChild(t.fb);
@@ -1324,6 +1329,18 @@
     a.addEventListener('click', function (e) { var rahmen = true; try { rahmen = W.top !== W; } catch (x) {} if (!rahmen) return; e.preventDefault(); anApp({ digiKonto: 'registrieren' }); });
     return p;
   }
+  // Stufe 9g.1 (20.12.2026): die Zeile bleibt einzeilig — bricht der lange Text um (Leiste bei 1366 px), steht der kurze da
+  function zeileEinpassen() {
+    [].forEach.call(nav.querySelectorAll('.l-gast-hin a'), function (a) {
+      var lang = w('gastHin') + ' \u203a', kurz = w('gastHinK') + ' \u203a';
+      if (a.textContent !== lang) a.textContent = lang;
+      if (!a.getClientRects().length) return;
+      if (a.getClientRects().length > 1) a.textContent = kurz;
+    });
+    // die feste Zeile deckt nichts zu: Springen und Fokus im Inhalt halten Abstand zu ihr (scroll-padding)
+    var fu = nav.querySelector('.l-gast-fuss'); nav.style.scrollPaddingBottom = fu && fu.offsetHeight ? fu.offsetHeight + 8 + 'px' : '';
+  }
+  W.addEventListener('resize', function () { if (GAST) zeileEinpassen(); }, { passive: true });
   function naechsterKnopf(t) {
     var box = mk('div', 'l-aktionen');
     var ni = t.kap + 1;
@@ -1333,7 +1350,7 @@
     return box;
   }
   function pruefe(t) {
-    if (GAST || t.el.getAttribute('data-st') === 'locked') return;       // Stufe 9e: Prüfen nur mit Konto
+    if (t.el.getAttribute('data-st') === 'locked') return;       // Stufe 9g: Prüfen auch als Gast (Ergebnis nur bis zum Neuladen)
     zeitStart(t);
     var a = t.a || {}, ok, was = stOf(t);
     if (a.c != null) {
@@ -1526,7 +1543,7 @@
     t.kb = btn('l-knopf l-leise nbrw-skipbtn', esc(w('ueberspringen')), function () { ueberspringe(t, true); }); akt.appendChild(t.kb);
     t.sb = btn('l-knopf l-leise nbrw-solbtn', esc(w('loesung')), function () { loesungKlick(t); }); akt.appendChild(t.sb);
     t.cb = btn('l-knopf l-leise', ic('kopie', 'l-k') + esc(w('kopieren')), function () { kopiere(t); }); t.cb.hidden = true; akt.appendChild(t.cb);
-    el.appendChild(akt); el.appendChild(gastZeile());
+    el.appendChild(akt);
     t.aus = mk('div', 'l-ausgabe'); t.aus.hidden = true; el.appendChild(t.aus);
     t.out = mk('pre', 'nbrw-out'); t.out.hidden = true;
     t.fb = el.querySelector('.nbrw-fb') || mk('span', 'nbrw-fb'); t.fb.className = 'nbrw-fb l-sr';
@@ -1541,7 +1558,7 @@
   }
   function malCode(t) {
     var s = t.el.getAttribute('data-st') || 'open', lk0 = s === 'locked';
-    var rl = ic('start', 'l-k') + esc(w(GAST ? 'nurAusf' : 'ausfuehren')); if (t.rb.__l !== rl) { t.rb.innerHTML = rl; t.rb.__l = rl; }   // Stufe 9e
+    var rl = ic('start', 'l-k') + esc(w('ausfuehren')); if (t.rb.__l !== rl) { t.rb.innerHTML = rl; t.rb.__l = rl; }   // Stufe 9e
     t.rb.disabled = lk0 || !!t.busy; t.ta.disabled = lk0; t.kb.disabled = lk0; t.sb.disabled = lk0;
     t.kb.hidden = s === 'solved' || s === 'skipped';
     t.sperr.hidden = !lk0;
@@ -1600,7 +1617,6 @@
         var ns = P.globals.get('dict')();
         var fnName = t.cname || '';
         return P.runPythonAsync(src, { globals: ns }).then(function () {
-          if (GAST) { ausgabe(t, buf.join('\n'), false, null); said(t, w('pyFertig')); return; }   // Stufe 9e: ohne Konto keine Prüfung
           var hat = null;
           if (fnName && /^[A-Za-z_]\w*$/.test(fnName)) { try { var o = ns.get(fnName); hat = !!o && (typeof o === 'function' || (o.type && /function|builtin/.test(String(o.type)))); if (o && o.destroy) o.destroy(); } catch (x) { hat = false; } }
           if (!chk) {
@@ -1624,7 +1640,6 @@
           });
         }, function (e) {
           var m = trim(e && e.message), typ = (/(\w+(?:Error|Exception))/.exec(m) || [])[1] || 'Fehler';
-          if (GAST) { ausgabe(t, (buf.length ? buf.join('\n') + '\n' : '') + m, true, null); said(t, ''); return; }
           ausgabe(t, (buf.length ? buf.join('\n') + '\n' : '') + m, true, [[false, w('prLaeuftNicht'), typ]].concat(t.cname ? [[null, f('prFn', t.cname), w('prNicht')]] : []).concat(chk ? [[null, w('prErg'), w('prNicht')]] : []));
           zaehle(t, typ, false);
           said(t, '');
@@ -2097,7 +2112,8 @@
     nav.appendChild(mk('h2', 'l-inhalt-h', w('inhalt')));
     nav.appendChild(tocListe(true));
     var z = zaehlen(), fu = mk('div', 'l-inhalt-fuss');
-    if (GAST) { fu.appendChild(gastZeile()); nav.appendChild(fu); spy(); return; }   // Stufe 9e: kein Fortschritt, keine Sperre
+    if (GAST) { fu.classList.add('l-gast-fuss'); fu.appendChild(gastZeile()); nav.appendChild(fu); zeileEinpassen(); spy(); return; }
+    nav.style.scrollPaddingBottom = '';   // Stufe 9e/9g: kein Fortschritt; die Zeile einmal je Notebook
     // R9: Kapitel zählen auch bei „nur lesen“ (gelesen), wie in der App; die Zeile „gelöst“ nur, wenn Aufgaben an sind
     fu.appendChild(mkh('p', 'l-fort', '<b>' + z.nf + '</b> <span>' + esc(f('fertigVon', N)) + '</span>'));
     fu.appendChild(balken(z));
@@ -2328,8 +2344,7 @@
       z3.appendChild(schalter(w('rechenA'), w('rechenAS'), ST.rechnen, function (v) { ST.rechnen = v; save('rechnen', v ? '1' : '0'); einstellungenNeu(); aaNeu(); }));
       z3.appendChild(schalter(w('progA'), w('progAS'), ST.code, function (v) { ST.code = v; save('code', v ? '1' : '0'); einstellungenNeu(); aaNeu(); }));
       bd.appendChild(z3);
-      if (GAST) bd.appendChild(gastZeile());   // Stufe 9e: Genauigkeit und Fortschritts-Code nur mit Konto
-      var z4 = mk('div', 'l-zeile'); if (GAST) z4.hidden = true; z4.appendChild(mk('b', '', w('genau'))); z4.appendChild(mk('p', 'l-erkl', w('genauS')));
+      var z4 = mk('div', 'l-zeile'); z4.appendChild(mk('b', '', w('genau')));      // Stufe 9g: Genauigkeit auch als Gast (es wird geprüft) z4.appendChild(mk('p', 'l-erkl', w('genauS')));
       z4.appendChild(seg(w('genau'), LV.map(function (l) { return [l, w('lv')[l]]; }), ST.genauigkeit, function (v) { ST.genauigkeit = v; if (v === 'standard') del('diff'); else save('diff', v); einstellungenNeu(); aaNeu(); }));
       bd.appendChild(z4);
       var z5 = mk('div', 'l-zeile'); z5.appendChild(mk('b', '', w('sprache')));
@@ -2371,7 +2386,8 @@
     if (sel) { var x = dlg.querySelector(sel); if (x) x.focus(); }
   }
   function gastSetzen(b) {
-    b = !!b; if (b === GAST) return; GAST = b; wrap.toggleAttribute('data-l-gast', GAST);
+    b = !!b; if (b === GAST) return; GAST = b; wrap.toggleAttribute('data-l-gast', GAST); MEM = GAST ? {} : null;
+    tasks.forEach(function (t) { t.hint = Math.max(0, parseInt(load('hint.' + t.key, '0'), 10) || 0); t.hintAuf = false; if (t.rueck) t.rueck.hidden = true; });
     KS.forEach(function (kc) { kc.ende.__sig = null; }); tasks.forEach(function (t) { t.sol = false; }); gate(); malToc(); if (OFFEN === 'aa') aaNeu();
   }
   function einstellungenNeu() { uebenSichtbar(); tasks.forEach(function (t) { malAufgabe(t); }); gate(); fpVoll(); }
