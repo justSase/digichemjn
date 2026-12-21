@@ -5,7 +5,7 @@ abgeschnitten.js (Pfad mit --werkzeug, sonst ../../werkzeug von diesem Baum aus 
 
   T1  Keine Silbentrennung: alle Seiten aller Notebooks, Laptop 1366 / Monitor 1920 / Handy (iPhone 13), hell, jede Seite ganz:
       umbrueche.js getrennt = 0; abgeschnitten.js (alle Regeln) = 0. Ausnahmen mit Grund ([data-ab-ok]): Text nur für Screenreader
-      (.l-sr), die weich ausgeblendete Vorschau eines gesperrten Kapitels (.l-vorschau), der waagerecht rollende Code-Editor (.l-zeilen)
+      (.l-sr; stufe9i.1 auch die Knopfwörter .l-wort, wenn per clip-path unsichtbar), die weich ausgeblendete Vorschau eines gesperrten Kapitels (.l-vorschau), der waagerecht rollende Code-Editor (.l-zeilen)
   P1  Platz: jede .ipynb ≤ 780 000 B (≥ 20 KB unter 800 000 B); jedes Zeichen der Lesefassungen steht in der Leseschrift
       (toolkit/fonts/newsreader-*.woff2, normal und kursiv)
   F1  Das Feld wie im Katalog: Kopf „Vorschlag machen“, darunter nur der Typ („Absatz“), ohne Text der Stelle; Platzhalter
@@ -90,7 +90,7 @@ with sync_playwright() as P:
                     hs = pg.evaluate('() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)')
                     pg.set_viewport_size({'width': w0, 'height': min(max(hs, h0), 16000)}); pg.wait_for_timeout(120); pg.evaluate('() => scrollTo(0, 0)')
                     # Ausnahme mit Grund (wie app_mess.py): .l-sr ist Text nur für Screenreader (1 px, clip) — gezählt, aber nicht als Fehler
-                    s['sr'] = s.get('sr', 0) + pg.evaluate("() => { const n = document.querySelectorAll('.l-sr').length; document.querySelectorAll('.l-sr').forEach(e => e.setAttribute('data-ab-ok', 'sr')); return n; }")
+                    s['sr'] = s.get('sr', 0) + pg.evaluate("() => { const n = document.querySelectorAll('.l-sr').length; document.querySelectorAll('.l-sr').forEach(e => e.setAttribute('data-ab-ok', 'sr')); document.querySelectorAll('.l-wort').forEach(e => { if (getComputedStyle(e).clipPath !== 'none') e.setAttribute('data-ab-ok', 'sr') }); return n; }")
                     u = pg.evaluate(UM); a = pg.evaluate(AB)
                     s['getrennt'] += u['getrennt']; s['abgeschnitten'] += a['n']; s['seiten'] += 1
                     for x in u['liste'][:2] + a['liste'][:2]:

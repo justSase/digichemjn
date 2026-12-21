@@ -5,7 +5,8 @@ DEN HINWEISEN IM LESER. Ein Test je Punkt, die Vorlage aus dist/ in einer kleine
   R2 vorher kein Knopf; nach dem letzten Hinweis ist er da, der Satz weg; ein Klick zeigt die Lösung
   R3 Neuladen merkt den Stand (wie der Fortschritt): nach 1 von 2 Hinweisen bleibt der Knopf weg, nach allen ist er da
   R4 vorher kein Knopf; eine gelöste Aufgabe zeigt ihn, auch ohne Hinweise
-  R5 ohne Hinweise (Genauigkeit „streng“) ist der Knopf gleich da, wie bisher (Schutz: bleibt gleich, auch in 3v grün)
+  R5 stufe9i (21.12.2026): keine Wahl der Genauigkeit mehr — auch nach {digiLernen} mit genauigkeit „strict“ gibt es Hinweise,
+     „Lösung zeigen“ kommt erst danach (vorher: streng = keine Hinweise, Knopf gleich da)
   R6 keine Seitenfehler (Schutz)
 exit 0 = LESER LÖSUNG OK."""
 import sys, os, json, glob, threading, functools, http.server, socketserver
@@ -89,13 +90,13 @@ def main():
         f2.click(".nbrw-task[data-task=t1] .nbrw-check"); pg2.wait_for_timeout(500)
         z4 = f2.evaluate(ZUST, "t1")
         row("R4", not z4a["knopf"] and z4["st"] == "solved" and z4["knopf"], [z4a["knopf"], z4])
-        # R5: streng = keine Hinweise → Knopf gleich da (wie bisher)
+        # R5 (stufe9i): „strict“ von der Webseite wirkt nicht mehr → Hinweise da, Knopf erst danach
         ctx3 = b.new_context(viewport={"width": 1366, "height": 768}, locale="de-DE"); ctx3.route("**/*", gate)
         pg3 = ctx3.new_page(); pg3.on("pageerror", lambda e: fehler.append(str(e))); f3 = oeffnen(pg3)
         pg3.evaluate("() => an({digiLernen: {genauigkeit: 'strict'}})"); pg3.wait_for_timeout(600)
         f3.evaluate("() => __nbReader.geh('k1', 'uebung')"); pg3.wait_for_timeout(400)
         z5 = f3.evaluate(ZUST, "t1")
-        row("R5", not z5["hinweise"] and z5["knopf"] and z5["satz"] is None, z5)
+        row("R5", z5["hinweise"] and not z5["knopf"] and bool(z5["satz"]), z5)
         row("R6", not fehler, fehler[:3])
         b.close()
     print("FAILURES: " + ", ".join(fails) if fails else "LESER LÖSUNG OK"); sys.exit(1 if fails else 0)

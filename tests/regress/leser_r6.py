@@ -1,4 +1,4 @@
-"""Runde 6 Leser (10.12.2026, Werkstatt N; Sase: „wenn der inhalt mittig ist und die quellen etc rechts davon angepinnt sind“) —
+"""Runde 6 Leser (10.12.2026, Werkstatt N; P6 angepasst an stufe9i.1 21.12.; Sase: „wenn der inhalt mittig ist und die quellen etc rechts davon angepinnt sind“) —
 DER LESER NUTZT DIE GANZE BREITE, KOPF DER APP. Ein Test je Punkt, im Rahmen einer kleinen Ersatz-App (gleiche Herkunft, nur hier im
 Test erzeugt, keine Datei in dist/):
     python3 tests/regress/leser_r6.py [--dist dist]
@@ -9,7 +9,8 @@ Test erzeugt, keine Datei in dist/):
   P4 Kopf der App: auf {digiKopfApp} blendet der Leser seinen Kopf aus und antwortet {digiKopfAppOk}
   P5 Knöpfe im Kopf der App: {digiLeserOeffne} 'suche' öffnet das Blatt; 'inhalt' lässt das Verzeichnis stehen (Stufe 7: kein Einklappen mehr);
      'aa' öffnet nichts mehr (Runde 12, Sase 12.12.: „Aa“ ganz weg)
-  P6 nichts läuft über: Wörter nur für Screenreader (.l-sr, .l-wort) laufen in keinem Kasten über
+  P6 nichts läuft sichtbar über: Wörter nur für Screenreader (.l-sr, .l-wort) sind unsichtbar (clip-path); stufe9i.1: sie werden
+     im 1-px-Kasten abgeschnitten (overflow:clip, so sind sie gedacht) und machen die Seite nicht breiter (das prüft leser_r18)
   P7 Handy (390 px): die Abbildung geht von Rand zu Rand
   P8 kein „Kapitel 1 von 5“ sichtbar (Kopf, über dem Titel)
   P9 keine Seitenfehler, nichts quer zu scrollen
@@ -41,7 +42,7 @@ GEO = r"""() => { const sicht = e => e && e.offsetParent !== null && e.getBoundi
   let p = q && q.previousElementSibling; while (p && (p.classList.contains('l-rand') || !sicht(p))) p = p.previousElementSibling;
   const qi = q && [...q.children].find(c => sicht(c) && /Quelle|Source/.test(c.textContent));
   const st = [...document.querySelectorAll('.l-inhalt .l-unter-a')].filter(b => /Übung|Exercise|Programmier|Coding/.test(b.textContent)).map(b => !!b.querySelector('.l-toc-st, [class*=st]') && b.hasAttribute('data-l-st'));
-  const ueber = [...document.querySelectorAll('.l-sr, .l-wort')].filter(e => { const c = getComputedStyle(e); return /(hidden|clip)/.test(c.overflowX + c.overflowY) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) && e.textContent.trim(); }).length;
+  const ueber = [...document.querySelectorAll('.l-sr, .l-wort')].filter(e => { const c = getComputedStyle(e); return c.clipPath === 'none' && c.clip === 'auto' && !/(hidden|clip)/.test(c.overflowX + c.overflowY) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) && e.textContent.trim(); }).length;   // stufe9i.1: nur sichtbarer Überlauf zählt
   const kap = [...document.querySelectorAll('body *')].filter(e => sicht(e) && e.children.length === 0 && /Kapitel\s+\d+\s+von\s+\d+|Chapter\s+\d+\s+of\s+\d+/.test(e.textContent)).length;
   const abb = s.querySelector('.l-abb'), kopf = document.querySelector('.l-kopf');
   return {W: innerWidth, links: Math.round(L - navR), rechts: Math.round(innerWidth - R), nav: Math.round(navR),

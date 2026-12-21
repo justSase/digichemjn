@@ -1,8 +1,8 @@
-"""Stufe 9e (17.12.2026, Werkstatt N; angepasst an stufe9g 20.12.) — stufe9e-leser: Leser ohne Konto, und nach dem Neuladen an derselben Stelle.
+"""Stufe 9e (17.12.2026, Werkstatt N; angepasst an stufe9g 20.12. und stufe9i 21.12.) — stufe9e-leser: Leser ohne Konto, und nach dem Neuladen an derselben Stelle.
 Der Leser aus dist/ (lesen.html) allein und in einer kleinen Ersatz-App (gleiche Herkunft, nur im Test):
     python3 tests/regress/leser_r14.py [--dist dist]
 Allein über das Netz ist man Gast (der Test nimmt dafür den Namen leser.test → 127.0.0.1); am PC selbst (127.0.0.1) wie bisher.
-  G1  Gast allein: kein „Überspringen“; im Inhalt statt des Fortschritts eine Zeile mit Link zur Registrierung (/app#registrieren,
+  G1  Gast allein: kein „Überspringen“; im Inhalt statt des Fortschritts eine Zeile mit Link zur Anmeldung (stufe9i: /anmelden,
       target _top), stufe9g: nur dort, einmal je Notebook; „Lösung zeigen“ geht (nach den Hinweisen) und sagt nichts von „zählt als
       übersprungen“ (Prüfen als Gast: leser_r15)
   G2  Gast: keine Kapitelsperre (kein Schloss im Inhalt, das letzte Kapitel zeigt seinen Text)
@@ -13,8 +13,8 @@ Allein über das Netz ist man Gast (der Test nimmt dafür den Namen leser.test �
       ohne Sprung); 1366 und Handy
   G6  ohne localStorage (gesperrt) startet der Leser trotzdem
   G7  keine Seitenfehler
-  G8  der Link der Zeile: im Rahmen der Webseite keine Top-Navigation, dafür {digiKonto:'registrieren'} an die Webseite; ohne Rahmen ein
-      normaler Link (die Seite wechselt zu /app#registrieren)
+  G8  der Link der Zeile: im Rahmen der Webseite keine Top-Navigation, dafür (stufe9i) {digiKonto:'anmelden'} an die Webseite; ohne Rahmen ein
+      normaler Link (die Seite wechselt zu /anmelden)
 exit 0 = LESER R14 OK."""
 import sys, os, json, glob, threading, functools, http.server, socketserver
 A = sys.argv[1:]
@@ -40,7 +40,7 @@ ZUSTAND = """() => { const w = document.querySelector('.nbrw'), sicht = e => !!e
   return { bereit: !!w && w.getAttribute('data-bereit') === '1', gast: !!w && w.hasAttribute('data-l-gast'), seite: (window.__nbReader && __nbReader.seite()) || '',
     pruefen: [...document.querySelectorAll('.nbrw-check')].filter(sicht).length, skip: [...document.querySelectorAll('.nbrw-skipbtn')].filter(sicht).length,
     hin: hin.length, hinAufg: hin.filter(p => p.closest('.nbrw-task,.l-code-box,.l-karte,[data-kind]')).length, hinInhalt: hin.filter(p => p.closest('.l-inhalt')).length,
-    links: a.filter(x => x && /\\/app#registrieren$/.test(x.getAttribute('href') || '') && x.getAttribute('target') === '_top').length,
+    links: a.filter(x => x && /^\\/anmelden$/.test(x.getAttribute('href') || '') && x.getAttribute('target') === '_top').length,
     fort: [...document.querySelectorAll('.l-inhalt .l-fort')].filter(sicht).length, schloss: document.querySelectorAll('.l-inhalt .l-gesperrt').length,
     run: [...document.querySelectorAll('.nbrw-run')].map(b => b.textContent.trim()), y: Math.round(scrollY) } }"""
 def main():
@@ -149,13 +149,13 @@ def main():
         lk = fr.locator(".l-gast-hin a").first
         if lk.count() and lk.is_visible(): lk.click()
         pg.wait_for_timeout(800)
-        m8 = pg.evaluate("() => window.__m.filter(x => x && x.digiKonto === 'registrieren').length")
+        m8 = pg.evaluate("() => window.__m.filter(x => x && x.digiKonto === 'anmelden').length")
         imRahmen = (m8 == 1 and pg.url == topVor and pg.frames[1].url == frVor); ctx.close()
         ctx = kontext(); pg = seite(ctx, url("leser.test", "#k1-uebung"), "G8 allein")
         lk = pg.locator(".l-gast-hin a").first
         if lk.count() and lk.is_visible():
             with pg.expect_navigation(timeout=5000): lk.click()
-        allein = pg.url.endswith("/app#registrieren"); ctx.close()
+        allein = pg.url.endswith("/anmelden"); ctx.close()
         row("G8", imRahmen and allein, "im Rahmen: Nachricht %d, Seite oben gleich %s · allein: %s" % (m8, imRahmen, pg.url.split("/", 3)[-1]))
         b.close()
     row("G7", not fehler, "%d Seitenfehler %s" % (len(fehler), fehler[:3]))

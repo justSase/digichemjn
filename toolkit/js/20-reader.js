@@ -2,7 +2,7 @@
    Werkzeugspalte, Zeitleiste, Schubladen). Konzept und Bauplan: werkstatt/r3-notebook/ABGABE/{KONZEPT,BAUPLAN}.md.
    Was bleibt wie bisher (Verträge): die Lesefassung (.nbreading, E26) als Quelle; Aufgaben .nbrw-task[data-kind][data-task]
    [data-st][data-a], Code .nbrw-copy[data-check][data-guard], Regler .nbrw-slider[data-z]; Schlüssel digichemjn.<id>.reader.*
-   (task. code. hint. dset. src. diff); Fortschritt per postMessage (digiFortschritt / digiFortschrittSetzen, R2) mit
+   (task. code. hint. dset. src); Fortschritt per postMessage (digiFortschritt / digiFortschrittSetzen, R2) mit
    Herkunftsprüfung; Pyodide nur im Browser (eigener Server in lesen.html, sonst jsDelivr); nie eine Server-API.
    Neu: der Leser öffnet im Text an der letzten Stelle. Kopf: ‹ Übersicht · Suchen · Inhalt · Aa. Kapitel als Seiten
    (#k3, #k3-uebung …), Inhaltsverzeichnis mit Abschnitten und Fortschritt, Randnotizen (Quellen, Glossar; am Handy
@@ -152,7 +152,6 @@
       // Aa
       ueben: 'Üben', uebenS: 'Ohne die digiChemJN Webseite stellst du hier ein, welche Aufgaben du sehen willst. Beides aus heißt: nur lesen.',
       rechenA: 'Rechenaufgaben', rechenAS: 'Mit Stift und Papier rechnen und das Ergebnis eintippen', progA: 'Programmieraufgaben', progAS: 'Kleine Python-Aufgaben, die direkt im Browser laufen',
-      genau: 'Wie genau wird geprüft?', genauS: 'Wie nah eine Zahl am Ergebnis sein muss. „Streng“ zeigt keine Hinweise.', lv: { gentle: 'Großzügig', standard: 'Normal', strict: 'Streng' },
       sprache: 'Sprache', fortschritt: 'Fortschritt', fortS: 'Dein Fortschritt bleibt in diesem Browser. Mit dem Fortschrittscode nimmst du ihn auf ein anderes Gerät mit.',
       codeZeigen: 'Fortschrittscode zeigen', codeEin: 'Code einfügen', codeEinPh: 'Fortschrittscode hier einfügen', codeLaden: 'Aus Code wiederherstellen',
       codeKeep: 'Bewahre diesen Code auf. Zum Wiederherstellen fügst du ihn hier wieder ein.', codeKopiert: 'Kopiert.',
@@ -250,7 +249,6 @@
       artText: 'Text', artMerk: 'Key point', artBegr: 'Terms', artAbb: 'Figure', artUeb: 'Exercise', artCode: 'Coding exercise', artTitel: 'Title', artGlossar: 'Glossary', artFazit: 'Summary',
       ueben: 'Practice', uebenS: 'Without the digiChemJN Website you choose here which exercises you see. Both off means: reading only.',
       rechenA: 'Calculating exercises', rechenAS: 'Work it out with pen and paper and type the result', progA: 'Coding exercises', progAS: 'Small Python exercises that run right in the browser',
-      genau: 'How strictly is it checked?', genauS: 'How close a number must be to the result. “Strict” shows no hints.', lv: { gentle: 'Generous', standard: 'Normal', strict: 'Strict' },
       sprache: 'Language', fortschritt: 'Progress', fortS: 'Your progress stays in this browser. With the progress code you take it to another device.',
       codeZeigen: 'Show progress code', codeEin: 'Paste code', codeEinPh: 'Paste a progress code here', codeLaden: 'Restore from code',
       codeKeep: 'Keep this code. To restore, paste it here again.', codeKopiert: 'Copied.',
@@ -362,7 +360,7 @@
   function vonApp(e) { try { return !!APPO && e.source === W.parent && W.parent !== W && originOk(e.origin); } catch (x) { return false; } }
 
   // ---------------------------------------------------------------- Einstellungen (App oder hier)
-  // ohne App: rechnen/code je Notebook (K.rechnen, K.code), alte Modus-Wahl einmal umsetzen; Genauigkeit K.diff (wie bisher);
+  // ohne App: rechnen/code je Notebook (K.rechnen, K.code), alte Modus-Wahl einmal umsetzen;
   // Erscheinung digi.thema; Sprache K.lang. (Stufe 7: keine Schriftgröße mehr)
   (function () {
     var m = load('mode', '');
@@ -375,16 +373,19 @@
   var LV = ['gentle', 'standard', 'strict'];
   var ST = {
     rechnen: load('rechnen', '1') !== '0', code: load('code', '1') !== '0',
-    genauigkeit: LV.indexOf(load('diff', '')) >= 0 ? load('diff', '') : 'standard',
+    genauigkeit: 'standard',      // Stufe 9i (21.12.2026, Sase): keine Wahl der Genauigkeit mehr, immer „Normal“
     app: false
   };
   // Stufe 7 (13.12.2026): keine Schriftgröße mehr — die App schickt digiLernen.schrift nicht mehr; gemerkte Werte werden verworfen
   gsave('digi.lesen.schrift', null);
   if (APPL && 'schrift' in APPL) { delete APPL.schrift; try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify(APPL)); } catch (e) {} }
+  // Stufe 9i: die alte Wahl (K.diff) und die gemerkte Genauigkeit der App einmal löschen
+  try { W.localStorage.removeItem(K + '.diff'); } catch (e) {}
+  if (APPL && 'genauigkeit' in APPL) { delete APPL.genauigkeit; try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify(APPL)); } catch (e) {} }
   if (APPL && APPO) { ST.app = true; uebernehme(APPL, false); }
   // Stufe 9e (17.12.2026, Sase): GAST. Öffentlich: lesen, „Lösung zeigen“, im Browser ausführen, herunterladen; nichts geht an den Server.
   // Ohne Konto keine automatische Prüfung, kein Fortschritt, keine Kapitelsperre; dort steht je eine Zeile mit Link zur Registrierung der
-  // Webseite (/app#registrieren). Gast ist: in der Webseite {digiLernen} mit konto:false (gemerkt gegen Flackern), allein lesen.html über
+  // Webseite (Stufe 9i: /anmelden). Gast ist: in der Webseite {digiLernen} mit konto:false (gemerkt gegen Flackern), allein lesen.html über
   // das Netz (ohne Rahmen der Webseite). Wie bisher (mit allem): {digiLernen} ohne konto (ältere Webseite) oder konto:true, am PC selbst
   // (localhost), offline (file:) und in Jupyter/VS Code (keine Hülle).
   function lokal() { try { return W.location.protocol === 'file:' || /^(localhost|127(\.\d{1,3}){3}|\[::1\])$/.test(W.location.hostname); } catch (e) { return true; } }
@@ -393,10 +394,9 @@
   function uebernehme(o, merken) {
     if (typeof o.rechnen === 'boolean') ST.rechnen = o.rechnen;
     if (typeof o.code === 'boolean') ST.code = o.code;
-    if (LV.indexOf(o.genauigkeit) >= 0) ST.genauigkeit = o.genauigkeit;
-    if (merken) { try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify({ rechnen: ST.rechnen, code: ST.code, genauigkeit: ST.genauigkeit, konto: !GAST })); } catch (e) {} }
+    if (merken) { try { W.localStorage.setItem(K + '.app.lernen', JSON.stringify({ rechnen: ST.rechnen, code: ST.code, konto: !GAST })); } catch (e) {} }
   }
-  function diffLv() { return ST.genauigkeit; }
+  function diffLv() { return 'standard'; }      // Stufe 9i: Hinweise immer (außer Programmieraufgaben), Toleranz der Stufe „standard“ (5e-3)
 
   // ---------------------------------------------------------------- Sprache
   var lgDoc = /^de/.test(root.getAttribute('lang') || D.documentElement.lang || '') ? 'de' : 'en';
@@ -1322,11 +1322,12 @@
     t.fb.textContent = (art === 'ok' ? '\u2713 ' : '') + titel + (satz ? ' ' + plain(satz) : '');
     if (art === 'ok') t.fb.setAttribute('data-ok', '1'); else if (art === 'no') t.fb.setAttribute('data-ok', '0'); else t.fb.removeAttribute('data-ok');
   }
-  function gastZeile() {      // Stufe 9e: eine Zeile, ein Link (die Seite oben wechselt zur Webseite, Teil Registrieren)
-    // Ohne Rahmen ein normaler Link; im Rahmen der Webseite springt er nicht (der Rahmen bleibt dicht), sondern meldet {digiKonto:'registrieren'}
+  function gastZeile() {      // Stufe 9e: eine Zeile, ein Link (die Seite oben wechselt zur Anmeldeseite der Webseite)
+    // Ohne Rahmen ein normaler Link auf /anmelden; im Rahmen der Webseite springt er nicht (der Rahmen bleibt dicht), sondern meldet
+    // {digiKonto:'anmelden'} (Stufe 9i; die Webseite nimmt 'anmelden' und 'registrieren')
     // an die Webseite (nur an ihre Herkunft) — sie entscheidet, wohin es geht.
-    var p = mk('p', 'l-gast-hin'), a = mk('a', '', w('gastHin') + ' \u203a'); a.href = '/app#registrieren'; a.target = '_top'; p.appendChild(a);
-    a.addEventListener('click', function (e) { var rahmen = true; try { rahmen = W.top !== W; } catch (x) {} if (!rahmen) return; e.preventDefault(); anApp({ digiKonto: 'registrieren' }); });
+    var p = mk('p', 'l-gast-hin'), a = mk('a', '', w('gastHin') + ' \u203a'); a.href = '/anmelden'; a.target = '_top'; p.appendChild(a);
+    a.addEventListener('click', function (e) { var rahmen = true; try { rahmen = W.top !== W; } catch (x) {} if (!rahmen) return; e.preventDefault(); anApp({ digiKonto: 'anmelden' }); });
     return p;
   }
   // Stufe 9g.1 (20.12.2026): die Zeile bleibt einzeilig — bricht der lange Text um (Leiste bei 1366 px), steht der kurze da
@@ -2344,9 +2345,6 @@
       z3.appendChild(schalter(w('rechenA'), w('rechenAS'), ST.rechnen, function (v) { ST.rechnen = v; save('rechnen', v ? '1' : '0'); einstellungenNeu(); aaNeu(); }));
       z3.appendChild(schalter(w('progA'), w('progAS'), ST.code, function (v) { ST.code = v; save('code', v ? '1' : '0'); einstellungenNeu(); aaNeu(); }));
       bd.appendChild(z3);
-      var z4 = mk('div', 'l-zeile'); z4.appendChild(mk('b', '', w('genau')));      // Stufe 9g: Genauigkeit auch als Gast (es wird geprüft) z4.appendChild(mk('p', 'l-erkl', w('genauS')));
-      z4.appendChild(seg(w('genau'), LV.map(function (l) { return [l, w('lv')[l]]; }), ST.genauigkeit, function (v) { ST.genauigkeit = v; if (v === 'standard') del('diff'); else save('diff', v); einstellungenNeu(); aaNeu(); }));
-      bd.appendChild(z4);
       var z5 = mk('div', 'l-zeile'); z5.appendChild(mk('b', '', w('sprache')));
       z5.appendChild(seg(w('sprache'), [['de', 'Deutsch'], ['en', 'English']], lg, function (v) { setLang(v, true); aaNeu(); })); bd.appendChild(z5);
       var z6 = mk('div', 'l-zeile'); if (GAST) z6.hidden = true; z6.appendChild(mk('b', '', w('fortschritt'))); z6.appendChild(mk('p', 'l-erkl', w('fortS')));
@@ -2614,8 +2612,8 @@
   function b64u(s) { var u = new W.TextEncoder().encode(s), b = ''; for (var i = 0; i < u.length; i++) b += String.fromCharCode(u[i]); return W.btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var r = W.atob(s + '==='.slice((s.length + 3) % 4)), u = new W.Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return new W.TextDecoder('utf-8', { fatal: true }).decode(u); }
   function pcCode() {
-    var o = pcOrder(), DC = { gentle: 'g', standard: 's', strict: 't' };
-    var body = (ID || 'nb') + '|' + o.map(function (k) { return PCS[stKey('calc', k)] || 'o'; }).join('') + '|' + o.map(function (k) { return PCS[stKey('code', k)] || 'o'; }).join('') + '|' + o.map(function (k) { return DC[load('dset.' + k, '')] || '-'; }).join('');
+    var o = pcOrder();      // Stufe 9i: der vierte Teil (Genauigkeit je Aufgabe) ist fest „s“ — gleich lang wie bisher, ältere Leser lesen ihn
+    var body = (ID || 'nb') + '|' + o.map(function (k) { return PCS[stKey('calc', k)] || 'o'; }).join('') + '|' + o.map(function (k) { return PCS[stKey('code', k)] || 'o'; }).join('') + '|' + o.map(function () { return 's'; }).join('');
     return pcTag(body).then(function (tg) { return b64u(body + '|' + tg); });
   }
   function pcApply(code) {
@@ -2625,14 +2623,12 @@
     return pcTag(body).then(function (tg) {
       if (tg !== tag) return [false, w('cTag')];
       if (p[0] !== (ID || 'nb')) return [false, f('cOther', JSON.stringify(p[0]))];
-      var o = pcOrder(), a = p[1], c = p[2], d = p[3] || '';
+      var o = pcOrder(), a = p[1], c = p[2];      // Stufe 9i: p[3] (Genauigkeit) wird nicht mehr gelesen; alte Codes bleiben gültig
       if (a.length !== o.length || c.length !== o.length) return [false, f('cLen', a.length, o.length)];
       if (/[^odsf]/.test(a + c)) return [false, w('cBad')];
-      if (d.length !== o.length) d = '';
-      var DB = { g: 'gentle', s: 'standard', t: 'strict' };
       o.forEach(function (k, n) {
         [['task.', a.charAt(n)], ['code.', c.charAt(n)]].forEach(function (q) { if (PCB[q[1]]) save(q[0] + k, PCB[q[1]]); else del(q[0] + k); });
-        if (d && DB[d.charAt(n)]) save('dset.' + k, DB[d.charAt(n)]); else del('dset.' + k);
+        if (!PCB[a.charAt(n)]) del('dset.' + k);
       });
       gate(); fpDiff();
       return [true, f('cOk', o.length)];
