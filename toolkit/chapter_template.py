@@ -305,6 +305,7 @@ def _nbread_w(w, lvl, out):
 # nbconvert/GitHub and in Lab nothing of it is visible.
 # ======================================================================
 _NBRW = {}
+_NBRW_OHNE = []     # v1.90: Rechenaufgaben ohne answer= (der Bau bricht ab, toolkit/paket.py antworten_pruefen)
 # values per slider (plus its start value): 5 with one or two sliders, 3 with
 # more; and a time budget for all pictures of the run (measured 11.10.: ~45 ms
 # a picture, Complex 68 pictures ≈ 3 s) — past it a figure keeps its start
@@ -2569,7 +2570,7 @@ def fig_to_html(fig, dpi=100, tight=True):
 # a reader would notice. TOOLKIT_VERSION is the build — a date and a letter —
 # and it only matters when two notebooks from different days meet in one
 # JupyterLab window and their stylesheets have to agree which is newer.
-NB_VERSION = "1.89"        # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
+NB_VERSION = "1.90"        # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
                            # R9 (24.11.2026): 1.88 neu, weil sich der Inhalt ändert (Handy-Abbildungen, data-hk, Kopfwerte, Code-Vorlagen):
                            # dist/inhalt/<id>/<v>/ liefert der Server „ewig“ (immutable) — unter 1.87 bliebe im Browser die alte Fassung.
 TOOLKIT_VERSION = "2026-11-28a"   # Stufe 3 (28.11.2026, Werkstatt N): 21-tafel.js, 22-plaene.js, 23-auswahl.js, 17-gestalt.css
@@ -4212,12 +4213,12 @@ def metadata_box():
                     "<ul style='margin:0;padding-left:18px'>%s</ul>"
                     % "".join("<li style='margin:2px 0'>%s</li>" % o for o in m["objectives"])))
     # Runde 9 (Sase 10.12.): „Zitieren als“ im üblichen Format, nur aus den Angaben oben gebaut, z. B.
-    # Wiese, S. (2026). Komplexe Zahlen. DigiChemJN, Fakultät …, Albert-Ludwigs-Universität Freiburg. Version 1.89. CC BY-SA 4.0. DOI folgt.
+    # Wiese, S. (2026). Komplexe Zahlen. digiChemJN, Fakultät …, Albert-Ludwigs-Universität Freiburg. Version 1.89. CC BY-SA 4.0. DOI folgt.
     # Ein Platzhalter bei den Autor:innen bleibt im Zitat stehen (der Leser zeigt das Feld dann grau „noch offen“).
     def _zit_name(a):
         t = a.split()
         return a if len(t) < 2 or "…" in a else "%s, %s" % (t[-1], " ".join(x[0] + "." for x in t[:-1]))
-    cite = ("%s (%s). <i>%s</i>. DigiChemJN%s. Version %s. %s. %s"
+    cite = ("%s (%s). <i>%s</i>. digiChemJN%s. Version %s. %s. %s"
             % (", ".join(_zit_name(a) for a in m["authors"]) if m["authors"] else "—",
                (m["date"] or "")[:4] or "n.d.", m["title"] or NOTEBOOK["title"],
                (", " + m["institution"]) if m["institution"] else "",
@@ -4799,9 +4800,9 @@ _DIFF = {"gentle":   dict(tol=2e-2, hints=True,  label="Gentle"),
          "strict":   dict(tol=1e-3, hints=False, label="Strict")}
 
 def set_difficulty(level):
-    if level in _DIFF:
-        DIFFICULTY["level"] = level
-        _refresh_progress()
+    # Notebooks v1.90 (21.12.2026, Sase): keine Wahl der Genauigkeit mehr — immer „standard“, wie im Leser (stufe9i).
+    # Die Funktion bleibt (Vorlage, alte Notebooks rufen sie), ändert aber nichts.
+    DIFFICULTY["level"] = "standard"
     return DIFFICULTY["level"]
 
 def tol():
@@ -5099,7 +5100,8 @@ def apply_progress_code(code):
         _TASKS["state"][k] = _SBACK[a]
         _TASKS["code"][k]  = _CBACK[c]
         d = diffs[n] if diffs else "-"
-        if d in _DBACK: _TASKS["diff"][k] = _DBACK[d]
+        # v1.90: der vierte Teil (Genauigkeit) wird nicht mehr gelesen — gelöst/übersprungen/falsch heißt „standard“
+        if _TASKS["state"][k] in ("done", "skip", "fail"): _TASKS["diff"][k] = "standard"
         else: _TASKS["diff"].pop(k, None)
     for k in order:                               # re-open what is already settled
         if _TASKS["state"][k] in ("done", "skip", "fail"):
@@ -5467,44 +5469,17 @@ def _prog_html():
     if parts:
         parts[-1] = parts[-1].replace('class="nbjump nbmap-node', 'class="nbjump nbmap-node last', 1)
     nodes = "".join(parts)
-    ctrl = ('<span class="nbctrl">'
-            '<span class="nbdock-l">'
-            '<button class="nbbtn nbgear" title="difficulty — how close an answer '
-            'has to be, and how much a hint says">\u2699</button>'
-            '<button class="nbbtn nbfull"  title="full screen">⛶</button>'
-            # 20.11.2026 (D3, digi): the style button (🎨) is gone; 29.11.2026 (Sase 04:48): the ◐ button too — dark and
-            # light follow the environment (JupyterLab, VS Code, Colab, system), the notebook has no switch of its own
-            # 2026-09-25f — the keyboard. A list of shortcuts nobody can find
-            # is a list nobody uses, so it gets a key of its own.
-            # 2026-09-25h: Alt+. enters the keyboard mode, ? opens this list.
-            '<button class="nbbtn nbkeys" title="keyboard \u2014 Alt+. '
-            'to steer the panel, then ? for the keys">\u2328</button>'
-            '</span>'
-            '<span class="nbdock-c">'
-            '<button class="nbbtn nbprofile" title="your progress code — the part '
-            'of this that is yours. Click to open it.">\U0001F464 <span '
-            'class="nbpid">—</span></button>'
-            '<button class="nbbtn nbseries" title="progress across the whole '
-            'series — click for the notebook-by-notebook list">📚 —</button>'
-            '</span>'
-            '<span class="nbdock-r">'
-            # 2026-09-24bb — back on the right, where it started. It moved left
-            # in 24au because the rail was painted over that corner; since 24ax
-            # the toolbar is cut at the rail's left edge instead, so the corner
-            # is free again and the control sits where the eye looks for it —
-            # at the right end of the bar, immediately beside the panel.
-            '<span class="nbzoomgrp nbz-doc" title="the size of the DOCUMENT — '
-            'drag, turn the wheel over it, or double-click to go back to 100%">'
-            '<input type="range" class="nbslider nbzoom-lab" min="0" max="100" '
-            'step="5" value="100" aria-label="document size">'
-            '<span class="nbslval">\U0001f50d</span></span>'
-            # 2026-09-24ao — the panel's own size control is gone. With the
-            # names off the rail there is nothing in a wide panel to look at,
-            # and the control was the widest thing in a toolbar that is meant to
-            # be quiet. The rail is one column of marks at one size now.
-            ''
-            '</span>'
-            '</span>')
+    ctrl = (("<span class=\"nbctrl\"><span class=\"nbdock-l\"><button class=\"nbbtn nbgear\" title=\"content — "
+             "calculate, code or both\">⚙</button><button class=\"nbbtn nbfull\"  title=\"full "
+             "screen\">⛶</button><button class=\"nbbtn nbkeys\" title=\"keyboard — Alt+. to steer the panel, then "
+             "? for the keys\">⌨</button></span><span class=\"nbdock-c\"><button class=\"nbbtn nbprofile\" "
+             "title=\"your progress code — the part of this that is yours. Click to open it.\">👤 <span "
+             "class=\"nbpid\">—</span></button><button class=\"nbbtn nbseries\" title=\"progress across the whole "
+             "series — click for the notebook-by-notebook list\">📚 —</button></span><span "
+             "class=\"nbdock-r\"><span class=\"nbzoomgrp nbz-doc\" title=\"the size of the DOCUMENT — drag, turn "
+             "the wheel over it, or double-click to go back to 100%\"><input type=\"range\" class=\"nbslider "
+             "nbzoom-lab\" min=\"0\" max=\"100\" step=\"5\" value=\"100\" aria-label=\"document size\"><span "
+             "class=\"nbslval\">🔍</span></span></span></span>"))
     # One drawer, two pages. The gear opens the difficulty page, the profile
     # chip opens the progress page; the host carries data-page and the CSS shows
     # one of them. Two tiles, two little windows, one mechanism.
@@ -5518,19 +5493,11 @@ def _prog_html():
     # the title card had it as a hover stamp (measured v1.61: 3 visible places
     # + the card's title). It is now the last line of the ⚙ cell, small, with
     # its own inline size (no stylesheet needed); nowhere else.
-    drawer = ('<div class="nbdrawer">'
-              '<div class="nbdrawer-grid">'
-              # E9.9 (2026-09-30, Inhalt, Skizze) — the ⚙ "Content" field (py-18)
-              # sits in this cell, under a heading that only said "Difficulty":
-              # it was there and it worked, but nothing on the page said that the
-              # mode can be changed here. The heading and the note now say both.
-              '<div class="nbcell pg-diff"><div class="nbcell-h">Difficulty \u00b7 Content</div>'
-              '<div class="nbslot" data-slot="nbctl-difficulty"></div>'
-              '<div class="nbcell-n">Difficulty: how close an answer must be, and how much a hint '
-              'says. The question stays the same.<br>Content: calculate, code or both.</div>'
-              '<div class="nbbuild" title="the version of this notebook, and the toolkit build '
-              'it came from" style="margin-top:10px;text-align:center;font-size:.72em;'
-              'letter-spacing:.3px;opacity:.6">v' + NB_VERSION
+    drawer = ((("<div class=\"nbdrawer\"><div class=\"nbdrawer-grid\"><div class=\"nbcell pg-diff\"><div "
+                "class=\"nbcell-h\">Content</div><div class=\"nbslot\" data-slot=\"nbctl-difficulty\"></div><div "
+                "class=\"nbcell-n\">Content: calculate, code or both.</div><div class=\"nbbuild\" title=\"the version "
+                "of this notebook, and the toolkit build it came from\" "
+                "style=\"margin-top:10px;text-align:center;font-size:.72em;letter-spacing:.3px;opacity:.6\">v")) + NB_VERSION
               + ' \u00b7 build ' + TOOLKIT_VERSION + '</div></div>'
               '<div class="nbcell pg-code"><div class="nbcell-h">Carry your progress</div>'
               '<div class="nbslot" data-slot="nbctl-code"></div></div>'
@@ -6003,7 +5970,10 @@ def goals():
 
 def goal_strings():
     """The goals as the OER record lists them: 'text (K3, basic)'."""
-    return ["%s (%s, %s)" % (t, g, l) for g, l, t in _GOALS]
+    # v1.90: die Stufe in der Sprache des Laufs (wie der Leser: Grundlagen, Mittel, Fortgeschritten)
+    _st = {"basic": _nbL("basic", "Grundlagen"), "intermediate": _nbL("intermediate", "Mittel"),
+           "advanced": _nbL("advanced", "Fortgeschritten")}
+    return ["%s (%s, %s)" % (t, g, _st.get(l, l)) for g, l, t in _GOALS]
 
 def goals_table_html():
     """The goals as the Introduction shows them — tag · level · text."""
@@ -6544,6 +6514,8 @@ def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=N
     # tolerance None = tol(). The reading window checks with it (_nbrw_calc).
     if answer is not None:
         _nbrw_reg(box, "calc", task=task, fields=list(fields), answer=answer, check=check)
+    elif task:
+        _NBRW_OHNE.append(task)            # v1.90: ohne answer= zeigt der Leser die Aufgabe nicht (Bau prüft, paket.py)
     return box
 
 def choice_answer(prompt, options, check, task=None, answer=None):
@@ -6581,6 +6553,8 @@ def choice_answer(prompt, options, check, task=None, answer=None):
     if answer is not None:                   # E26 Teil 2: the index of the right option
         _nbrw_reg(rb, "choice", task=task, options=list(options), answer=answer, check=check)
         _nbrw_reg(btn, "skip")
+    elif task:
+        _NBRW_OHNE.append(task)            # v1.90: siehe numeric_answer
     return box
 
 def target_exercise(render_fn, sliders, check, task=None, readout_fn=None,
@@ -6595,6 +6569,8 @@ def target_exercise(render_fn, sliders, check, task=None, readout_fn=None,
     btn = _check_button(label, width="260px")
     # E26 Teil 2: in the reading window the target is typed: one field per
     # slider (answer = {slider: (value, tolerance[, period])})
+    if answer is None and task:
+        _NBRW_OHNE.append(task)            # v1.90: siehe numeric_answer
     if answer is not None:
         _nbrw_reg(btn, "calc", task=task, answer=answer, check=check,
                   fields=[(k, (getattr(w, "description", "") or k) + " =") for k, w in sliders.items()])

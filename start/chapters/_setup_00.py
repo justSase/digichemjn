@@ -14,23 +14,22 @@ set_metadata(
     thema="start.start-here",                # E39a: Katalog-Schlüssel (vorläufig, Nutzer entscheidet)
     kurse=[],
     title="Introduction to digi Notebooks",
-    subtitle="How a DigiChemJN notebook works — the first notebook of the catalogue",
+    subtitle="How a digiChemJN notebook works — the first notebook of the catalogue",
     authors=["Samuel Wiese"],
     institution="Fakultät für Chemie und Pharmazie, Albert-Ludwigs-Universität Freiburg",
     licence="CC BY-SA 4.0",
     licence_url="https://creativecommons.org/licenses/by-sa/4.0/",
     version=NB_VERSION,
-    date="2026-09",
+    date="2026-12",
     doi="",
     repo="https://github.com/justSase/digichemjn",
-    audience="Everyone opening a DigiChemJN notebook for the first time — "
-             "students and teaching staff alike",
+    audience="Everyone opening a digiChemJN notebook for the first time — students and teaching staff alike",
     prerequisites="None. No mathematics, no programming, no account.",
     prerequisites_de="Keins. Keine Mathematik, kein Programmieren, kein Konto.",   # R9: Vorwissen auf Deutsch (Startseite der App)
     # duration: not typed — time_budget() counts it (refs.py writes it in)
     keywords=["OER", "Jupyter", "reading window", "self-assessment", "flipped classroom",
-              "DigiChemJN", "onboarding"],
-    source="DigiChemJN toolkit, chapter_template.py (TOOLKIT_VERSION %s)" % TOOLKIT_VERSION,
+              "digiChemJN", "onboarding"],
+    source="digiChemJN toolkit, chapter_template.py (TOOLKIT_VERSION %s)" % TOOLKIT_VERSION,
 )
 inject_style()
 
@@ -57,11 +56,11 @@ if TV["open"] < 1:                                    # keep the arithmetic sane
 # --- the tasks, declared up front so the progress strip is complete --------
 # (key, label, anchor of the chapter the exercise lives in)
 register_goals([
- ("K1", "basic", "run a DigiChemJN notebook and get it back after closing the tab"),
+ ("K1", "basic", "open a digiChemJN notebook in the browser or in Jupyter, and know what survives a reload"),
  ("K1", "basic", "name the parts of a chapter — key message, idea, figure, exercise, takeaway — and say what each is for"),
- ("K3", "basic", "find your way with Contents, Search and Display, on a laptop and on a phone"),
- ("K4", "intermediate", "use the checking deliberately: answer, read the hint, set the accuracy, skip on purpose "
-                        "rather than by accident"),
+ ("K3", "basic", "find your way with Contents, Search and Settings, on a laptop and on a phone"),
+ ("K4", "intermediate", ("use the checking deliberately: answer, read the hints, look at the solution only after them, "
+                         "skip on purpose rather than by accident")),
  ("K5", "intermediate", "explain why the locks are pacing and not assessment, and what that implies for how much a "
                         "progress figure is worth"),
  ("K4", "intermediate", "carry your progress to another browser or device with the progress code"),
@@ -138,7 +137,7 @@ QUIZ = [
      "feedback": "Everything is open already; the licence is CC BY-SA."},
     {"answer": "a link to a server that stores your results.", "correct": False,
      "feedback": "No server is involved at any point."}]},
- {"question": "Which of these is NOT required to run a DigiChemJN notebook?",
+ {"question": "Which of these is NOT required to run a digiChemJN notebook?",
   "type": "multiple_choice",
   "answers": [
     {"answer": "A Python installation on your computer.", "correct": True,

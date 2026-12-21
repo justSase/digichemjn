@@ -1,20 +1,6 @@
 # The settings that need Python live here; everything that is pure appearance
 # (full screen, light/dark, text size) is a button in the pinned panel.
-_diff = Dropdown(options=[("Gentle — wide tolerance, full hints", "gentle"),
-                          ("Standard", "standard"),
-                          ("Strict — tight tolerance, minimal hints", "strict")],
-                 value=DIFFICULTY["level"], description="Difficulty:",
-                 layout=Layout(width="330px"), style={"description_width": "initial"})
-# The dropdown lives in the toolbar now, so it carries nothing but itself: a
-# paragraph explaining what changed has no room up there, and the dropdown's own
-# option labels already say it ("Gentle — wide tolerance, full hints").
-def _set_diff(ch):
-    set_difficulty(ch["new"])
-    # 2026-09-28 (Paket 12b) — the numbers depend on the level now: draw them
-    # again for the new one, in place (reseed, Paket 13)
-    if _RESEED.get("draw"):
-        reseed(SEED["value"])
-_diff.observe(_set_diff, "value")
+# Notebooks v1.90 (21.12.2026, Sase): keine Wahl der Genauigkeit mehr (Leser stufe9i, Lab hier) — immer „standard“.
 
 # R3 · 18 (Applikation) — WHAT THIS NOTEBOOK BUILDS: calculating, coding, or
 # both. A fold that is not wanted is not built, so a change needs a new run:
@@ -100,7 +86,7 @@ def _set_lang(ch):
 _lang.observe(_set_lang, "value")
 _lang_row.layout.display = "none"
 
-_diff_box = VBox([_diff, _mode, _mode_row, _mode_out, _mode_js,
+_diff_box = VBox([_mode, _mode_row, _mode_out, _mode_js,
                   _lang, _lang_row, _lang_out, _lang_js], layout=Layout(width="auto"))
 _diff_box.add_class("nbctl-difficulty")
 

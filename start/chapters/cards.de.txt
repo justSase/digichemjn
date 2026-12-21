@@ -9,17 +9,17 @@ code_t1: Du schreibst eine Funktion, die die Zahl der Zellen in der Datei zurüc
 ch2: Jedes Kapitel hat dieselben fünf Teile in derselben Reihenfolge: Kernaussage, Idee, Abbildung, Aufgabe und Fazit. Wenn du sie kennst, findest du dich in jedem Notebook zurecht.
 fig2: Die fünf Teile eines Kapitels, einer nach dem anderen markiert.
 t2: Du erklärst, warum die Achsen einer Abbildung beim Ziehen fest bleiben.
-ch3: Wie eine Aufgabe antwortet: eine Zeile unter jedem Feld, ein Satz zur Art des Fehlers, Hinweise in Stufen, Überspringen und Lösung zeigen. Die Genauigkeit legt fest, wie nah eine Zahl sein muss.
+ch3: Wie eine Aufgabe antwortet: eine Zeile unter jedem Feld, ein Satz zur Art des Fehlers, Hinweise in Stufen, Überspringen und Lösung zeigen. Lösung zeigen erscheint nach dem letzten Hinweis.
 fig3: Drei Toleranzbänder um dasselbe Ergebnis. Du verschiebst deine Antwort und siehst, welche Stufen sie noch annehmen.
 t3: Du zählst die noch offenen Aufgaben und berechnest eine Quote.
 code_t3: Du schreibst eine Funktion, die beide Zahlen für beliebige Werte zurückgibt.
 ch4: Die Kapitel öffnen sich nacheinander, aber eine Sperre gibt nur das Tempo vor und ist keine Note. Ein gesperrtes Kapitel sagt dir, was es öffnet, und bietet zwei Wege weiter.
 fig4: Acht Kapitel, und das offene wandert mit deinen Antworten mit.
 t4: Du entscheidest, was nach dem Überspringen einer Aufgabe passiert.
-ch5: Das Lesefenster hat drei Bedienelemente: Inhalt, Suchen und Darstellung. Am Handy wandern sie in eine Leiste unten.
+ch5: Das Lesefenster hat drei Bedienelemente: Inhalt, Suchen und Einstellungen. Am Handy wandern sie in eine Leiste unten.
 fig5: Dieselbe Seite in verschiedenen Breiten, vom Laptop bis zum Handy.
 t5: Du findest heraus, wo die Bedienung am Handy ist.
-ch6: Dein Fortschritt lebt in diesem Browser. Der Fortschrittscode nimmt ihn auf ein anderes Gerät mit, und ein digi-Konto bewahrt ihn für dich auf.
+ch6: Ohne Konto wird nichts gemerkt; mit Konto bewahrt die digiChemJN Webseite deinen Fortschritt auf. In Jupyter liegt er in diesem Browser, und der Fortschrittscode nimmt ihn auf ein anderes Gerät mit.
 fig6: Ein ausgedachtes Semester, Woche für Woche, mit gelösten, übersprungenen und noch nicht gelösten Aufgaben getrennt.
 t6: Du entscheidest, was der Fortschrittscode ist.
 ch7: Die Lizenz erlaubt dir, jedes Notebook weiterzunutzen und zu ändern. Du kannst eigene Zellen anlegen, und ein Kapitel ist ein Funktionsaufruf.

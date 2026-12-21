@@ -17,7 +17,7 @@ info = note_box(
   "</ul></div>"
   "<div style='margin-top:14px;padding-top:12px;border-top:1px solid var(--nbs-line,#cdd6dd)'>All notebooks of the series "
   "will be collected on the project's GitHub page: "
-  "<a href='https://github.com/digichemjn/digichemjn'>github.com/digichemjn/digichemjn</a> "
+  "<a href='https://github.com/justSase/digichemjn'>github.com/justSase/digichemjn</a> "
   "<i>(placeholder link: the repository fills up as the notebooks are published)</i>.</div>",
   grey=True)
 build_chapter(None, "Topic roadmap", info=info, icon="🗺️", anchor="roadmap", chapter_open=False)

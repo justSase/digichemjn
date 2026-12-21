@@ -485,8 +485,6 @@ de: Definiere eine Funktion sigma_pi(m, n, k).
 en: Define a function called smallest_home(x).
 de: Definiere eine Funktion smallest_home(x).
 
-en: Difficulty:
-de: Schwierigkeit:
 
 en: Each dot is one <b>pair</b>, and the grid is the whole product. Change either factor and the dots do not grow by that amount, they grow by that <i>multiple</i> — one new column is a whole column of new pairs. The two rows of squares along the axes are the original sets, which is the comparison worth making: adding one element to M₁ adds #M₂ elements to the product.
 de: Jeder Punkt ist ein <b>Paar</b>, und das Gitter ist das ganze Produkt. Ändere einen Faktor, und die Punkte wachsen nicht um diesen Betrag, sondern um dieses <i>Vielfache</i> – eine neue Spalte ist eine ganze Spalte neuer Paare. Die zwei Reihen Quadrate an den Achsen sind die Ausgangsmengen, und der Vergleich lohnt sich: Ein Element mehr in M₁ bringt #M₂ Elemente mehr ins Produkt.
@@ -1139,8 +1137,6 @@ de: Beides: rechnen und programmieren
 en: Could not save this choice here.
 de: Diese Wahl ließ sich hier nicht speichern.
 
-en: Gentle — wide tolerance, full hints
-de: Behutsam: große Toleranz, ausführliche Hinweise
 
 en: How to use this notebook
 de: So benutzt du dieses Notebook
@@ -1172,8 +1168,6 @@ de: Gespeichert: ab dem nächsten Lauf %s.
 en: Show my progress code
 de: Meinen Fortschrittscode zeigen
 
-en: Strict — tight tolerance, minimal hints
-de: Streng: enge Toleranz, knappe Hinweise
 
 en: The route through this notebook
 de: Der Weg durch dieses Notebook

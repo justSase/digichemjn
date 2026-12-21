@@ -65,9 +65,29 @@ print("@@E36@@" + _j36.dumps({
     "titles": globals().get("_NBRW_TITLES") or {},
     "meta": {k: v for k, v in META.items()},
     "p2": _nbrw_daten() if "_nbrw_daten" in globals() else None,
+    "ohne_antwort": sorted(set(globals().get("_NBRW_OHNE") or [])),
     "env": kernel_env(),
     "handy": {_k: _nbread_ids(_v) for _k, _v in (globals().get("_NBRW_HANDY") or {}).items()}}, ensure_ascii=False, default=str))
 '''
+
+
+# Notebooks v1.90 (21.12.2026): eine Rechenaufgabe ohne answer= fehlt still in der Lesefassung (Modellierung t1–t4, t6, t8).
+# Der Bau bricht deshalb ab. Ausnahme bis zum Inhalt im Januar: diese Liste ergibt nur eine WARNUNG (nichts darüber hinaus).
+NUR_WARNUNG = {"intro-modeling": ("t1", "t2", "t3", "t4", "t6", "t8")}
+
+
+def antworten_pruefen(nb_id, ohne, log=print):
+    """ohne = Aufgaben ohne answer= (aus dem Kernel). Nichts → ok. Alles in NUR_WARNUNG[nb_id] → WARNUNG. Sonst Abbruch."""
+    ohne = sorted(set(ohne or []))
+    if not ohne:
+        return "ok"
+    rest = [t for t in ohne if t not in NUR_WARNUNG.get(nb_id, ())]
+    if not rest:
+        log("WARNUNG %s: %d Rechenaufgabe(n) ohne answer= fehlen in der Lesefassung: %s (vorerst erlaubt, Inhalt im Januar)"
+            % (nb_id, len(ohne), ", ".join(ohne)))
+        return "warnung"
+    raise SystemExit("BAU ABGEBROCHEN %s: Rechenaufgabe(n) ohne answer= — der Leser zeigt sie nicht: %s. In chapters/: "
+                     "numeric_answer(…) / choice_answer(…) / target_exercise(…) mit answer=… ergänzen." % (nb_id, ", ".join(rest)))
 
 
 def wanted():
@@ -513,6 +533,8 @@ def ausgaenge(nb_path, md, dist="../dist", lesen_html="../toolkit/js/huelle/lese
         elif (css, js) != hull:
             raise RuntimeError("E36: die Hülle hängt von der Sprache ab (%s) — gehört nicht in die Hülle" % lang)
         runs[lang] = (doc, k, sec, h)
+        if lang == LANGS[0]:
+            antworten_pruefen(nb_id, k.get("ohne_antwort"), log)
     out = os.path.join(dist, "inhalt", nb_id, nbv)
     if os.path.isdir(out):
         shutil.rmtree(out)

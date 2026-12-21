@@ -12,7 +12,7 @@
      „Introduction to digi Notebooks“
   S6 keine Seitenfehler (Schutz)
   S7 (Nachtrag Sase 23:16; Runde 10: die Vorlage behält Platzhalter) Autor in den fünf Fach-Notebooks „Samuel Wiese“; im Leser eines
-     Fach-Notebooks steht er bei Autor:innen, und „Zitieren als“ hat das übliche Format: Wiese, S. (Jahr). Titel. DigiChemJN,
+     Fach-Notebooks steht er bei Autor:innen, und „Zitieren als“ hat das übliche Format: Wiese, S. (Jahr). Titel. digiChemJN,
      Einrichtung. Version x. CC BY-SA 4.0. DOI folgt. (Mit --nb vorlage prüft S7 nur die Quellen; die Vorlage prüft leser_r10 T6.)
 exit 0 = LESER R9 OK."""
 import sys, os, json, glob, re, threading, functools, http.server, socketserver
@@ -131,7 +131,7 @@ def main():
     row("S6", not fehler, fehler[:3])
     quellen = [q for q in sorted(glob.glob(os.path.join(ROOT, "*", "chapters", "_setup*.py"))) if not q.replace(os.sep, "/").endswith("vorlage/chapters/_setup.py")]
     ohne = [os.path.relpath(q, ROOT) for q in quellen if 'authors=["Samuel Wiese"]' not in open(q, encoding="utf-8").read()]
-    zit = re.fullmatch(r"Wiese, S\. \(20\d\d\)\. .+\. DigiChemJN, .+\. Version \d+\.\d+\. CC BY-SA 4\.0\. DOI folgt\.", s7["zitat"] or "")
+    zit = re.fullmatch(r"Wiese, S\. \(20\d\d\)\. .+\. digiChemJN, .+\. Version \d+\.\d+\. CC BY-SA 4\.0\. DOI folgt\.", s7["zitat"] or "")
     leser = NB == "vorlage" or (s7["autor"] == "Samuel Wiese" and bool(zit))
     row("S7", len(quellen) == 5 and not ohne and leser, {"quellen": len(quellen), "ohne Autor": ohne, **s7})
     if fails: print("FAILURES: " + ", ".join(fails)); sys.exit(1)

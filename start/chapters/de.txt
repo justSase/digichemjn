@@ -20,8 +20,8 @@ de: %d von %d beantwortet – Kapitel %d ist offen
 en: %d of 5
 de: %d von 5
 
-en: .<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step further. You open them yourself, one at a time.<br><br><b>How strictly is it checked?</b> Under <i>Display</i> (Aa) you choose <i>Generous</i>, <i>Normal</i> or <i>Strict</i>. It changes two things and nothing else: how close a number has to be before it counts, and whether hints appear at all — <i>Strict</i> shows none. It never changes which exercises exist or what they ask.<br><br><b>Two ways on.</b> <i>Skip</i> marks the exercise as skipped and opens the next chapter; Contents keeps the mark, so you can find it again. <i>Show solution</i> shows the result, and the exercise then counts as skipped. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.
-de: .<br><br><b>Hinweise in Stufen</b> – der erste Hinweis zeigt, wie du anfängst, der nächste geht einen Schritt weiter. Du öffnest sie selbst, einen nach dem anderen.<br><br><b>Wie genau wird geprüft?</b> Unter <i>Darstellung</i> (Aa) wählst du <i>Großzügig</i>, <i>Normal</i> oder <i>Streng</i>. Das ändert zwei Dinge und sonst nichts: wie nah eine Zahl sein muss, damit sie zählt, und ob überhaupt Hinweise erscheinen – <i>Streng</i> zeigt keine. Es ändert nie, welche Aufgaben es gibt oder was sie fragen.<br><br><b>Zwei Wege weiter.</b> <i>Überspringen</i> markiert die Aufgabe als übersprungen und öffnet das nächste Kapitel; der Inhalt behält die Markierung, damit du sie wiederfindest. <i>Lösung zeigen</i> zeigt das Ergebnis, und die Aufgabe zählt dann als übersprungen. Beides ist keine Strafe: Eine Aufgabe, die man nicht verlassen kann, ist eine Falle, kein Kontrollpunkt.
+en: .<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step further. You open them yourself, one at a time.<br><br><b>The solution comes last.</b> <i>Show solution</i> appears after the last hint and shows the result.<br><br><b>With an account</b> there are two ways on. <i>Skip</i> marks the exercise as skipped and opens the next chapter; Contents keeps the mark, so you can find it again. After <i>Show solution</i> the exercise counts as skipped.<br><br><b>Without an account</b> you can check, open the hints and see the solution in the same way, but nothing is kept: every chapter is open, there is no <i>Skip</i>, and a result lasts until you reload the page. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.
+de: .<br><br><b>Hinweise in Stufen</b> – der erste Hinweis zeigt, wie du anfängst, der nächste geht einen Schritt weiter. Du öffnest sie selbst, einen nach dem anderen.<br><br><b>Die Lösung kommt zuletzt.</b> <i>Lösung zeigen</i> erscheint nach dem letzten Hinweis und zeigt das Ergebnis.<br><br><b>Mit Konto</b> gibt es zwei Wege weiter. <i>Überspringen</i> markiert die Aufgabe als übersprungen und öffnet das nächste Kapitel; der Inhalt behält die Markierung, damit du sie wiederfindest. Nach <i>Lösung zeigen</i> zählt die Aufgabe als übersprungen.<br><br><b>Ohne Konto</b> kannst du genauso prüfen, die Hinweise öffnen und die Lösung ansehen, aber nichts wird gemerkt: Jedes Kapitel ist offen, es gibt kein <i>Überspringen</i>, und ein Ergebnis gilt bis zum Neuladen der Seite. Beides ist keine Strafe: Eine Aufgabe, die man nicht verlassen kann, ist eine Falle, kein Kontrollpunkt.
 
 en: .<br><br><b>Your own cells.</b> In Jupyter you can add cells under the reading window at any time. That is where the guided part stops and yours begins: plot something the author did not think of, or check a claim from the text with your own numbers.<br><br><b>Writing a chapter.</b> Authoring is one function call. <code>build_chapter(n, title, intro=…, info=…, viz=…, practice=…, interp=…)</code> takes the five parts of chapter 2 and makes a chapter that looks exactly like the ones here: the same boxes, an entry in Contents, its exercise and its place in the chain of locks. You supply the subject and the hints; the toolkit supplies everything else. The <b>Vorlage</b> notebook in the catalogue is the template to start from.<br><br><b>Try it below.</b> The block under this text is real Python. Change one of the three values and run it. It needs Python with numpy and matplotlib: in Jupyter it runs in the kernel, in the reading window it runs in the browser where the site provides them.
 de: .<br><br><b>Deine eigenen Zellen.</b> In Jupyter kannst du jederzeit Zellen unter dem Lesefenster anlegen. Dort endet der geführte Teil, und deiner beginnt: Zeichne etwas, woran die Autorin nicht gedacht hat, oder prüfe eine Aussage aus dem Text mit deinen eigenen Zahlen.<br><br><b>Ein Kapitel schreiben.</b> Schreiben ist ein Funktionsaufruf. <code>build_chapter(n, title, intro=…, info=…, viz=…, practice=…, interp=…)</code> nimmt die fünf Teile aus Kapitel 2 und macht daraus ein Kapitel, das genau so aussieht wie die hier: dieselben Kästen, ein Eintrag im Inhalt, seine Aufgabe und sein Platz in der Kette der Sperren. Du lieferst das Thema und die Hinweise; das Toolkit liefert alles andere. Das Notebook <b>Vorlage</b> im Katalog ist die Vorlage, mit der du anfängst.<br><br><b>Probier es unten aus.</b> Der Block unter diesem Text ist echtes Python. Ändere einen der drei Werte und führe ihn aus. Er braucht Python mit numpy und matplotlib: In Jupyter läuft er im Kernel, im Lesefenster im Browser, wenn die Seite sie bereitstellt.
@@ -77,26 +77,26 @@ de: </b> gelöst, <b>
 en: <b>1 · The key message</b> — a short note at the top: what this chapter is about and how it follows from the one before. It is the part to reread the night before an exam.<br><br><b>2 · The idea</b> — the text with its formula and a list of every symbol in it. Symbols are listed even when they look obvious, so you never have to guess whether <i>b</i> still means what it meant two chapters ago.<br><br><b>3 · The figure</b> — a picture with sliders. The axes stay fixed while you drag: if the frame moved with the data, you could not tell a change in the curve from a change in the view.<br><br><b>4 · The exercise</b> — exactly one, with your own numbers. Under it there is often an optional coding exercise that asks the same thing in Python.<br><br><b>5 · The takeaway</b> — one paragraph at the end of the chapter that says what it was for. If you read nothing else, read the key message at the top and the takeaway at the end.<br><br>In the reading window each chapter is a page of its own. <b>Contents</b> lists the parts of every chapter, so you can jump straight to the figure or the exercise.
 de: <b>1 · Die Kernaussage</b> – eine kurze Notiz oben: worum es in diesem Kapitel geht und wie es aus dem vorigen folgt. Das ist der Teil, den du am Abend vor der Prüfung noch einmal liest.<br><br><b>2 · Die Idee</b> – der Text mit seiner Formel und einer Liste aller Zeichen darin. Die Zeichen stehen auch dann da, wenn sie selbstverständlich wirken, damit du nie raten musst, ob <i>b</i> noch dasselbe bedeutet wie zwei Kapitel vorher.<br><br><b>3 · Die Abbildung</b> – ein Bild mit Reglern. Die Achsen bleiben beim Ziehen fest: Würde der Rahmen mit den Daten wandern, könntest du eine Änderung der Kurve nicht von einer Änderung der Ansicht unterscheiden.<br><br><b>4 · Die Aufgabe</b> – genau eine, mit deinen eigenen Zahlen. Darunter steht oft eine freiwillige Programmieraufgabe, die dasselbe in Python fragt.<br><br><b>5 · Das Fazit</b> – ein Absatz am Ende des Kapitels, der sagt, wofür es da war. Wenn du sonst nichts liest, lies die Kernaussage oben und das Fazit unten.<br><br>Im Lesefenster ist jedes Kapitel eine eigene Seite. <b>Inhalt</b> zeigt die Teile jedes Kapitels, damit du direkt zur Abbildung oder zur Aufgabe springen kannst.
 
-en: <b>Chapter 1</b> opens the file: two cells, and why that is the right shape for a document that has to survive being closed. <b>Chapter 2</b> takes one chapter apart into its five parts. <b>Chapter 3</b> is about the exercises — how a check answers, what a hint may say and what the accuracy setting changes. <b>Chapter 4</b> explains the locks, the most misread feature of the format. <b>Chapter 5</b> shows the controls of the reading window — Contents, Search and Display — on a laptop and on a phone. <b>Chapter 6</b> explains where your progress lives and how you take it to another device. <b>Chapter 7</b> hands the notebook over: the licence, your own cells, and how to write a chapter.<br><br>At the end, the conclusion puts the rules on one page, with a glossary and the limits of the format.
-de: <b>Kapitel 1</b> öffnet die Datei: zwei Zellen, und warum das die richtige Form für ein Dokument ist, das das Schließen überstehen muss. <b>Kapitel 2</b> zerlegt ein Kapitel in seine fünf Teile. <b>Kapitel 3</b> handelt von den Aufgaben – wie eine Prüfung antwortet, was ein Hinweis sagen darf und was die Genauigkeit ändert. <b>Kapitel 4</b> erklärt die Sperren, den am häufigsten missverstandenen Teil des Formats. <b>Kapitel 5</b> zeigt die Bedienung des Lesefensters – Inhalt, Suchen und Darstellung – am Laptop und am Handy. <b>Kapitel 6</b> erklärt, wo dein Fortschritt liegt und wie du ihn auf ein anderes Gerät mitnimmst. <b>Kapitel 7</b> übergibt dir das Notebook: die Lizenz, deine eigenen Zellen und wie man ein Kapitel schreibt.<br><br>Am Ende stellt das Fazit die Regeln auf einer Seite zusammen, mit Glossar und den Grenzen des Formats.
+en: <b>Chapter 1</b> opens the file: two cells, and why that is the right shape for a document that has to survive being closed. <b>Chapter 2</b> takes one chapter apart into its five parts. <b>Chapter 3</b> is about the exercises — how a check answers, what a hint may say and when the solution appears. <b>Chapter 4</b> explains the locks, the most misread feature of the format. <b>Chapter 5</b> shows the controls of the reading window — Contents, Search and Settings — on a laptop and on a phone. <b>Chapter 6</b> explains where your progress lives — without an account, with an account and in Jupyter — and how you take it to another device. <b>Chapter 7</b> hands the notebook over: the licence, your own cells, and how to write a chapter.<br><br>At the end, the conclusion puts the rules on one page, with a glossary and the limits of the format.
+de: <b>Kapitel 1</b> öffnet die Datei: zwei Zellen, und warum das die richtige Form für ein Dokument ist, das das Schließen überstehen muss. <b>Kapitel 2</b> zerlegt ein Kapitel in seine fünf Teile. <b>Kapitel 3</b> handelt von den Aufgaben – wie eine Prüfung antwortet, was ein Hinweis sagen darf und wann die Lösung erscheint. <b>Kapitel 4</b> erklärt die Sperren, den am häufigsten missverstandenen Teil des Formats. <b>Kapitel 5</b> zeigt die Bedienung des Lesefensters – Inhalt, Suchen und Einstellungen – am Laptop und am Handy. <b>Kapitel 6</b> erklärt, wo dein Fortschritt liegt – ohne Konto, mit Konto und in Jupyter – und wie du ihn auf ein anderes Gerät mitnimmst. <b>Kapitel 7</b> übergibt dir das Notebook: die Lizenz, deine eigenen Zellen und wie man ein Kapitel schreibt.<br><br>Am Ende stellt das Fazit die Regeln auf einer Seite zusammen, mit Glossar und den Grenzen des Formats.
 
-en: <b>Contents</b> lists every chapter with its parts — text, figure, exercise, coding exercise, end of chapter — and its state: <i>done</i>, <i>you are here</i> or <i>still locked</i>. Click a part and the window goes there. On a wide screen the contents stay beside the text; on a narrower one they open from the button.<br><br><b>Search</b> finds a word anywhere in the notebook (key <b>/</b>). <b>Esc</b> closes what is open, and the arrow keys <b>← →</b> turn to the previous or next chapter.<br><br><b>Display</b> (Aa) sets the <b>text size</b> (four steps) and <b>dark or light</b>. Without the digi app you also find here which exercises you see, how strictly numbers are checked, the language, your progress code and a reset. In the app these are set in the app instead.<br><br><b>Notes.</b> Sources and terms from the glossary appear as notes. When the text area has room (about 1 010 px), they stand in the margin beside the line they belong to; otherwise they open under the line when you tap them.<br><br><b>On a phone</b> the three controls move into a bar at the bottom, where your thumb is. The bar slides away while you read down and comes back as soon as you scroll up.
-de: <b>Inhalt</b> zeigt jedes Kapitel mit seinen Teilen – Text, Abbildung, Übung, Programmieraufgabe, Kapitelende – und seinem Stand: <i>fertig</i>, <i>hier bist du</i> oder <i>noch zu</i>. Klick auf einen Teil, und das Fenster springt dorthin. Auf einem breiten Bildschirm steht der Inhalt neben dem Text; auf einem schmaleren öffnest du ihn über den Knopf.<br><br><b>Suchen</b> findet ein Wort überall im Notebook (Taste <b>/</b>). <b>Esc</b> schließt, was offen ist, und die Pfeiltasten <b>← →</b> blättern zum vorigen oder nächsten Kapitel.<br><br><b>Darstellung</b> (Aa) stellt die <b>Schriftgröße</b> (vier Stufen) und <b>dunkel oder hell</b> ein. Ohne die digi-App findest du hier außerdem, welche Aufgaben du siehst, wie genau Zahlen geprüft werden, die Sprache, deinen Fortschrittscode und das Zurücksetzen. In der App stellst du das stattdessen in der App ein.<br><br><b>Anmerkungen.</b> Quellen und Begriffe aus dem Glossar erscheinen als Anmerkungen. Hat der Textbereich Platz (etwa 1 010 px), stehen sie am Rand neben der Zeile, zu der sie gehören; sonst öffnen sie sich unter der Zeile, wenn du sie antippst.<br><br><b>Am Handy</b> wandern die drei Bedienelemente in eine Leiste unten, wo dein Daumen ist. Die Leiste verschwindet beim Weiterlesen nach unten und kommt zurück, sobald du nach oben rollst.
+en: <b>Contents</b> lists every chapter with its parts — text, figure, exercise, coding exercise, end of chapter — and its state: <i>done</i>, <i>you are here</i> or <i>still locked</i>. Click a part and the window goes there. On a wide screen the contents stay beside the text; on a narrower one they open from the button.<br><br><b>Search</b> finds a word anywhere in the notebook (key <b>/</b>). <b>Esc</b> closes what is open, and the arrow keys <b>← →</b> turn to the previous or next chapter.<br><br><b>Settings</b> (top right) hold which exercises you see, the language, a reset and — where your progress is kept in this browser — your progress code. Dark or light follows your device. On the digiChemJN website you set these on the website instead.<br><br><b>Notes.</b> Sources and terms from the glossary appear as notes. When the text area has room (about 1 010 px), they stand in the margin beside the line they belong to; otherwise they open under the line when you tap them.<br><br><b>On a phone</b> the three controls move into a bar at the bottom, where your thumb is. The bar slides away while you read down and comes back as soon as you scroll up.
+de: <b>Inhalt</b> zeigt jedes Kapitel mit seinen Teilen – Text, Abbildung, Übung, Programmieraufgabe, Kapitelende – und seinem Stand: <i>fertig</i>, <i>hier bist du</i> oder <i>noch zu</i>. Klick auf einen Teil, und das Fenster springt dorthin. Auf einem breiten Bildschirm steht der Inhalt neben dem Text; auf einem schmaleren öffnest du ihn über den Knopf.<br><br><b>Suchen</b> findet ein Wort überall im Notebook (Taste <b>/</b>). <b>Esc</b> schließt, was offen ist, und die Pfeiltasten <b>← →</b> blättern zum vorigen oder nächsten Kapitel.<br><br><b>Einstellungen</b> (oben rechts) enthalten, welche Aufgaben du siehst, die Sprache, das Zurücksetzen und – wo dein Fortschritt in diesem Browser liegt – deinen Fortschrittscode. Dunkel oder hell folgt deinem Gerät. Auf der digiChemJN Webseite stellst du das stattdessen auf der Webseite ein.<br><br><b>Anmerkungen.</b> Quellen und Begriffe aus dem Glossar erscheinen als Anmerkungen. Hat der Textbereich Platz (etwa 1 010 px), stehen sie am Rand neben der Zeile, zu der sie gehören; sonst öffnen sie sich unter der Zeile, wenn du sie antippst.<br><br><b>Am Handy</b> wandern die drei Bedienelemente in eine Leiste unten, wo dein Daumen ist. Die Leiste verschwindet beim Weiterlesen nach unten und kommt zurück, sobald du nach oben rollst.
 
 en: <b>Drag the slider of the figure above, then answer:</b> why do the axes of a figure stay fixed while you drag?
 de: <b>Zieh am Regler der Abbildung oben und antworte dann:</b> Warum bleiben die Achsen einer Abbildung beim Ziehen fest?
 
-en: <b>Find the buttons under an exercise.</b> Look at the exercise of chapter 3: what sits next to <i>Check</i>? Then answer: what happens after you press <i>Skip</i>?
-de: <b>Such die Knöpfe unter einer Aufgabe.</b> Sieh dir die Aufgabe in Kapitel 3 an: Was steht neben <i>Prüfen</i>? Dann antworte: Was passiert, wenn du <i>Überspringen</i> drückst?
+en: <b>Read “What opens a chapter” above.</b> Then answer: with an account, what happens after you skip an exercise?
+de: <b>Lies oben „Was ein Kapitel öffnet“.</b> Dann antworte: Was passiert mit Konto, wenn du eine Aufgabe überspringst?
 
 en: <b>Glossary</b>
 de: <b>Glossar</b>
 
-en: <b>Move the slider of the figure to the width of a phone (about 390 px), then answer:</b> where do you find Contents, Search and Display on a phone?
-de: <b>Schieb den Regler der Abbildung auf die Breite eines Handys (etwa 390 px) und antworte dann:</b> Wo findest du am Handy Inhalt, Suchen und Darstellung?
+en: <b>Move the slider of the figure to the width of a phone (about 390 px), then answer:</b> where does the figure put Contents, Search and Settings on a phone?
+de: <b>Schieb den Regler der Abbildung auf die Breite eines Handys (etwa 390 px) und antworte dann:</b> Wo zeigt die Abbildung am Handy Inhalt, Suchen und Einstellungen?
 
-en: <b>Open Display</b> (Aa, at the top or in the bar at the bottom) and find the progress code. Then answer: what is that block of text?
-de: <b>Öffne Darstellung</b> (Aa, oben oder in der Leiste unten) und such den Fortschrittscode. Dann antworte: Was ist dieser Textblock?
+en: <b>Read “The progress code” above.</b> Then answer: what is that block of text?
+de: <b>Lies oben „Der Fortschrittscode“.</b> Dann antworte: Was ist dieser Textblock?
 
 en: <b>Run the block above at least once, with one of the three values changed.</b> Then answer the question about the licence that lets you do this — and about what it asks in return.
 de: <b>Führe den Block oben mindestens einmal aus, mit einem der drei Werte geändert.</b> Dann beantworte die Frage zur Lizenz, die dir das erlaubt – und was sie dafür verlangt.
@@ -107,17 +107,17 @@ de: <b>Die Lizenz.</b> Jedes Notebook in diesem Katalog steht unter <b>CC BY-SA 
 en: <b>The locks in this notebook set your pace; they are not an assessment.</b> Treat Contents as a note to yourself about what to revisit.
 de: <b>Die Sperren in diesem Notebook geben dein Tempo vor; sie sind keine Bewertung.</b> Nimm den Inhalt als Notiz an dich selbst, wohin du zurückgehen willst.
 
-en: <b>What a lock does.</b> A chapter whose exercise you have not answered yet shows a short page instead: one sentence saying what opens it, and <b>two ways on</b> — <i>to the exercise</i> in the chapter before, or <i>skip the exercise and read on</i>. Below them you see what the chapter is about.<br><br><b>What opens a chapter.</b> Solving the exercise before it, answering it wrongly, or skipping it. All three count as <i>answered</i>. A wrong answer does not hold you back; you can come back and try again at any time.<br><br><b>What a lock is not.</b> It is not an assessment. Nothing is submitted, and no one is told. The lock exists to stop you from arriving at chapter 6 without chapter 3, not to find out whether you did.<br><br><b>Why bother, then?</b> Because a notebook offers no natural resistance: you can scroll to the end of anything. Where every idea builds on the one before, a checkpoint every few pages is the cheapest way to tell <i>you</i> — not your lecturer — that something did not land.<br><br><b>Reading only.</b> Under <i>Display</i> — or in the digi app — you can switch the exercises off. Then every chapter is open from the start.
-de: <b>Was eine Sperre tut.</b> Ein Kapitel, dessen Aufgabe davor du noch nicht beantwortet hast, zeigt stattdessen eine kurze Seite: einen Satz, was es öffnet, und <b>zwei Wege weiter</b> – <i>zur Übung</i> im Kapitel davor oder <i>die Übung überspringen und weiterlesen</i>. Darunter siehst du, worum es in dem Kapitel geht.<br><br><b>Was ein Kapitel öffnet.</b> Die Aufgabe davor lösen, sie falsch beantworten oder sie überspringen. Alle drei zählen als <i>beantwortet</i>. Eine falsche Antwort hält dich nicht auf; du kannst jederzeit zurückkommen und es noch einmal versuchen.<br><br><b>Was eine Sperre nicht ist.</b> Sie ist keine Bewertung. Nichts wird abgegeben, und niemand erfährt etwas. Die Sperre soll verhindern, dass du bei Kapitel 6 ankommst ohne Kapitel 3, nicht herausfinden, ob du es getan hast.<br><br><b>Wozu dann das Ganze?</b> Weil ein Notebook keinen natürlichen Widerstand hat: Man kann zum Ende von allem rollen. Wo jede Idee auf der vorigen aufbaut, ist ein Kontrollpunkt alle paar Seiten der einfachste Weg, <i>dir</i> zu sagen – nicht deiner Dozentin oder deinem Dozenten –, dass etwas nicht angekommen ist.<br><br><b>Nur lesen.</b> Unter <i>Darstellung</i> – oder in der digi-App – kannst du die Aufgaben ausschalten. Dann ist jedes Kapitel von Anfang an offen.
+en: <b>What a lock does.</b> A chapter whose exercise you have not answered yet shows a short page instead: one sentence saying what opens it, and <b>two ways on</b> — <i>to the exercise</i> in the chapter before, or <i>skip the exercise and read on</i>. Below them you see what the chapter is about.<br><br><b>What opens a chapter.</b> Solving the exercise before it, answering it wrongly, or skipping it. All three count as <i>answered</i>. A wrong answer does not hold you back; you can come back and try again at any time.<br><br><b>What a lock is not.</b> It is not an assessment. Nothing is submitted, and no one is told. The lock exists to stop you from arriving at chapter 6 without chapter 3, not to find out whether you did.<br><br><b>Why bother, then?</b> Because a notebook offers no natural resistance: you can scroll to the end of anything. Where every idea builds on the one before, a checkpoint every few pages is the cheapest way to tell <i>you</i> — not your lecturer — that something did not land.<br><br><b>Reading only.</b> Under <i>Settings</i> — or on the digiChemJN website — you can switch the exercises off. Then every chapter is open from the start.<br><br><b>Without an account</b> there are no locks at all: every chapter is open, and there is no <i>Skip</i>. Locks, <i>Skip</i> and the marks in Contents come with an account, and in Jupyter with the downloaded file.
+de: <b>Was eine Sperre tut.</b> Ein Kapitel, dessen Aufgabe davor du noch nicht beantwortet hast, zeigt stattdessen eine kurze Seite: einen Satz, was es öffnet, und <b>zwei Wege weiter</b> – <i>zur Übung</i> im Kapitel davor oder <i>die Übung überspringen und weiterlesen</i>. Darunter siehst du, worum es in dem Kapitel geht.<br><br><b>Was ein Kapitel öffnet.</b> Die Aufgabe davor lösen, sie falsch beantworten oder sie überspringen. Alle drei zählen als <i>beantwortet</i>. Eine falsche Antwort hält dich nicht auf; du kannst jederzeit zurückkommen und es noch einmal versuchen.<br><br><b>Was eine Sperre nicht ist.</b> Sie ist keine Bewertung. Nichts wird abgegeben, und niemand erfährt etwas. Die Sperre soll verhindern, dass du bei Kapitel 6 ankommst ohne Kapitel 3, nicht herausfinden, ob du es getan hast.<br><br><b>Wozu dann das Ganze?</b> Weil ein Notebook keinen natürlichen Widerstand hat: Man kann zum Ende von allem rollen. Wo jede Idee auf der vorigen aufbaut, ist ein Kontrollpunkt alle paar Seiten der einfachste Weg, <i>dir</i> zu sagen – nicht deiner Dozentin oder deinem Dozenten –, dass etwas nicht angekommen ist.<br><br><b>Nur lesen.</b> Unter <i>Einstellungen</i> – oder auf der digiChemJN Webseite – kannst du die Aufgaben ausschalten. Dann ist jedes Kapitel von Anfang an offen.<br><br><b>Ohne Konto</b> gibt es gar keine Sperren: Jedes Kapitel ist offen, und es gibt kein <i>Überspringen</i>. Sperren, <i>Überspringen</i> und die Markierungen im Inhalt gibt es mit Konto, und in Jupyter mit der heruntergeladenen Datei.
 
-en: <b>What happens to your answers when you reload the page and run the cell again?</b>
-de: <b>Was passiert mit deinen Antworten, wenn du die Seite neu lädst und die Zelle noch einmal ausführst?</b>
+en: <b>You opened the downloaded file in Jupyter and answered two exercises. What happens to your answers when you reload the page and run the cell again?</b>
+de: <b>Du hast die heruntergeladene Datei in Jupyter geöffnet und zwei Aufgaben beantwortet. Was passiert mit deinen Antworten, wenn du die Seite neu lädst und die Zelle noch einmal ausführst?</b>
 
 en: <b>What the format cannot do.</b> A lock that can always be passed does not stop anyone who wants to skip ahead — it only tells you that the next part assumes the last one. The checks travel with the notebook, so whoever looks for the answers can find them; the checks are for learning, not for marking. Without an account your progress stays in one browser, and clearing the site data starts it from zero. And a figure with sliders shows precomputed steps where no Python is available: the values between the steps are the nearest ones
 de: <b>Was das Format nicht kann.</b> Eine Sperre, an der man immer vorbeikommt, hält niemanden auf, der vorspringen will – sie sagt nur, dass der nächste Teil den letzten voraussetzt. Die Prüfungen reisen mit dem Notebook, wer die Antworten sucht, findet sie also; die Prüfungen sind zum Lernen da, nicht zum Benoten. Ohne Konto bleibt dein Fortschritt in einem Browser, und gelöschte Website-Daten fangen bei null an. Und eine Abbildung mit Reglern zeigt dort, wo kein Python verfügbar ist, vorberechnete Stufen: Die Werte zwischen den Stufen sind die nächstgelegenen
 
-en: <b>Where it lives.</b> Each time you answer an exercise, the reading window writes a small record into this browser's own storage: which exercises you solved, skipped or answered wrongly, where you stopped reading, and the notebook's name. It is the same place a website keeps the fact that you closed its cookie banner. Without an account, no request leaves your computer.<br><br><b>What follows from that.</b> The record belongs to <i>this browser on this device</i>. Another browser, a private window, another laptop or cleared site data all start from zero.<br><br><b>The progress code.</b> Under <i>Display</i> you find a short block of text that holds your record. Copy it, paste it into the same box on another device, and your progress is there. It is not a login: nothing is checked, nothing expires, and anyone you give it to gets your progress — a good reason not to treat it as a password, and a better reason for nobody to grade with it.<br><br><b>With a digi account.</b> When you read inside the digi app with an account, the app keeps your progress for you, on all your devices. The progress code is then not needed.
-de: <b>Wo er liegt.</b> Jedes Mal, wenn du eine Aufgabe beantwortest, schreibt das Lesefenster einen kleinen Eintrag in den eigenen Speicher dieses Browsers: welche Aufgaben du gelöst, übersprungen oder falsch beantwortet hast, wo du zuletzt gelesen hast, und den Namen des Notebooks. Das ist derselbe Ort, an dem eine Webseite sich merkt, dass du ihr Cookie-Banner geschlossen hast. Ohne Konto verlässt keine Anfrage deinen Computer.<br><br><b>Was daraus folgt.</b> Der Eintrag gehört <i>diesem Browser auf diesem Gerät</i>. Ein anderer Browser, ein privates Fenster, ein anderer Laptop oder gelöschte Website-Daten fangen bei null an.<br><br><b>Der Fortschrittscode.</b> Unter <i>Darstellung</i> findest du einen kurzen Textblock, der deinen Eintrag enthält. Kopiere ihn, füge ihn auf einem anderen Gerät in dasselbe Feld ein, und dein Fortschritt ist da. Er ist kein Login: Nichts wird geprüft, nichts läuft ab, und wer ihn bekommt, bekommt deinen Fortschritt – ein guter Grund, ihn nicht wie ein Passwort zu behandeln, und ein noch besserer, dass niemand damit benotet.<br><br><b>Mit einem digi-Konto.</b> Wenn du in der digi-App mit einem Konto liest, bewahrt die App deinen Fortschritt für dich auf, auf allen deinen Geräten. Den Fortschrittscode brauchst du dann nicht.
+en: <b>Without an account</b> on the digiChemJN website you can read, check and open the hints, but nothing is kept: a result lasts until you reload the page.<br><br><b>With an account</b> the website keeps your progress for you, on all your devices, and your courses are there too. The progress code is then not needed.<br><br><b>In Jupyter</b>, with the downloaded file, each time you answer an exercise the reading window writes a small record into this browser's own storage: which exercises you solved, skipped or answered wrongly, where you stopped reading, and the notebook's name. It is the same place a website keeps the fact that you closed its cookie banner. No request leaves your computer.<br><br><b>What follows from that.</b> The record belongs to <i>this browser on this device</i>. Another browser, a private window, another laptop or cleared site data all start from zero.<br><br><b>The progress code.</b> Where your record lives in the browser, <i>Settings</i> show a short block of text that holds your record. Copy it, paste it into the same box on another device, and your progress is there. It is not a login: nothing expires, and anyone you give it to gets your progress — a good reason not to treat it as a password, and a better reason for nobody to grade with it.
+de: <b>Ohne Konto</b> kannst du auf der digiChemJN Webseite lesen, prüfen und die Hinweise öffnen, aber nichts wird gemerkt: Ein Ergebnis gilt bis zum Neuladen der Seite.<br><br><b>Mit Konto</b> bewahrt die Webseite deinen Fortschritt für dich auf, auf allen deinen Geräten, und dort sind auch deine Kurse. Den Fortschrittscode brauchst du dann nicht.<br><br><b>In Jupyter</b>, mit der heruntergeladenen Datei, schreibt das Lesefenster jedes Mal, wenn du eine Aufgabe beantwortest, einen kleinen Eintrag in den eigenen Speicher dieses Browsers: welche Aufgaben du gelöst, übersprungen oder falsch beantwortet hast, wo du zuletzt gelesen hast, und den Namen des Notebooks. Das ist derselbe Ort, an dem eine Webseite sich merkt, dass du ihr Cookie-Banner geschlossen hast. Keine Anfrage verlässt deinen Computer.<br><br><b>Was daraus folgt.</b> Der Eintrag gehört <i>diesem Browser auf diesem Gerät</i>. Ein anderer Browser, ein privates Fenster, ein anderer Laptop oder gelöschte Website-Daten fangen bei null an.<br><br><b>Der Fortschrittscode.</b> Wo dein Eintrag im Browser liegt, zeigen die <i>Einstellungen</i> einen kurzen Textblock, der deinen Eintrag enthält. Kopiere ihn, füge ihn auf einem anderen Gerät in dasselbe Feld ein, und dein Fortschritt ist da. Er ist kein Login: Nichts läuft ab, und wer ihn bekommt, bekommt deinen Fortschritt – ein guter Grund, ihn nicht wie ein Passwort zu behandeln, und ein noch besserer, dass niemand damit benotet.
 
 en: <b>Your imagined course has⎵
 de: <b>Dein ausgedachter Kurs hat⎵
@@ -125,20 +125,20 @@ de: <b>Dein ausgedachter Kurs hat⎵
 en: <b>Your numbers are not your neighbour's.</b> The exercise values are drawn from your seed. Quote the seed when you ask someone about a result
 de: <b>Deine Zahlen sind nicht die deines Nachbarn.</b> Die Aufgabenwerte werden aus deinem Seed gezogen. Nenn den Seed, wenn du jemanden nach einem Ergebnis fragst
 
-en: <div>Give the number still <b>open</b>, and your <b>pass rate</b> in percent (solved divided by the total). Enter the percentage with two decimals — and before you press <i>Check</i>, set <i>Display › How strictly is it checked?</i> to <i>Generous</i> and then to <i>Strict</i> and watch the hints change. (Wrong answers also open the next chapter; they are no longer <i>open</i>.)</div>
-de: <div>Gib die Zahl der noch <b>offenen</b> Aufgaben an und deine <b>Quote</b> in Prozent (gelöst geteilt durch gesamt). Gib die Prozentzahl mit zwei Nachkommastellen ein – und bevor du <i>Prüfen</i> drückst, stell <i>Darstellung › Wie genau wird geprüft?</i> erst auf <i>Großzügig</i> und dann auf <i>Streng</i> und sieh, wie sich die Hinweise ändern. (Falsche Antworten öffnen ebenfalls das nächste Kapitel; sie sind nicht mehr <i>offen</i>.)</div>
+en: <div>Give the number still <b>open</b>, and your <b>pass rate</b> in percent (solved divided by the total). Enter the percentage with two decimals. (Wrong answers also open the next chapter; they are no longer <i>open</i>.)</div>
+de: <div>Gib die Zahl der noch <b>offenen</b> Aufgaben an und deine <b>Quote</b> in Prozent (gelöst geteilt durch gesamt). Gib die Prozentzahl mit zwei Nachkommastellen ein. (Falsche Antworten öffnen ebenfalls das nächste Kapitel; sie sind nicht mehr <i>offen</i>.)</div>
 
-en: <div>In the digi app with an account, Display does not show it: there the app keeps your progress, and you can answer from this chapter.</div>
-de: <div>In der digi-App mit Konto zeigt Darstellung ihn nicht: Dort bewahrt die App deinen Fortschritt auf, und du kannst aus diesem Kapitel heraus antworten.</div>
+en: <div>You can answer from this chapter, with or without an account.</div>
+de: <div>Du kannst aus diesem Kapitel heraus antworten, mit oder ohne Konto.</div>
 
 en: <div>Think about where each part lives: the window comes out of the cell, your answers are kept by the browser.</div>
 de: <div>Überleg, wo jeder Teil lebt: Das Fenster kommt aus der Zelle, deine Antworten bewahrt der Browser auf.</div>
 
-en: A check that only says <i>wrong</i> teaches nothing, and a check that says <i>the answer is 4.7</i> ends the exercise. Everything in this chapter sits between those two, and so does the accuracy setting: it moves the width of the band, never the centre. Set it where the feedback is useful to you rather than where it flatters you — nobody else sees it.
-de: Eine Prüfung, die nur <i>falsch</i> sagt, lehrt nichts, und eine Prüfung, die <i>das Ergebnis ist 4.7</i> sagt, beendet die Aufgabe. Alles in diesem Kapitel liegt dazwischen, und die Genauigkeit auch: Sie verändert die Breite des Bandes, nie die Mitte. Stell sie dort ein, wo die Rückmeldung dir hilft, nicht dort, wo sie dir schmeichelt – sonst sieht sie niemand.
+en: A check that only says <i>wrong</i> teaches nothing, and a check that says <i>the answer is 4.7</i> ends the exercise. Everything in this chapter sits between those two: a line under each box, a sentence on the mistake, hints in steps — and the solution only at the end.
+de: Eine Prüfung, die nur <i>falsch</i> sagt, lehrt nichts, und eine Prüfung, die <i>das Ergebnis ist 4.7</i> sagt, beendet die Aufgabe. Alles in diesem Kapitel liegt dazwischen: eine Zeile unter jedem Feld, ein Satz zum Fehler, Hinweise in Stufen – und die Lösung erst am Ende.
 
-en: A classical teaching notebook is a long ladder of small cells, and you are expected to run them in order. It goes wrong in three ordinary ways. Somebody runs cell 12 before cell 7 and gets an error that has nothing to do with the subject. Somebody changes a cell by accident and cannot get it back. Somebody closes the tab and comes back to a document whose state is spread over forty cells.<br><br><b>Two cells remove all three problems.</b> There is no order to get wrong, because there is one cell. There is nothing to change by accident, because the cell is folded away and locked. And <i>run the cell</i> is a complete repair instruction from any state.<br><br><b>What the cell does.</b> It carries this notebook as a finished package: the text, the figures, the exercises and the checks, all built in advance. Running it unpacks the package and opens the <b>reading window</b> you are looking at. Nothing is downloaded and nothing is installed, so it takes a second, not a minute.<br><br><b>Your progress is not in the cell.</b> It lives in the storage of your browser (chapter 6). That is why running the cell again never loses anything.
-de: Ein klassisches Lehr-Notebook ist eine lange Leiter aus kleinen Zellen, und du sollst sie der Reihe nach ausführen. Das geht auf drei alltägliche Arten schief. Jemand führt Zelle 12 vor Zelle 7 aus und bekommt einen Fehler, der mit dem Thema nichts zu tun hat. Jemand ändert aus Versehen eine Zelle und bekommt sie nicht zurück. Jemand schließt den Tab und kommt zu einem Dokument zurück, dessen Zustand über vierzig Zellen verteilt ist.<br><br><b>Zwei Zellen beseitigen alle drei Probleme.</b> Es gibt keine Reihenfolge, die man falsch machen kann, denn es gibt nur eine Zelle. Es gibt nichts, was man aus Versehen ändert, denn die Zelle ist eingeklappt und gesperrt. Und <i>die Zelle ausführen</i> repariert jeden Zustand vollständig.<br><br><b>Was die Zelle tut.</b> Sie trägt dieses Notebook als fertiges Paket: den Text, die Abbildungen, die Aufgaben und die Prüfungen, alles im Voraus gebaut. Beim Ausführen packt sie das Paket aus und öffnet das <b>Lesefenster</b>, in dem du gerade liest. Nichts wird heruntergeladen und nichts installiert, darum dauert es eine Sekunde, nicht eine Minute.<br><br><b>Dein Fortschritt steckt nicht in der Zelle.</b> Er liegt im Speicher deines Browsers (Kapitel 6). Darum verlierst du nie etwas, wenn du die Zelle noch einmal ausführst.
+en: A classical teaching notebook is a long ladder of small cells, and you are expected to run them in order. It goes wrong in three ordinary ways. Somebody runs cell 12 before cell 7 and gets an error that has nothing to do with the subject. Somebody changes a cell by accident and cannot get it back. Somebody closes the tab and comes back to a document whose state is spread over forty cells.<br><br><b>Two cells remove all three problems.</b> There is no order to get wrong, because there is one cell. There is nothing to change by accident, because the cell is folded away and locked. And <i>run the cell</i> is a complete repair instruction from any state.<br><br><b>What the cell does.</b> It carries this notebook as a finished package: the text, the figures, the exercises and the checks, all built in advance. Running it unpacks the package and opens the <b>reading window</b> you are looking at. Nothing is downloaded and nothing is installed, so it takes a second, not a minute.<br><br><b>Your progress is not in the cell.</b> In Jupyter it lives in the storage of your browser. On the digiChemJN website it is kept with your account; without an account it lasts until you reload the page (chapter 6). That is why running the cell again never loses anything.
+de: Ein klassisches Lehr-Notebook ist eine lange Leiter aus kleinen Zellen, und du sollst sie der Reihe nach ausführen. Das geht auf drei alltägliche Arten schief. Jemand führt Zelle 12 vor Zelle 7 aus und bekommt einen Fehler, der mit dem Thema nichts zu tun hat. Jemand ändert aus Versehen eine Zelle und bekommt sie nicht zurück. Jemand schließt den Tab und kommt zu einem Dokument zurück, dessen Zustand über vierzig Zellen verteilt ist.<br><br><b>Zwei Zellen beseitigen alle drei Probleme.</b> Es gibt keine Reihenfolge, die man falsch machen kann, denn es gibt nur eine Zelle. Es gibt nichts, was man aus Versehen ändert, denn die Zelle ist eingeklappt und gesperrt. Und <i>die Zelle ausführen</i> repariert jeden Zustand vollständig.<br><br><b>Was die Zelle tut.</b> Sie trägt dieses Notebook als fertiges Paket: den Text, die Abbildungen, die Aufgaben und die Prüfungen, alles im Voraus gebaut. Beim Ausführen packt sie das Paket aus und öffnet das <b>Lesefenster</b>, in dem du gerade liest. Nichts wird heruntergeladen und nichts installiert, darum dauert es eine Sekunde, nicht eine Minute.<br><br><b>Dein Fortschritt steckt nicht in der Zelle.</b> In Jupyter liegt er im Speicher deines Browsers. Auf der digiChemJN Webseite bewahrt ihn dein Konto auf; ohne Konto gilt er bis zum Neuladen der Seite (Kapitel 6). Darum verlierst du nie etwas, wenn du die Zelle noch einmal ausführst.
 
 en: A lock you can always pass is a <b>pace</b>, not a gate. Read it as a message from the notebook to you — <i>this next part assumes the last one</i> — and the feature does what it was built for. Read it as a grade and you will only resent a document that has no opinion about you at all.
 de: Eine Sperre, an der du immer vorbeikommst, ist ein <b>Tempo</b>, kein Tor. Lies sie als Nachricht des Notebooks an dich – <i>der nächste Teil setzt den letzten voraus</i> –, und sie tut, wofür sie gebaut ist. Liest du sie als Note, ärgerst du dich nur über ein Dokument, das überhaupt keine Meinung über dich hat.
@@ -197,11 +197,11 @@ de: Inhalt:
 en: Contents
 de: Inhalt
 
-en: Contents · Search · Display
-de: Inhalt · Suchen · Darstellung
+en: Contents · Search · Settings
+de: Inhalt · Suchen · Einstellungen
 
-en: Contents, search and display
-de: Inhalt, Suche und Darstellung
+en: Contents, search and settings
+de: Inhalt, Suche und Einstellungen
 
 en: Correct. An axis that rescales while you drag makes every change look the same.
 de: Richtig. Eine Achse, die sich beim Ziehen neu einteilt, lässt jede Änderung gleich aussehen.
@@ -230,11 +230,9 @@ de: Definiere eine Funktion cell_count() ohne Argumente.
 en: Define a function called tally(total, solved, skipped, failed).
 de: Definiere eine Funktion tally(total, solved, skipped, failed).
 
-en: Difficulty:
-de: Schwierigkeit:
 
-en: Display is part of the reading window itself, with or without the app.
-de: Darstellung gehört zum Lesefenster selbst, mit oder ohne App.
+en: The figure shows the reading window itself, with or without the website.
+de: Die Abbildung zeigt das Lesefenster selbst, mit oder ohne Webseite.
 
 en: Drag the slider slowly and watch two things at once: the curve and the numbers on the axes.
 de: Zieh langsam am Regler und achte auf zwei Dinge zugleich: die Kurve und die Zahlen an den Achsen.
@@ -248,8 +246,8 @@ de: Jedes Kapitel in jedem Notebook dieses Katalogs hat dieselben Teile in derse
 en: Every exercise is in exactly one state: solved, skipped, answered wrongly or still open. The pass rate counts only the solved ones, out of all of them.
 de: Jede Aufgabe ist in genau einem Zustand: gelöst, übersprungen, falsch beantwortet oder noch offen. Die Erfolgsquote zählt nur die gelösten, bezogen auf alle.
 
-en: Everyone opening a DigiChemJN notebook for the first time — students and teaching staff alike
-de: Alle, die zum ersten Mal ein DigiChemJN-Notebook öffnen – Studierende und Lehrende
+en: Everyone opening a digiChemJN notebook for the first time — students and teaching staff alike
+de: Alle, die zum ersten Mal ein digiChemJN-Notebook öffnen – Studierende und Lehrende
 
 en: Everything came back from the saved output; nothing had to run.
 de: Alles kam aus der gespeicherten Ausgabe zurück; nichts musste laufen.
@@ -263,8 +261,8 @@ de: Für %r sollte die Zahl der offenen %d sein.
 en: Generous
 de: Großzügig
 
-en: How a DigiChemJN notebook works — the first notebook of the catalogue
-de: Wie ein DigiChemJN-Notebook funktioniert – das erste Notebook des Katalogs
+en: How a digiChemJN notebook works — the first notebook of the catalogue
+de: Wie ein digiChemJN-Notebook funktioniert – das erste Notebook des Katalogs
 
 en: How an exercise answers back
 de: Wie eine Aufgabe antwortet
@@ -272,14 +270,14 @@ de: Wie eine Aufgabe antwortet
 en: If the axes moved with every step, could you still say whether the curve got steeper, or only the scale changed?
 de: Wenn sich die Achsen bei jedem Schritt mitbewegten, könntest du dann noch sagen, ob die Kurve steiler wurde oder nur der Maßstab sich geändert hat?
 
-en: It does not identify you. Nothing is checked when you paste it, and nothing expires.
-de: Er identifiziert dich nicht. Beim Einfügen wird nichts geprüft, und nichts läuft ab.
+en: It does not identify you, and nothing expires.
+de: Er identifiziert dich nicht, und nichts läuft ab.
 
 en: Locks: pacing, not grading
 de: Sperren: Tempo, keine Note
 
-en: Look at the contents after a skip: the exercise does not count as solved, but it keeps a mark. Nobody but you sees it.
-de: Schau nach dem Überspringen in den Inhalt: Die Aufgabe zählt nicht als gelöst, behält aber eine Markierung. Niemand außer dir sieht sie.
+en: After a skip the exercise does not count as solved, but it keeps a mark in Contents. Nobody but you sees it.
+de: Nach dem Überspringen zählt die Aufgabe nicht als gelöst, behält im Inhalt aber eine Markierung. Niemand außer dir sieht sie.
 
 en: Making it yours
 de: Mach es zu deinem
@@ -293,11 +291,11 @@ de: Meine Antworten sind noch da; nur das Fenster musste neu starten.
 en: My answers were lost together with the window.
 de: Meine Antworten sind mit dem Fenster verloren gegangen.
 
-en: No account means no account to lose and nothing you type leaving your computer — and, unavoidably, no automatic copy on your other devices. The progress code is the smallest bridge across that gap: a piece of text you carry yourself. The digi account is the larger bridge, when you want it.
-de: Kein Konto heißt: kein Konto, das man verlieren kann, und nichts, was du tippst, verlässt deinen Computer – und, unvermeidlich, keine automatische Kopie auf deinen anderen Geräten. Der Fortschrittscode ist die kleinste Brücke über diese Lücke: ein Stück Text, das du selbst mitnimmst. Das digi-Konto ist die größere Brücke, wenn du sie willst.
+en: No account means no account to lose and nothing you type leaving your computer — and, unavoidably, no automatic copy on your other devices. The progress code is the smallest bridge across that gap: a piece of text you carry yourself. An account on the digiChemJN website is the larger bridge, when you want it.
+de: Kein Konto heißt: kein Konto, das man verlieren kann, und nichts, was du tippst, verlässt deinen Computer – und, unvermeidlich, keine automatische Kopie auf deinen anderen Geräten. Der Fortschrittscode ist die kleinste Brücke über diese Lücke: ein Stück Text, das du selbst mitnimmst. Ein Konto auf der digiChemJN Webseite ist die größere Brücke, wenn du sie willst.
 
-en: No — an exercise you cannot leave is a trap. Look for the second button next to Check.
-de: Nein – eine Aufgabe, die man nicht verlassen kann, ist eine Falle. Such den zweiten Knopf neben Prüfen.
+en: No — an exercise you cannot leave is a trap. Read again what opens a chapter.
+de: Nein – eine Aufgabe, die man nicht verlassen kann, ist eine Falle. Lies noch einmal, was ein Kapitel öffnet.
 
 en: None. No mathematics, no programming, no account.
 de: Keine. Keine Mathematik, kein Programmieren, kein Konto.
@@ -314,8 +312,8 @@ de: Nichts wird vor dir versteckt, und feste Achsen verstecken auch nichts.
 en: Nothing is lost: the file is unchanged, and your answers are kept by the browser, not by the cell.
 de: Nichts geht verloren: Die Datei ist unverändert, und deine Antworten bewahrt der Browser auf, nicht die Zelle.
 
-en: Nothing is reported to anybody. Without an account your progress stays in this browser.
-de: Niemandem wird etwas gemeldet. Ohne Konto bleibt dein Fortschritt in diesem Browser.
+en: Nothing is reported to anybody. The mark is a note for you.
+de: Niemandem wird etwas gemeldet. Die Markierung ist eine Notiz für dich.
 
 en: On a laptop, yes. Move the slider below 760 px and look again.
 de: Am Laptop, ja. Schieb den Regler unter 760 px und sieh noch einmal hin.
@@ -323,8 +321,8 @@ de: Am Laptop, ja. Schieb den Regler unter 760 px und sieh noch einmal hin.
 en: On a phone your thumb reaches the lower edge of the screen most easily. This chapter says where the reader puts its buttons for that reason.
 de: Am Handy erreicht dein Daumen den unteren Rand des Bildschirms am leichtesten. Dieses Kapitel sagt, wo das Lesefenster seine Knöpfe deshalb hinlegt.
 
-en: On a phone, Contents, Search and Display are …
-de: Am Handy sind Inhalt, Suchen und Darstellung …
+en: On a phone, Contents, Search and Settings are …
+de: Am Handy sind Inhalt, Suchen und Einstellungen …
 
 en: One page at three widths
 de: Eine Seite in drei Breiten
@@ -332,8 +330,8 @@ de: Eine Seite in drei Breiten
 en: Only the numbers of the exercises were lost.
 de: Nur die Zahlen der Aufgaben sind verloren gegangen.
 
-en: Open Display and look at the code: is it a password, a link, or text you can copy?
-de: Öffne „Darstellung“ und sieh dir den Code an: Ist er ein Passwort, ein Link oder Text, den du kopieren kannst?
+en: Read the paragraph on the progress code again: is it a password, a link, or text you can copy?
+de: Lies den Absatz zum Fortschrittscode noch einmal: Ist er ein Passwort, ein Link oder Text, den du kopieren kannst?
 
 en: Open exercises and pass rate
 de: Offene Aufgaben und Quote
@@ -347,8 +345,8 @@ de: Drück <b>Prüfen</b>, und du bekommst der Reihe nach:<br><br><b>Unter jedem
 en: Return exactly two values: (still_open, pass_rate).
 de: Gib genau zwei Werte zurück: (still_open, pass_rate).
 
-en: Search · Display
-de: Suchen · Darstellung
+en: Search · Settings
+de: Suchen · Einstellungen
 
 en: Skip / Show solution
 de: Überspringen / Lösung zeigen
@@ -413,8 +411,8 @@ de: Die Bilder sind im Voraus gezeichnet, also ist die Geschwindigkeit nicht der
 en: The progress code is …
 de: Der Fortschrittscode ist …
 
-en: The reading window has three controls at the top: <b>Contents</b>, <b>Search</b> and <b>Display</b>. This chapter shows what each one does and how the window changes on a small screen.
-de: Das Lesefenster hat oben drei Bedienelemente: <b>Inhalt</b>, <b>Suchen</b> und <b>Darstellung</b>. Dieses Kapitel zeigt, was jedes tut und wie sich das Fenster auf einem kleinen Bildschirm verändert.
+en: The reading window has three controls: <b>Contents</b>, <b>Search</b> and <b>Settings</b>. This chapter shows what each one does and how the window changes on a small screen.
+de: Das Lesefenster hat drei Bedienelemente: <b>Inhalt</b>, <b>Suchen</b> und <b>Einstellungen</b>. Dieses Kapitel zeigt, was jedes tut und wie sich das Fenster auf einem kleinen Bildschirm verändert.
 
 en: The repetition is the feature. The same parts in the same order cost you nothing to learn twice, and a reader who opens a notebook in the middle still knows what they are looking at. When you write your own chapter (chapter 7), keep the order even if you leave parts out.
 de: Die Wiederholung ist gewollt. Dieselben Teile in derselben Reihenfolge musst du nicht zweimal lernen, und wer ein Notebook in der Mitte öffnet, weiß trotzdem, was er vor sich hat. Wenn du dein eigenes Kapitel schreibst (Kapitel 7), behalte die Reihenfolge, auch wenn du Teile weglässt.
@@ -434,8 +432,8 @@ de: Die drei Stufen, gezeichnet als das, was sie sind: drei Breiten um dasselbe 
 en: Think about where your answers are kept: in the window, or somewhere that outlives the window?
 de: Überleg, wo deine Antworten liegen: im Fenster oder an einem Ort, der das Fenster überdauert?
 
-en: This chapter says it: the browser keeps your progress under the notebook's name, and the cell only builds the window anew. What is lost on a reload, and what is not?
-de: Dieses Kapitel sagt es: Der Browser bewahrt deinen Fortschritt unter dem Namen des Notebooks auf, und die Zelle baut nur das Fenster neu. Was geht beim Neuladen verloren, und was nicht?
+en: This chapter says it: in Jupyter the browser keeps your progress under the notebook's name, and the cell only builds the window anew. What is lost on a reload, and what is not?
+de: Dieses Kapitel sagt es: In Jupyter bewahrt der Browser deinen Fortschritt unter dem Namen des Notebooks auf, und die Zelle baut nur das Fenster neu. Was geht beim Neuladen verloren, und was nicht?
 
 en: Three widths, one result
 de: Drei Breiten, ein Ergebnis
@@ -473,11 +471,11 @@ de: Wo dein Fortschritt liegt
 en: Why the axes stay fixed
 de: Warum die Achsen fest bleiben
 
-en: Without an account nothing is sent. The code moves only when you copy and paste it.
-de: Ohne Konto wird nichts geschickt. Der Code wandert nur, wenn du ihn kopierst und einfügst.
+en: The code sends nothing by itself. It moves only when you copy and paste it.
+de: Der Code schickt von selbst nichts. Der Code wandert nur, wenn du ihn kopierst und einfügst.
 
-en: Without an account nothing leaves your browser. So how could your answers reach another browser? Only if you carry them there yourself.
-de: Ohne Konto verlässt nichts deinen Browser. Wie könnten deine Antworten dann in einen anderen Browser kommen? Nur, wenn du sie selbst hinträgst.
+en: Where the record lives in the browser, nothing leaves your computer. So how could your answers reach another browser? Only if you carry them there yourself.
+de: Wo der Eintrag im Browser liegt, verlässt nichts deinen Computer. Wie könnten deine Antworten dann in einen anderen Browser kommen? Nur, wenn du sie selbst hinträgst.
 
 en: Write <code>cell_count()</code> that returns the number of cells in the file of this notebook (not the number of chapters).
 de: Schreibe <code>cell_count()</code>, die die Zahl der Zellen in der Datei dieses Notebooks zurückgibt (nicht die Zahl der Kapitel).
@@ -497,8 +495,8 @@ de: Du darfst es frei ändern – genau dafür gibt es die eigenen Zellen und ge
 en: You subtracted only the solved ones. Skipped exercises and wrong answers are settled too — they are no longer open.
 de: Du hast nur die gelösten abgezogen. Übersprungene Aufgaben und falsche Antworten sind auch erledigt – sie sind nicht mehr offen.
 
-en: Your answers are recorded. Without an account, nothing is sent anywhere. This chapter explains how both can be true — and how to take your progress to another device.
-de: Deine Antworten werden festgehalten. Ohne Konto wird nichts irgendwohin geschickt. Dieses Kapitel erklärt, wie beides zugleich stimmt – und wie du deinen Fortschritt auf ein anderes Gerät mitnimmst.
+en: Without an account nothing is kept and nothing is sent anywhere; with an account the digiChemJN website keeps your progress. This chapter explains the three cases — and how to take your progress to another device.
+de: Ohne Konto wird nichts gemerkt und nichts irgendwohin geschickt; mit Konto bewahrt die digiChemJN Webseite deinen Fortschritt auf. Dieses Kapitel erklärt die drei Fälle – und wie du deinen Fortschritt auf ein anderes Gerät mitnimmst.
 
 en: Your numbers come from the same seed every time. Look at what the question asks: what happens to your answers?
 de: Deine Zahlen kommen jedes Mal aus demselben Seed. Lies, was die Frage wissen will: Was passiert mit deinen Antworten?
@@ -533,8 +531,8 @@ de: hinter einem Knopf
 en: beside the text
 de: neben dem Text
 
-en: both open the next chapter; the exercise then counts as skipped
-de: beide öffnen das nächste Kapitel; die Aufgabe zählt dann als übersprungen
+en: with an account: both open the next chapter, and the exercise counts as skipped
+de: mit Konto: beide öffnen das nächste Kapitel, und die Aufgabe zählt als übersprungen
 
 en: can always go on
 de: immer weiter
@@ -557,17 +555,15 @@ de: erklären, warum die Sperren Tempo und keine Bewertung sind, und was das fü
 en: file changed
 de: Datei geändert
 
-en: find your way with Contents, Search and Display, on a laptop and on a phone
-de: dich mit Inhalt, Suchen und Darstellung zurechtfinden, am Laptop und am Handy
+en: find your way with Contents, Search and Settings, on a laptop and on a phone
+de: dich mit Inhalt, Suchen und Einstellungen zurechtfinden, am Laptop und am Handy
 
 en: head at the top
 de: Kopf oben
 
-en: how close a number must be to count: Generous, Normal or Strict
-de: wie nah eine Zahl sein muss, damit sie zählt: Großzügig, Normal oder Streng
 
-en: in steps, opened by you; none on Strict
-de: in Stufen, von dir geöffnet; keine bei Streng
+en: in steps, opened by you; the solution comes after the last one
+de: in Stufen, von dir geöffnet; die Lösung kommt nach dem letzten
 
 en: in the bar at the bottom of the screen
 de: in der Leiste unten am Bildschirm
@@ -581,8 +577,8 @@ de: am Rand neben dem Text
 en: in the top right corner, as on a laptop
 de: oben rechts in der Ecke, wie am Laptop
 
-en: in this browser; the progress code carries it, a digi account keeps it for you
-de: in diesem Browser; der Fortschrittscode nimmt ihn mit, ein digi-Konto bewahrt ihn für dich auf
+en: without an account: until you reload; with an account: kept on the website; in Jupyter: in this browser, the progress code carries it
+de: ohne Konto: bis zum Neuladen; mit Konto: auf der Webseite gespeichert; in Jupyter: in diesem Browser, der Fortschrittscode nimmt ihn mit
 
 en: judge whether a piece of teaching material fits this format, and describe how you would restructure it if it did
 de: beurteilen, ob ein Lehrmaterial zu diesem Format passt, und beschreiben, wie du es dafür umbauen würdest
@@ -611,14 +607,14 @@ de: ein Kapitel
 en: one exercise, your numbers
 de: eine Aufgabe, deine Zahlen
 
-en: only in the digi app
-de: nur in der digi-App
+en: only on the digiChemJN website
+de: nur auf der digiChemJN Webseite
 
 en: open now
 de: jetzt offen
 
-en: opens when the exercise before is answered: solved, wrong or skipped
-de: öffnet, wenn die Aufgabe davor beantwortet ist: gelöst, falsch oder übersprungen
+en: with an account: opens when the exercise before is answered (solved, wrong or skipped); without one, every chapter is open
+de: mit Konto: öffnet, wenn die Aufgabe davor beantwortet ist (gelöst, falsch oder übersprungen); ohne Konto ist jedes Kapitel offen
 
 en: or Run ▸ Run All Cells;\nthe same thing here
 de: oder Run ▸ Run All Cells;\nhier dasselbe
@@ -644,8 +640,8 @@ de: zuletzt lesen
 en: reading window
 de: Lesefenster
 
-en: run a DigiChemJN notebook and get it back after closing the tab
-de: ein DigiChemJN-Notebook ausführen und es nach dem Schließen des Tabs zurückholen
+en: open a digiChemJN notebook in the browser or in Jupyter, and know what survives a reload
+de: ein digiChemJN-Notebook im Browser oder in Jupyter öffnen und wissen, was ein Neuladen übersteht
 
 en: run the cell
 de: die Zelle ausführen
@@ -683,8 +679,8 @@ de: die Zahl, aus der deine persönlichen Aufgabenwerte gezogen werden
 en: the package unpacks
 de: das Paket packt sich aus
 
-en: the page in which you read a notebook: one chapter per page, with Contents, Search and Display
-de: die Seite, in der du ein Notebook liest: ein Kapitel je Seite, mit Inhalt, Suchen und Darstellung
+en: the page in which you read a notebook: one chapter per page, with Contents, Search and Settings
+de: die Seite, in der du ein Notebook liest: ein Kapitel je Seite, mit Inhalt, Suchen und Einstellungen
 
 en: the paragraph at the end of a chapter that says what it was for
 de: der Absatz am Ende eines Kapitels, der sagt, wofür es da war
@@ -707,8 +703,8 @@ de: zwei Zellen auf der Platte:\neine Startzeile und eine Code-Zelle
 en: under the line
 de: unter der Zeile
 
-en: use the checking deliberately: answer, read the hint, set the accuracy, skip on purpose rather than by accident
-de: das Prüfen bewusst nutzen: antworten, den Hinweis lesen, die Genauigkeit einstellen, absichtlich statt aus Versehen überspringen
+en: use the checking deliberately: answer, read the hints, look at the solution only after them, skip on purpose rather than by accident
+de: das Prüfen bewusst nutzen: antworten, die Hinweise lesen, erst danach die Lösung ansehen, absichtlich statt aus Versehen überspringen
 
 en: week of the course
 de: Woche des Semesters
@@ -812,8 +808,6 @@ de: Beides: rechnen und programmieren
 en: Could not save this choice here.
 de: Diese Wahl ließ sich hier nicht speichern.
 
-en: Gentle — wide tolerance, full hints
-de: Behutsam: große Toleranz, ausführliche Hinweise
 
 en: How to use this notebook
 de: So benutzt du dieses Notebook
@@ -845,8 +839,6 @@ de: Gespeichert: ab dem nächsten Lauf %s.
 en: Show my progress code
 de: Meinen Fortschrittscode zeigen
 
-en: Strict — tight tolerance, minimal hints
-de: Streng: enge Toleranz, knappe Hinweise
 
 en: The route through this notebook
 de: Der Weg durch dieses Notebook
@@ -883,3 +875,33 @@ de: ▶  Jetzt neu aufbauen
 
 en: 🎲  New random seed
 de: 🎲  Neuer Zufalls-Seed
+
+en: self-assessment
+de: Selbstkontrolle
+
+en: flipped classroom
+de: umgedrehter Unterricht
+
+en: onboarding
+de: Einstieg
+
+en: digiChemJN toolkit, chapter_template.py (TOOLKIT_VERSION %s)
+de: digiChemJN-Toolkit, chapter_template.py (TOOLKIT_VERSION %s)
+
+en: hints
+de: Hinweise
+
+en: progress
+de: Fortschritt
+
+en: package
+de: Paket
+
+en: the takeaway
+de: Fazit
+
+en: lock
+de: Sperre
+
+en: seed
+de: Seed

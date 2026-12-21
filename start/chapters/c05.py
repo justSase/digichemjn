@@ -4,24 +4,23 @@
 # and how the window rearranges itself on a phone (bar at the bottom, ≤ 760 px; contents beside the text > 1180 px —
 # the breakpoints of toolkit/css/15-reader.css).
 _intro = note_box(
-  "The reading window has three controls at the top: <b>Contents</b>, <b>Search</b> and <b>Display</b>. "
-  "This chapter shows what each one does and how the window changes on a small screen.")
+  ("The reading window has three controls: <b>Contents</b>, <b>Search</b> and <b>Settings</b>. This "
+   "chapter shows what each one does and how the window changes on a small screen."))
 
 info = note_box(
-  "<b>Contents</b> lists every chapter with its parts — text, figure, exercise, coding exercise, end of "
-  "chapter — and its state: <i>done</i>, <i>you are here</i> or <i>still locked</i>. Click a part and the "
-  "window goes there. On a wide screen the contents stay beside the text; on a narrower one they open "
-  "from the button.<br><br>"
-  "<b>Search</b> finds a word anywhere in the notebook (key <b>/</b>). <b>Esc</b> closes what is open, "
-  "and the arrow keys <b>← →</b> turn to the previous or next chapter.<br><br>"
-  "<b>Display</b> (Aa) sets the <b>text size</b> (four steps) and <b>dark or light</b>. Without the "
-  "digi app you also find here which exercises you see, how strictly numbers are checked, the language, "
-  "your progress code and a reset. In the app these are set in the app instead.<br><br>"
-  "<b>Notes.</b> Sources and terms from the glossary appear as notes. When the text area has room (about "
-  "1 010 px), they stand in the margin beside the line they belong to; otherwise they open under the line "
-  "when you tap them.<br><br>"
-  "<b>On a phone</b> the three controls move into a bar at the bottom, where your thumb is. The bar slides "
-  "away while you read down and comes back as soon as you scroll up.")
+  ("<b>Contents</b> lists every chapter with its parts — text, figure, exercise, coding exercise, "
+   "end of chapter — and its state: <i>done</i>, <i>you are here</i> or <i>still locked</i>. Click "
+   "a part and the window goes there. On a wide screen the contents stay beside the text; on a "
+   "narrower one they open from the button.<br><br><b>Search</b> finds a word anywhere in the "
+   "notebook (key <b>/</b>). <b>Esc</b> closes what is open, and the arrow keys <b>← →</b> turn to "
+   "the previous or next chapter.<br><br><b>Settings</b> (top right) hold which exercises you see, "
+   "the language, a reset and — where your progress is kept in this browser — your progress code. "
+   "Dark or light follows your device. On the digiChemJN website you set these on the website "
+   "instead.<br><br><b>Notes.</b> Sources and terms from the glossary appear as notes. When the "
+   "text area has room (about 1 010 px), they stand in the margin beside the line they belong to; "
+   "otherwise they open under the line when you tap them.<br><br><b>On a phone</b> the three "
+   "controls move into a bar at the bottom, where your thumb is. The bar slides away while you read "
+   "down and comes back as soon as you scroll up."))
 
 _LW = (760, 1180, 1010)    # the reading window's breakpoints (15-reader.css; 1010 = container width for margin notes)
 
@@ -46,7 +45,7 @@ def _render_c05(width=1366):
         ax.text(x0 + w / 2, y0 + h - kopf / 2, "title", fontsize=13, ha="center", va="center", color=PLOT_INK)
     else:
         ax.text(x0 + 20, y0 + h - kopf / 2, "title", fontsize=13, va="center", color=PLOT_INK)
-        ctrl = ("Search · Display" if wide else "Contents · Search · Display")
+        ctrl = ("Search · Settings" if wide else "Contents · Search · Settings")
         ax.text(x0 + w - 20, y0 + h - kopf / 2, ctrl, fontsize=13, ha="right", va="center", color=PLOT_INK,
                 fontweight="bold")
     # contents column (wide only)
@@ -71,7 +70,7 @@ def _render_c05(width=1366):
                 style="italic")
     if phone:
         ax.add_patch(plt.Rectangle((x0, y0), w, 90, facecolor=PAL["z2"], alpha=.24, edgecolor="none", zorder=3))
-        ax.text(x0 + w / 2, y0 + 45, "Contents · Search · Display", fontsize=13, ha="center", va="center",
+        ax.text(x0 + w / 2, y0 + 45, "Contents · Search · Settings", fontsize=13, ha="center", va="center",
                 color=PLOT_INK, fontweight="bold", zorder=4)
     return fig
 
@@ -94,7 +93,7 @@ viz += slider_plot(_render_c05, {"width": IntSlider(value=1366, min=360, max=160
 _OPTS5 = ["in the bar at the bottom of the screen",
           "in the top right corner, as on a laptop",
           "in the margin beside the text",
-          "only in the digi app"]
+          "only on the digiChemJN website"]
 
 def _ans_c05(idx, label):
     if idx == 0:
@@ -104,13 +103,13 @@ def _ans_c05(idx, label):
         return False, ("On a laptop, yes. Move the slider below 760 px and look again.")
     if idx == 2:
         return False, ("The margin holds the notes on a wide screen — and a phone has no margin at all.")
-    return False, ("Display is part of the reading window itself, with or without the app.")
+    return False, ("The figure shows the reading window itself, with or without the website.")
 
 practice = [
   exercise_box("", taskline(
-    "<b>Move the slider of the figure to the width of a phone (about 390 px), then answer:</b> where do "
-    "you find Contents, Search and Display on a phone?")),
-  choice_answer("On a phone, Contents, Search and Display are …", _OPTS5, _ans_c05, task="t5",
+    ("<b>Move the slider of the figure to the width of a phone (about 390 px), then answer:</b> where "
+     "does the figure put Contents, Search and Settings on a phone?"))),
+  choice_answer("On a phone, Contents, Search and Settings are …", _OPTS5, _ans_c05, task="t5",
                 answer=lambda: 0),
   # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
   hint_steps("t5", [
@@ -124,5 +123,5 @@ interp = interpretation_box(
   "where it still fits stays readable on a phone and on a projector alike — and the controls stay where "
   "your hand already is.")
 
-build_chapter(5, "Contents, search and display", figure="One page at three widths", info=info,
+build_chapter(5, "Contents, search and settings", figure="One page at three widths", info=info,
               intro=_intro, viz=viz, practice=practice, interp=interp, task="t5", locked_by="t4")

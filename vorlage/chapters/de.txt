@@ -144,14 +144,8 @@ de: Ausblick (Platzhalter). Wie es weitergeht: die Frage, die dieses Notebook of
 en: <b>Glossary</b>
 de: <b>Glossar</b>
 
-en: Gentle — wide tolerance, full hints
-de: Behutsam: große Toleranz, ausführliche Hinweise
 
-en: Strict — tight tolerance, minimal hints
-de: Streng: enge Toleranz, knappe Hinweise
 
-en: Difficulty:
-de: Schwierigkeit:
 
 en: Both — calculate and code
 de: Beides: rechnen und programmieren

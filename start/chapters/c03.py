@@ -13,16 +13,15 @@ info = note_box(
   "<b>A sentence on the mistake</b> — when your number looks like a typical slip. If the size is right but "
   "the sign is not, it says so. If you entered degrees where radians were asked, it says that instead. "
   "Writing these sentences for the mistakes an author expects is most of the work of writing a "
-  "chapter" + cite(9) + ".<br><br>"
-  "<b>Hints in steps</b> — the first hint shows how to start, the next one goes a step further. You open "
-  "them yourself, one at a time.<br><br>"
-  "<b>How strictly is it checked?</b> Under <i>Display</i> (Aa) you choose <i>Generous</i>, "
-  "<i>Normal</i> or <i>Strict</i>. It changes two things and nothing else: how close a number has to "
-  "be before it counts, and whether hints appear at all — <i>Strict</i> shows none. It never changes "
-  "which exercises exist or what they ask.<br><br>"
-  "<b>Two ways on.</b> <i>Skip</i> marks the exercise as skipped and opens the next chapter; Contents "
-  "keeps the mark, so you can find it again. <i>Show solution</i> shows the result, and the exercise then "
-  "counts as skipped. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.")
+  "chapter" + cite(9) + (".<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step "
+                         "further. You open them yourself, one at a time.<br><br><b>The solution comes last.</b> <i>Show "
+                         "solution</i> appears after the last hint and shows the result.<br><br><b>With an account</b> "
+                         "there are two ways on. <i>Skip</i> marks the exercise as skipped and opens the next chapter; "
+                         "Contents keeps the mark, so you can find it again. After <i>Show solution</i> the exercise "
+                         "counts as skipped.<br><br><b>Without an account</b> you can check, open the hints and see the "
+                         "solution in the same way, but nothing is kept: every chapter is open, there is no <i>Skip</i>, "
+                         "and a result lasts until you reload the page. Neither is a punishment: an exercise you cannot "
+                         "leave is a trap, not a checkpoint."))
 
 _BANDS = [("Generous", 2e-2, PAL["sum"], 2.6), ("Normal", 5e-3, PAL["z2"], 1.7), ("Strict", 1e-3, PAL["warn"], 0.8)]
 
@@ -86,10 +85,9 @@ practice = [
   exercise_box("", taskline(
     "<b>Your imagined course has " + str(_C) + " exercises.</b> You have solved <b>" + str(_S) +
     "</b>, skipped <b>" + str(_K) + "</b> and answered <b>" + str(_F) + "</b> wrongly.")
-    + "<div>Give the number still <b>open</b>, and your <b>pass rate</b> in percent (solved "
-      "divided by the total). Enter the percentage with two decimals — and before you press "
-      "<i>Check</i>, set <i>Display › How strictly is it checked?</i> to <i>Generous</i> and then to "
-      "<i>Strict</i> and watch the hints change. (Wrong answers also open the next chapter; they are no longer <i>open</i>.)</div>"),
+    + ("<div>Give the number still <b>open</b>, and your <b>pass rate</b> in percent (solved divided by "
+       "the total). Enter the percentage with two decimals. (Wrong answers also open the next chapter; "
+       "they are no longer <i>open</i>.)</div>")),
   numeric_answer([("open", "still open ="), ("pct", "pass rate [%] =")], _ans_c03, task="t3",
                  answer=lambda: {"open": _C - _S - _K - _F, "pct": (100.0 * _S / _C, 0.006)}),
   # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
@@ -132,10 +130,9 @@ def _check_c03(g):
     return True, "Both values, and the skipped ones correctly excluded from the pass rate."
 
 interp = interpretation_box(
-  "A check that only says <i>wrong</i> teaches nothing, and a check that says <i>the answer is "
-  "4.7</i> ends the exercise. Everything in this chapter sits between those two, and so does the "
-  "accuracy setting: it moves the width of the band, never the centre. Set it where the feedback is "
-  "useful to you rather than where it flatters you — nobody else sees it.")
+  ("A check that only says <i>wrong</i> teaches nothing, and a check that says <i>the answer is "
+   "4.7</i> ends the exercise. Everything in this chapter sits between those two: a line under each "
+   "box, a sentence on the mistake, hints in steps — and the solution only at the end."))
 
 build_chapter(3, "How an exercise answers back", figure="Three widths, one result", info=info, intro=_intro, viz=viz,
               practice=practice, interp=interp, task="t3", locked_by="t2")

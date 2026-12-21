@@ -251,17 +251,11 @@ en: <b>Your numbers are not your neighbour's.</b> The exercise values are drawn 
 de: <b>Deine Zahlen sind nicht die der Person neben dir.</b> Die Werte in den Aufgaben werden aus deinem Seed gezogen. Abschreiben lohnt sich deshalb nicht. Es heißt aber auch, dass sich deine Zahlen von denen auf dem Bildschirm neben dir unterscheiden. Nenne also den Seed, wenn du jemanden nach einem Ergebnis fragst
 
 # controls.py
-en: Gentle — wide tolerance, full hints
-de: Behutsam: große Toleranz, ausführliche Hinweise
 
 en: Standard
 de: Standard
 
-en: Strict — tight tolerance, minimal hints
-de: Streng: enge Toleranz, knappe Hinweise
 
-en: Difficulty:
-de: Schwierigkeit:
 
 en: Both — calculate and code
 de: Beides: rechnen und programmieren

@@ -5,19 +5,20 @@ _rules = [
  ("two cells", "a start line and one code cell; run the cell and the reading window opens"),
  ("one chapter", "key message · idea with formula · figure · exercise · takeaway"),
  ("Check", "says under each box whether it is right, and often what kind of mistake it looks like"),
- ("hints", "in steps, opened by you; none on Strict"),
- ("Skip / Show solution", "both open the next chapter; the exercise then counts as skipped"),
- ("a lock", "opens when the exercise before is answered: solved, wrong or skipped"),
- ("Contents · Search · Display", "at the top on a laptop, in the bar at the bottom on a phone"),
- ("progress", "in this browser; the progress code carries it, a digi account keeps it for you"),
+ ("hints", "in steps, opened by you; the solution comes after the last one"),
+ ("Skip / Show solution", "with an account: both open the next chapter, and the exercise counts as skipped"),
+ ("a lock", ("with an account: opens when the exercise before is answered (solved, wrong or skipped); without "
+             "one, every chapter is open")),
+ ("Contents · Search · Settings", "at the top on a laptop, in the bar at the bottom on a phone"),
+ ("progress", ("without an account: until you reload; with an account: kept on the website; in Jupyter: in this "
+               "browser, the progress code carries it")),
 ]
 _terms = [
- ("reading window", "the page in which you read a notebook: one chapter per page, with Contents, Search and Display"),
+ ("reading window", "the page in which you read a notebook: one chapter per page, with Contents, Search and Settings"),
  ("package", "the finished notebook inside the code cell: text, figures and exercises, built in advance"),
  ("key message", "the short note at the top of a chapter"),
- ("takeaway", "the paragraph at the end of a chapter that says what it was for"),
+ ("the takeaway", "the paragraph at the end of a chapter that says what it was for"),
  ("lock", "a chapter waits until the exercise before it is answered; a pace, not a grade"),
- ("accuracy", "how close a number must be to count: Generous, Normal or Strict"),
  ("progress code", "a block of text that holds your record, to paste into another browser"),
  ("seed", "the number your personal exercise values are drawn from"),
  ("CC BY-SA 4.0", "the licence: reuse and change it freely, credit the source, share alike"),

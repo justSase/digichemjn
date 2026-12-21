@@ -6,19 +6,22 @@ _intro = note_box(
   "difference matters, because what you believe a lock is changes how you behave in front of it.")
 
 info = note_box(
-  "<b>What a lock does.</b> A chapter whose exercise you have not answered yet shows a short page instead: "
-  "one sentence saying what opens it, and <b>two ways on</b> — <i>to the exercise</i> in the chapter "
-  "before, or <i>skip the exercise and read on</i>. Below them you see what the chapter is about.<br><br>"
-  "<b>What opens a chapter.</b> Solving the exercise before it, answering it wrongly, or skipping it. "
-  "All three count as <i>answered</i>. A wrong answer does not hold you back; you can come back and try "
-  "again at any time.<br><br>"
-  "<b>What a lock is not.</b> It is not an assessment. Nothing is submitted, and no one is told. The lock "
-  "exists to stop you from arriving at chapter 6 without chapter 3, not to find out whether you did.<br><br>"
-  "<b>Why bother, then?</b> Because a notebook offers no natural resistance: you can scroll to the end of "
-  "anything. Where every idea builds on the one before, a checkpoint every few pages is the cheapest way "
-  "to tell <i>you</i> — not your lecturer — that something did not land.<br><br>"
-  "<b>Reading only.</b> Under <i>Display</i> — or in the digi app — you can switch the exercises off. Then "
-  "every chapter is open from the start.")
+  ("<b>What a lock does.</b> A chapter whose exercise you have not answered yet shows a short page "
+   "instead: one sentence saying what opens it, and <b>two ways on</b> — <i>to the exercise</i> in "
+   "the chapter before, or <i>skip the exercise and read on</i>. Below them you see what the "
+   "chapter is about.<br><br><b>What opens a chapter.</b> Solving the exercise before it, answering "
+   "it wrongly, or skipping it. All three count as <i>answered</i>. A wrong answer does not hold "
+   "you back; you can come back and try again at any time.<br><br><b>What a lock is not.</b> It is "
+   "not an assessment. Nothing is submitted, and no one is told. The lock exists to stop you from "
+   "arriving at chapter 6 without chapter 3, not to find out whether you did.<br><br><b>Why bother, "
+   "then?</b> Because a notebook offers no natural resistance: you can scroll to the end of "
+   "anything. Where every idea builds on the one before, a checkpoint every few pages is the "
+   "cheapest way to tell <i>you</i> — not your lecturer — that something did not "
+   "land.<br><br><b>Reading only.</b> Under <i>Settings</i> — or on the digiChemJN website — you "
+   "can switch the exercises off. Then every chapter is open from the start.<br><br><b>Without an "
+   "account</b> there are no locks at all: every chapter is open, and there is no <i>Skip</i>. "
+   "Locks, <i>Skip</i> and the marks in Contents come with an account, and in Jupyter with the "
+   "downloaded file."))
 
 def _render_c04(solved=3):
     n = 8
@@ -60,18 +63,16 @@ def _ans_c04(idx, label):
         return True, ("Correct. Skipping answers the exercise, so the next chapter opens — and Contents "
                       "keeps the mark, so you can find it again later.")
     if idx == 0:
-        return False, ("No — an exercise you cannot leave is a trap. Look for the second button next to "
-                       "Check.")
+        return False, ("No — an exercise you cannot leave is a trap. Read again what opens a chapter.")
     if idx == 2:
-        return False, ("Nothing is reported to anybody. Without an account your progress stays in this "
-                       "browser.")
+        return False, ("Nothing is reported to anybody. The mark is a note for you.")
     return False, ("Skipped is not solved: the exercise keeps its mark as skipped. But the next chapter "
                    "opens.")
 
 practice = [
   exercise_box("", taskline(
-    "<b>Find the buttons under an exercise.</b> Look at the exercise of chapter 3: what sits next to "
-    "<i>Check</i>? Then answer: what happens after you press <i>Skip</i>?")),
+    ("<b>Read “What opens a chapter” above.</b> Then answer: with an account, what happens after you "
+     "skip an exercise?"))),
   choice_answer("After skipping an exercise …",
     ["… nothing; the next chapter stays locked until I solve it.",
      "… the next chapter opens, and the skipped one stays marked so I can return to it.",
@@ -81,7 +82,8 @@ practice = [
   # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
   hint_steps("t4", [
     "Skipping is one of the two ways a locked chapter opens. What would a Skip button be for if it changed nothing?",
-    "Look at the contents after a skip: the exercise does not count as solved, but it keeps a mark. Nobody but you sees it.",
+    ("After a skip the exercise does not count as solved, but it keeps a mark in Contents. Nobody but "
+     "you sees it."),
   ], forbid=("… the next chapter opens, and the skipped one stays marked so I can return to it.",)),
 ]
 

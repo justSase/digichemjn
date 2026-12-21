@@ -7,19 +7,20 @@ _intro = note_box(
   "says what to run. The second is a single code cell. Everything you read here comes out of that one cell.")
 
 info = note_box(
-  "A classical teaching notebook is a long ladder of small cells, and you are expected to run them in "
-  "order. It goes wrong in three ordinary ways. Somebody runs cell 12 before cell 7 and gets an error "
-  "that has nothing to do with the subject. Somebody changes a cell by accident and cannot get it back. "
-  "Somebody closes the tab and comes back to a document whose state is spread over forty cells.<br><br>"
-  "<b>Two cells remove all three problems.</b> There is no order to get wrong, because there is one "
-  "cell. There is nothing to change by accident, because the cell is folded away and locked. And "
-  "<i>run the cell</i> is a complete repair instruction from any state.<br><br>"
-  "<b>What the cell does.</b> It carries this notebook as a finished package: the text, the figures, the "
-  "exercises and the checks, all built in advance. Running it unpacks the package and opens the "
-  "<b>reading window</b> you are looking at. Nothing is downloaded and nothing is installed, so it takes "
-  "a second, not a minute.<br><br>"
-  "<b>Your progress is not in the cell.</b> It lives in the storage of your browser (chapter 6). That is "
-  "why running the cell again never loses anything.")
+  ("A classical teaching notebook is a long ladder of small cells, and you are expected to run them "
+   "in order. It goes wrong in three ordinary ways. Somebody runs cell 12 before cell 7 and gets an "
+   "error that has nothing to do with the subject. Somebody changes a cell by accident and cannot "
+   "get it back. Somebody closes the tab and comes back to a document whose state is spread over "
+   "forty cells.<br><br><b>Two cells remove all three problems.</b> There is no order to get wrong, "
+   "because there is one cell. There is nothing to change by accident, because the cell is folded "
+   "away and locked. And <i>run the cell</i> is a complete repair instruction from any "
+   "state.<br><br><b>What the cell does.</b> It carries this notebook as a finished package: the "
+   "text, the figures, the exercises and the checks, all built in advance. Running it unpacks the "
+   "package and opens the <b>reading window</b> you are looking at. Nothing is downloaded and "
+   "nothing is installed, so it takes a second, not a minute.<br><br><b>Your progress is not in the "
+   "cell.</b> In Jupyter it lives in the storage of your browser. On the digiChemJN website it is "
+   "kept with your account; without an account it lasts until you reload the page (chapter 6). That "
+   "is why running the cell again never loses anything."))
 
 def _render_c01(step=4):
     stages = [
@@ -74,7 +75,8 @@ def _ans_c01(idx, label):
 
 practice = [
   exercise_box("", taskline(
-    "<b>What happens to your answers when you reload the page and run the cell again?</b>")
+    ("<b>You opened the downloaded file in Jupyter and answered two exercises. What happens to your "
+     "answers when you reload the page and run the cell again?</b>"))
     + "<div>Think about where each part lives: the window comes out of the cell, your answers are kept "
       "by the browser.</div>"),
   choice_answer("After a reload and running the cell again:",
@@ -86,7 +88,8 @@ practice = [
   # R5 (23.11.2026): hints in two steps (the idea, then the working), as in Complex/Modeling; forbid = the answer
   hint_steps("t1", [
     "Think about where your answers are kept: in the window, or somewhere that outlives the window?",
-    "This chapter says it: the browser keeps your progress under the notebook's name, and the cell only builds the window anew. What is lost on a reload, and what is not?",
+    ("This chapter says it: in Jupyter the browser keeps your progress under the notebook's name, and "
+     "the cell only builds the window anew. What is lost on a reload, and what is not?"),
   ], forbid=("My answers are still there; only the window had to start again.",)),
   code_fold(
     "# How many cells does the file of this notebook have?\n"
