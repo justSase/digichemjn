@@ -49,7 +49,7 @@ viz = [viz_intro_box("",
     "The parts of one chapter, from top to bottom. Move <b>part</b> to mark each in turn — the chapter you "
     "are reading right now is built from exactly these five.")]
 viz += slider_plot(_render_c02, {"part": IntSlider(value=1, min=0, max=4, step=1,
-                                                   description="part")},
+                                                   description=_nbL("part", "Teil"))},
                    readout_fn=_read_c02)
 
 def _ans_c02(idx, label):

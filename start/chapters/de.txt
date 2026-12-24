@@ -20,8 +20,8 @@ de: %d von %d beantwortet – Kapitel %d ist offen
 en: %d of 5
 de: %d von 5
 
-en: .<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step further. You open them yourself, one at a time.<br><br><b>The solution comes last.</b> <i>Show solution</i> appears after the last hint and shows the result.<br><br><b>With an account</b> there are two ways on. <i>Skip</i> marks the exercise as skipped and opens the next chapter; Contents keeps the mark, so you can find it again. After <i>Show solution</i> the exercise counts as skipped.<br><br><b>Without an account</b> you can check, open the hints and see the solution in the same way, but nothing is kept: every chapter is open, there is no <i>Skip</i>, and a result lasts until you reload the page. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.
-de: .<br><br><b>Hinweise in Stufen</b> – der erste Hinweis zeigt, wie du anfängst, der nächste geht einen Schritt weiter. Du öffnest sie selbst, einen nach dem anderen.<br><br><b>Die Lösung kommt zuletzt.</b> <i>Lösung zeigen</i> erscheint nach dem letzten Hinweis und zeigt das Ergebnis.<br><br><b>Mit Konto</b> gibt es zwei Wege weiter. <i>Überspringen</i> markiert die Aufgabe als übersprungen und öffnet das nächste Kapitel; der Inhalt behält die Markierung, damit du sie wiederfindest. Nach <i>Lösung zeigen</i> zählt die Aufgabe als übersprungen.<br><br><b>Ohne Konto</b> kannst du genauso prüfen, die Hinweise öffnen und die Lösung ansehen, aber nichts wird gemerkt: Jedes Kapitel ist offen, es gibt kein <i>Überspringen</i>, und ein Ergebnis gilt bis zum Neuladen der Seite. Beides ist keine Strafe: Eine Aufgabe, die man nicht verlassen kann, ist eine Falle, kein Kontrollpunkt.
+en: .<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step further. You open them yourself, one at a time.<br><br><b>How the check works.</b> A number counts only when it is rounded correctly: to as many decimals as the exercise asks for (usually two), and if you give more decimals, those must be right too. The check never says whether you are too high or too low. After three wrong tries you open the next hint before you can check again.<br><br><b>The solution comes last.</b> <i>Show solution</i> appears after the last hint and shows the result.<br><br><b>With an account</b> there are two ways on. <i>Skip</i> marks the exercise as skipped and opens the next chapter; Contents keeps the mark, so you can find it again. After <i>Show solution</i> the exercise counts as skipped.<br><br><b>Without an account</b> you can check, open the hints and see the solution in the same way, but nothing is kept: every chapter is open, there is no <i>Skip</i>, and a result lasts until you reload the page. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.
+de: .<br><br><b>Hinweise in Stufen</b> – der erste Hinweis zeigt, wie du anfängst, der nächste geht einen Schritt weiter. Du öffnest sie selbst, einen nach dem anderen.<br><br><b>Wie streng geprüft wird.</b> Eine Zahl zählt nur, wenn sie richtig gerundet ist: auf so viele Nachkommastellen, wie die Aufgabe verlangt (meist zwei), und gibst du mehr Stellen an, müssen auch diese stimmen. Die Prüfung sagt nie, ob du zu hoch oder zu niedrig liegst. Nach drei falschen Versuchen öffnest du zuerst den nächsten Hinweis, bevor du wieder prüfen kannst.<br><br><b>Die Lösung kommt zuletzt.</b> <i>Lösung zeigen</i> erscheint nach dem letzten Hinweis und zeigt das Ergebnis.<br><br><b>Mit Konto</b> gibt es zwei Wege weiter. <i>Überspringen</i> markiert die Aufgabe als übersprungen und öffnet das nächste Kapitel; der Inhalt behält die Markierung, damit du sie wiederfindest. Nach <i>Lösung zeigen</i> zählt die Aufgabe als übersprungen.<br><br><b>Ohne Konto</b> kannst du genauso prüfen, die Hinweise öffnen und die Lösung ansehen, aber nichts wird gemerkt: Jedes Kapitel ist offen, es gibt kein <i>Überspringen</i>, und ein Ergebnis gilt bis zum Neuladen der Seite. Beides ist keine Strafe: Eine Aufgabe, die man nicht verlassen kann, ist eine Falle, kein Kontrollpunkt.
 
 en: .<br><br><b>Your own cells.</b> In Jupyter you can add cells under the reading window at any time. That is where the guided part stops and yours begins: plot something the author did not think of, or check a claim from the text with your own numbers.<br><br><b>Writing a chapter.</b> Authoring is one function call. <code>build_chapter(n, title, intro=…, info=…, viz=…, practice=…, interp=…)</code> takes the five parts of chapter 2 and makes a chapter that looks exactly like the ones here: the same boxes, an entry in Contents, its exercise and its place in the chain of locks. You supply the subject and the hints; the toolkit supplies everything else. The <b>Vorlage</b> notebook in the catalogue is the template to start from.<br><br><b>Try it below.</b> The block under this text is real Python. Change one of the three values and run it. It needs Python with numpy and matplotlib: in Jupyter it runs in the kernel, in the reading window it runs in the browser where the site provides them.
 de: .<br><br><b>Deine eigenen Zellen.</b> In Jupyter kannst du jederzeit Zellen unter dem Lesefenster anlegen. Dort endet der geführte Teil, und deiner beginnt: Zeichne etwas, woran die Autorin nicht gedacht hat, oder prüfe eine Aussage aus dem Text mit deinen eigenen Zahlen.<br><br><b>Ein Kapitel schreiben.</b> Schreiben ist ein Funktionsaufruf. <code>build_chapter(n, title, intro=…, info=…, viz=…, practice=…, interp=…)</code> nimmt die fünf Teile aus Kapitel 2 und macht daraus ein Kapitel, das genau so aussieht wie die hier: dieselben Kästen, ein Eintrag im Inhalt, seine Aufgabe und sein Platz in der Kette der Sperren. Du lieferst das Thema und die Hinweise; das Toolkit liefert alles andere. Das Notebook <b>Vorlage</b> im Katalog ist die Vorlage, mit der du anfängst.<br><br><b>Probier es unten aus.</b> Der Block unter diesem Text ist echtes Python. Ändere einen der drei Werte und führe ihn aus. Er braucht Python mit numpy und matplotlib: In Jupyter läuft er im Kernel, im Lesefenster im Browser, wenn die Seite sie bereitstellt.
@@ -155,8 +155,8 @@ de: Nach dem Neuladen und erneutem Ausführen der Zelle:
 en: After skipping an exercise …
 de: Nach dem Überspringen einer Aufgabe …
 
-en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. So you can check every one of them yourself.<br><br><b>No programming is required.</b> This is a <i>%s</i> notebook. Here the objectives are how the notebook works and how you use it. You solve every exercise by choosing an option or entering numbers. Two exercises also have a clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to try Python. It unlocks the same step, and you never need it to get through.</div>
-de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So kannst du jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> Dies ist ein <i>%s</i>-Notebook. Hier sind die Lernziele, wie das Notebook funktioniert und wie du es benutzt. Jede Aufgabe löst du, indem du eine Antwort wählst oder Zahlen eingibst. Zwei Aufgaben haben außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die Python ausprobieren möchten. Er schaltet denselben Schritt frei, und du brauchst ihn nie, um durchzukommen.</div>
+en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. So you can check every one of them yourself.<br><br><b>No programming is required.</b> Here the objectives are how the notebook works and how you use it. You solve every exercise by choosing an option or entering numbers. Two exercises also have a clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to try Python. It unlocks the same step, and you never need it to get through.</div>
+de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So kannst du jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> Hier sind die Lernziele, wie das Notebook funktioniert und wie du es benutzt. Jede Aufgabe löst du, indem du eine Antwort wählst oder Zahlen eingibst. Zwei Aufgaben haben außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die Python ausprobieren möchten. Er schaltet denselben Schritt frei, und du brauchst ihn nie, um durchzukommen.</div>
 
 en: An exercise here answers back. It says whether your number is right, often what kind of mistake it looks like, and it offers hints step by step — without handing you the result. This chapter explains what it can and cannot say, and then lets you use it.
 de: Eine Aufgabe antwortet hier. Sie sagt, ob deine Zahl stimmt, oft auch, nach welcher Art Fehler sie aussieht, und sie bietet Hinweise Schritt für Schritt an – ohne dir das Ergebnis zu verraten. Dieses Kapitel erklärt, was sie sagen kann und was nicht, und lässt dich es dann ausprobieren.
@@ -258,8 +258,6 @@ de: Alles auf einen Blick:
 en: For %r the open count should be %d.
 de: Für %r sollte die Zahl der offenen %d sein.
 
-en: Generous
-de: Großzügig
 
 en: How a digiChemJN notebook works — the first notebook of the catalogue
 de: Wie ein digiChemJN-Notebook funktioniert – das erste Notebook des Katalogs
@@ -339,8 +337,8 @@ de: Offene Aufgaben und Quote
 en: Open this notebook's file in a text editor and you find <b>two cells</b>. The first is one line that says what to run. The second is a single code cell. Everything you read here comes out of that one cell.
 de: Öffne die Datei dieses Notebooks in einem Texteditor, und du findest <b>zwei Zellen</b>. Die erste ist eine Zeile, die sagt, was du ausführen sollst. Die zweite ist eine einzige Code-Zelle. Alles, was du hier liest, kommt aus dieser einen Zelle.
 
-en: Press <b>Check</b> and you get, in this order:<br><br><b>Under each box</b> — whether that number is right yet. A wrong number is never shown in red: red is kept for something that has really gone wrong, such as code that stops with an error.<br><br><b>A sentence on the mistake</b> — when your number looks like a typical slip. If the size is right but the sign is not, it says so. If you entered degrees where radians were asked, it says that instead. Writing these sentences for the mistakes an author expects is most of the work of writing a chapter
-de: Drück <b>Prüfen</b>, und du bekommst der Reihe nach:<br><br><b>Unter jedem Feld</b> – ob diese Zahl schon stimmt. Eine falsche Zahl erscheint nie rot: Rot ist für etwas reserviert, das wirklich schiefgegangen ist, etwa Code, der mit einem Fehler abbricht.<br><br><b>Einen Satz zum Fehler</b> – wenn deine Zahl nach einem typischen Versehen aussieht. Stimmt die Größe, aber nicht das Vorzeichen, sagt er das. Hast du Grad eingegeben, wo Bogenmaß gefragt war, sagt er stattdessen das. Diese Sätze für die Fehler zu schreiben, die man erwartet, ist der größte Teil der Arbeit an einem Kapitel
+en: Press <b>Check</b> and you get, in this order:<br><br><b>Under each box</b> — whether that number is right yet. A wrong number gets a red frame and the line <i>Not right yet</i> under it.<br><br><b>A sentence on the mistake</b> — when your number looks like a typical slip. If the size is right but the sign is not, it says so. If you entered degrees where radians were asked, it says that instead. Writing these sentences for the mistakes an author expects is most of the work of writing a chapter
+de: Drück <b>Prüfen</b>, und du bekommst der Reihe nach:<br><br><b>Unter jedem Feld</b> – ob diese Zahl schon stimmt. Eine falsche Zahl bekommt einen roten Rand und darunter die Zeile <i>Stimmt noch nicht</i>.<br><br><b>Einen Satz zum Fehler</b> – wenn deine Zahl nach einem typischen Versehen aussieht. Stimmt die Größe, aber nicht das Vorzeichen, sagt er das. Hast du Grad eingegeben, wo Bogenmaß gefragt war, sagt er stattdessen das. Diese Sätze für die Fehler zu schreiben, die man erwartet, ist der größte Teil der Arbeit an einem Kapitel
 
 en: Return exactly two values: (still_open, pass_rate).
 de: Gib genau zwei Werte zurück: (still_open, pass_rate).
@@ -363,8 +361,6 @@ de: Gelöst, übersprungen, noch nicht gelöst
 en: Introduction to digi Notebooks
 de: Einführung in digi Notebooks
 
-en: Strict
-de: Streng
 
 en: Take the %d exercises and subtract the solved (%d), the skipped (%d) and the wrong ones (%d): what is left is open. For the pass rate divide %d by %d and multiply by 100.
 de: Nimm die %d Aufgaben und zieh die gelösten (%d), die übersprungenen (%d) und die falsch beantworteten (%d) ab: Was übrig bleibt, ist offen. Für die Erfolgsquote teilst du %d durch %d und multiplizierst mit 100.
@@ -426,8 +422,6 @@ de: Die gespeicherte Ausgabe der Datei ist nur eine stille Vorschau ohne Knöpfe
 en: The size of the file does not depend on the axes. Think about what you are trying to see while you drag.
 de: Die Größe der Datei hängt nicht von den Achsen ab. Überleg, was du beim Ziehen sehen willst.
 
-en: The three settings drawn as what they are: three widths around the same result. Move <b>answer</b> and watch which bands still contain it. Note how little <i>Strict</i> forgives — and that no setting moves the centre.
-de: Die drei Stufen, gezeichnet als das, was sie sind: drei Breiten um dasselbe Ergebnis. Schiebe <b>Antwort</b> und sieh, welche Bänder sie noch enthalten. Beachte, wie wenig <i>Streng</i> verzeiht – und dass keine Stufe die Mitte verschiebt.
 
 en: Think about where your answers are kept: in the window, or somewhere that outlives the window?
 de: Überleg, wo deine Antworten liegen: im Fenster oder an einem Ort, der das Fenster überdauert?
@@ -435,8 +429,8 @@ de: Überleg, wo deine Antworten liegen: im Fenster oder an einem Ort, der das F
 en: This chapter says it: in Jupyter the browser keeps your progress under the notebook's name, and the cell only builds the window anew. What is lost on a reload, and what is not?
 de: Dieses Kapitel sagt es: In Jupyter bewahrt der Browser deinen Fortschritt unter dem Namen des Notebooks auf, und die Zelle baut nur das Fenster neu. Was geht beim Neuladen verloren, und was nicht?
 
-en: Three widths, one result
-de: Drei Breiten, ein Ergebnis
+en: One narrow band, one result
+de: Ein schmales Band, ein Ergebnis
 
 en: Two cells, and why
 de: Zwei Zellen, und warum
@@ -513,8 +507,6 @@ de: eine Sperre
 en: a start line and one code cell; run the cell and the reading window opens
 de: eine Startzeile und eine Code-Zelle; führe die Zelle aus, und das Lesefenster öffnet sich
 
-en: accepted by
-de: angenommen von
 
 en: at the place where\nyou stopped last time
 de: an der Stelle, an der\ndu zuletzt aufgehört hast
@@ -592,8 +584,6 @@ de: Kernaussage · Idee mit Formel · Abbildung · Aufgabe · Fazit
 en: name the parts of a chapter — key message, idea, figure, exercise, takeaway — and say what each is for
 de: die Teile eines Kapitels nennen – Kernaussage, Idee, Abbildung, Aufgabe, Fazit – und sagen, wofür jeder da ist
 
-en: none of the three
-de: keiner der drei
 
 en: not solved yet
 de: noch nicht gelöst
@@ -712,8 +702,6 @@ de: Woche des Semesters
 en: what to do
 de: was zu tun ist
 
-en: what you enter (the dotted line is the result)
-de: was du eingibst (die gepunktete Linie ist das Ergebnis)
 
 en: yes: skip
 de: ja: überspringen
@@ -905,3 +893,6 @@ de: Sperre
 
 en: seed
 de: Seed
+
+en: The check drawn as it is: one narrow band around the result. Move <b>answer</b> in steps of 0.01 — only the correctly rounded value lies inside. Typing more decimals makes the band narrower still, never wider.
+de: Die Prüfung, so gezeichnet, wie sie ist: ein schmales Band um das Ergebnis. Schiebe <b>Antwort</b> in Schritten von 0,01 – nur der richtig gerundete Wert liegt darin. Mehr Nachkommastellen machen das Band noch schmaler, nie breiter.

@@ -56,8 +56,8 @@ viz = [viz_intro_box("",
         "With a moderate 0.1, it converges smoothly onto the true rate. With a large value near 0.5, the "
         "steps are so big that the search overshoots before it settles.")]
 viz += slider_plot(_render_m06, {
-    "learning_rate": FloatSlider(value=0.1, min=0.01, max=0.6, step=0.01, readout_format=".2f", description="lr"),
-    "epochs": IntSlider(value=100, min=10, max=400, step=10, description="epochs")},
+    "learning_rate": FloatSlider(value=0.1, min=0.01, max=0.6, step=0.01, readout_format=".2f", description=_nbL("lr", "Lernrate")),
+    "epochs": IntSlider(value=100, min=10, max=400, step=10, description=_nbL("epochs", "Epochen"))},
     readout_fn=_read_m06, plot_w="900px")
 
 def _check_t6(ns):

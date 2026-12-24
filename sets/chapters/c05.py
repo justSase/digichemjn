@@ -78,9 +78,9 @@ viz = [viz_intro_box("",
     "however far you go. That is the difference between <i>dense</i> and <i>complete</i>, and it "
     "is precisely the gap ℝ is defined to fill.")]
 viz += slider_plot(_render_c05,
-                   {"kind": IntSlider(value=0, min=0, max=3, step=1, description="set"),
+                   {"kind": IntSlider(value=0, min=0, max=3, step=1, description=_nbL("set", "Menge")),
                     "zoom": FloatSlider(value=1.0, min=0.0, max=1.0, step=0.05,
-                                        description="density")},
+                                        description=_nbL("density", "Dichte"))},
                    readout_fn=_read_c05, plan="mg5")
 
 _CH = [

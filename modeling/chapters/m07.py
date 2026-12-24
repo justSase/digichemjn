@@ -42,7 +42,7 @@ viz = [viz_intro_box("",
         "Around degree 3 both are low and close to each other. This is the sweet spot. Push the degree "
         "towards 12, and the green curve wriggles through every training point. The training error collapses, "
         "but the test error climbs steeply. This is the typical sign of overfitting and high variance.")]
-viz += slider_plot(_render_m07, {"degree": IntSlider(value=3, min=1, max=12, step=1, description="degree")},
+viz += slider_plot(_render_m07, {"degree": IntSlider(value=3, min=1, max=12, step=1, description=_nbL("degree", "Grad"))},
                    readout_fn=_read_m07)
 
 # 2026-09-27 (Inhalt, ML/Mod-Aufgaben; eingebaut E10 Teil 4) — the standard pair.

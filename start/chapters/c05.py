@@ -87,7 +87,7 @@ viz = [viz_intro_box("",
     "where the controls, the contents and the notes go. Nothing disappears: each part moves to the place "
     "where it still fits.")]
 viz += slider_plot(_render_c05, {"width": IntSlider(value=1366, min=360, max=1600, step=10,
-                                                    description="width")},
+                                                    description=_nbL("width", "Breite"))},
                    readout_fn=_read_c05)
 
 _OPTS5 = ["in the bar at the bottom of the screen",

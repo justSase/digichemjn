@@ -7,7 +7,7 @@ Gelesen wird im echten Leser (lesen.html über das Netz = Gast), Deutsch und Eng
   E2  Übungen 1, 4, 5, 6 gehen als Gast: die richtige Wahl ergibt „gelöst“, und kein Arbeitsauftrag verlangt einen Knopf, den Gäste
       nicht haben (Überspringen drücken, Darstellung öffnen, Knöpfe suchen)
   E3  Kapitel 3, 4 und 6 sagen, was ohne Konto gilt (kein Überspringen, keine Sperren, Ergebnis bis zum Neuladen)
-  E4  Datensatz (Quellen und Lizenz): Version 1.90 · 2026-12, Stufen deutsch (Grundlagen/Mittel/Fortgeschritten), Schlagwörter
+  E4  Datensatz (Quellen und Lizenz): Version ab 1.90 · 2026-12, Stufen deutsch (Grundlagen/Mittel/Fortgeschritten), Schlagwörter
       ohne self-assessment/flipped classroom/onboarding
   E5  ML und Modellierung verlinken github.com/justSase/digichemjn (nicht github.com/digichemjn/digichemjn)
   E6  keine Seitenfehler
@@ -59,7 +59,8 @@ def main():
                         e3[sid] = bool(re.search(r"Ohne Konto", t)) and (sid != "k3" or "kein Überspringen" in t) and (sid != "k4" or "keine Sperren" in t) \
                                   and (sid != "k6" or "Neuladen" in t)
                     if sid == "quellen":
-                        e4 = {"version": "1.90 · 2026-12" in t, "stufen": bool(re.search(r"\(K\d, (Grundlagen|Mittel|Fortgeschritten)\)", t)) and not re.search(r"\(K\d, (basic|intermediate|advanced)\)", t),
+                        e4 = {"version": bool(re.search(r"\b1\.9\d · 2026-12\b", t)),   # nb191: ab v1.90 (Datum 2026-12)
+                               "stufen": bool(re.search(r"\(K\d, (Grundlagen|Mittel|Fortgeschritten)\)", t)) and not re.search(r"\(K\d, (basic|intermediate|advanced)\)", t),
                               "schlag": not re.search(r"self-assessment|flipped classroom|onboarding", t)}
             if lang == "de":
                 # E2: Übungen 1, 4, 5, 6 als Gast — Text ohne Knopf-Auftrag, richtige Wahl → gelöst

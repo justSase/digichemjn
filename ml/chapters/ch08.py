@@ -24,7 +24,7 @@ viz = [viz_intro_box("",
         "too simple, a middling " + imath("degree=3", color="#6b4a5e") + ", and a high " +
         imath("degree=15", color="#6b4a5e") + " that bends through every training point; watch how the "
         "training error keeps falling while the test error stops improving and starts to rise again.")]
-viz += slider_plot(render, {"degree": IntSlider(value=1, min=1, max=15, step=1, description="degree")})
+viz += slider_plot(render, {"degree": IntSlider(value=1, min=1, max=15, step=1, description=_nbL("degree", "Grad"))})
 
 interp = interpretation_box(
     "Watch the two MSE numbers in the title. Low degree: <b>both high</b> (underfitting). High degree: the "

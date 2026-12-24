@@ -91,9 +91,9 @@ viz = [viz_intro_box("",
     "And once the discs separate completely the intersection is <b>∅</b>, which is the definition "
     "of <i>disjoint</i>: not 'barely touching', but sharing nothing at all.")]
 viz += slider_plot(_render_c02,
-                   {"op": IntSlider(value=0, min=0, max=3, step=1, description="operation"),
+                   {"op": IntSlider(value=0, min=0, max=3, step=1, description=_nbL("operation", "Verknüpfung")),
                     "shift": FloatSlider(value=0.55, min=0.0, max=0.95, step=0.05,
-                                         description="apart")},
+                                         description=_nbL("apart", "Abstand"))},
                    readout_fn=_read_c02, plan="mg2")
 
 _A, _B, _M = TV["A"], TV["B"], TV["M"]

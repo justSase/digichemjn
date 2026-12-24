@@ -6,14 +6,13 @@ _rows = goals_table_html()
 
 build_chapter(None, "What you will be able to do", icon="🎯", chapter_open=False,
     info=note_box(
-      "After working through this notebook, you can:"
-      "<table style='border-collapse:collapse;margin:12px auto 0'>%s</table>"
-      "<div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. "
-      "So you can check every one of them yourself.<br><br>"
-      "<b>No programming is required.</b> This is a <i>%s</i> notebook. In this standard, the "
-      "objectives are the concepts, the reasoning and the critical check, not the implementation. "
-      "You solve every exercise by entering numbers or choosing an option. Each exercise also has a "
-      "clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to write the "
-      "rule in Python. It unlocks the same step, and you never need it to get through.</div>"
-      % (_rows, PROFILE["label"]),
+      ("After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px "
+       "auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an "
+       "exercise below. So you can check every one of them yourself.<br><br><b>No programming is "
+       "required.</b> In this notebook the objectives are the concepts, the reasoning and the critical "
+       "check, not the implementation. You solve every exercise by entering numbers or choosing an "
+       "option. Each exercise also has a clearly marked <i>optional</i> code fold, closed at first, for "
+       "anyone who wants to write the rule in Python. It unlocks the same step, and you never need it "
+       "to get through.</div>")
+      % (_rows,),
       grey=True))

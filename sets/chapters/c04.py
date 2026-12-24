@@ -89,8 +89,8 @@ viz = [viz_intro_box("",
     "fill <b>exactly the same region</b> — that is the proof, and it is worth doing with your "
     "own eyes rather than taking the formula on trust.")]
 viz += slider_plot(_render_c04,
-                   {"which": IntSlider(value=0, min=0, max=1, step=1, description="side"),
-                    "step": IntSlider(value=0, min=0, max=1, step=1, description="step")},
+                   {"which": IntSlider(value=0, min=0, max=1, step=1, description=_nbL("side", "Seite")),
+                    "step": IntSlider(value=0, min=0, max=1, step=1, description=_nbL("step", "Schritt"))},
                    readout_fn=_read_c04, plan="mg4")
 
 _A, _B, _M = TV["A"], TV["B"], TV["M"]

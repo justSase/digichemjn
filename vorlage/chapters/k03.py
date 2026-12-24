@@ -38,7 +38,7 @@ viz = [viz_intro_box("", "Placeholder: two sliders and a menu. The table lists w
 viz += slider_plot(_render_k03, {
     "a": FloatSlider(value=2.0, min=0, max=10, step=0.5, description="a"),
     "b": FloatSlider(value=1.0, min=0, max=20, step=1.0, description="b"),
-    "form": Dropdown(options=["line", "curve"], value="line", description="form")},
+    "form": Dropdown(options=["line", "curve"], value="line", description=_nbL("form", "Form"))},
     readout_fn=_read_k03)
 
 _QOPTS_K3 = ["y grows with x (placeholder)", "y stays constant (placeholder)", "y falls with x (placeholder)"]

@@ -53,7 +53,7 @@ viz = [viz_intro_box("",
     "percentage and the amber part disappears — and with it the only part of the picture that tells you "
     "what to go back to. Contents shows the same for the notebook you are in.")]
 viz += slider_plot(_render_c06, {"week": IntSlider(value=4, min=0, max=8, step=1,
-                                                   description="week")},
+                                                   description=_nbL("week", "Woche"))},
                    readout_fn=_read_c06)
 
 def _ans_c06(idx, label):

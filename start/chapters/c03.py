@@ -7,57 +7,57 @@ _intro = note_box(
   "what it can and cannot say, and then lets you use it.")
 
 info = note_box(
-  "Press <b>Check</b> and you get, in this order:<br><br>"
-  "<b>Under each box</b> — whether that number is right yet. A wrong number is never shown in red: red is "
-  "kept for something that has really gone wrong, such as code that stops with an error.<br><br>"
-  "<b>A sentence on the mistake</b> — when your number looks like a typical slip. If the size is right but "
-  "the sign is not, it says so. If you entered degrees where radians were asked, it says that instead. "
-  "Writing these sentences for the mistakes an author expects is most of the work of writing a "
-  "chapter" + cite(9) + (".<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step "
-                         "further. You open them yourself, one at a time.<br><br><b>The solution comes last.</b> <i>Show "
-                         "solution</i> appears after the last hint and shows the result.<br><br><b>With an account</b> "
-                         "there are two ways on. <i>Skip</i> marks the exercise as skipped and opens the next chapter; "
-                         "Contents keeps the mark, so you can find it again. After <i>Show solution</i> the exercise "
-                         "counts as skipped.<br><br><b>Without an account</b> you can check, open the hints and see the "
-                         "solution in the same way, but nothing is kept: every chapter is open, there is no <i>Skip</i>, "
-                         "and a result lasts until you reload the page. Neither is a punishment: an exercise you cannot "
-                         "leave is a trap, not a checkpoint."))
+  ("Press <b>Check</b> and you get, in this order:<br><br><b>Under each box</b> — whether that "
+   "number is right yet. A wrong number gets a red frame and the line <i>Not right yet</i> under "
+   "it.<br><br><b>A sentence on the mistake</b> — when your number looks like a typical slip. If "
+   "the size is right but the sign is not, it says so. If you entered degrees where radians were "
+   "asked, it says that instead. Writing these sentences for the mistakes an author expects is most "
+   "of the work of writing a chapter") + cite(9) + ((".<br><br><b>Hints in steps</b> — the first hint shows how to start, the next one goes a step "
+                                                     "further. You open them yourself, one at a time.<br><br><b>How the check works.</b> A number "
+                                                     "counts only when it is rounded correctly: to as many decimals as the exercise asks for (usually "
+                                                     "two), and if you give more decimals, those must be right too. The check never says whether you "
+                                                     "are too high or too low. After three wrong tries you open the next hint before you can check "
+                                                     "again.<br><br><b>The solution comes last.</b> <i>Show solution</i> appears after the last hint "
+                                                     "and shows the result.<br><br><b>With an account</b> there are two ways on. <i>Skip</i> marks "
+                                                     "the exercise as skipped and opens the next chapter; Contents keeps the mark, so you can find it "
+                                                     "again. After <i>Show solution</i> the exercise counts as skipped.<br><br><b>Without an "
+                                                     "account</b> you can check, open the hints and see the solution in the same way, but nothing is "
+                                                     "kept: every chapter is open, there is no <i>Skip</i>, and a result lasts until you reload the "
+                                                     "page. Neither is a punishment: an exercise you cannot leave is a trap, not a checkpoint.")))
 
-_BANDS = [("Generous", 2e-2, PAL["sum"], 2.6), ("Normal", 5e-3, PAL["z2"], 1.7), ("Strict", 1e-3, PAL["warn"], 0.8)]
+# nb192 (22.12.2026): Abbildung 3.1 zeigt die strenge Prüfung — ein schmales Band um das Ergebnis (±0,005, zwei Nachkommastellen)
+_BAND = 5e-3
 
-def _render_c03(answer=7.0):
+def _render_c03(answer=6.99):
     true = float(TV["chapters"])
-    fig, ax = fixed_canvas(figsize=(7.4, 3.6), left=.08, right=.97, top=.92, bottom=.24)
+    fig, ax = fixed_canvas(figsize=(7.4, 3.6), left=.08, right=.97, top=.86, bottom=.30)
     theme_axes(ax, grid=False)
-    lo, hi = true - 0.03, true + 0.03
-    ax.set_xlim(lo, hi); ax.set_ylim(0, 3.5)
-    for name, t, col, y in _BANDS:
-        ax.add_patch(plt.Rectangle((true - t, y - .28), 2 * t, .56, facecolor=col,
-                                   alpha=.45, edgecolor=col, lw=1.4, zorder=2))
-        ax.text(lo + (hi - lo) * .02, y, name, fontsize=13, va="center",
-                color=PLOT_INK, fontweight="bold", zorder=4)
+    lo, hi = true - 0.05, true + 0.05
+    ax.set_xlim(lo, hi); ax.set_ylim(0, 3.3)
+    drin = abs(answer - true) <= _BAND + 1e-9
+    ax.add_patch(plt.Rectangle((true - _BAND, 0.7), 2 * _BAND, 1.9, facecolor=PAL["z2"], alpha=.45, edgecolor=PAL["z2"], lw=1.4, zorder=2))
+    ax.text(0.0, 1.03, _nbL("narrow band: counts as right", "schmales Band: zählt als richtig"), fontsize=13, transform=ax.transAxes,
+            ha="left", va="bottom", color=PLOT_INK, fontweight="bold", zorder=4)     # über dem Rahmen: die Linie kreuzt den Text nie
     ax.axvline(true, color=PLOT_INK, lw=1.2, ls=":", zorder=3)
-    ax.axvline(answer, color=PAL["z"], lw=2.4, zorder=5)
-    ax.set_yticks([]); ax.set_xlabel("what you enter (the dotted line is the result)")
+    ax.axvline(answer, color=PAL["sum"] if drin else PAL["warn"], lw=2.6, zorder=5)
+    ax.set_yticks([]); ax.set_xticks([true - 0.04, true - 0.02, true, true + 0.02, true + 0.04])
+    ax.tick_params(axis="x", labelsize=11, pad=4)
+    ax.set_xlabel(_nbL("what you enter (dotted: the result)", "was du eingibst (gepunktet: das Ergebnis)"), labelpad=10)
     return fig
 
-def _read_c03(answer=7.0):
+def _read_c03(answer=6.99):
     true = float(TV["chapters"])
-    d = abs(answer - true)
-    passes = [n for n, t, _c, _y in _BANDS if d <= t + 1e-12]
-    return readout([("your entry", "%.3f" % answer), (_nbL("result", "Ergebnis"), "%g" % true),
-                    (_nbL("distance", "Abstand"), "%.3f" % d),
-                    ("accepted by", ", ".join(passes) if passes else "none of the three")])
+    return readout([(_nbL("your entry", "deine Eingabe"), "%.2f" % answer), (_nbL("result", "Ergebnis"), "%g" % true),
+                    (_nbL("counts as right", "zählt als richtig"), _nbL("yes", "ja") if abs(answer - true) <= _BAND + 1e-9 else _nbL("no", "nein"))])
 
 viz = [viz_intro_box("",
-    "The three settings drawn as what they are: three widths around the same result. Move <b>answer</b> "
-    "and watch which bands still contain it. Note how little <i>Strict</i> forgives — and that no setting "
-    "moves the centre.")]
+    "The check drawn as it is: one narrow band around the result. Move <b>answer</b> in steps of 0.01 — only the correctly "
+    "rounded value lies inside. Typing more decimals makes the band narrower still, never wider.")]
 viz += slider_plot(_render_c03,
-    {"answer": FloatSlider(value=float(TV["chapters"]) - 0.004,
-                           min=float(TV["chapters"]) - 0.03,
-                           max=float(TV["chapters"]) + 0.03,
-                           step=0.001, readout_format=".3f", description="answer")},
+    {"answer": FloatSlider(value=float(TV["chapters"]) - 0.01,
+                           min=float(TV["chapters"]) - 0.05,
+                           max=float(TV["chapters"]) + 0.05,
+                           step=0.01, readout_format=".2f", description=_nbL("answer", "Antwort"))},
     readout_fn=_read_c03)
 
 _C, _S, _K, _F = TV["chapters"], TV["solved"], TV["skipped"], TV["failed"]
@@ -134,5 +134,5 @@ interp = interpretation_box(
    "4.7</i> ends the exercise. Everything in this chapter sits between those two: a line under each "
    "box, a sentence on the mistake, hints in steps — and the solution only at the end."))
 
-build_chapter(3, "How an exercise answers back", figure="Three widths, one result", info=info, intro=_intro, viz=viz,
+build_chapter(3, "How an exercise answers back", figure="One narrow band, one result", info=info, intro=_intro, viz=viz,
               practice=practice, interp=interp, task="t3", locked_by="t2")

@@ -57,7 +57,7 @@ viz = [viz_intro_box("",
     "document is unpacked anew each time from the same two cells. That is why the repair instruction is "
     "so short — there is no stored state to fix.")]
 viz += slider_plot(_render_c01, {"step": IntSlider(value=4, min=0, max=4, step=1,
-                                                   description="step")},
+                                                   description=_nbL("step", "Schritt"))},
                    readout_fn=_read_c01)
 
 def _ans_c01(idx, label):

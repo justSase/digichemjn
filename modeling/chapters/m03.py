@@ -46,7 +46,7 @@ viz = [viz_intro_box("",
         "point, though, it swings off wildly, while the mechanistic curve keeps decaying sensibly. This is "
         "the classic trade-off. Mechanism gives you predictions you can trust outside the data (extrapolation); "
         "flexibility gives you a close fit inside it.")]
-viz += slider_plot(_render_m03, {"poly_degree": IntSlider(value=6, min=1, max=12, step=1, description="degree")},
+viz += slider_plot(_render_m03, {"poly_degree": IntSlider(value=6, min=1, max=12, step=1, description=_nbL("degree", "Grad"))},
                    readout_fn=_read_m03)
 
 # 2026-09-27 (Inhalt, ML/Mod-Aufgaben; eingebaut E10 Teil 4) — the standard pair.

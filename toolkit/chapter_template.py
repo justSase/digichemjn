@@ -359,7 +359,10 @@ def _nbrw_calc(r):
         t = a[1] if len(a) > 1 and a[1] is not None else tol()
         rows.append([k, round(float(a[0]), 9), float(t), float(a[2]) if len(a) > 2 else 0.0, str(lab)])
     key = r.get("task")
-    h = _nbrw_head("calc", key, _nbrw_state(key), " data-a='%s'" % _nbrw_b64({"f": [x[:4] for x in rows]}))
+    _da = {"f": [x[:4] for x in rows]}
+    if r.get("ziel"):
+        _da["z"] = 1                    # nb192: Zielaufgabe — der Leser prüft nur den Zielkreis, nicht die Rundung
+    h = _nbrw_head("calc", key, _nbrw_state(key), " data-a='%s'" % _nbrw_b64(_da))
     for k, v, t, p, lab in rows:
         h += ("<span class='nbrw-flab'>%s</span><input class='nbrw-input' data-f='%s' inputmode='decimal'"
               " autocomplete='off' spellcheck='false' aria-label='%s'>" % (_esc_txt(lab), _nbrw_attr(k), _nbrw_attr(lab)))
@@ -2570,7 +2573,7 @@ def fig_to_html(fig, dpi=100, tight=True):
 # a reader would notice. TOOLKIT_VERSION is the build — a date and a letter —
 # and it only matters when two notebooks from different days meet in one
 # JupyterLab window and their stylesheets have to agree which is newer.
-NB_VERSION = "1.90"        # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
+NB_VERSION = "1.92"        # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
                            # R9 (24.11.2026): 1.88 neu, weil sich der Inhalt ändert (Handy-Abbildungen, data-hk, Kopfwerte, Code-Vorlagen):
                            # dist/inhalt/<id>/<v>/ liefert der Server „ewig“ (immutable) — unter 1.87 bliebe im Browser die alte Fassung.
 TOOLKIT_VERSION = "2026-11-28a"   # Stufe 3 (28.11.2026, Werkstatt N): 21-tafel.js, 22-plaene.js, 23-auswahl.js, 17-gestalt.css
@@ -6445,6 +6448,41 @@ def _check_button(label="🔍  Check answer", width="240px"):
 _DEC_NOTE = ("Enter <b>decimals</b>, not fractions or roots (for example 1.414, not √2, and 0.5, "
              "not 1/2). The check allows a small tolerance.")
 
+# nb192 (22.12.2026): dieselbe strenge Regel wie im Leser (20-reader.js tolStreng) und dieselbe Bremse gegen Herumprobieren.
+_VERSUCHE = {}       # Aufgabe -> falsche Versuche in diesem Lauf
+
+def _stellen(raw):
+    s = str(raw if raw is not None else "").replace(" ", "").replace("\u2212", "-").replace("\u2013", "-")
+    if "e" in s.lower():
+        return None
+    if _re.fullmatch(r"[-+]?\d{1,3}(\.\d{3})+,\d+", s):
+        s = s.replace(".", "")
+    m = _re.search(r"[.,](\d*)$", s)
+    return len(m.group(1)) if m else 0
+
+def _streng_ok(spec, v, raw):
+    """spec = Wert | (Wert, Toleranz[, Periode]) wie answer=; v = eingegebene Zahl, raw = der Text im Feld."""
+    a = tuple(spec) if isinstance(spec, (tuple, list)) else (spec,)
+    soll = float(a[0]); tl = a[1] if len(a) > 1 and a[1] is not None else tol(); per = float(a[2]) if len(a) > 2 else 0.0
+    d = _stellen(raw)
+    if d is not None:
+        tl = min(tl, 0.5 * 10 ** (-d) + 1e-9 * max(1.0, abs(soll)))
+    diff = abs(v - soll)
+    if per > 0:
+        diff = ((v - soll) % per + per) % per; diff = min(diff, per - diff)
+    return diff <= tl + 1e-12
+
+def _versuch_tor(task):
+    """Text, wenn erst der nächste Hinweis kommen muss (drei falsche Versuche je Hinweis), sonst None."""
+    if not task:
+        return None
+    need = (_SOLGATE.get(str(task)) or {}).get("need", 0)
+    seen = max(_HINTS.get(task, 0), _hints_kept(task))
+    if need and seen < need and _VERSUCHE.get(task, 0) >= 3 * (seen + 1) and _TASKS["state"].get(task) != "done":
+        return _nbL("Three tries without a hit. Open hint %d above first, then check again.",
+                    "Drei Versuche ohne Treffer. Öffne zuerst oben Hinweis %d, dann prüf wieder.") % (seen + 1)
+    return None
+
 def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=None):
     """Type the numbers, no code.
 
@@ -6489,10 +6527,20 @@ def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=N
             bad = [boxes[k].description.strip() for k, v in vals.items() if v is None]
             _feedback(out, False, "Enter a number in every box, for example 2.5 (%s)." % ", ".join(bad))
             return
+        tor = _versuch_tor(task)                 # nb192
+        if tor:
+            _feedback(out, False, tor); return
         try:
             ok, tip = check(vals)
         except Exception as e:
             _feedback(out, False, "Could not check that input.", "⚠ %r" % (e,)); return
+        if ok and answer is not None:            # nb192: streng wie im Leser — richtig gerundet auf die angegebenen Stellen
+            _a = answer() if callable(answer) else answer
+            if any(k in _a and not _streng_ok(_a[k], vals[k], boxes[k].value) for k in vals):
+                ok, tip = False, _nbL("Round correctly: every decimal you give has to be right.",
+                                      "Runde richtig: Jede Nachkommastelle, die du angibst, muss stimmen.")
+        if not ok and task:
+            _VERSUCHE[task] = _VERSUCHE.get(task, 0) + 1
         if task:
             (task_solved if ok else task_wrong)(task)
         _feedback(out, ok, tip)
@@ -6533,10 +6581,15 @@ def choice_answer(prompt, options, check, task=None, answer=None):
         if rb.value is None:
             _feedback(out, False, "Pick one of the options first."); return
         idx = list(options).index(rb.value)
+        tor = _versuch_tor(task)                 # nb192
+        if tor:
+            _feedback(out, False, tor); return
         try:
             ok, tip = check(idx, rb.value)
         except Exception as e:
             _feedback(out, False, "Could not check that choice.", "⚠ %r" % (e,)); return
+        if not ok and task:
+            _VERSUCHE[task] = _VERSUCHE.get(task, 0) + 1
         if task:
             (task_solved if ok else task_wrong)(task)
         _feedback(out, ok, tip)
@@ -6572,7 +6625,7 @@ def target_exercise(render_fn, sliders, check, task=None, readout_fn=None,
     if answer is None and task:
         _NBRW_OHNE.append(task)            # v1.90: siehe numeric_answer
     if answer is not None:
-        _nbrw_reg(btn, "calc", task=task, answer=answer, check=check,
+        _nbrw_reg(btn, "calc", task=task, answer=answer, check=check, ziel=True,      # nb192: Zielaufgabe, ohne Rundungsregel
                   fields=[(k, (getattr(w, "description", "") or k) + " =") for k, w in sliders.items()])
     def _run(_):
         vals = {k: w.value for k, w in sliders.items()}

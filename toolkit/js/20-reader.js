@@ -101,7 +101,7 @@
       fKnapp: 'Knapp daneben. Rechne genauer und runde erst am Ende.', fTausch: 'Das ist der Wert für das Feld „%s“. Hast du zwei Felder vertauscht?',
       fGrad: 'Das sieht nach Grad aus. Gefragt ist das Bogenmaß.', fRad: 'Das sieht nach Bogenmaß aus. Gefragt ist der Winkel in Grad.',
       fQuadrat: 'Das ist das Quadrat des gesuchten Werts. Zieh noch die Wurzel.', fWurzel: 'Das ist die Wurzel des gesuchten Werts. Quadriere noch.',
-      fKehr: 'Das ist der Kehrwert. Prüfe, was durch was geteilt wird.', fAnders: 'Dieser Wert liegt deutlich daneben. Ein Hinweis hilft beim Anfang.',
+      fKehr: 'Das ist der Kehrwert. Prüfe, was durch was geteilt wird.', fAnders: 'Dieser Wert stimmt noch nicht.',
       // Code
       prog: 'Programmieraufgabe', python: 'Python', freiwillig: 'Freiwillig', schreibe: 'Schreibe die Funktion %s.', deinCode: 'Dein Code',
       neu: 'Neu anfangen', ausfuehren: 'Ausführen und prüfen', ausgabe: 'Ausgabe', vonPr: '%d von %d Prüfungen bestanden',
@@ -123,6 +123,8 @@
       nochEineS: 'Löse die Übung oben oder überspringe sie. Dann öffnet sich Kapitel %d: %s.',
       nochEineSc: 'Löse die Programmieraufgabe oben oder überspringe sie. Dann öffnet sich Kapitel %d: %s.',
       lesenS: 'Du liest ohne Übungen. Alle Kapitel sind offen.',
+      erstHinweisT: 'Zuerst ein Hinweis', erstHinweisS: 'Drei Versuche ohne Treffer. Öffne zuerst Hinweis %d, dann kannst du wieder prüfen.',   // nb192
+      kapEnde: 'Ende von Kapitel %d', gastEndeS: 'Ohne Konto sind alle Kapitel offen. Was du prüfst, gilt bis zum Neuladen der Seite.',   // nb191
       wichtig: 'Das Wichtigste', deineUeb: 'Deine Übungen', uebGeloest: 'Übung gelöst', uebUeber: 'Übung übersprungen', uebOffen: 'Übung offen',
       codeGeloest: 'Programmieraufgabe gelöst', codeUeber: 'Programmieraufgabe übersprungen', codeOffen: 'Programmieraufgabe offen', codeFalsch: 'Programmieraufgabe noch nicht gelöst',
       ersterV: 'beim ersten Versuch', nterV: 'beim %d. Versuch', nachholen: 'du kannst sie jederzeit nachholen', freiw: 'freiwillig', allePr: 'alle Prüfungen bestanden',
@@ -141,6 +143,7 @@
         'Am Ende eines Kapitels steht eine Übung. Löse sie oder überspringe sie, dann öffnet sich das nächste Kapitel.',
         'Programmieraufgaben sind freiwillig. Sie laufen direkt hier im Browser.',
         'Über das Inhaltsverzeichnis kommst du zu jedem Kapitel, die Suche findet jedes Wort.'],
+      soLiestG: 'Am Ende eines Kapitels steht eine Übung. Prüf deine Antwort; ohne Konto sind alle Kapitel offen.',   // nb191: Punkt 2 für Gäste
       lernziele: 'Was du danach kannst', losGehts: 'Mit Kapitel 1 beginnen', weiterLesen: 'Weiterlesen bei Kapitel %d',
       stufen: { K1: 'Erinnern', K2: 'Verstehen', K3: 'Anwenden', K4: 'Analysieren', K5: 'Bewerten', K6: 'Erschaffen' },
       niveau: { basic: 'Grundlagen', intermediate: 'Mittel', advanced: 'Fortgeschritten' },
@@ -204,7 +207,7 @@
       fKnapp: 'Close. Compute more precisely and round only at the end.', fTausch: 'That is the value for the box “%s”. Did you swap two boxes?',
       fGrad: 'That looks like degrees. The question asks for radians.', fRad: 'That looks like radians. The question asks for degrees.',
       fQuadrat: 'That is the square of the value you need. Take the square root.', fWurzel: 'That is the square root of the value you need. Square it.',
-      fKehr: 'That is the reciprocal. Check what is divided by what.', fAnders: 'This value is far off. A hint helps you start.',
+      fKehr: 'That is the reciprocal. Check what is divided by what.', fAnders: 'This value is not right yet.',
       prog: 'Coding exercise', python: 'Python', freiwillig: 'Optional', schreibe: 'Write the function %s.', deinCode: 'Your code',
       neu: 'Start again', ausfuehren: 'Run and check', ausgabe: 'Output', vonPr: '%d of %d checks passed',
       prLaeuft: 'The code runs without an error', prLaeuftNicht: 'The code stops with an error', prFn: 'The function %s is there', prFnNicht: 'The function %s is still missing',
@@ -224,6 +227,8 @@
       nochEineS: 'Solve the exercise above or skip it. Then chapter %d opens: %s.',
       nochEineSc: 'Solve the coding exercise above or skip it. Then chapter %d opens: %s.',
       lesenS: 'You are reading without exercises. Every chapter is open.',
+      erstHinweisT: 'A hint first', erstHinweisS: 'Three tries without a hit. Open hint %d first, then you can check again.',   // nb192
+      kapEnde: 'End of chapter %d', gastEndeS: 'Without an account every chapter is open. What you check lasts until you reload the page.',   // nb191
       wichtig: 'Key points', deineUeb: 'Your exercises', uebGeloest: 'Exercise solved', uebUeber: 'Exercise skipped', uebOffen: 'Exercise open',
       codeGeloest: 'Coding exercise solved', codeUeber: 'Coding exercise skipped', codeOffen: 'Coding exercise open', codeFalsch: 'Coding exercise not solved yet',
       ersterV: 'at the first try', nterV: 'at try %d', nachholen: 'you can come back to it any time', freiw: 'optional', allePr: 'every check passed',
@@ -240,6 +245,7 @@
         'Each chapter ends with an exercise. Solve it or skip it, then the next chapter opens.',
         'Coding exercises are optional. They run right here in the browser.',
         'The contents take you to any chapter, and the search finds any word.'],
+      soLiestG: 'Each chapter ends with an exercise. Check your answer; without an account every chapter is open.',   // nb191
       lernziele: 'What you can do afterwards', losGehts: 'Start with chapter 1', weiterLesen: 'Continue with chapter %d',
       stufen: { K1: 'Remember', K2: 'Understand', K3: 'Apply', K4: 'Analyse', K5: 'Evaluate', K6: 'Create' },
       niveau: { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced' },
@@ -1192,25 +1198,41 @@
     var S = stufen(), b = DAT && DAT.schwierigkeit && LV.indexOf(DAT.schwierigkeit.gebaut) >= 0 ? DAT.schwierigkeit.gebaut : 'standard';
     return Math.abs(x[2] - S[b]) < 1e-12 ? S[lv] : x[2];
   }
+  // nb192 (22.12.2026, Sase: so streng, dass Herumprobieren nicht hilft): eine Zahl zählt, wenn sie richtig gerundet ist.
+  // Toleranz = min(Toleranz der Aufgabe, halbe Einheit der letzten eingegebenen Stelle): wer mehr Stellen angibt, muss auch dort
+  // richtig runden; die Toleranz der Aufgabe (Standard ±0,005 = zwei Nachkommastellen) bleibt die Obergrenze.
+  function stellen(raw) {
+    var s = String(raw == null ? '' : raw).replace(/\s+/g, '').replace(/[−–]/g, '-');
+    if (/e/i.test(s)) return null;
+    if (/^[-+]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, '');
+    var m = /[.,](\d*)$/.exec(s); return m ? m[1].length : 0;
+  }
+  function tolStreng(t, x, i, raw) {
+    var tl = tol(t, x, i), d = stellen(raw);
+    if (t.a && t.a.z) return tl;      // Zielaufgabe (Regler aufs Ziel): richtig ist alles im Zielkreis, Rundung zählt dort nicht
+    return d == null ? tl : Math.min(tl, 0.5 * Math.pow(10, -d) + 1e-9 * Math.max(1, Math.abs(x[1])));
+  }
   function nah(v, soll, tl, per) {
     var d = Math.abs(v - soll);
     if (per > 0) { d = ((v - soll) % per + per) % per; d = Math.min(d, per - d); }
     return d <= tl + 1e-12;
   }
   // ein Satz zum Fehler, aus dem Wert selbst (ohne Kernel): Vorzeichen, Größenordnung, knapp, vertauscht, Grad/Bogenmaß, Quadrat/Wurzel, Kehrwert
-  function fehlerArt(v, x, alle, t, i) {
-    var soll = x[1], tl = Math.max(tol(t, x, i), 1e-9), rel = function (a, b) { return Math.abs(a - b) <= Math.max(tl, 0.01 * Math.abs(b)); };
+  function fehlerArt(v, x, alle, t, i, raw) {
+    // nb192: die typischen Fehler (Vorzeichen, Zehnerpotenz, Grad, Quadrat …) nur, wenn der Wert genau dazu passt — so streng wie
+    // die Prüfung selbst, nicht mehr ±1 %: sonst verriete der Satz, dass man nahe dran ist.
+    var soll = x[1], tl = Math.max(tolStreng(t, x, i, raw), 1e-9), rel = function (a, b) { return Math.abs(a - b) <= Math.max(tl * Math.max(1, Math.abs(b / (soll || 1))), 1e-9 * Math.abs(b)) + 1e-12; };
     for (var j = 0; j < alle.length; j++) if (j !== i && Math.abs(alle[j][1] - soll) > tl && nah(v, alle[j][1], tol(t, alle[j], j), alle[j][3])) return ['tausch', f('fTausch', t.felder[j] ? t.felder[j].name : alle[j][0])];
     if (soll !== 0 && rel(-v, soll)) return ['vorzeichen', w('fVorz')];
     if (soll !== 0 && v !== 0) {
       var r = v / soll, lr = Math.log(Math.abs(r)) / Math.LN10;
-      if (Math.abs(lr) >= 0.99 && Math.abs(lr - Math.round(lr)) < 0.01 && r > 0) return ['groessenordnung', w('fGroesse')];
+      var k10 = Math.round(lr), d10 = stellen(raw), b10 = soll * Math.pow(10, k10);
+      if (k10 !== 0 && r > 0 && Math.abs(v - b10) <= Math.max(tl * Math.pow(10, k10), d10 == null ? 0 : 0.5 * Math.pow(10, -d10)) + 1e-9 * Math.abs(b10)) return ['groessenordnung', w('fGroesse')];
       if (rel(v, soll * 180 / Math.PI)) return ['grad', w('fGrad')];
       if (rel(v, soll * Math.PI / 180)) return ['bogenmass', w('fRad')];
       if (Math.abs(soll) > 1e-9 && rel(v, soll * soll) && Math.abs(soll) !== 1) return ['quadrat', w('fQuadrat')];
       if (soll > 0 && rel(v, Math.sqrt(soll)) && soll !== 1) return ['wurzel', w('fWurzel')];
       if (rel(v, 1 / soll) && Math.abs(soll) !== 1) return ['kehrwert', w('fKehr')];
-      if (Math.abs(v - soll) <= Math.max(0.05 * Math.abs(soll), 10 * tl)) return ['knapp', w('fKnapp')];
     }
     return ['anders', w('fAnders')];
   }
@@ -1352,12 +1374,16 @@
   }
   function pruefe(t) {
     if (t.el.getAttribute('data-st') === 'locked') return;       // Stufe 9g: Prüfen auch als Gast (Ergebnis nur bis zum Neuladen)
+    // nb192: nach drei falschen Versuchen zuerst der nächste Hinweis (gegen Herumprobieren); sind alle Hinweise offen, geht es weiter
+    var hn = hints(t).length, hz = t.hint || 0;
+    if (hn && hz < hn && (t.fehlv || 0) >= 3 * (hz + 1) && stOf(t) !== 'solved') { rueck(t, 'warn', w('erstHinweisT'), esc(f('erstHinweisS', hz + 1))); return; }
     zeitStart(t);
     var a = t.a || {}, ok, was = stOf(t);
     if (a.c != null) {
       var r = t.el.querySelector('input[type=radio]:checked');
       if (!r) { rueck(t, 'no', w('waehle'), ''); return; }
       ok = +r.value === +a.c;
+      if (!ok) t.fehlv = (t.fehlv || 0) + 1;      // nb192
       [].forEach.call(t.el.querySelectorAll('.l-opt'), function (l) { l.classList.remove('l-ok', 'l-no'); });
       r.closest('label').classList.add(ok ? 'l-ok' : 'l-no');
       zaehle(t, ok ? '' : 'falsche Auswahl', ok);
@@ -1376,12 +1402,13 @@
       fd.inp.classList.remove('l-ok');
       if (!String(raw).trim()) { leer = true; ok = false; fd.fm.textContent = w('leer'); fd.fm.className = 'l-fm'; fd.inp.setAttribute('aria-invalid', 'true'); return; }
       if (v == null) { leer = true; ok = false; fd.fm.textContent = w('keineZahl'); fd.fm.className = 'l-fm l-no'; fd.inp.setAttribute('aria-invalid', 'true'); return; }
-      var gut = nah(v, x[1], tol(t, x, i), x[3]);
+      var gut = nah(v, x[1], tolStreng(t, x, i, raw), x[3]);   // nb192: streng
       fd.inp.setAttribute('aria-invalid', String(!gut)); if (gut) fd.inp.classList.add('l-ok');
       fd.fm.textContent = gut ? w('stimmt') : w('stimmtNicht'); fd.fm.className = 'l-fm ' + (gut ? 'l-ok' : 'l-no');
-      if (!gut) { ok = false; var fa = fehlerArt(v, x, F, t, i); if (!erster) erster = fa[0]; saetze.push((F.length > 1 ? '<i>' + esc(fd.name) + '</i>: ' : '') + esc(fa[1])); }
+      if (!gut) { ok = false; var fa = fehlerArt(v, x, F, t, i, raw); if (!erster) erster = fa[0]; saetze.push((F.length > 1 ? '<i>' + esc(fd.name) + '</i>: ' : '') + esc(fa[1])); }
     });
     if (leer && !saetze.length) { rueck(t, 'no', w('nichtGanz'), esc(w('zahlBitte'))); return; }
+    if (!ok) t.fehlv = (t.fehlv || 0) + 1;      // nb192
     zaehle(t, ok ? '' : (erster || 'leer'), ok);
     if (ok) save('task.' + t.key, 'solved'); else if (was !== 'solved') save('task.' + t.key, 'wrong');
     gate();
@@ -1415,7 +1442,10 @@
   function loesungText(t) {
     var a = t.a || {};
     if (a.c != null) { var l = t.el.querySelectorAll('label.nbrw-opt')[+a.c]; return l ? txt(l) : ''; }
-    return (a.f || []).map(function (x, i) { var fd = t.felder[i]; return (fd ? fd.name : x[0]) + ' = ' + zahlTxt(x[1], Math.abs(x[1]) >= 100 ? 1 : 3).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, ''); }).join(de ? ' und ' : ' and ');
+    // nb192: die gezeigte Lösung muss selbst die strenge Prüfung bestehen — so viele Stellen, wie die Toleranz der Aufgabe verlangt
+    // (±0,005 → zwei), sonst wie bisher drei (ab 100 eine); vorher zeigte 123,456 „123,5“, und das zählte bei ±0,005 nicht.
+    return (a.f || []).map(function (x, i) { var fd = t.felder[i], tl = tol(t, x, i), nd = tl > 0 ? Math.max(0, Math.ceil(-Math.log(2 * tl) / Math.LN10 - 1e-9)) : 6;
+      return (fd ? fd.name : x[0]) + ' = ' + zahlTxt(x[1], Math.min(12, Math.max(nd, Math.abs(x[1]) >= 100 ? 1 : 3))).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, ''); }).join(de ? ' und ' : ' and ');
   }
   function loesungKlick(t) {
     t.sol = !t.sol;
@@ -1831,7 +1861,7 @@
   if (EINF.length) {
     var ef = anhangSeite(null, 'einf', w('einf'), w('einfS'));
     var so = mk('section', 'l-so'); so.appendChild(mk('h2', 'l-zw2', w('soLiest')));
-    var ol = mk('ol', 'l-wichtig'); w('soLiestL').forEach(function (x, i) { var li = mk('li'); li.appendChild(mk('span', 'l-n', String(i + 1))); li.appendChild(mk('span', '', x)); ol.appendChild(li); });
+    var ol = mk('ol', 'l-wichtig'); w('soLiestL').forEach(function (x, i) { var li = mk('li'); li.appendChild(mk('span', 'l-n', String(i + 1))); li.appendChild(mk('span', i === 1 ? 'l-so2' : '', i === 1 && GAST ? w('soLiestG') : x)); ol.appendChild(li); });
     so.appendChild(ol);
     EINF.forEach(function (det, k) {
       var tt = kopfText(det);
@@ -1978,8 +2008,9 @@
       e.appendChild(mk('p', 'l-ende-s', (ueb ? w('uebersprS') : fal ? w('falschS') : '') + w('geschafftS')));
     } else if (!r) {
       e.appendChild(mkh('div', 'l-offen-ring', esc(String(kc.nr))));
-      e.appendChild(mk('h2', '', f('abgeschlossen', kc.nr)));
-      e.appendChild(mk('p', 'l-ende-s', w('lesenS')));
+      // nb191 (21.12.2026): Gäste lesen mit Übungen, aber ohne Sperren — kein „abgeschlossen“, kein „ohne Übungen“
+      e.appendChild(mk('h2', '', f(GAST ? 'kapEnde' : 'abgeschlossen', kc.nr)));
+      e.appendChild(mk('p', 'l-ende-s', w(GAST ? 'gastEndeS' : 'lesenS')));
     } else {
       e.appendChild(mkh('div', 'l-offen-ring', esc(String(kc.nr))));
       e.appendChild(mk('h2', '', nx ? f(r === 'code' ? 'nochEineC' : 'nochEine', kc.nr + 1) : f('abgeschlossen', kc.nr)));
@@ -2387,6 +2418,7 @@
     b = !!b; if (b === GAST) return; GAST = b; wrap.toggleAttribute('data-l-gast', GAST); MEM = GAST ? {} : null;
     tasks.forEach(function (t) { t.hint = Math.max(0, parseInt(load('hint.' + t.key, '0'), 10) || 0); t.hintAuf = false; if (t.rueck) t.rueck.hidden = true; });
     KS.forEach(function (kc) { kc.ende.__sig = null; }); tasks.forEach(function (t) { t.sol = false; }); gate(); malToc(); if (OFFEN === 'aa') aaNeu();
+    var so2 = wrap.querySelector('.l-so .l-so2'); if (so2) so2.textContent = GAST ? w('soLiestG') : w('soLiestL')[1];   // nb191
   }
   function einstellungenNeu() { uebenSichtbar(); tasks.forEach(function (t) { malAufgabe(t); }); gate(); fpVoll(); }
 

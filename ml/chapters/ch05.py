@@ -44,8 +44,8 @@ viz = [viz_intro_box("",
         imath("0.5", color="#6b4a5e") + " that overshoots so far that the loss grows without bound — the training diverges; the epochs "
         "slider controls how many steps are taken in total.")]
 viz += slider_plot(render, {
-    "learning_rate": FloatSlider(value=0.02, min=0.001, max=0.5, step=0.001, readout_format=".3f", description="lr"),
-    "epochs": IntSlider(value=60, min=10, max=300, step=10, description="epochs")})
+    "learning_rate": FloatSlider(value=0.02, min=0.001, max=0.5, step=0.001, readout_format=".3f", description=_nbL("lr", "Lernrate")),
+    "epochs": IntSlider(value=60, min=10, max=300, step=10, description=_nbL("epochs", "Epochen"))})
 
 def _check_t2(ns):          # R5: own name (the reading window's check is found by its name)
     f = ns.get("gd_step")

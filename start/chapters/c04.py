@@ -55,7 +55,7 @@ viz = [viz_intro_box("",
     "open chapter sit one step ahead of it. Contents shows the same for the notebook you are in: "
     "<i>done</i>, <i>you are here</i>, <i>still locked</i>.")]
 viz += slider_plot(_render_c04, {"solved": IntSlider(value=3, min=0, max=8, step=1,
-                                                     description="answered")},
+                                                     description=_nbL("answered", "beantwortet"))},
                    readout_fn=_read_c04)
 
 def _ans_c04(idx, label):

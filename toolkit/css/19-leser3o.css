@@ -145,7 +145,9 @@
    unsichtbar und gleich vorlesbar, aber kein Text läuft mehr in einem 1-px-Kasten über (zählte bisher als „abgeschnitten“).
    Stufe 9i.1 (21.12.2026): overflow:clip statt visible — der überlaufende Text (nowrap) machte die Seite breiter als das Fenster
    (PC immer 34 px, Handy nach „Prüfen“ 951 statt 390 px). clip schneidet ab, ohne Rollbereich, und zählt nicht zur Seitenbreite. */
-.nbrw.nbrw.l-app :is(.l-sr,.l-wort){overflow:clip!important;clip:auto!important;-webkit-clip-path:inset(50%)!important;clip-path:inset(50%)!important}
+/* nb192 (22.12.2026): nur die Wörter der Symbolknöpfe im Kopf — nicht die Wort-Kacheln der Ablesung (.l-zahl.l-wort,
+   z. B. „zählt als richtig: ja“), die diese Regel bisher unsichtbar machte. */
+.nbrw.nbrw.l-app :is(.l-sr,.l-kopf .l-wort){overflow:clip!important;clip:auto!important;-webkit-clip-path:inset(50%)!important;clip-path:inset(50%)!important}
 /* Handy: die Abbildung läuft von Rand zu Rand (vorher 16 px nach links verrückt, rechts 32 px frei) */
 @media (max-width:760px){.nbrw.nbrw.nbrw.l-app :is(.l-text,.l-tor,.l-seite)>.l-abb{max-width:none!important;width:auto!important}}
 /* Runde 7 (10.12.2026): „Lösung zeigen“ erst nach dem letzten Hinweis; bis dahin steht dieser Satz an seiner Stelle (20-reader.js) */
