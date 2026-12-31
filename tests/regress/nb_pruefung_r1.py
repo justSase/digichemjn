@@ -1,6 +1,6 @@
 """Notebooks v1.92 (22.12.2026, Werkstatt N) — strenge Prüfung im Leser (Sase: Herumprobieren darf nicht reichen).
     python3 tests/regress/nb_pruefung_r1.py [--dist dist]
-Einführung, Übung 3 (zwei Zahlenfelder, Quote mit zwei Nachkommastellen) und Übung 1 (Auswahl), als Gast.
+Einführung, Übung 3 (ein Zahlenfeld) und Übung 5 (Auswahl), als Gast (n2, 27.12.2026: vorher Übung 3 mit Quote und Übung 1).
   S1  richtig gerundet zählt, sonst nicht: die Quote auf 2 und auf 3 Stellen richtig gerundet → gelöst; 2 Stellen um 0,01 daneben
       und 3 Stellen um 0,001 daneben → nicht gelöst (vorher ging beides durch)
   S2  die Rückmeldung verrät keine Richtung und keine Nähe: ein Wert knapp daneben und einer weit daneben bekommen denselben Satz,
@@ -31,7 +31,7 @@ def s5_ziel():
     tv = os.path.basename(os.path.dirname(sorted(glob.glob(os.path.join(DIST, "huelle", "*", "lesen.html")))[-1]))
     port = serve().server_address[1]; v = json.load(open(os.path.join(DIST, "inhalt", "vorlage", "aktuell.json")))["v"]
     with sync_playwright() as P:
-        b = P.chromium.launch(args=["--host-resolver-rules=MAP leser.test 127.0.0.1"]); pg = b.new_page(viewport={"width": 1366, "height": 900})
+        b = P.chromium.launch(args=["--host-resolver-rules=MAP leser.test 127.0.0.1"]); pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}")
         pg.goto("http://leser.test:%d/huelle/%s/lesen.html?nb=vorlage&v=%s&lang=de" % (port, tv, v)); pg.wait_for_timeout(2500)
         t = pg.evaluate("""() => { const t = document.querySelector('.nbrw-task[data-task=t5]'); return {a: JSON.parse(atob(t.getAttribute('data-a'))), sec: t.closest('section[id]').id} }""")
         m = re.match(r"l-vorlage-(.+)-(uebung|code|text)$", t["sec"]); pg.evaluate("([s, a]) => __nbReader.geh(s, a)", [m.group(1), m.group(2)]); pg.wait_for_timeout(300)
@@ -50,7 +50,7 @@ def main():
     with sync_playwright() as P:
         b = P.chromium.launch(args=["--host-resolver-rules=MAP leser.test 127.0.0.1"])
         def neu(lang="de", sid="k3"):
-            pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
+            pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
             pg.goto("http://leser.test:%d/huelle/%s/lesen.html?nb=start-here&v=%s&lang=%s#%s" % (port, tv, v, lang, sid)); pg.wait_for_timeout(2500)
             pg.evaluate("(s) => __nbReader.geh(s, 'uebung')", sid); pg.wait_for_timeout(400); return pg
         def pruef(pg, k, werte):
@@ -60,50 +60,50 @@ def main():
             return pg.evaluate(ZUST, k)
         # S1
         pg = neu(); a = json.loads(base64.b64decode(pg.evaluate("() => document.querySelector('.nbrw-task[data-task=t3]').getAttribute('data-a')")))
-        offen, pct = int(round(a["f"][0][1])), a["f"][1][1]
+        pct = a["f"][0][1]
         faelle = [("2 Stellen richtig", "%.2f" % pct, True), ("3 Stellen richtig", "%.3f" % pct, True),
                   ("2 Stellen +0,01", "%.2f" % (round(pct, 2) + 0.01), False), ("3 Stellen +0,001", "%.3f" % (round(pct, 3) + 0.001), False)]
         s1 = []
         for name, wert, soll in faelle:
             pg.close(); pg = neu()
-            st = pruef(pg, "t3", [str(offen), wert])["st"]
+            st = pruef(pg, "t3", [wert])["st"]
             s1.append(((st == "solved") == soll, "%s (%s) → %s" % (name, wert, st)))
         pg.close()
-        row("S1", all(x[0] for x in s1), "Quote %.5f: " % pct + " · ".join(x[1] for x in s1))
+        row("S1", all(x[0] for x in s1), "Soll %.5f: " % pct + " · ".join(x[1] for x in s1))
         # S2
         s2 = {}
         for lang in ("de", "en"):
             pg = neu(lang)
-            nah = pruef(pg, "t3", [str(offen), "%.2f" % (round(pct, 2) + 0.03)])["rueck"]
+            nah = pruef(pg, "t3", ["%.2f" % (round(pct, 2) + 0.03)])["rueck"]
             pg.close(); pg = neu(lang)
-            weit = pruef(pg, "t3", [str(offen), "%.2f" % (pct * 3 + 17)])["rueck"]; pg.close()
+            weit = pruef(pg, "t3", ["%.2f" % (pct * 3 + 17)])["rueck"]; pg.close()
             bad = re.findall(r"(?i)knapp|deutlich|zu hoch|zu niedrig|\bclose\b|\bfar\b|too high|too low", nah + " " + weit)
             s2[lang] = (nah == weit and not bad, "%s: knapp „%s“ · weit „%s“%s" % (lang, nah[:70], weit[:70], (" · verrät: %s" % bad) if bad else ""))
         row("S2", all(x[0] for x in s2.values()), " | ".join(x[1] for x in s2.values()))
-        # S3: Auswahl t1 (k1) und Zahlen t3 (k3)
+        # S3: Auswahl t5 (k5) und Zahlen t3 (k3)
         s3 = []
-        pg = neu(sid="k1"); c = json.loads(base64.b64decode(pg.evaluate("() => document.querySelector('.nbrw-task[data-task=t1]').getAttribute('data-a')")))["c"]
-        falsch = [i for i in range(4) if i != c]
+        pg = neu(sid="k5"); c = json.loads(base64.b64decode(pg.evaluate("() => document.querySelector('.nbrw-task[data-task=t5]').getAttribute('data-a')")))["c"]
+        falsch = [i for i in range(3) if i != c]
         def wahl(i):
-            pg.locator(".nbrw-task[data-task=t1] input[type=radio]").nth(i).check()
-            pg.locator(".nbrw-task[data-task=t1] .nbrw-check").first.click(); pg.wait_for_timeout(300); return pg.evaluate(ZUST, "t1")
-        for n in range(3): wahl(falsch[n % 3])
+            pg.locator(".nbrw-task[data-task=t5] input[type=radio]").nth(i).check()
+            pg.locator(".nbrw-task[data-task=t5] .nbrw-check").first.click(); pg.wait_for_timeout(300); return pg.evaluate(ZUST, "t5")
+        for n in range(3): wahl(falsch[n % 2])
         v4 = wahl(c)                       # vierter Versuch, richtig — darf noch nicht geprüft werden
         gesperrt = v4["st"] != "solved" and ("Hinweis 1" in v4["rueck"])
-        hb1 = pg.locator(".nbrw-task[data-task=t1] .nbrw-hintbtn").first
+        hb1 = pg.locator(".nbrw-task[data-task=t5] .nbrw-hintbtn").first
         if hb1.is_visible(): hb1.click(); pg.wait_for_timeout(300)
         v5 = wahl(c)
         s3.append((gesperrt and v5["st"] == "solved", "Auswahl: 4. Versuch → %s „%s“ · nach Hinweis 1 → %s" % (v4["st"], v4["rueck"][:60], v5["st"])))
         pg.close()
         pg = neu()
-        for n in range(3): pruef(pg, "t3", [str(offen), "%.2f" % (pct + 5 + n)])
-        z4 = pruef(pg, "t3", [str(offen), "%.2f" % pct])
+        for n in range(3): pruef(pg, "t3", ["%.2f" % (pct + 5 + n)])
+        z4 = pruef(pg, "t3", ["%.2f" % pct])
         pg.close(); pg = neu()          # Zahlen: frisch, alle Hinweise offen, dann viele falsche Versuche
         hb = pg.locator(".nbrw-task[data-task=t3] .nbrw-hintbtn").first
         for _ in range(4):
             if hb.count() and hb.is_visible() and not pg.locator(".nbrw-task[data-task=t3] .nbrw-solbtn").count(): hb.click(); pg.wait_for_timeout(250)
-        for n in range(4): zx = pruef(pg, "t3", [str(offen), "%.2f" % (pct + 9 + n)])
-        z5 = pruef(pg, "t3", [str(offen), "%.2f" % pct])
+        for n in range(4): zx = pruef(pg, "t3", ["%.2f" % (pct + 9 + n)])
+        z5 = pruef(pg, "t3", ["%.2f" % pct])
         s3.append((z4["st"] != "solved" and "Hinweis 1" in z4["rueck"] and z5["st"] == "solved",
                    "Zahlen: 4. Versuch → %s · alle Hinweise offen, 7 falsche, dann richtig → %s" % (z4["st"], z5["st"])))
         pg.close(); b.close()

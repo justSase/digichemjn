@@ -14,7 +14,6 @@ Why it is built this way (hard-won, JupyterLite/Pyodide facts):
     look, ~ MathJax) and embedded as crisp transparent PNGs.
 
 Public builders:
-  inject_style()                              – run once in setup
   info_box(tex, variables, constants, function, accent='blue')
   viz_intro_box(title, subtitle, table_html)  – pink intro card
   make_table(headers, rows)                   – styled table (column + header rules)
@@ -301,7 +300,7 @@ def _nbread_w(w, lvl, out):
 # wrong or skipped); the code chain waits for its own guard (cguard). The
 # first state comes from the kernel's progress (data-st), then the page's.
 # Every interactive part is hidden inline (display:none) and shown only under
-# .nbrw (15-reader.css !important, 20-reader.js): without script, in
+# .nbrw (reader/css/reader-base.css !important, 20-reader.js): without script, in
 # nbconvert/GitHub and in Lab nothing of it is visible.
 # ======================================================================
 _NBRW = {}
@@ -431,6 +430,11 @@ def _nbt_werte(w):
     vals = [lo + i * st for i in range(min(n, 12))]
     return [int(round(v)) for v in vals] if isinstance(w, IntSlider) else vals
 
+def _short_coords(h):
+    """Two decimals for the coordinates inside the tags. Until 28.12.2026 this also cut the numbers people read: the English
+    pages said "final objective 0.00" for 0.0061 (German has a comma and was spared)."""
+    return _re.sub(r'<[^>]*>', lambda m: _re.sub(r'(\d\.\d\d)\d+', r'\1', m.group(0)), h)
+
 def _nbrw_slider(r):
     sl, render, rd, dpi = r["sliders"], r["render"], r.get("readout"), r.get("dpi", 100)
     names = [k for k, w in sl.items() if isinstance(w, (FloatSlider, IntSlider, Dropdown))]
@@ -449,8 +453,7 @@ def _nbrw_slider(r):
             try: h = rd(**vals) + h
             except Exception: pass
         # rounded coordinates: the same picture, a third fewer bytes
-        h = _re.sub(r'(\d\.\d\d)\d+', r'\1', h)
-        return _nbread_ids(h)
+        return _nbread_ids(_short_coords(h))
     f0 = frame(base, marken=bool(plan))
     if f0 is None:
         return ""
@@ -496,6 +499,27 @@ def _nbrw_slider(r):
     return ("<div class='nbrw-slider' data-kind='viz'%s%s>%s<div class='nbrw-fig'>%s</div></div>"
             % ((" data-z='%s'" % data) if data else "", tafel, rows if data else "", f0))
 
+def _nbrw_frames(r):
+    """frame_player in the reading version: every frame (its caption above it) in data-z, one control 1 … n, the same
+    markup as a slider_plot figure, so the reader steps through them without Python."""
+    n = int(r["count"])
+    frames = list(r["frames"]) if len(r["frames"]) >= n else [r["make"](k) for k in range(n)]
+    labels = list(r["labels"] or [])
+    fs = []
+    for k in range(n):
+        h = _short_coords(frames[k])      # never the caption's numbers
+        fs.append(_nbread_ids((labels[k] if k < len(labels) else "") + h))
+    if n < 2:
+        return ""
+    desc = str(r.get("description") or "step")
+    s0 = int(r.get("start") or 0)
+    ctl = [{"i": list(range(n)), "l": [str(k + 1) for k in range(n)], "d": s0, "u": _nbL(" of %d", " von %d") % n}]
+    rows = ("<input type='range' class='nbrw-range' style='display:none' min='0' max='%d' step='1' value='%d' data-s='0'"
+            " aria-label='%s'><output class='nbrw-val' style='display:none' data-desc='%s'>%s = %d</output>"
+            % (n - 1, s0, _nbrw_attr(desc), _nbrw_attr(desc), _esc_txt(desc), s0 + 1))
+    return ("<div class='nbrw-slider' data-kind='viz' data-z='%s'>%s<div class='nbrw-fig'>%s</div></div>"
+            % (_nbrw_b64({"c": ctl, "f": fs}, z=True), rows, fs[s0]))
+
 def _nbrw_code(r):
     # E40 P2 (2026-10-27, Python; Auftrag E40 „Leser überall“) — THE READER SAYS WHAT WORKS IN THE READER. The
     # sentence of a coding exercise was the kernel's instruction ("Copy into a new cell … pruefe() checks it in the
@@ -517,7 +541,12 @@ def _nbrw_code(r):
              + " id='nbr-rw-code-%s'><span class='nbrw-copytxt'>%s</span><code>%s</code>"
              "<button type='button' class='nbrw-copybtn'>%s</button><span class='nbrw-fb' role='status'></span></div>")
             % (_nbrw_attr(key), _nbrw_state(key, "code"), _nbrw_attr(g), _nbrw_attr(key),
-               (_nbL("<b>&#9654; Run in the window</b> checks your solution and counts towards your progress.",
+               (_nbL("<b>&#9654; Run in the window</b> checks your solution.",
+                     "<b>&#9654; Im Fenster ausführen</b> prüft deine Lösung.") if py and not _tracked() else
+                _nbL("Copy into a new cell below, fill in, run it: <code>pruefe()</code> checks it in the kernel.",
+                     "In eine neue Zelle darunter kopieren, ausfüllen, ausführen: <code>pruefe()</code> prüft im "
+                     "Kernel.") if not _tracked() else
+                _nbL("<b>&#9654; Run in the window</b> checks your solution and counts towards your progress.",
                      "<b>&#9654; Im Fenster ausführen</b> prüft deine Lösung und zählt im Fortschritt.") if py else
                 _nbL("Copy into a new cell below, fill in, run it: <code>pruefe()</code> checks it in the kernel "
                      "and keeps your progress.",
@@ -840,7 +869,8 @@ def _nbrw_live(r, f0):
            "    h = fig_to_html(_nbrw_r(**values), dpi=%r, tight=False)" % (r.get("dpi", 100),)]
         + (["    try:", "        h = _nbrw_ro(**values) + h", "    except Exception:", "        pass"]
            if r.get("readout") is not None else [])
-        + ["    h = __import__('re').sub(r'(\\d\\.\\d\\d)\\d+', r'\\1', h)",
+        # as _short_coords: only inside the tags. It cut the numbers people read here too: 0.0061 became 0.00 in English as soon as Python drew
+        + ["    h = __import__('re').sub(r'<[^>]*>', lambda m: __import__('re').sub(r'(\\d\\.\\d\\d)\\d+', r'\\1', m.group(0)), h)",
            "    return _nbread_ids(h)",
            # claude/VERTRAG-E38-js.md J3: the reader runs `_nbrw_svg(fn, kw)` (its own: fn(**kw) → savefig svg); this
            # program is run AFTER that definition and gives it the picture of the toolkit instead — colours as CSS
@@ -1009,6 +1039,7 @@ def _nbrw_daten():
                      "oeffnet_bei": ["solved", "wrong", "skipped"], "ueberspringen": "skipped",
                      "loesung_zeigen": "wrong", "loesung_zaehlt_nicht_wenn": ["solved", "wrong"]}},
         "pruef_code": {str(k): _nbrw_pysrc(k) for k in _PRUEFE},
+        "falsch": {k: _wrong_rows(k) for k in _WRONG_ANSWERS},
         "sprache": LANG["value"]}
 
 # Runde 2 (22.11.2026, Werkstatt R2) — DIE FÄCHERGRUPPE, WENN DAS NOTEBOOK SIE KENNT. metadata thema = "bereich.thema";
@@ -1050,7 +1081,7 @@ def _nbrw_cover():
             % (LANG["value"], head, tlh, _nbrw_two(_NBRW_CV["mode"]), modes, _nbrw_two(_NBRW_CV["play"]), series))
 
 def _nbrw_html(r):
-    return {"calc": _nbrw_calc, "choice": _nbrw_choice, "slider": _nbrw_slider,
+    return {"calc": _nbrw_calc, "choice": _nbrw_choice, "slider": _nbrw_slider, "frames": _nbrw_frames,
             "code": _nbrw_code}.get(r["kind"], lambda _r: "")(r)
 
 _PRUEFE = {}
@@ -1069,7 +1100,7 @@ def pruefe(key, *fns):
         msg = "%s %s" % (mark, txt)
         st = {True: "solved", False: "wrong"}.get(ok)
         js = ("<script>try{localStorage.setItem('digichemjn.%s.reader.code.%s','%s')}catch(e){}</script>"
-              % (_re.sub(r"[^\w.-]", "", str(NOTEBOOK.get("id") or "nb")), _re.sub(r"\W", "", key), st)) if st else ""
+              % (_re.sub(r"[^\w.-]", "", str(NOTEBOOK.get("id") or "nb")), _re.sub(r"\W", "", key), st)) if st and _tracked() else ""
         cls = {True: "nbok", False: "nbwarn"}.get(ok, "nbink")
         try:
             display({"text/plain": msg, "text/html": "<div class='%s' style='font-weight:600'>%s</div>%s"
@@ -1124,6 +1155,11 @@ def _nbread_line():
         # E40 P2: the reader's way first — the cell below is the fallback the window offers itself (T.pyoff)
         # R7 (23.11.2026, py_e25_h): die gespeicherte Ausgabe steht da, bevor die Zelle je lief — der Satz sagt zuerst, was zu tun ist
         # (behauptete bisher: „Aufgaben werden hier geprüft“, auch wenn nichts läuft; nach ▶ blendet der Leser die Zeile aus)
+        if not _tracked():
+            return _nbL("Notebook version: <b>run the cell (&#9654;)</b>, then exercises are checked right here; a coding exercise is "
+                        "checked by its <b>&#9654; Run in the window</b> (Python in this browser).",
+                        "Notebook-Fassung: <b>F&uuml;hre die Zelle aus (&#9654;)</b>, dann werden die Aufgaben hier gepr&uuml;ft; eine "
+                        "Code-Aufgabe pr&uuml;ft <b>&#9654; Im Fenster ausf&uuml;hren</b> (Python in diesem Browser).")
         return _nbL("Notebook version: <b>run the cell (&#9654;)</b>, then exercises are checked right here; a coding exercise is "
                     "checked by its <b>&#9654; Run in the window</b> (Python in this browser) and counts towards your progress.",
                     "Notebook-Fassung: <b>F&uuml;hre die Zelle aus (&#9654;)</b>, dann werden die Aufgaben hier gepr&uuml;ft; eine "
@@ -1189,7 +1225,7 @@ _NBREAD_CSS = (
     ".nbreading td,.nbreading th{border:1px solid var(--nbr-ln);padding:3px 8px}"
     ".nbreading [class*='box'],.nbreading [class*='card']{border-color:var(--nbr-ln)!important}"
     # E26.3 — the folds (<details>): the heading is the summary's line, a small ▾/▸ before it
-    # (only without the window: there 15-reader.css draws the folds like Lab)
+    # (only without the window: there reader-base.css draws the folds like Lab)
     ".nbreading summary.nbread-sum{cursor:pointer;list-style:none}"
     ".nbreading summary.nbread-sum::-webkit-details-marker{display:none}"
     ".nbreading:not(.nbrw *) summary.nbread-sum{display:flex;align-items:baseline;gap:.45em}"
@@ -1211,13 +1247,14 @@ _NBREAD_CSS = (
 # the reading output — inject_style() never reaches a page of its own. Plain
 # text (no % DESIGN, not minified); everything hangs on .nbrw, which only the
 # script sets, so without script nothing changes. .nbreading resets every
-# descendant with !important (0,1,2); 15-reader's rules are (0,2,0) and carry
+# descendant with !important (0,1,2); reader-base.css rules are (0,2,0) and carry
 # !important where that reset would win. Light/dark: [data-nbrw-theme], else
 # prefers-color-scheme (29.11.2026: keine Stile mehr).
 _NBREAD_CSS = _NBREAD_CSS[:-len("</style>")] + r"""
-/*@include css/15-reader.css*/
-/*@include css/17-gestalt.css*/
-/*@include css/19-leser3o.css*/
+/*@include reader/css/reader-base.css*/
+/*@include reader/css/reader-layouts.css*/
+/*@include reader/css/reader-fit.css*/
+/*@include reader/css/reader-tour.css*/
 """ + "</style>"
 
 def _nbread_ids(h):
@@ -1552,6 +1589,10 @@ def _nbread_html():
         gate = " data-nbrw-mode='%s' data-rw-gate='%s'" % (_nbrw_attr(MODE["value"]), _nbrw_b64(_nbrw_gate()))
     except Exception:
         gate = ""
+    if not _tracked():                      # n2: the reader counts and stores nothing (reader/01-start.js)
+        gate += " data-nbrw-fortschritt='0'"
+    if META.get("tour"):                    # n2: the guided tour (reader/20-tour.js)
+        gate += " data-nbrw-tour='1'"
     gate += _nbrw_fg()                      # Runde 2: Punkt der Fächergruppe im Kopf der Übersicht (wenn bekannt)
     try:
         cover = _nbrw_cover()
@@ -1688,11 +1729,30 @@ def _nbread_js():
     # Stufe 3 (28.11.2026, Werkstatt N): Tafel (Abbildungen im Browser), Pläne je Abbildung und die Auswahl für
     # „Vorschlag machen“ stehen VOR dem Leser — sie legen nur window.__nbTafel/__nbPlaene/__nbAuswahl an, der Leser ruft sie.
     js = r"""
-//@include js/21-tafel.js
-//@include js/22-plaene.js
-//@include js/23-auswahl.js
-//@include js/20-reader.js
-//@include js/24-rand.js
+//@include reader/js/plans/01-board.js
+//@include reader/js/plans/02-plans.js
+//@include reader/js/reader/00-selection.js
+//@include reader/js/reader/01-start.js
+//@include reader/js/reader/02-words.js
+//@include reader/js/reader/03-helpers.js
+//@include reader/js/reader/04-frame.js
+//@include reader/js/reader/05-content.js
+//@include reader/js/reader/06-figures.js
+//@include reader/js/reader/07-live-figures.js
+//@include reader/js/reader/07b-python.js
+//@include reader/js/reader/08-exercises.js
+//@include reader/js/reader/09-coding.js
+//@include reader/js/reader/10-chapters.js
+//@include reader/js/reader/11-gating.js
+//@include reader/js/reader/12-header.js
+//@include reader/js/reader/13-floating.js
+//@include reader/js/reader/14-appearance.js
+//@include reader/js/reader/15-progress.js
+//@include reader/js/reader/16-messages.js
+//@include reader/js/reader/17-page-end.js
+//@include reader/js/reader/18-margin.js
+//@include reader/js/reader/19-intro.js
+//@include reader/js/reader/20-tour.js
 """
     return "<script>%s</script>" % (_NBRW_REHYD + js).replace("__NBREADV__", TOOLKIT_VERSION).replace(
         "__NBREADID__", str(NOTEBOOK.get("id") or "nb")).replace("</", "<\\/")
@@ -1738,21 +1798,6 @@ def _nbread_end(*_a):
         h = _nbread_html() + _nbread_js()
     except Exception as ex:
         h = "<div class='nbreading' data-nbread='1'><!-- %s --></div>" % _esc_txt(repr(ex))[:200]
-    # E31 W1 (2026-10-12, Python; PyCharm Video 1 zu v1.77: after a re-run the
-    # output came and went — [3] cover, [4] empty). NOTHING CHANGES AN OUTPUT
-    # AFTER THE WINDOW: the loading view is emptied BEFORE the reading version
-    # goes out (it was right after it — the one display update of the run
-    # came after the window). A viewer that drops or rebuilds a cell's
-    # outputs on update_display_data can now only touch the loading view;
-    # after the reading version the cell only appends. JupyterLab: the same
-    # two outputs in the same state, a few µs apart (the loading view lives
-    # on its own box, 02-loading). tests/regress/py_e31.py W1b/W1c.
-    ld = globals().get("_NBLOADID")
-    if ld:
-        try:
-            orig({"text/html": ""}, metadata={}, transient={"display_id": ld}, update=True)   # E33 D: no "…" row
-        except Exception:
-            pass
     try:
         orig({"text/html": h, "text/plain": ""}, metadata={})
     except Exception:
@@ -1996,8 +2041,8 @@ class _De(str):
 def _de_num(v):
     """A readout value in the reader's language (E22.2): in a German run its
     numbers get a decimal comma ("0.35 /h" → "0,35 /h"; markup is left alone)."""
-    if LANG["value"] != "de":
-        return v
+    if LANG["value"] != "de":      # the real minus in English too: "3.0 − 2.0i"
+        return _re22.sub(r"(?<![\w.,])-(?=\s?\d)", "\u2212", v) if isinstance(v, str) and "<" not in v else v
     if isinstance(v, (float, np.floating)):
         v = "%g" % v
     if isinstance(v, str) and "<" not in v:
@@ -2287,21 +2332,26 @@ def _math_tag(v, cls, em, style=""):
             % (cls, W, H, em, round(em * W / H, 3), MATH_INK, style, defs, body.replace("#@", "#" + p)))
 
 _IMATH_REF = {}   # cache of the single-line reference height per font size
+# n2 (27.12.2026): an inline formula has the size of the text around it and stands on its baseline. Before, every formula was
+# scaled to a line height: "1/T" (tall slash) came out larger than "ln σ", E_a sat too low, and all of them were bold.
+# One unit of the svg is 1/fs of the formula's font size; _IMATH_K fits its small and capital letters to the reading font together
+# (Computer Modern 0.431 em). tests/regress/reader_inline_math.py measures size, baseline and the gap before a full stop.
+_IMATH_K = 1.13
+def _de_tex(tex):          # a German formula has a decimal comma as well ({,} = no space after it)
+    return _re.sub(r"(?<=\d)\.(?=\d)", "{,}", tex) if LANG["value"] == "de" else tex
+_MATH_BASE = _re.compile(r'<g transform="translate\(\S+ ([\d.]+)\)')
 def imath(tex, color="#33475b", fs=16):
     """Inline math for prose: an SVG formula for an equation or value written inside
-    the running text (for example w=b=0 or σ(0)=0.5), typeset like the formula boxes
-    instead of plain text. The formula is sized in em RELATIVE to a one-line reference,
-    so a single-line expression matches the surrounding prose and a fraction is given
-    proportionally more height; it is centred on the line with vertical-align:middle.
-    `tex` is a mathtext string WITHOUT the surrounding $…$ (they are added here)."""
-    if fs not in _IMATH_REF:
-        _IMATH_REF[fs] = _math_get(r"$0$", fs)[0]
-    v = _math_get(r"$%s$" % tex, fs)
-    # size in em relative to one text line; cap so an inline snippet never blows the
-    # line height (feed compact, single-line expressions for inline use)
-    em = round(min(1.9, max(1.0, v[0] / _IMATH_REF[fs]) * 1.15), 2)
-    # E31 F1: the side margin in em too (2 px at 14.3 px)
-    return _math_tag(v, "imath", em, "display:inline-block;vertical-align:middle;margin:0 .14em")
+    the running text (for example w=b=0 or σ(0)=0.5). `tex` is a mathtext string
+    WITHOUT the surrounding $…$ (they are added here). Feed compact, single-line
+    expressions; a fraction makes its line taller."""
+    v = _math_get(r"$%s$" % _de_tex(tex), fs)
+    em = _IMATH_K / fs
+    m = _MATH_BASE.search(v[4])
+    deep = (v[2] - float(m.group(1))) * em if m else 0      # from the baseline down to the lower edge of the picture
+    # the picture has about 0.09 em of air on each side; most of it goes, so that a full stop follows at once
+    return _math_tag(v, "imath", round(v[2] * em, 3), "display:inline-block;vertical-align:%.3fem;margin:0 -.05em" % -deep
+                     ).replace('stroke="currentColor"', 'stroke="none"', 1)
 
 _DISPLAY_FS = 20      # one font size for EVERY display formula, so they look uniform
 _DISPLAY_SCALE = 1.3  # base-glyph height in em (kept moderate — "not overly large")
@@ -2313,7 +2363,7 @@ def dmath(tex, color=None, fs=None):
     fs = fs or _DISPLAY_FS
     if fs not in _IMATH_REF:
         _IMATH_REF[fs] = _math_get(r"$0$", fs)[0]
-    v = _math_get(tex, fs)
+    v = _math_get(_de_tex(tex), fs)
     em = round(v[0] / _IMATH_REF[fs] * _DISPLAY_SCALE, 2)
     return ("<div style='text-align:center;margin:14px 0'>%s</div>"
             % _math_tag(v, "dmath", em, "vertical-align:middle"))
@@ -2334,7 +2384,7 @@ PLOT_FORMAT = "svg"
 # which drawn colour becomes which style variable; the old colour stays as the
 # fallback, so a page without our stylesheet shows exactly the old plot
 # 20.11.2026 (D3, digi): every colour of PAL is a variable now, with its old value as the fallback — the stylesheet
-# (07-stil.css, 15-reader.css) gives each one a value per dark/light that reads on --grund (>= 3 : 1 for a line,
+# (07-stil.css, reader-base.css) gives each one a value per dark/light that reads on --grund (>= 3 : 1 for a line,
 # axes and lettering --ink-2 >= 7 : 1). Figures keep a transparent ground in both: no light box in the dark.
 _PLOT_VARS = (("#8a94a0", "--nbplot-ink"),      # PLOT_INK: axes, ticks, labels, grid
               ("#3f93d1", "--nbplot-acc"),      # PAL["z2"]: the main curve
@@ -2457,6 +2507,7 @@ def _fig_handy(fig, tight, dpi):
                 else:
                     a.set_subplotspec(neu[i])
         for a in axs:
+            a.tick_params(axis="x", pad=8.5)          # n2: in the corner the first x number touched the last y number
             # lange Titel und Achsentexte: von Hand umbrechen (≈ 26 Zeichen je Zeile; der Umbruch von matplotlib zählt beim engen
             # Zuschnitt nicht mit, dann wäre der Text rechts abgeschnitten); Zeilen gleich lang, kein einzelnes „C)“ in der letzten Zeile
             for t in [a.title, a.xaxis.label, a.yaxis.label]:
@@ -2480,6 +2531,18 @@ def _fig_handy(fig, tight, dpi):
             with _warnings.catch_warnings():
                 _warnings.simplefilter("ignore")
                 fig.tight_layout()
+        # 27.12.2026: tick labels that would lie on each other in the narrow picture: the later one stays ("1 d" under "1 Wo.").
+        # Measured with matplotlib's font, the reader's is about a tenth narrower
+        fig.canvas.draw()
+        for a in axs:
+            keep = None
+            for t in sorted((t for t in a.get_xticklabels() if t.get_visible() and t.get_text()),
+                            key=lambda t: -t.get_window_extent().x0):
+                b = t.get_window_extent()
+                if keep is not None and b.x1 - 0.1 * b.width > keep:
+                    t.set_visible(False)
+                else:
+                    keep = b.x0
         return _svg_html(fig, True, dpi)
     except Exception:
         return None
@@ -2495,6 +2558,11 @@ def fig_to_html(fig, dpi=100, tight=True):
     for _ax in fig.axes:
         if not getattr(_ax, "_nb_themed", False):
             theme_axes(_ax, grid=False)
+            _lg = _ax.get_legend()             # 27.12.2026: a plain ax.legend() looks like theme_legend (was a white box in the dark)
+            if _lg is not None:
+                _lg.set_frame_on(False)
+                for _t in _lg.get_texts():
+                    _t.set_color(PLOT_INK)
     # Runde 2 (22.11.2026, Werkstatt R2) — KEINE SCHRIFT UNTER 14 PX IN ABBILDUNGEN (Desktop). Eine Abbildung steht in der
     # Lesefassung in ihrer natürlichen Größe oder etwas kleiner (gemessen 1 pt = 1,14 … 1,39 px: 9 pt = 10,3 … 12,5 px).
     # Jede Beschriftung unter 12,5 pt (≥ 14,3 px; bei dpi 72: 14,5 pt) wird darauf gehoben — Achsen, Ticks, Legenden, Notizen. Literal hier, weil diese
@@ -2536,9 +2604,9 @@ def fig_to_html(fig, dpi=100, tight=True):
                 if hh:
                     hh = hh.replace("<svg ", '<svg data-hk="%s" data-handy="1" ' % k, 1)
                     if jetzt:
-                        return hh
+                        return hh + getattr(fig, "_nb_numbers", "")
                     reg[k] = hh
-            return h
+            return h + getattr(fig, "_nb_numbers", "")
         finally:
             plt.close(fig)
     buf = io.BytesIO()
@@ -2562,7 +2630,7 @@ def fig_to_html(fig, dpi=100, tight=True):
     plt.close(fig)
     b64 = base64.b64encode(buf.getvalue()).decode()
     return ('<div style="text-align:center">'
-            '<img class="nbplot" src="data:image/png;base64,%s" style="max-width:100%%;height:auto"></div>' % b64)
+            '<img class="nbplot" src="data:image/png;base64,%s" style="max-width:100%%;height:auto"></div>' % b64) + getattr(fig, "_nb_numbers", "")
 
 # ======================================================================
 # CSS injected once (accordion title pills + minimal centring aids)
@@ -2573,234 +2641,30 @@ def fig_to_html(fig, dpi=100, tight=True):
 # a reader would notice. TOOLKIT_VERSION is the build — a date and a letter —
 # and it only matters when two notebooks from different days meet in one
 # JupyterLab window and their stylesheets have to agree which is newer.
-NB_VERSION = "1.92"        # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
+NB_VERSION = "1.95"        # 28.12.2026 (Werkstatt T): one loader for Python in the reader, German keywords; 1.94 is published
+# vorher "1.94"           # 27.12.2026 (Werkstatt T): frame_player steps in the reader (V2 Praxistest); 1.93 is published (toolkit/published.json); n2: template and introduction without tracked progress
+# vorher "1.93"           # T7 package 4 (26.12.2026, Werkstatt T): new number so that browsers leave the cached 1.92 (inhalt/<id>/<v>/ is immutable) and load the hull 2026-12-26b
+# vorher "1.92"           # Stufe 3 (28.11.2026, Werkstatt N): Abbildungen im Browser (Tafel), Doppelseite, falsch öffnet nichts, Ring, Vorschlag
                            # R9 (24.11.2026): 1.88 neu, weil sich der Inhalt ändert (Handy-Abbildungen, data-hk, Kopfwerte, Code-Vorlagen):
                            # dist/inhalt/<id>/<v>/ liefert der Server „ewig“ (immutable) — unter 1.87 bliebe im Browser die alte Fassung.
-TOOLKIT_VERSION = "2026-11-28a"   # Stufe 3 (28.11.2026, Werkstatt N): 21-tafel.js, 22-plaene.js, 23-auswahl.js, 17-gestalt.css
+TOOLKIT_VERSION = "2026-12-28a"   # t (28.12.2026, Werkstatt T): one loader for Python (07b-python.js)
+# vorher "2026-12-27b"            # n2 (27.12.2026, Werkstatt N2): notebooks without tracked progress (fortschritt=False: template, introduction)
+# vorher "2026-12-27a"   # 27.12.2026 (Werkstatt T): contents entries on the phone 44 px high, text after a slider value („2 von 3“); the hull 2026-12-26b stays as fallback
+# vorher "2026-12-26b"   # T7 package 4 (26.12.2026, Werkstatt T): reader CSS amplifiers 17 -> 6, English comments in the reader JS; the hulls 2026-12-26a, 2026-12-24c/b/a and 2026-11-28a stay as fallback
+# vorher "2026-12-26a"   # T7 package 3 (26.12.2026, Werkstatt T): reader CSS amplifiers 93 -> 20, English names inside the reader JS; the hulls 2026-12-24c/b/a and 2026-11-28a stay as fallback
+# vorher "2026-12-24c"   # data-l-dicht (24.12.2026, Werkstatt T, visible, Sase gives the OK): short pages re-checked on late content
+# vorher "2026-12-24b"   # T7 package 2 (24.12.2026, Werkstatt T): reader JS in toolkit/reader/js, dead code out, Lab document gone; the hulls 2026-12-24a and 2026-11-28a stay as fallback
+# vorher "2026-12-24a"   # T7 package 1: reader CSS in toolkit/reader/css, dead rules out
 # vorher "2026-11-24a"   # R9 (24.11.2026): neue Hülle (Kapitel fertig = alle Aufgaben/gelesen, lesen.k<n>, Handy-Abbildungen)
 # E26.3 — the short cell (toolkit/shortcell.py): 0 = the cargo on ONE line;
 # > 0 = Variant B, the cargo in lines of that many characters (~4 000) for an
 # editor that cannot show one long line (PyCharm, to be measured). Read by the build.
 NB_CELL_CHUNK = 0
 
-_STYLE = {"quiet": False}
-
-def use_style(name="default"):
-    """Pick the document's look. "quiet" drops the coloured pills and the five
-    card palettes and gives the document the panel's own language — one light
-    surface, one hairline border, no gradients, no shadows — so colour is left to
-    mean progress. Call it BEFORE inject_style()."""
-    _STYLE["quiet"] = (name == "quiet")
-
-def inject_style():
-    css = """
-/*@include css/01-base.css*/
-/*@include css/02-dark.css*/
-/*@include css/03-panel.css*/
-/*@include css/04-timeline.css*/
-/*@include css/05-document.css*/
-/*@include css/06-marks.css*/
-/*@include css/07-stil.css*/
-/*@include css/08-print.css*/
-/*@include css/09-bedien.css*/
-/*@include css/10-names.css*/
-/*@include css/11-k4-scale.css*/
-/*@include css/12-k3.css*/
-/*@include css/13-stats.css*/
-/*@include css/14-e7.css*/
-</style>""" % DESIGN
-    # 2026-09-25 — ONE SOURCE OF BRIGHTNESS, AND IT IS OURS.
-    #
-    # The history: every dark rule was WRITTEN keyed on JupyterLab's own body
-    # attribute (`data-jp-theme-light="false"` / `data-jp-theme-name*="Dark"`),
-    # and a post-processor bolted a `body.nbdark` twin onto each one so the ◐
-    # button could force dark on a light front end. Then 24ac had to bolt a
-    # `:not(.nbforce-light)` guard onto the attribute half so the front end's
-    # opinion would stand down when the reader disagreed. Two bolts on a wrong
-    # foundation, and they still leaked: the SKIN rules carry their own light
-    # guards spelled `body:not([data-jp-theme-light="false"]):not(.nbdark)`,
-    # which the `:not()` bolt never matched (it looks for `body[`, not
-    # `body:not([`). Under a dark JupyterLab with the reader asking for light,
-    # every skin's light half simply did not apply.
-    #
-    # So the foundation is replaced instead of bolted to. `body.nbdark` is the
-    # ONE thing that says this document is dark; applyTheme() is the only writer
-    # of it, and it writes the reader's choice. The front-end attribute is
-    # translated away here, for every rule at once — which is the only way to be
-    # sure none was missed — and after this line the stylesheet does not mention
-    # JupyterLab's theme at all. What still reads it is `nbforce-dark` /
-    # `nbforce-light`, and those are the opposite direction: our choice painting
-    # over the front end's chrome so the window agrees with the document.
-    #
-    # Order matters: the composite light guard contains the positive form as a
-    # substring, so it is rewritten first.
-    _rules, _out = css.split("}"), []
-    for _r in _rules:
-        if ('data-jp-theme-light' in _r) or ('data-jp-theme-name' in _r):
-            _r = (_r
-                  .replace('body:not([data-jp-theme-light="false"]):not(.nbdark)',
-                           'body:not(.nbdark)')
-                  .replace('body:not([data-jp-theme-light="false"])',
-                           'body:not(.nbdark)')
-                  .replace('body[data-jp-theme-light="false"]', 'body.nbdark')
-                  .replace('body[data-jp-theme-name*="Dark"]', 'body.nbdark'))
-        _out.append(_r)
-    css = "}".join(_out).replace("__NBSTYLE__", TOOLKIT_VERSION)
-    # A rule that listed both front-end spellings now lists `body.nbdark` twice.
-    # That is legal and harmless, but it doubles the size of a few selector
-    # lists, so the exact duplicates are dropped.
-    # 2026-09-30 (E10.M1) — split at TOP-LEVEL commas only. `_sel.split(",")`
-    # also cut inside `:where([data-digichem],.nbrail-own)`, took the second
-    # `:where([data-digichem]` for a duplicate and dropped it: five dark rules
-    # (quiz cards, dark formulas, quiet headers) became invalid and the browser
-    # threw each away whole. Measured by lab_contrast --overlay: quiz question
-    # 1.0 : 1 in dark.
-    def _parts(_sel):
-        _o, _d, _a = [], 0, 0
-        for _i, _ch in enumerate(_sel):
-            if _ch in "([": _d += 1
-            elif _ch in ")]": _d -= 1
-            elif _ch == "," and _d == 0:
-                _o.append(_sel[_a:_i]); _a = _i + 1
-        _o.append(_sel[_a:])
-        return _o
-    def _dedupe(_sel):
-        _seen, _keep = set(), []
-        for _p in _parts(_sel):
-            _k = " ".join(_p.split())
-            if _k and _k not in _seen:
-                _seen.add(_k)
-                _keep.append(_p)
-        return ",".join(_keep)
-    _out2, _chunks = [], css.split("}")
-    for _c in _chunks:
-        if "{" in _c and "body.nbdark" in _c.split("{")[0]:
-            _h, _b = _c.split("{", 1)
-            _c = _dedupe(_h) + "{" + _b
-        _out2.append(_c)
-    css = "}".join(_out2)
-    display(IHTML(css))
-    # An old copy of a notebook, opened in another JupyterLab tab, injects the
-    # stylesheet of ITS toolkit version into the same page — and whichever tag
-    # happens to come last in the DOM wins. So the stylesheets arbitrate the same
-    # way the panel script does: the newest version is moved to the end of <head>
-    # and every older one is dropped. A notebook whose style was dropped gets it
-    # back the moment it runs its own setup cell again.
-    display(Javascript("""
-    (function(){
-      var V = '%s';
-      // 2026-09-27a — VERSIONS ARE COMPARED AS VERSIONS (D-b). As plain strings
-      // '2026-09-24z' > '2026-09-24bi', so from the 27th build of a day on the
-      // OLDER script won every handshake. The letters are a number (a=1 … z=26,
-      // aa=27, bi=61), padded, so a string compare of the key is right.
-      var vkey = window.__nbVKey = function(v){
-        v = String(v || '');
-        var m = /^(.*?)([a-z]+)$/.exec(v);
-        if (!m) return v;
-        var n = 0;
-        for (var i = 0; i < m[2].length; i++) n = n * 26 + (m[2].charCodeAt(i) - 96);
-        return m[1] + '#' + ('000000' + n).slice(-6);
-      };
-      var all = [].slice.call(document.querySelectorAll('style[data-nbstyle]'));
-      var best = V;
-      all.forEach(function(s){
-        var v = s.getAttribute('data-nbstyle') || '';
-        if (vkey(v) > vkey(best)) best = v;
-      });
-      all.forEach(function(s){
-        if (vkey(s.getAttribute('data-nbstyle') || '') < vkey(best)) s.remove();
-      });
-      if (best === V) {
-        var mine = document.querySelector('style[data-nbstyle="%s"]');
-        if (mine && mine.parentNode !== document.head) document.head.appendChild(mine);
-      }
-    })();
-    """ % (TOOLKIT_VERSION, TOOLKIT_VERSION)))
-    display(Javascript("document.body.classList.%s('nbquiet');"
-                       % ("add" if _STYLE["quiet"] else "remove")))
-    # 2026-09-24be — THE ONE CONSOLE ERROR WE COULD NEVER PLACE WAS NOT OURS.
-    # `Cannot read properties of undefined (reading '0')` has been in the console
-    # since the quiz was added. TRACED (JupyterLite, real run): it is line 783 of
-    # jupyterquiz's own bundled script — `if (version[0] == "2")`, where
-    # `version` is `MathJax.version`.
-    # What happens, measured: JupyterLab 4 exposes `window.MathJax` as the
-    # component LOADER — {version, _, config, loader} — with NO `typeset`
-    # function. jupyterquiz sees version "3" but no `typeset`, decides MathJax
-    # is not loaded, REPLACES `window.MathJax` with a bare config object (which
-    # throws `version` away) and appends a MathJax script tag from a CDN. That
-    # request is the 404/ERR_FAILED in the console, and offline it simply never
-    # arrives. The next read of `MathJax.version` is then undefined, and `[0]`
-    # on undefined is the error.
-    # The fix is to give the loader the `typeset` it is being judged on. Our
-    # quiz text carries no LaTeX — the questions are written in unicode — so the
-    # honest implementation is a no-op: jupyterquiz takes its "MathJax is here"
-    # branch, calls it, and leaves the page alone. JupyterLab's own maths does
-    # not go through `window.MathJax.typeset`, so nothing else changes.
-    display(Javascript("""
-    (function(){
-      var M = window.MathJax;
-      if (!M || typeof M.typeset === 'function') return;
-      try {
-        M.typeset = function(){};
-        if (!M.version) M.version = '3.0.0';
-      } catch (e) {}
-    })();
-    """))
-    inject_jump()
-    nbrail_js()
-
-# ----------------------------------------------------------------------
-# make the Chapter-overview links work even when accordions are collapsed:
-# a single delegated click handler expands the target's parent group and the
-# target chapter, then scrolls to it.  Links keep a plain href="#id" so they
-# still jump natively if this script is not executed by the environment.
-# ----------------------------------------------------------------------
-def inject_jump():
-    js = r"""
-//@include js/01-jump.js
-""".replace("__JUMPV__", TOOLKIT_VERSION)
-    try:
-        display(Javascript(js))
-    except Exception:
-        pass
-
-def loading_screen():
-    """E5.1 (2026-09-28, Applikation + Oberfläche): the loading view over the
-    notebook panel while the document builds itself. Called as the FIRST
-    output of the mega-cell; it lifts itself once the run is over and the
-    reader stands at the top."""
-    try:
-        display(Javascript(r"""
-//@include js/02-loading.js
-""".replace("__NBLOADV__", TOOLKIT_VERSION)))
-    except Exception:
-        pass
-
-def nbrail_js():
-    """Host the progress panel on <body>, keep it below JupyterLab's toolbar, and
-    update it in place so the CSS transitions can actually run.
-
-    Three problems this solves, all seen in practice:
-      * position:fixed inside the output area is captured by a transformed or
-        virtualised ancestor, so the panel drifts off after a while;
-      * several open notebooks each produced their own host, and the copies
-        overlapped at the same coordinates (the flicker in the recording);
-      * replacing the whole panel on every update restarts the element, so the
-        bars jumped instead of growing. Now only the changed attributes are
-        patched, and width/colour animate.
-    """
-    display(Javascript(r"""
-//@include js/10-rail-host.js
-//@include js/11-rail-layout.js
-//@include js/12-rail-series-role.js
-//@include js/13-rail-keys.js
-//@include js/14-rail-grip-zoom.js
-//@include js/15-rail-theme.js
-//@include js/16-rail-flow.js
-//@include js/17-rail-marker.js
-//@include js/18-rail-scrub-patch.js
-//@include js/19-rail-title-sync.js
-    """.replace("__NBRAILV__", TOOLKIT_VERSION)))
+# The Lab document's page chrome is gone (Sase 24.12.2026, T7 package 2): its stylesheet (css/01–14, inject_style,
+# use_style), the page script (inject_jump, 01-jump.js), the panel (nbrail_js, 10–19-rail) and the loading view
+# (loading_screen, 02-loading.js). None of it reached a delivered file: the download carries no cargo (E40 P1), the
+# reader brings its own CSS and JS (_NBREAD_CSS, _nbread_js), the build kernel's script outputs are never kept.
 
 def run_all_button():
     """A green button that runs every cell in the notebook, centred on the same
@@ -2824,7 +2688,7 @@ def _var_section(label, items, colon=True):
     h = ('<div style="color:%s;font-size:.82em;text-transform:uppercase;letter-spacing:1.6px;'
          'margin:16px 0 8px">%s</div>' % (_VAR_LABEL_COLOR, label))
     def _cap(s):
-        return s[0].upper() + s[1:] if s and s[0].isalpha() else s
+        return s[0].upper() + s[1:] if s and s[0].isalpha() and not _re.match(r"[b-zB-Z](?![\w])", s) else s      # a symbol keeps its case: x is an element
     sep = ":" if colon else ""
     rows = "".join(
         '<div style="text-align:left"><b><i>%s</i></b>%s</div>'
@@ -2852,13 +2716,14 @@ def concept_box(intro, tex=None, variables=None, constants=None, function=None,
          if grey else dict(bg="linear-gradient(180deg,#f7fafc,#fdfeff)",
                            border="1px solid #d6e2ec", ink="var(--nbs-ink,#1a1a1a)"))
     def _cap(s):
-        return s[0].upper() + s[1:] if s and s[0].isalpha() else s
+        return s[0].upper() + s[1:] if s and s[0].isalpha() and not _re.match(r"[b-zB-Z](?![\w])", s) else s      # a symbol keeps its case: x is an element
     inner = ""
     if intro:
         inner += ('<div style="max-width:800px;margin:0 auto;text-align:justify;line-height:1.6">%s</div>'
                   % intro)
     if tex:
-        inner += dmath(tex)
+        for one in ([tex] if isinstance(tex, str) else tex):      # n2: several formulas, each on its own line
+            inner += dmath(one)
     rows = ""
     for sym, mean in (variables or []):
         rows += ('<div style="text-align:left"><b><i>%s</i></b>:</div>'
@@ -2979,6 +2844,11 @@ def viz_intro_box(title, subtitle, table_html=""):
         % (d["bg"], d["border"], _BOXCSS, d["ink"], title_html, subtitle,
            ("<div style='margin-top:12px'>%s</div>" % table_html if table_html else ""))))
 
+_HYPHEN_MINUS = _re.compile(r"(<code>.*?</code>|<[^>]*>)|(?<![\w.,\u2212-])-(?=\d)", _re.S)
+def _real_minus(h):
+    """-2 in a sentence becomes −2 (U+2212); tags and code stay (n2, 27.12.2026)."""
+    return _HYPHEN_MINUS.sub(lambda m: m.group(1) or "\u2212", h)
+
 def exercise_box(title, prompt):
     # `title` is accepted for compatibility but no longer shown: the boxes carry no
     # heading of their own (the Practice pill already names the section). The detailed
@@ -2987,7 +2857,7 @@ def exercise_box(title, prompt):
     return HTML(layout=_w(), value=(
         '<div class="nbbox nbbox-ex" style="background:%s;border:%s;%scolor:%s">'
         '<div style="width:%s;max-width:100%%;margin:0 auto;text-align:justify;line-height:1.6;color:var(--nbs-ink,#1a1a1a)">%s</div></div>'
-        % (d["bg"], d["border"], _BOXCSS, d["ink"], DESIGN["text_w"], prompt)))
+        % (d["bg"], d["border"], _BOXCSS, d["ink"], DESIGN["text_w"], _real_minus(prompt))))
 
 # ---- theme-aware syntax highlighting (stdlib tokenizer, no dependency) --------
 _BUILTINS = set(dir(_bi))
@@ -3150,7 +3020,7 @@ def _hints_kept(key):
     import json as _json
     if not _HINTS_READ["done"]:
         _HINTS_READ["done"] = True
-        if _persist_ok():
+        if _persist_ok() and _tracked():
             try:
                 ls = _ls()
                 raw = ls.getItem(_hints_key()) if ls is not None else open(_hints_path()).read()
@@ -3163,7 +3033,7 @@ def _hints_kept(key):
 
 def _hints_keep():
     import json as _json
-    if not _persist_ok():
+    if not _persist_ok() or not _tracked():
         return
     try:
         d = dict(_HINTS_KEPT); d.update({str(k): int(v) for k, v in _HINTS.items()})
@@ -3411,7 +3281,7 @@ def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", fr
     rahmen     : names of controls that change the FRAME (axes, ticks, labels), e.g. a Σ/Π switch with a log axis:
                  the build draws one frame per value of them.
 
-    Returns centred widgets: [sliders…, readout, plot].
+    Returns centred widgets: [sliders…, plot, readout].
     """
     _ELEMENTS["figure"] += 1          # counted for the time budget (Inhalt A, 2026-09-26)
     plot = HTML(layout=_w())
@@ -3434,21 +3304,35 @@ def slider_plot(render_fn, sliders, readout_fn=None, dpi=100, plot_w="640px", fr
     if frames:
         _nbrw_reg(plot, "slider", sliders=sliders, render=render_fn, readout=readout_fn, dpi=dpi, plan=plan, rahmen=tuple(rahmen),
                   fallback=([read] if read is not None else []) + [plot])
-        if read is not None:
-            _nbrw_reg(read, "skip")
-    out = list(sliders.values())
     if read is not None:
-        out.append(read)
-    return out + [plot]
+        _nbrw_reg(read, "skip")              # its lines follow the sliders; the reader shows its own (or none: target_exercise)
+    return list(sliders.values()) + [plot] + ([read] if read is not None else [])
 
-def readout(pairs):
-    """One-line HTML readout: [(label, value), …] rendered as fixed-width chips, so
-    the line itself never reflows while the numbers change."""
-    cells = "".join(
-        "<span style='display:inline-block;min-width:118px;margin:2px 6px;text-align:center'>"
-        "<span class='nbread-k'>%s</span>&nbsp;<b>%s</b></span>" % (k, _de_num(v)) for k, v in pairs)
-    return ("<div class='nbread' style='text-align:center;font-variant-numeric:tabular-nums;"
-            "font-size:.95em;margin:4px auto 2px'>%s</div>" % cells)
+def readout(*groups):
+    """The numbers of a figure as a small table under it: readout([(name, value), …], [(name, value), …]).
+
+    Two pairs share a row, every group starts a new one: first what follows from the setting, then the result.
+    A value that already stands at its slider does not come here a second time. The reader lays the table out itself
+    (toolkit/reader/js/reader/06-figures.js, drawNumbers); the grid below is the one in JupyterLab."""
+    cells = []
+    for g, pairs in enumerate(groups):
+        if g:
+            cells.append("<span class='nbread-g'></span>")
+        pairs = list(pairs)
+        for i, (k, v) in enumerate(pairs):
+            alone = i % 2 == 0 and i == len(pairs) - 1        # the last one of an odd group has the row to itself
+            cells.append("<span style='display:contents'><span class='nbread-k' style='grid-column:%d'>%s</span>"
+                         "<b style='font-weight:600;grid-column:%s'>%s</b></span>"
+                         % (1 if i % 2 == 0 else 3, k, "2/-1" if alone else "auto", _de_num(v)))
+    return ("<div class='nbread' style='display:grid;grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);"
+            "gap:2px 18px;max-width:640px;font-variant-numeric:tabular-nums;font-size:.95em;margin:6px auto 2px'>%s</div>"
+            % "".join(cells))
+
+def with_numbers(fig, *groups):
+    """The same table for a figure whose numbers come out of the drawing itself (a fit, a small training):
+    return with_numbers(fig, [(name, value), …]) — fig_to_html writes it under the picture."""
+    fig._nb_numbers = readout(*groups)
+    return fig
 
 # 2026-09-25h — THE READER'S CODE RUNS IN A ROOM OF ITS OWN.
 # Both code boxes used to exec() straight into the toolkit's globals, so one line
@@ -3865,6 +3749,11 @@ def build_chapter(num, title, info=None, viz=None, practice=None, interp=None,
     if (locked_by and locked_by in _TASKS["noanswer"]
             and not _TASKS["has_code"].get(locked_by)):
         locked_by = None
+    if num in _KEYPOINTS and interp is not None:
+        import html as _h, json as _json
+        first = interp[0] if isinstance(interp, (list, tuple)) else interp
+        first.value = first.value.replace("nbbox-interp nbkey\"", "nbbox-interp nbkey\" data-key=\"%s\"" % _h.escape(
+            _json.dumps(_KEYPOINTS[num], ensure_ascii=False), quote=True), 1)
     kids = []
     if intro is not None: kids.append(center(intro))
     if info is not None: kids.append(center(info))
@@ -4159,7 +4048,16 @@ META = {
     # Runde 12 (12.12.2026, Sase): eigener Titel im Katalog (meta.json "title", metadata.digichemjn katalog_titel*), wenn er vom
     # Titel des Deckblatts abweicht — die Vorlage: Deckblatt „Notebook title“ (Platzhalter), Katalog „Vorlage für eigene Notebooks“
     "katalog_titel": "", "katalog_titel_de": "",
+    # n2 (27.12.2026, Sase): False = no tracked progress (template, introduction). Exercises can be tried and checked, but
+    # nothing is counted or stored: reader, kernel, website and server read this one value (meta.json, metadata.digichemjn).
+    "fortschritt": True,
+    # n2 (27.12.2026, Sase): True = the reader leads through the notebook step by step (the introduction; reader/js/reader/20-tour.js)
+    "tour": False,
 }
+
+def _tracked():
+    """Does this notebook keep and count progress? (set_metadata(fortschritt=False) switches it off)"""
+    return META.get("fortschritt") is not False
 
 def set_metadata(**fields):
     """Declare the OER metadata of this notebook (see META for the fields)."""
@@ -4174,6 +4072,10 @@ def set_metadata(**fields):
         for e in fields["kurse"]:
             if " · " not in e["kurs"] or not _re39.match(r"^\d+(\.\d+)*$", e["platz"]):
                 raise ValueError("kurse: (\"<HS> · <Vorlesung>\", \"<platz>\") expected: %r" % (e,))
+    if not isinstance(fields.get("fortschritt", True), bool):
+        raise ValueError("fortschritt must be True or False: %r" % (fields["fortschritt"],))
+    if not isinstance(fields.get("tour", False), bool):
+        raise ValueError("tour must be True or False: %r" % (fields["tour"],))
     META.update(fields)
 
 def _meta_row(label, value):
@@ -4516,7 +4418,7 @@ def _code_path(nb_id=None):
 
 def progress_store(nb_id=None):
     """Keep this notebook's progress code for the next run. Never raises."""
-    if not _persist_ok():
+    if not _persist_ok() or not _tracked():
         return False
     try:
         code = progress_code()
@@ -4531,7 +4433,7 @@ def progress_store(nb_id=None):
 
 def progress_stored(nb_id=None):
     """The kept progress code, or None."""
-    if not _persist_ok():
+    if not _persist_ok() or not _tracked():
         return None
     try:
         ls = _ls()
@@ -5955,6 +5857,18 @@ _GOALS = []
 _GOAL_TAGS = ("K1", "K2", "K3", "K4", "K5", "K6")
 _GOAL_LEVELS = ("basic", "intermediate", "advanced")
 
+_KEYPOINTS = {}
+
+def register_keypoints(rows):
+    """{chapter: [sentence, …]}: the two or three sentences at the end of a chapter ("Das Wichtigste"), written by hand
+    (n2, Sase 27.12.2026; before, the reader cut them out of the key message). Each stands on its own, no formula pictures.
+    Without an entry the reader cuts as before. They travel on the chapter's key message (interp)."""
+    _KEYPOINTS.clear()
+    for num, lines in rows.items():
+        if not 1 <= len(lines) <= 3:
+            raise ValueError("chapter %s: one to three key sentences, not %d" % (num, len(lines)))
+        _KEYPOINTS[num] = [str(x) for x in lines]
+
 def register_goals(rows):
     """rows: [(K-tag, level, text), …] — the 3–7 things a reader can do
     afterwards. Declared once, in _setup_*.py, before the chapters."""
@@ -6019,9 +5933,9 @@ def time_budget_text():
         return "≈ %d min · text and figures" % base
     s = ("≈ %d min · %d exercise" if c["task"] == 1 else "≈ %d min · %d exercises") % (base, c["task"])
     if c["coding"] and MODE["value"] == "code":
-        s += " · %d coding" % c["coding"]
+        s += " · 1 coding" if c["coding"] == 1 else " · %d coding" % c["coding"]
     elif c["coding"]:
-        s += " · %d coding (+%d min)" % (c["coding"], extra)
+        s += " · 1 coding (+%d min)" % extra if c["coding"] == 1 else " · %d coding (+%d min)" % (c["coding"], extra)
     return s
 
 def card_chapters():
@@ -6376,7 +6290,7 @@ def skip_button(key, route="answer"):
     return box
 
 # ---------- (3) frame player ------------------------------------------
-def frame_player(frames, labels=None, description="step", width="520px", n=None):
+def frame_player(frames, labels=None, description="step", width="520px", n=None, start=0):
     """Step through PRE-RENDERED frames with a slider.
 
     Pyodide redraws a matplotlib figure far too slowly for a smooth animation,
@@ -6385,14 +6299,15 @@ def frame_player(frames, labels=None, description="step", width="520px", n=None)
 
     Paket 21b (2026-09-29): `frames` may also be a function k -> html with `n`
     frames. Then all n are rendered in one go when the chapter opens (_defer),
-    not at start — still before the first slide, so the player stays smooth."""
+    not at start — still before the first slide, so the player stays smooth.
+    start: the frame shown first (0 = the first one)."""
     if callable(frames):
         make, count, frames = frames, int(n), []
     else:
         make, count = None, len(frames)
-    view = HTML(layout=_w(), value=(frames[0] if frames else ""))
-    cap  = HTML(layout=_w(), value=(labels[0] if labels else ""))
-    sl   = IntSlider(value=0, min=0, max=count - 1, step=1,
+    view = HTML(layout=_w(), value=(frames[start] if frames else ""))
+    cap  = HTML(layout=_w(), value=(labels[start] if labels else ""))
+    sl   = IntSlider(value=start, min=0, max=count - 1, step=1,
                      description=description, continuous_update=True,
                      layout=Layout(width=width))
     def _upd(*_):
@@ -6408,7 +6323,13 @@ def frame_player(frames, labels=None, description="step", width="520px", n=None)
             _upd()
         _defer(_draw)
     sl.observe(_upd, "value")
-    return [sl, cap, view]
+    # T7 (27.12.2026, Werkstatt T): the reader steps through the frames too (before: only the first one, V2 Praxistest).
+    # The caption of each step travels with its frame, the slider is the reader's own (_nbrw_frames).
+    _nbrw_reg(view, "frames", frames=frames, make=make, count=count, labels=labels, description=description, start=start,
+              fallback=[view])
+    _nbrw_reg(sl, "skip")
+    _nbrw_reg(cap, "skip")
+    return [sl, view, cap]
 
 
 # ======================================================================
@@ -6483,7 +6404,83 @@ def _versuch_tor(task):
                     "Drei Versuche ohne Treffer. Öffne zuerst oben Hinweis %d, dann prüf wieder.") % (seen + 1)
     return None
 
-def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=None):
+# Expected wrong answers with a sentence of their own (track T, 27.12.2026). A computing task names them with
+# wrong=[(field, value, sentence), …] (or a function returning it), a choice with [(index, sentence), …]. The Lab and the
+# reader (daten.json "falsch") say the SAME sentence. A value that is right for this draw of numbers, or already named,
+# drops out. The sentence says what went wrong, never the result (tests/regress/wrong_answers.py).
+_WRONG_ANSWERS = {}
+
+def _wrong_reg(task, wrong, answer):
+    if task and wrong is not None:
+        _WRONG_ANSWERS[str(task)] = (wrong, answer)
+
+def _wrong_rows(task):
+    """[[field, value, sentence], …] of this run; field "" = the option of a choice."""
+    if str(task) not in _WRONG_ANSWERS:
+        return []
+    wrong, answer = _WRONG_ANSWERS[str(task)]
+    ans = answer() if callable(answer) else answer
+    rows, seen = [], set()
+    for w in (wrong() if callable(wrong) else wrong):
+        f, v, say = w if len(w) == 3 else ("",) + tuple(w)
+        a = ans.get(f) if isinstance(ans, dict) else ans
+        a = tuple(a) if isinstance(a, (tuple, list)) else (a,)
+        near = max(tol(), a[1] if len(a) > 1 and a[1] is not None else 0) if f else 0
+        if a[0] is None or not np.isfinite(float(v)) or (f, float(v)) in seen:
+            continue
+        off = abs(float(v) - float(a[0]))
+        if len(a) > 2 and a[2]:      # an angle: 0 and 2π are the same answer
+            off = min(off % a[2], a[2] - off % a[2])
+        if off <= near:
+            continue
+        seen.add((f, float(v)))
+        rows.append([f, round(float(v), 9), str(say)])
+    return rows
+
+def _wrong_say(task, vals, raws=None):
+    """The sentence for the first field that holds an expected wrong value, or None."""
+    for f, v, say in _wrong_rows(task):
+        x = vals.get(f)
+        if x is None:
+            continue
+        d = _stellen((raws or {}).get(f, x))
+        if abs(x - v) <= (min(0.5 * 10 ** (-d), 0.01 * abs(v)) if d else 0) + 1e-9 * max(1.0, abs(v)):
+            return say
+    return None
+
+def _shape(out, names, numbers=None):
+    """What a coding exercise says about the form of a result before it looks at the values: None = the form is right.
+    names = the values in words (one string: a single number is expected), numbers = how many of them, from the front,
+    have to be numbers."""
+    if out is None:
+        return _nbL("Your function does not return anything yet. Is a return missing?",
+                    "Deine Funktion gibt noch nichts zurück. Fehlt ein return?")
+    single = isinstance(names, str)
+    if single:
+        out = (out,)
+    elif not isinstance(out, (tuple, list)) or len(out) != len(names):
+        return _nbL("Return exactly %d values, separated by commas: %s.",
+                    "Gib genau %d Werte zurück, mit Kommas getrennt: %s.") % (len(names), ", ".join(names))
+    if any(x is ... for x in out):
+        return _nbL("There is still a … in the return line. Put your own calculation there.",
+                    "In der return-Zeile steht noch …. Setz dort deine eigene Rechnung ein.")
+    for x in out[:numbers]:
+        if isinstance(x, (set, frozenset, list, tuple, dict)) or getattr(x, "ndim", 0):
+            if single:
+                return _nbL("Return one number, not a whole list.", "Gib eine Zahl zurück, keine ganze Liste.")
+            return _nbL("Return how many there are, not the elements themselves. len(…) counts them.",
+                        "Gib zurück, wie viele es sind, nicht die Elemente selbst. len(…) zählt sie.")
+        if not isinstance(x, (int, float, np.integer, np.floating, np.ndarray)):
+            return _nbL("%r is not a number. Return numbers here.", "%r ist keine Zahl. Gib hier Zahlen zurück.") % (x,)
+    return None
+
+def _whole(x):
+    """A computed count without rounding noise: 10.0 and 9.9999999999 are 10, everything else stays as it is."""
+    if isinstance(x, (float, np.floating)) and abs(x) < 1e12 and abs(x - round(x)) < max(1e-6, 1e-12 * abs(x)):
+        return int(round(x))
+    return x
+
+def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=None, wrong=None):
     """Type the numbers, no code.
 
     fields : [(key, label)] — one number box each, laid out in `columns` columns.
@@ -6534,6 +6531,8 @@ def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=N
             ok, tip = check(vals)
         except Exception as e:
             _feedback(out, False, "Could not check that input.", "⚠ %r" % (e,)); return
+        if not ok:
+            tip = _wrong_say(task, vals, {k: w.value for k, w in boxes.items()}) or tip
         if ok and answer is not None:            # nb192: streng wie im Leser — richtig gerundet auf die angegebenen Stellen
             _a = answer() if callable(answer) else answer
             if any(k in _a and not _streng_ok(_a[k], vals[k], boxes[k].value) for k in vals):
@@ -6561,12 +6560,13 @@ def numeric_answer(fields, check, task=None, columns=2, note=_DEC_NOTE, answer=N
     # function returning it (asked at the end of the run, the reader's seed);
     # tolerance None = tol(). The reading window checks with it (_nbrw_calc).
     if answer is not None:
+        _wrong_reg(task, wrong, answer)
         _nbrw_reg(box, "calc", task=task, fields=list(fields), answer=answer, check=check)
     elif task:
         _NBRW_OHNE.append(task)            # v1.90: ohne answer= zeigt der Leser die Aufgabe nicht (Bau prüft, paket.py)
     return box
 
-def choice_answer(prompt, options, check, task=None, answer=None):
+def choice_answer(prompt, options, check, task=None, answer=None, wrong=None):
     """Pick one option, no code. check(index, label) -> (ok, tip).
     `prompt` may be a function: it is then asked again after a reseed (R2 · 13)."""
     _head = lambda: HTML(layout=_w(), value=(
@@ -6588,6 +6588,8 @@ def choice_answer(prompt, options, check, task=None, answer=None):
             ok, tip = check(idx, rb.value)
         except Exception as e:
             _feedback(out, False, "Could not check that choice.", "⚠ %r" % (e,)); return
+        if not ok:
+            tip = _wrong_say(task, {"": float(idx)}) or tip
         if not ok and task:
             _VERSUCHE[task] = _VERSUCHE.get(task, 0) + 1
         if task:
@@ -6604,6 +6606,11 @@ def choice_answer(prompt, options, check, task=None, answer=None):
             return str(_o[int(i)])
         box.children = tuple(box.children) + (_loesung_zeile(task, _txt),)
     if answer is not None:                   # E26 Teil 2: the index of the right option
+        if wrong is None:                    # every wrong option already has its sentence in check(): the reader gets it too
+            def wrong(_o=list(options)):
+                res = [(i, check(i, lab)) for i, lab in enumerate(_o)]
+                return [(i, r[1]) for i, r in res if not r[0] and r[1]]
+        _wrong_reg(task, wrong, answer)
         _nbrw_reg(rb, "choice", task=task, options=list(options), answer=answer, check=check)
         _nbrw_reg(btn, "skip")
     elif task:
@@ -6611,7 +6618,7 @@ def choice_answer(prompt, options, check, task=None, answer=None):
     return box
 
 def target_exercise(render_fn, sliders, check, task=None, readout_fn=None,
-                    dpi=100, label="🎯  Check position", answer=None):
+                    dpi=100, label="🎯  Check position", answer=None, wrong=None):
     """Hit a target by moving the sliders — the picture IS the exercise.
 
     check({slider values}) -> (ok, tip). Nothing is typed and nothing is coded;
@@ -6625,6 +6632,7 @@ def target_exercise(render_fn, sliders, check, task=None, readout_fn=None,
     if answer is None and task:
         _NBRW_OHNE.append(task)            # v1.90: siehe numeric_answer
     if answer is not None:
+        _wrong_reg(task, wrong, answer)
         _nbrw_reg(btn, "calc", task=task, answer=answer, check=check, ziel=True,      # nb192: Zielaufgabe, ohne Rundungsregel
                   fields=[(k, (getattr(w, "description", "") or k) + " =") for k, w in sliders.items()])
     def _run(_):
@@ -6633,6 +6641,8 @@ def target_exercise(render_fn, sliders, check, task=None, readout_fn=None,
             ok, tip = check(vals)
         except Exception as e:
             _feedback(out, False, "Could not check that position.", "⚠ %r" % (e,)); return
+        if not ok:
+            tip = _wrong_say(task, vals) or tip
         if task:
             (task_solved if ok else task_wrong)(task)
         _feedback(out, ok, tip)

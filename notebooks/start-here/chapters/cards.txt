@@ -1,0 +1,14 @@
+# The cover's cards (format: vorlage/chapters/cards.txt). n2 (27.12.2026): the short chapters of the guided tour.
+sub_what_you_will_be_able_to_do: The learning goals of this notebook in one table.
+ch1: What the absorbance is and what it depends on, with the formula of Lambert and Beer.
+ch2: A cuvette, a beam of light and one slider for the concentration.
+fig2: On the left the light through the cuvette, on the right the absorbance over the concentration.
+ch3: You compute the absorbance from three values.
+t3: You multiply three values and check your answer.
+ch4: You find a concentration from a measured absorbance.
+t4: You rearrange the formula. Two hints and the solution help you.
+ch5: You write the formula as a short Python function.
+t5: You decide what doubling two values does to the absorbance.
+code_t5: You write a function that returns the absorbance.
+sub_conclusion: The chapters in a few sentences, with a glossary.
+sub_references_and_licence: The source of the formula and the licence of this notebook.

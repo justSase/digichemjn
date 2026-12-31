@@ -1,0 +1,291 @@
+# n2 (27.12.2026): Deutsch der Einführung. Format und Regeln: toolkit/i18n.py (Zahlen, Platzhalter und Tags gleich). du-Form.
+
+en: Introduction to digi Notebooks
+de: Einführung in digi Notebooks
+
+en: DigiChemJN &mdash; notebook 0 of the catalogue
+de: DigiChemJN &mdash; Notebook 0 des Katalogs
+
+en: A short tour: try every part of a notebook once
+de: Eine kurze Führung: Probier jeden Teil eines Notebooks einmal aus
+
+en: A short tour: try every part once
+de: Eine kurze Führung: Probier jeden Teil einmal aus
+
+en: Everyone opening a digiChemJN notebook for the first time — students and teaching staff alike
+de: Alle, die zum ersten Mal ein digiChemJN Notebook öffnen, Studierende und Lehrende
+
+en: None. No programming, no account.
+de: Keins. Kein Programmieren, kein Konto.
+
+en: find your way in a digiChemJN notebook
+de: dich in einem digiChemJN Notebook zurechtfinden
+
+en: compute the absorbance of a solution
+de: die Absorbanz einer Lösung berechnen
+
+en: find a concentration from a measured absorbance
+de: aus einer gemessenen Absorbanz die Konzentration bestimmen
+
+en: write a formula as a Python function
+de: eine Formel als Python-Funktion schreiben
+
+en: 3 · absorbance
+de: 3 · Absorbanz
+
+en: 4 · concentration
+de: 4 · Konzentration
+
+en: 5 · doubling
+de: 5 · Verdoppeln
+
+en: The absorbance
+de: Die Absorbanz
+
+en: The concentration
+de: Die Konzentration
+
+en: Double c and d
+de: c und d verdoppeln
+
+en: What you will be able to do
+de: Was du danach kannst
+
+en: After this notebook you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table>
+de: Nach diesem Notebook kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table>
+
+en: A coloured solution absorbs light. The more dye the light meets on its way through the cuvette, the less of it comes out on the other side. The absorbance measures this. The law of Lambert and Beer says what it depends on
+de: Eine farbige Lösung verschluckt Licht. Je mehr Farbstoff das Licht auf seinem Weg durch die Küvette trifft, desto weniger kommt auf der anderen Seite heraus. Die Absorbanz misst das. Das Lambert-Beersche Gesetz sagt, wovon sie abhängt
+
+en: absorbance, a number without a unit
+de: Absorbanz, eine Zahl ohne Einheit
+
+en: molar absorption coefficient: how strongly the dye absorbs
+de: molarer Absorptionskoeffizient: wie stark der Farbstoff Licht verschluckt
+
+en: concentration of the dye
+de: Konzentration des Farbstoffs
+
+en: path length: how thick the cuvette is inside
+de: Schichtdicke: wie dick die Küvette innen ist
+
+en: Twice the concentration or twice the path length: the absorbance doubles.
+de: Doppelte Konzentration oder doppelte Schichtdicke: Die Absorbanz verdoppelt sich.
+
+en: Colour and concentration
+de: Farbe und Konzentration
+
+en: A photometer sends light through the solution and measures how much of it arrives. The figure shows both: the cuvette with the light and the absorbance that belongs to it.
+de: Ein Photometer schickt Licht durch die Lösung und misst, wie viel davon ankommt. Die Abbildung zeigt beides: die Küvette mit dem Licht und die Absorbanz, die dazu gehört.
+
+en: Left, light passes through the cuvette. Right, the point shows the absorbance. Move <b>c</b> and watch both.
+de: Links geht Licht durch die Küvette. Rechts zeigt der Punkt die Absorbanz. Verändere <b>c</b> und beobachte beides.
+
+en: The absorbance grows evenly with the concentration. The light does not: at A = 1 only a tenth of it gets through.
+de: Die Absorbanz wächst gleichmäßig mit der Konzentration. Beim Licht ist das anders: Bei A = 1 kommt nur noch ein Zehntel durch.
+
+en: More dye, less light
+de: Mehr Farbstoff, weniger Licht
+
+en: Cuvette and absorbance
+de: Küvette und Absorbanz
+
+en: With ε, c and d you can say in advance what the photometer will show. Example: ε = 5 L/(mmol·cm), c = 0.10 mmol/L and d = 2 cm give A = 5 · 0.10 · 2 = 1. All units cancel out.
+de: Mit ε, c und d kannst du vorhersagen, was das Photometer zeigt. Beispiel: ε = 5 L/(mmol·cm), c = 0,10 mmol/L und d = 2 cm ergeben A = 5 · 0,10 · 2 = 1. Alle Einheiten kürzen sich weg.
+
+en: Not yet. Multiply the three values: ε · c · d.
+de: Noch nicht. Multipliziere die drei Werte: ε · c · d.
+
+en: Correct: A = ε · c · d.
+de: Richtig: A = ε · c · d.
+
+en: <b>How large is the absorbance?</b>
+de: <b>Wie groß ist die Absorbanz?</b>
+
+en: <div>The dye has ε = 5 L/(mmol·cm), the cuvette is d = 1 cm thick. Your personal value is <b>c = %s mmol/L</b>.</div>
+de: <div>Der Farbstoff hat ε = 5 L/(mmol·cm), die Küvette ist d = 1 cm dick. Dein persönlicher Wert ist <b>c = %s mmol/L</b>.</div>
+
+en: Put the three values into A = ε · c · d.
+de: Setz die drei Werte in A = ε · c · d ein.
+
+en: Working: A = 5 · %s · 1.
+de: Rechnung: A = 5 · %s · 1.
+
+en: The absorbance is the product of three values. If you know two of them and A, you find the third.
+de: Die Absorbanz ist das Produkt aus drei Werten. Kennst du zwei davon und A, dann findest du den dritten.
+
+en: Predict the absorbance
+de: Die Absorbanz vorhersagen
+
+en: In the lab it is usually the other way round: you measure A and look for the concentration. Rearrange the formula for c.
+de: Im Labor ist es meist umgekehrt: Du misst A und suchst die Konzentration. Stell die Formel nach c um.
+
+en: Not yet. Divide A by the product of ε and d.
+de: Noch nicht. Teile A durch das Produkt aus ε und d.
+
+en: Correct: c = A / (ε · d).
+de: Richtig: c = A / (ε · d).
+
+en: <b>How large is the concentration in mmol/L?</b>
+de: <b>Wie groß ist die Konzentration in mmol/L?</b>
+
+en: <div>The dye has ε = 5 L/(mmol·cm), the cuvette is d = 2 cm thick. You measured <b>A = %s</b>.</div>
+de: <div>Der Farbstoff hat ε = 5 L/(mmol·cm), die Küvette ist d = 2 cm dick. Du hast <b>A = %s</b> gemessen.</div>
+
+en: First compute ε · d. Then divide A by it.
+de: Rechne zuerst ε · d aus. Teile dann A dadurch.
+
+en: Working: c = %s / (5 · 2).
+de: Rechnung: c = %s / (5 · 2).
+
+en: One measurement and two known values give the concentration. This is how a photometer is used in the lab.
+de: Eine Messung und zwei bekannte Werte ergeben die Konzentration. So nutzt man ein Photometer im Labor.
+
+en: Find the concentration
+de: Die Konzentration finden
+
+en: If you have many measurements, let Python do the arithmetic. A function takes the values and returns the result.
+de: Hast du viele Messwerte, dann lass Python rechnen. Eine Funktion nimmt die Werte und gibt das Ergebnis zurück.
+
+en: <b>What happens to A when you double both c and d?</b>
+de: <b>Was passiert mit A, wenn du c und d verdoppelst?</b>
+
+en: <div>ε stays the same.</div>
+de: <div>ε bleibt gleich.</div>
+
+en: The absorbance A
+de: Die Absorbanz A
+
+en: stays the same.
+de: bleibt gleich.
+
+en: becomes twice as large.
+de: wird doppelt so groß.
+
+en: becomes four times as large.
+de: wird viermal so groß.
+
+en: Correct: 2 · 2 = 4.
+de: Richtig: 2 · 2 = 4.
+
+en: Not yet. Both values are factors of the product.
+de: Noch nicht. Beide Werte sind Faktoren des Produkts.
+
+en: c and d are both factors in A = ε · c · d.
+de: c und d sind beide Faktoren in A = ε · c · d.
+
+en: Working: ε · (2 · c) · (2 · d).
+de: Rechnung: ε · (2 · c) · (2 · d).
+
+en: Write <code>absorbance(e, c, d)</code> that returns e · c · d. Example: <code>absorbance(5, 0.1, 2)</code> → <code>1.0</code>.
+de: Schreib <code>absorbance(e, c, d)</code>. Die Funktion gibt e · c · d zurück. Beispiel: <code>absorbance(5, 0.1, 2)</code> → <code>1.0</code>.
+
+en: Define a function absorbance(e, c, d).
+de: Definiere eine Funktion absorbance(e, c, d).
+
+en: absorbance(%g, %g, %g) raised %r.
+de: absorbance(%g, %g, %g) bricht ab mit %r.
+
+en: absorbance(%g, %g, %g) should be %g.
+de: absorbance(%g, %g, %g) sollte %g sein.
+
+en: Correct.
+de: Richtig.
+
+en: A formula becomes a function: write it once, use it for every measurement.
+de: Aus einer Formel wird eine Funktion: einmal schreiben, für jede Messung nutzen.
+
+en: Let Python compute
+de: Python rechnen lassen
+
+en: absorbance
+de: Absorbanz
+
+en: a number that says how much light a solution absorbs; at A = 1 a tenth of the light gets through
+de: eine Zahl, die sagt, wie viel Licht eine Lösung verschluckt; bei A = 1 kommt ein Zehntel des Lichts durch
+
+en: cuvette
+de: Küvette
+
+en: a small clear vessel for the solution that the light passes through
+de: ein kleines durchsichtiges Gefäß für die Lösung, durch das das Licht geht
+
+en: molar absorption coefficient
+de: molarer Absorptionskoeffizient
+
+en: how strongly a substance absorbs at one wavelength; symbol ε
+de: wie stark ein Stoff bei einer Wellenlänge Licht verschluckt; Zeichen ε
+
+en: path length
+de: Schichtdicke
+
+en: the way the light travels inside the solution; symbol d
+de: der Weg des Lichts durch die Lösung; Zeichen d
+
+en: photometer
+de: Photometer
+
+en: an instrument that measures how much light a solution lets through
+de: ein Gerät, das misst, wie viel Licht eine Lösung durchlässt
+
+en: The absorbance of a solution is the product of the molar absorption coefficient, the concentration and the path length. With this formula you predict what a photometer shows, and you find an unknown concentration from a measurement.
+de: Die Absorbanz einer Lösung ist das Produkt aus molarem Absorptionskoeffizienten, Konzentration und Schichtdicke. Mit dieser Formel sagst du vorher, was ein Photometer zeigt, und findest aus einer Messung eine unbekannte Konzentration.
+
+en: The law holds for light of one wavelength and for dilute, clear solutions
+de: Das Gesetz gilt für Licht einer Wellenlänge und für verdünnte, klare Lösungen
+
+en: <b>Glossary</b>
+de: <b>Glossar</b>
+
+en: IUPAC, “Beer–Lambert law”, <i>Compendium of Chemical Terminology</i> (the “Gold Book”). DOI: <a href="https://doi.org/10.1351/goldbook.B00626" target="_blank">10.1351/goldbook.B00626</a>
+de: IUPAC, „Beer–Lambert law“, <i>Compendium of Chemical Terminology</i> („Gold Book“). DOI: <a href="https://doi.org/10.1351/goldbook.B00626" target="_blank">10.1351/goldbook.B00626</a>
+
+# Rückmeldungen auf erwartete falsche Antworten (T, 27.12.2026): je Satz eine Ursache, nie das Ergebnis
+
+en: You added. In A = ε · c · d the three values are multiplied.
+de: Du hast addiert. In A = ε · c · d werden die drei Werte multipliziert.
+
+en: That is the concentration itself. The coefficient ε is a factor too.
+de: Das ist die Konzentration selbst. Auch der Koeffizient ε ist ein Faktor.
+
+en: You divided by ε. In A = ε · c · d the three values are multiplied.
+de: Du hast durch ε geteilt. In A = ε · c · d werden die drei Werte multipliziert.
+
+en: You divided by c. In A = ε · c · d the three values are multiplied.
+de: Du hast durch c geteilt. In A = ε · c · d werden die drei Werte multipliziert.
+
+en: You divided by ε only. The path length d is a factor too.
+de: Du hast nur durch ε geteilt. Auch die Schichtdicke d ist ein Faktor.
+
+en: You divided by d only. The coefficient ε is a factor too.
+de: Du hast nur durch d geteilt. Auch der Koeffizient ε ist ein Faktor.
+
+en: You multiplied by ε and d. To get c, divide A by both.
+de: Du hast mit ε und d multipliziert. Um c zu bekommen, teile A durch beide.
+
+en: You added ε and d. In the formula they are multiplied.
+de: Du hast ε und d addiert. In der Formel werden sie multipliziert.
+
+en: You divided by ε and then multiplied by d. Divide by both.
+de: Du hast durch ε geteilt und dann mit d multipliziert. Teile durch beide.
+
+en: Both values are factors of the product. A larger factor makes the product larger.
+de: Beide Werte sind Faktoren des Produkts. Ein größerer Faktor macht das Produkt größer.
+
+en: That is what one of the two does. The other one is doubled as well.
+de: Das bewirkt einer der beiden Werte. Der andere wird aber auch verdoppelt.
+
+en: You add the three values. The law multiplies them, in Python with *.
+de: Du addierst die drei Werte. Das Gesetz multipliziert sie, in Python mit *.
+
+en: The path length d is missing. It is a factor too.
+de: Die Schichtdicke d fehlt. Auch sie ist ein Faktor.
+
+en: One factor is missing. All three values belong into the product.
+de: Ein Faktor fehlt. Alle drei Werte gehören in das Produkt.
+
+en: You divide by one of the values. All three are multiplied.
+de: Du teilst durch einen der Werte. Alle drei werden multipliziert.
+
+en: For absorbance(%g, %g, %g) you get %g. Work it out by hand and compare.
+de: Für absorbance(%g, %g, %g) bekommst du %g. Rechne von Hand nach und vergleiche.

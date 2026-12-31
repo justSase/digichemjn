@@ -5,7 +5,7 @@ Newsreader (normal und kursiv) setzt nur festen Text: Lesefassungen, Titel, Hinw
 Vorschlag) stehen in Instrument Sans bzw. JetBrains Mono — diese beiden bleiben vollständig. Die Teilmenge behält:
   * ASCII 0x20–0x7E, dazu
   * jedes Zeichen aus den Lesefassungen aller Notebooks (dist/inhalt/*/*/lesefassung.*.html, de und en) und aus den Texten des
-    Lesers (js/20-reader.js, js/23-auswahl.js), soweit die Schrift es hat.
+    Lesers (reader/js/reader/00-selection.js … 17-page-end.js), soweit die Schrift es hat.
 Alle Achsen (wght, opsz) und alle OpenType-Funktionen (liga, pnum, tnum, kern, mark, mkmk, rvrn) bleiben. Ein Zeichen, das die
 Teilmenge nicht hat, zeigt der Browser in der nächsten Schrift des Stapels (Georgia) — tests/regress/schrift_luft.py prüft, dass
 in keiner Lesefassung ein solches Zeichen vorkommt. Lizenz: SIL OFL 1.1 ohne „Reserved Font Name“ (OFL-newsreader.txt), eine
@@ -24,8 +24,9 @@ def zeichen(dist):
     t = ""
     for f in glob.glob(os.path.join(dist, "inhalt", "*", "*", "lesefassung.*.html")):
         t += html.unescape(open(f, encoding="utf-8").read())
-    for js in ("20-reader.js", "23-auswahl.js"):
-        t += open(os.path.join(HERE, "js", js), encoding="utf-8").read()
+    for js in sorted(os.listdir(os.path.join(HERE, "reader", "js", "reader"))):    # T7 package 2: was 20-reader.js + 23-auswahl.js
+        if js.endswith(".js") and js != "18-margin.js":
+            t += open(os.path.join(HERE, "reader", "js", "reader", js), encoding="utf-8").read()
     return set(t) | set(chr(c) for c in range(0x20, 0x7F))
 
 def teilmenge(quelle, ziel, z):

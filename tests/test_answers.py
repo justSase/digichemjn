@@ -72,14 +72,9 @@ if "Sets_" in _arg or "Start_Here" in _arg or "Machine_Learning" in _arg:
         if "Machine_Learning" in _arg:
             return []
         if "Start_Here" in _arg:
-            C, S_, K, F = TV["chapters"], TV["solved"], TV["skipped"], TV["failed"]
-            return [("t1 choice", "_ans_c01", (0, ""), (2, "")), ("t2 choice", "_ans_c02", (2, ""), (0, "")),
-                    ("t3 numbers", "_ans_c03", (dict(open=C - S_ - K - F, pct=round(100.0 * S_ / C, 2)),),
-                     (dict(open=C - S_, pct=round(100.0 * S_ / C, 2)),)),
-                    ("t3 pass rate", "_ans_c03", (dict(open=C - S_ - K - F, pct=100.0 * S_ / C),),
-                     (dict(open=C - S_ - K - F, pct=100.0 * (S_ + K) / C),)),
-                    ("t4 choice", "_ans_c04", (1, ""), (0, "")), ("t5 choice", "_ans_c05", (0, ""), (1, "")),
-                    ("t6 choice", "_ans_c06", (2, ""), (0, "")), ("t7 choice", "_ans_c07", (1, ""), (3, ""))]
+            c, a = TV["c3"], TV["a4"]          # n2 (27.12.2026): the short chapters of the guided tour
+            return [("t3 number", "_ans_c03", (dict(A=round(5 * c, 2)),), (dict(A=round(5 * c + .1, 2)),)),
+                    ("t4 number", "_ans_c04", (dict(c=round(a / 10, 2)),), (dict(c=round(a * 10, 2)),))]
         A, B, M = set(TV["A"]), set(TV["B"]), set(TV["M"])
         d, c = TV["dice"], TV["coin"]; mm, nn, f = TV["m_sum"], TV["n_sum"], TV["fact"]; n, k = TV["n_ch"], TV["k_ch"]
         lhs, oth = M - (A | B), M - (A & B)
@@ -115,8 +110,12 @@ if "Sets_" in _arg or "Start_Here" in _arg or "Machine_Learning" in _arg:
             if not res[0]: fails.append("%s: the solution fails its own check" % r["task"])
             if res[1]:     fails.append("%s: the stub passes the check" % r["task"])
         if len(_code) != 6: fails.append("ML: %d coding tasks in the registry, want 6" % len(_code))
+    if "Start_Here" in _arg:
+        t5 = [r for r in G["_NBRW"].values() if r.get("task") == "t5" and r.get("kind") == "choice"][0]
+        if (t5["answer"]() if callable(t5["answer"]) else t5["answer"]) != 2 or not t5["check"](2, "")[0] or t5["check"](0, "")[0]:
+            fails.append("t5: doubling c and d gives four times A")
     T = G["_TASKS"]
-    _WANT = {"t%d" % i for i in range(1, 7 if "Machine_Learning" in _arg else 8)}
+    _WANT = {"t3", "t4", "t5"} if "Start_Here" in _arg else {"t%d" % i for i in range(1, 8)}
     if set(T["order"]) != _WANT:
         fails.append("task list changed unexpectedly: %s" % sorted(set(T["order"]) ^ _WANT))
     print("%d routes x 3 levels checked" % len(_cases()))
@@ -195,6 +194,7 @@ NUM = [
                             dict(re=prod.real+2*z1.imag*z2.imag, im=prod.imag)),
  ("t5 divide",  "_ans_t5", dict(re=qd.real, im=qd.imag),           dict(re=qd.real, im=qd.imag + 0.5)),
  ("t6 polar",   "_ans_t6", dict(r=abs(zq), phi=phiq),              dict(r=abs(zq), phi=(phiq+np.pi)%(2*np.pi))),
+ ("t8 impedance", "_ans_t8", dict(re=TV["rm"]/2, im=-TV["rm"]/2, phi=-45.0), dict(re=TV["rm"]/2, im=TV["rm"]/2, phi=45.0)),
 ]
 for name,fn,good,bad in NUM:
     f=G[fn]
@@ -224,7 +224,7 @@ print("              exact solution: |z2| = %.2f, phi2 = %.3f" % (r_ok, p_ok))
 # the task/lock wiring must cover every task
 T=G["_TASKS"]; L=G["_LOCKS"]
 print("\ntasks %s   locked chapters %s" % (T["order"], sorted(L)))
-_WANT = {"t%d" % i for i in range(1, 8)}               # E25.l: no q1/b1 (behauptete bisher: + q1, b1)
+_WANT = {"t%d" % i for i in range(1, 9)}               # t8: chapter 8 (28.12.2026); E25.l: no q1/b1
 if set(T["order"]) != _WANT:
     fails.append("task list changed unexpectedly: %s" % sorted(set(T["order"]) ^ _WANT))
 

@@ -9,19 +9,18 @@ Dieses Repo ist die **Quelle**: Kapiteldateien, Toolkit, Bau und Tests. Fertige 
 ## Bauen
 
     python3 -m pip install -r repo/requirements-build.txt   # matplotlib 3.10 (sonst anderer Build)
-    cd vorlage  && python3 build_vorlage.py
-    cd complex  && python3 build_complex.py
-    cd modeling && python3 build_modeling.py
+    python3 toolkit/build/notebook.py vorlage     # ein Notebook (id = Ordner in notebooks/)
+    sh build_all.sh                               # alle Notebooks
 
-Jeder Bau schreibt die `.ipynb` und `dist/` (Hülle + Inhaltspaket, siehe `toolkit/paket.py`).
+Jeder Bau schreibt die `.ipynb` nach `notebooks/<id>/` und `dist/` (Hülle + Inhaltspaket, siehe `toolkit/paket.py`).
 
 ## Aufbau
 
 | Ordner | Inhalt |
 |---|---|
-| `toolkit/` | gemeinsamer Werkzeugkasten (Python, `css/`, `js/`) |
-| `vorlage/` | die Vorlage: jeder Baustein einmal — Prüfstrecke für alles |
-| `complex/`, `modeling/`, `sets/`, `start/`, `ml/` | Notebooks (Kapiteldateien + Bau) |
+| `toolkit/` | gemeinsamer Werkzeugkasten (Python, `css/`, `js/`); `build/notebook.py` baut jedes Notebook, `chapters/` hält gemeinsame Kapitel-Teile |
+| `notebooks/vorlage/` | die Vorlage: jeder Baustein einmal — Prüfstrecke für alles |
+| `notebooks/<id>/` | Notebooks: `notebook.toml` (Titel, Ausgabename, Kapitelliste) + `chapters/` (nur der Inhalt) |
 | `tests/` | Suiten und Regressionstests (Playwright, echtes JupyterLab) |
 | `repo/` | Vorlagen für die spätere Veröffentlichung (Lite-Seite) |
 

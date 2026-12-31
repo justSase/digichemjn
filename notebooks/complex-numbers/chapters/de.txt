@@ -1,0 +1,1666 @@
+# E17.1 (2026-10-02, Inhalt) — Complex Numbers auf Deutsch.
+# Eine Zeile "en:" (das englische Literal, genau wie im Quelltext; \n = Zeilenumbruch),
+# darunter "de:". Der Build (toolkit/i18n.py) prüft je Paar: gleiche %-Platzhalter,
+# gleiche HTML-Tags, gleiche Zahlen. Anrede: du (Sase, 22.11.2026; vorher Sie, E22.2). Zahlen im Text mit Dezimalkomma, in <code> mit Punkt; die Eingabefelder nehmen beides.
+# ⎵ = ein Leerzeichen am Anfang oder Ende des Literals (sichtbar, damit es kein Werkzeug still entfernt).
+# Was hier fehlt, bleibt Englisch (Literaturangaben, Code, Formeln, Zeichen wie Re(z) =).
+
+# Titelkarte nach Play (title_de: Ersetzung in der Karte)
+en: Principles of Biophysics &amp; Computational methods &mdash; section 1.2
+de: Principles of Biophysics &amp; Computational methods &mdash; Abschnitt 1.2
+
+en: From one impossible equation to rotation in the plane, built up by editing code yourself
+de: Von einer unlösbaren Gleichung zur Drehung in der Ebene, aufgebaut durch Code, den du selbst bearbeitest
+
+# Bindewort zwischen zwei Formeln (c06)
+en: ⎵and⎵
+de: ⎵und⎵
+
+# Beschriftung der Auswahl in c03/c07 (kommt nur dort als Literal vor)
+en: operation
+de: Rechenart
+
+# _setup.py
+en: Complex Numbers
+de: Komplexe Zahlen
+
+en: Principles of Biophysics & Computational methods, section 1.2
+de: Principles of Biophysics & Computational methods, Abschnitt 1.2
+
+en: Pharmacy (state examination) and Master Chemistry
+de: Pharmazie (Staatsexamen) und Master Chemie
+
+en: School algebra and trigonometry; no programming knowledge required
+de: Schulalgebra und Trigonometrie; keine Programmierkenntnisse nötig
+
+en: complex numbers
+de: komplexe Zahlen
+
+en: Argand plane
+de: Gaußsche Zahlenebene
+
+en: Euler's relation
+de: Eulersche Formel
+
+en: polar form
+de: Polarform
+
+en: L. Heidinger, Principles of Biophysics & Computational methods, Univ. Freiburg, WS 2025/26, section 1.2 (pp. 26–38)
+de: L. Heidinger, Principles of Biophysics & Computational methods, Univ. Freiburg, WS 2025/26, Abschnitt 1.2 (S. 26–38)
+
+en: state the definition i² = −1 and split any z ∈ ℂ into its real part Re(z) and imaginary part Im(z)
+de: die Definition i² = −1 angeben und jedes z ∈ ℂ in seinen Realteil Re(z) und seinen Imaginärteil Im(z) zerlegen
+
+en: locate a complex number in the Argand plane (the complex plane) and name its quadrant
+de: eine komplexe Zahl in der Gaußschen Zahlenebene (der komplexen Ebene) einzeichnen und ihren Quadranten benennen
+
+en: add, multiply and divide complex numbers, and describe what each operation does to the arrow in the plane
+de: komplexe Zahlen addieren, multiplizieren und dividieren und beschreiben, was jede Rechenart mit dem Pfeil in der Ebene macht
+
+en: convert between z = a + ib and z = |z|e^{iφ}, including the quadrant correction that plain arctan does not make
+de: zwischen z = a + ib und z = |z|e^{iφ} umrechnen, einschließlich der Quadrantenkorrektur, die der einfache arctan nicht macht
+
+en: explain why an RC membrane model uses a complex impedance, and what the modulus and the argument of that number mean physically
+de: erklären, warum ein RC-Modell der Membran eine komplexe Impedanz verwendet und was Betrag und Argument dieser Zahl physikalisch bedeuten
+
+en: 1 · roots
+de: 1 · Nullstellen
+
+en: Imaginary roots
+de: Imaginäre Nullstellen
+
+en: 2 · quadrant
+de: 2 · Quadrant
+
+en: Find the quadrant
+de: Den Quadranten finden
+
+en: 3 · add / subtract
+de: 3 · addieren / subtrahieren
+
+en: Sum and difference
+de: Summe und Differenz
+
+en: 4 · multiply
+de: 4 · multiplizieren
+
+en: Multiply
+de: Multiplizieren
+
+en: 5 · divide
+de: 5 · dividieren
+
+en: Divide via the conjugate
+de: Dividieren mit der Konjugierten
+
+en: 6 · polar form
+de: 6 · Polarform
+
+en: Polar form
+de: Polarform
+
+en: 7 · rotate
+de: 7 · drehen
+
+en: Hit the target
+de: Das Ziel treffen
+
+en: 8 · multiple choice
+de: 8 · Multiple Choice
+
+en: Multiple-choice quiz
+de: Multiple-Choice-Quiz
+
+en: 9 · own data
+de: 9 · eigene Daten
+
+en: Membrane impedance
+de: Membranimpedanz
+
+en: What is i² ?
+de: Was ist i² ?
+
+en: Correct. This one definition generates everything else.
+de: Richtig. Aus dieser einen Definition folgt alles andere.
+
+en: That is i⁴.
+de: Das ist i⁴.
+
+en: That is i¹.
+de: Das ist i¹.
+
+en: No, i is not zero.
+de: Nein, i ist nicht null.
+
+en: Where does the conjugate z̄ sit relative to z in the complex plane?
+de: Wo liegt die konjugierte Zahl z̄ in der komplexen Ebene im Vergleich zu z?
+
+en: Mirrored across the real axis
+de: An der reellen Achse gespiegelt
+
+en: Yes. a + ib becomes a − ib, so only the sign of the imaginary part flips.
+de: Ja. Aus a + ib wird a − ib, es ändert sich also nur das Vorzeichen des Imaginärteils.
+
+en: Mirrored across the imaginary axis
+de: An der imaginären Achse gespiegelt
+
+en: That would be −a + ib, which is −z̄.
+de: Das wäre −a + ib, also −z̄.
+
+en: Rotated by 90°
+de: Um 90° gedreht
+
+en: Rotation by 90° is multiplication by i.
+de: Eine Drehung um 90° ist die Multiplikation mit i.
+
+en: At the same place
+de: An derselben Stelle
+
+en: Only when z is real.
+de: Nur wenn z reell ist.
+
+en: Multiplying two complex numbers in polar form means …
+de: Zwei komplexe Zahlen in Polarform zu multiplizieren heißt …
+
+en: multiply the moduli, add the angles
+de: die Beträge multiplizieren, die Winkel addieren
+
+en: Correct: |z₁||z₂| e^{i(φ₁+φ₂)}.
+de: Richtig: |z₁||z₂| e^{i(φ₁+φ₂)}.
+
+en: add the moduli, multiply the angles
+de: die Beträge addieren, die Winkel multiplizieren
+
+en: The exponents add, so the angles add; the moduli multiply.
+de: Die Exponenten addieren sich, also addieren sich die Winkel; die Beträge multiplizieren sich.
+
+en: multiply both
+de: beides multiplizieren
+
+en: Only the moduli multiply.
+de: Nur die Beträge werden multipliziert.
+
+en: add both
+de: beides addieren
+
+en: Only the angles add.
+de: Nur die Winkel werden addiert.
+
+en: For z = −2 − 4i, plain arctan(b/a) gives an angle in which quadrant?
+de: Für z = −2 − 4i liefert der einfache arctan(b/a) einen Winkel in welchem Quadranten?
+
+en: The first; it is off by π
+de: Im ersten; er liegt um π daneben
+
+en: Right. arctan only returns angles in (−π/2, π/2), so quadrants II and III need +π.
+de: Richtig. arctan liefert nur Winkel in (−π/2, π/2), deshalb brauchen die Quadranten II und III ein +π.
+
+en: The third; it is already correct
+de: Im dritten; er stimmt schon
+
+en: No: b/a = 2 > 0, so arctan returns a first-quadrant angle.
+de: Nein: b/a = 2 > 0, also liefert arctan einen Winkel im ersten Quadranten.
+
+en: The second
+de: Im zweiten
+
+en: arctan never returns an angle beyond ±π/2.
+de: arctan liefert nie einen Winkel jenseits von ±π/2.
+
+en: The fourth
+de: Im vierten
+
+en: arctan(2) is positive, so not the fourth.
+de: arctan(2) ist positiv, also nicht der vierte.
+
+en: Is there an order relation (z₁ < z₂) on ℂ?
+de: Gibt es auf ℂ eine Ordnung (z₁ < z₂)?
+
+en: No
+de: Nein
+
+en: Correct. Only the moduli |z₁| and |z₂| can be compared, not the numbers themselves.
+de: Richtig. Vergleichen lassen sich nur die Beträge |z₁| und |z₂|, nicht die Zahlen selbst.
+
+en: Yes, by real part
+de: Ja, nach dem Realteil
+
+en: That ignores the imaginary part entirely.
+de: Das lässt den Imaginärteil völlig außer Acht.
+
+en: Yes, by modulus
+de: Ja, nach dem Betrag
+
+en: |z| can be compared, but that compares two real numbers; it is not an order on ℂ.
+de: |z| lässt sich vergleichen, aber dann vergleicht man zwei reelle Zahlen; eine Ordnung auf ℂ ist das nicht.
+
+en: Only for purely imaginary numbers
+de: Nur für rein imaginäre Zahlen
+
+en: No order exists on ℂ at all.
+de: Auf ℂ gibt es überhaupt keine Ordnung.
+
+# conclusion.py (E21.13, vorher setup.py)
+en: <div style='margin-top:12px'>Chapters 1 to 7 follow section 1.2 of the lecture script
+de: <div style='margin-top:12px'>Die Kapitel 1 bis 7 folgen Abschnitt 1.2 des Vorlesungsskripts
+
+en: <b>Your numbers are not your neighbour's.</b> The exercise values are drawn from your seed. This makes copying pointless. It also means that your numbers differ from those on your neighbour's screen, so quote the seed when you ask someone about a result
+de: <b>Deine Zahlen sind nicht die der Person neben dir.</b> Die Werte in den Aufgaben werden aus deinem Seed gezogen. Abschreiben lohnt sich deshalb nicht. Es heißt aber auch, dass sich deine Zahlen von denen auf dem Bildschirm neben dir unterscheiden. Nenne also den Seed, wenn du jemanden nach einem Ergebnis fragst
+
+# controls.py
+
+en: Standard
+de: Standard
+
+
+
+en: Both — calculate and code
+de: Beides: rechnen und programmieren
+
+en: Only calculating
+de: Nur rechnen
+
+en: Only coding
+de: Nur programmieren
+
+en: Plain — text and figures only
+de: Nur lesen: Text und Abbildungen
+
+en: Content:
+de: Inhalt:
+
+en: ▶  Rebuild now with this content
+de: ▶  Jetzt mit diesem Inhalt neu aufbauen
+
+en: <div style='text-align:center;font-size:.85em;opacity:.8'>Now: <b>%s</b>. Each choice keeps its own progress.</div>
+de: <div style='text-align:center;font-size:.85em;opacity:.8'>Jetzt: <b>%s</b>. Jede Wahl behält ihren eigenen Fortschritt.</div>
+
+en: “%s” saved — it applies from the next run. ▶ rebuilds now.
+de: „%s“ gespeichert, gilt ab dem nächsten Lauf. ▶ baut jetzt neu auf.
+
+en: Could not save this choice here.
+de: Diese Wahl ließ sich hier nicht speichern.
+
+en: ↺  Reset this notebook
+de: ↺  Dieses Notebook zurücksetzen
+
+en: Yes, reset
+de: Ja, zurücksetzen
+
+en: Cancel
+de: Abbrechen
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sure?</b> Clears answers and statistics of <b>this notebook</b> and locks the chapters. Seed, style and settings stay.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'><b>Sicher?</b> Löscht Antworten und Statistik <b>dieses Notebooks</b> und sperrt die Kapitel wieder. Seed, Stil und Einstellungen bleiben.</div>
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>Reset: %d exercises open again.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Zurückgesetzt: %d Aufgaben sind wieder offen.</div>
+
+en: <div class='nbink' style='text-align:center;font-size:.9em'>Nothing was reset.</div>
+de: <div class='nbink' style='text-align:center;font-size:.9em'>Es wurde nichts zurückgesetzt.</div>
+
+en: paste a progress code here
+de: Fortschrittscode hier einfügen
+
+en: Show my progress code
+de: Meinen Fortschrittscode zeigen
+
+en: Restore from code
+de: Aus Code wiederherstellen
+
+en: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Keep this code. Paste it back to restore:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+de: <div class='nbink' style='text-align:center;font-size:.9em;margin-top:4px'>Bewahre diesen Code auf. Füge ihn wieder ein, um den Stand herzustellen:</div><pre style='%s;margin:6px auto 0;text-align:left;max-width:640px;white-space:pre-wrap;word-break:break-all'>%s</pre>
+
+en: Seed:
+de: Seed:
+
+en: Use this seed
+de: Diesen Seed verwenden
+
+en: 🎲  New random seed
+de: 🎲  Neuer Zufalls-Seed
+
+en: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b> — %s.</div>
+de: <div class='nbink' style='text-align:center;font-size:.88em;margin-top:6px'>Seed <b>%d</b>: %s.</div>
+
+en: pinned: same numbers next run
+de: festgehalten, im nächsten Lauf dieselben Zahlen
+
+en: not pinned: new numbers next run
+de: nicht festgehalten, im nächsten Lauf neue Zahlen
+
+en: <div class='nbok' style='text-align:center;font-size:.9em'>New numbers from seed %d. Progress kept.</div>
+de: <div class='nbok' style='text-align:center;font-size:.9em'>Neue Zahlen aus Seed %d. Der Fortschritt bleibt.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>A whole number, 0 to 99999999.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Eine ganze Zahl von 0 bis 99999999.</div>
+
+en: <div class='nbwarn' style='text-align:center;font-size:.9em'>Could not save this seed here. Nothing changed.</div>
+de: <div class='nbwarn' style='text-align:center;font-size:.9em'>Dieser Seed ließ sich hier nicht speichern. Es hat sich nichts geändert.</div>
+
+# howto.py
+en: How to use this notebook
+de: So benutzt du dieses Notebook
+
+en: <b>Every chapter:</b> an idea with its formula, a <b>Visualisation</b>, one <b>Practice</b> exercise.<br><br><b>No programming needed.</b> Type a number, pick an option or move the sliders, then press <i>Check</i>. A wrong answer gets a hint, never the answer.<br><br><b>Coding is optional.</b> The fold <i>write it in code</i> unlocks the same step. If you skip it, you lose nothing.<br><br><b>Chapters open one by one.</b> Answer, or press <i>Skip for now</i>. The timeline shows what you skipped. The lock only sets your pace; it is not a grade.
+de: <b>Jedes Kapitel:</b> eine Idee mit ihrer Formel, eine <b>Visualisierung</b> und eine <b>Übungsaufgabe</b>.<br><br><b>Programmieren ist nicht nötig.</b> Tippe eine Zahl ein, wähle eine Antwort oder bewege die Schieberegler und drücke dann <i>Prüfen</i>. Eine falsche Antwort bekommt einen Hinweis, nie die Lösung.<br><br><b>Programmieren ist freiwillig.</b> Der Abschnitt <i>in Code schreiben</i> schaltet denselben Schritt frei. Wenn du ihn auslässt, verpasst du nichts.<br><br><b>Die Kapitel öffnen sich nacheinander.</b> Antworte oder drücke <i>Vorerst überspringen</i>. Die Zeitleiste zeigt, was du übersprungen hast. Die Sperre gibt nur dein Tempo vor; sie ist keine Note.
+
+# teaches.py
+en: What you will be able to do
+de: Was du danach kannst
+
+en: After working through this notebook, you can:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Each objective belongs to an exercise below. So you can check every one of them yourself.<br><br><b>No programming is required.</b> In this notebook the objectives are the concepts, the physics and the critical check, not the implementation. You solve every exercise by entering numbers, choosing an option or moving sliders. Each exercise also has a clearly marked <i>optional</i> code fold, closed at first, for anyone who wants to write the formula in Python. It unlocks the same step, and you never need it to get through.</div>
+de: Wenn du dieses Notebook durchgearbeitet hast, kannst du:<table style='border-collapse:collapse;margin:12px auto 0'>%s</table><div style='margin-top:14px;font-size:.93em'>Jedes Lernziel gehört zu einer Aufgabe weiter unten. So kannst du jedes davon selbst überprüfen.<br><br><b>Programmieren ist nicht nötig.</b> In diesem Notebook sind die Lernziele die Begriffe, die Physik und die kritische Prüfung, nicht die Umsetzung in Code. Jede Aufgabe löst du, indem du Zahlen eingibst, eine Antwort wählst oder Schieberegler bewegst. Jede Aufgabe hat außerdem einen deutlich als <i>freiwillig</i> markierten Code-Abschnitt, zunächst geschlossen, für alle, die die Formel in Python schreiben möchten. Er schaltet denselben Schritt frei, und du brauchst ihn nie, um durchzukommen.</div>
+
+# roadmap.py
+en: The route through this notebook
+de: Der Weg durch dieses Notebook
+
+en: We start where the real numbers run out: an equation with no real solution. One definition, <b>i² = −1</b>, fixes that, and everything else in this notebook follows from it. Chapter 2 gives the new numbers a <b>place</b>: the plane. This turns algebra into geometry. Chapters 3 to 5 carry out the four basic operations component by component. Chapter 6 writes the same numbers in <b>polar form</b> (length and angle), where multiplication becomes easy. Chapter 7 uses this: every product is a rotation plus a stretch. Chapter 8 applies it: the impedance of a cell membrane is one complex number.
+de: Wir beginnen dort, wo die reellen Zahlen nicht mehr weiterhelfen: bei einer Gleichung ohne reelle Lösung. Eine einzige Definition, <b>i² = −1</b>, behebt das, und alles Weitere in diesem Notebook folgt daraus. Kapitel 2 gibt den neuen Zahlen einen <b>Ort</b>: die Ebene. So wird aus Algebra Geometrie. Die Kapitel 3 bis 5 führen die vier Grundrechenarten Komponente für Komponente aus. Kapitel 6 schreibt dieselben Zahlen in <b>Polarform</b> (Länge und Winkel), in der das Multiplizieren leicht wird. Kapitel 7 nutzt das: Jedes Produkt ist eine Drehung mit einer Streckung. Kapitel 8 wendet das an: Die Impedanz einer Zellmembran ist eine komplexe Zahl.
+
+# c01.py
+en: Each number system in mathematics was invented because the previous one ran out of answers. The real numbers run out at a surprisingly simple equation:⎵
+de: Jedes Zahlensystem der Mathematik wurde erfunden, weil das vorige keine Antworten mehr hatte. Die reellen Zahlen scheitern an einer überraschend einfachen Gleichung:⎵
+
+en: . The square of a real number is never negative, so this polynomial has no real root (no real x solves it)
+de: . Das Quadrat einer reellen Zahl ist nie negativ, deshalb hat dieses Polynom keine reelle Nullstelle (kein reelles x löst es)
+
+en: . The fix is a single definition, <b>i² = −1</b>. The rest of this notebook follows from it.
+de: . Die Lösung ist eine einzige Definition, <b>i² = −1</b>. Der Rest dieses Notebooks folgt daraus.
+
+en: the imaginary unit
+de: die imaginäre Einheit
+
+en: a complex number, written z = a + ib
+de: eine komplexe Zahl, geschrieben z = a + ib
+
+en: the real part of z
+de: der Realteil von z
+
+en: the imaginary part of z: a real number, the factor in front of i
+de: der Imaginärteil von z: eine reelle Zahl, der Faktor vor i
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Look closely at <b>Im(z)</b>. For⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Sieh dir <b>Im(z)</b> genau an. Für⎵
+
+en: ⎵the imaginary part is the real number 5, not 5i. So a complex number is not a strange new kind of number. It is a <i>pair</i> of real numbers with one extra rule for multiplication.</div>
+de: ⎵ist der Imaginärteil die reelle Zahl 5, nicht 5i. Eine komplexe Zahl ist also keine seltsame neue Art von Zahl. Sie ist ein <i>Paar</i> reeller Zahlen mit einer zusätzlichen Regel für die Multiplikation.</div>
+
+en: real roots
+de: reelle Nullstellen
+
+en: none on this line
+de: keine auf dieser Geraden
+
+en: The parabola⎵
+de: Die Parabel⎵
+
+en: ⎵crosses the horizontal axis exactly where⎵
+de: ⎵schneidet die waagerechte Achse genau dort, wo⎵
+
+en: ⎵has a real solution (a root). Pull <b>q</b> below zero and two crossings appear. Raise it above zero and the curve lifts off the axis: there is nothing left to find <i>on this line</i>. The roots have not vanished. The number line is just the wrong place to look for them. Chapter 2 gives them the plane they live in.
+de: ⎵eine reelle Lösung (eine Nullstelle) hat. Zieh <b>q</b> unter null, und zwei Schnittpunkte erscheinen. Heb es über null, und die Kurve löst sich von der Achse: <i>auf dieser Geraden</i> ist nichts mehr zu finden. Die Nullstellen sind nicht verschwunden. Die Zahlengerade ist nur der falsche Ort, um nach ihnen zu suchen. Kapitel 2 gibt ihnen die Ebene, in der sie zu Hause sind.
+
+en: Correct: √%d = %d, so the roots are ±%d i.
+de: Richtig: √%d = %d, die Nullstellen sind also ±%d i.
+
+en: <b>Give the root of⎵
+de: <b>Gib die Nullstelle von⎵
+
+en: ⎵that has a positive imaginary part.</b>
+de: ⎵an, deren Imaginärteil positiv ist.</b>
+
+en: <div>Your personal value is <b>q =⎵
+de: <div>Dein persönlicher Wert ist <b>q =⎵
+
+en: </b>, so the imaginary part you need is⎵
+de: </b>, der gesuchte Imaginärteil ist also⎵
+
+en: . It is a whole number, so you need no calculator. The real part is the easy one: both roots are purely imaginary (a real number times i).</div>
+de: . Das ist eine ganze Zahl, du brauchst also keinen Taschenrechner. Der Realteil ist der leichte Teil: Beide Nullstellen sind rein imaginär (eine reelle Zahl mal i).</div>
+
+en: You need a number whose <i>square</i> is −q. No real number can do that: every real square is 0 or more. This is exactly why the parabola above never reaches the axis. The number i was made for this case, since i² is −1. So try z = i·y with a real y. Then z² = i²·y² = −y², and the question becomes: which real y has y² equal to q?
+de: Du brauchst eine Zahl, deren <i>Quadrat</i> −q ist. Keine reelle Zahl schafft das: Jedes reelle Quadrat ist 0 oder größer. Genau deshalb erreicht die Parabel oben die Achse nie. Die Zahl i wurde für diesen Fall geschaffen, denn i² ist −1. Probier also z = i·y mit einem reellen y. Dann ist z² = i²·y² = −y², und die Frage lautet: Welches reelle y hat y² gleich q?
+
+en: With your q = %d: y² must be %d, so y is ±√%d and the two roots are ±i·√%d. Which whole number, multiplied by itself, gives %d? The root you are asked for has the plus sign. Its real part is the easy box: i·y has no real part at all.
+de: Mit deinem q = %d: y² muss %d sein, also ist y = ±√%d, und die beiden Nullstellen sind ±i·√%d. Welche ganze Zahl ergibt mit sich selbst multipliziert %d? Gefragt ist die Nullstelle mit dem Pluszeichen. Ihr Realteil ist das leichte Feld: i·y hat überhaupt keinen Realteil.
+
+en: Write <code>roots_of(q)</code> that returns the two solutions of z² + q = 0 for a positive real number q. It takes q &gt; 0 and returns a tuple of two complex numbers, +i·√q and −i·√q. Example: <code>roots_of(4)</code> → <code>(2j, -2j)</code>.
+de: Schreib <code>roots_of(q)</code>, das die beiden Lösungen von z² + q = 0 für eine positive reelle Zahl q zurückgibt. Die Funktion nimmt q &gt; 0 und gibt ein Tupel aus zwei komplexen Zahlen zurück, +i·√q und −i·√q. Beispiel: <code>roots_of(4)</code> → <code>(2j, -2j)</code>.
+
+en: Define a function called roots_of(q) that returns a tuple.
+de: Definiere eine Funktion namens roots_of(q), die ein Tupel zurückgibt.
+
+en: roots_of(%g) raised %r.
+de: roots_of(%g) hat %r ausgelöst.
+
+en: Both roots are purely imaginary, so Re(z) must be 0.
+de: Beide Nullstellen sind rein imaginär, Re(z) muss also 0 sein.
+
+en: Correct: two purely imaginary roots with opposite signs.
+de: Richtig: zwei rein imaginäre Nullstellen mit entgegengesetztem Vorzeichen.
+
+en: One definition,⎵
+de: Eine einzige Definition,⎵
+
+en: , turns a dead end into a solvable equation. It breaks none of the old arithmetic. Every real number is still a complex number, namely one with <b>Im(z) = 0</b>. This pattern is worth remembering: the real numbers are not replaced, they become part of something larger.
+de: , macht die Gleichung lösbar. Alle bisherigen Rechenregeln gelten weiter. Jede reelle Zahl ist weiterhin eine komplexe Zahl, nämlich eine mit <b>Im(z) = 0</b>. Die reellen Zahlen werden also nicht ersetzt, sondern erweitert.
+
+en: Why complex numbers?
+de: Warum komplexe Zahlen?
+
+en: Where the real roots end
+de: Wo die reellen Nullstellen enden
+
+# c02.py
+en: A complex number carries two independent real numbers,⎵
+de: Eine komplexe Zahl trägt zwei unabhängige reelle Zahlen,⎵
+
+en: . A single line cannot hold it, but a plane can. Put <b>Re</b> (the real part) on the horizontal axis and <b>Im</b> (the imaginary part) on the vertical one. Then⎵
+de: . Eine einzelne Gerade kann sie nicht aufnehmen, eine Ebene schon. Leg <b>Re</b> (den Realteil) auf die waagerechte Achse und <b>Im</b> (den Imaginärteil) auf die senkrechte. Dann wird⎵
+
+en: ⎵becomes the point with coordinates⎵
+de: ⎵zum Punkt mit den Koordinaten⎵
+
+en: , or the arrow from the origin to that point
+de: , oder zum Pfeil vom Ursprung zu diesem Punkt
+
+en: . This plane is called the <i>Argand plane</i> or complex plane. From here on, almost every rule about complex numbers comes with a picture.
+de: . Diese Ebene heißt <i>Gaußsche Zahlenebene</i> oder komplexe Ebene. Von hier an kommt fast jede Regel über komplexe Zahlen mit einem Bild.
+
+en: Re-axis
+de: Re-Achse
+
+en: horizontal, carries the real part a
+de: waagerecht, trägt den Realteil a
+
+en: Im-axis
+de: Im-Achse
+
+en: vertical, carries the imaginary part b
+de: senkrecht, trägt den Imaginärteil b
+
+en: the modulus: length of the arrow from the origin to z
+de: der Betrag: Länge des Pfeils vom Ursprung zu z
+
+en: the argument: angle of that arrow, measured from the positive Re-axis
+de: das Argument: Winkel dieses Pfeils, gemessen von der positiven Re-Achse
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>The axes divide the plane into four <b>quadrants</b>. They are numbered anticlockwise, starting with the one where both parts are positive. The quadrant matters more than it seems. Chapter 6 shows that the standard formula for the angle gives the angle directly in only one of the four, without any warning in the others.</div>
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Die Achsen teilen die Ebene in vier <b>Quadranten</b>. Sie werden gegen den Uhrzeigersinn nummeriert, beginnend mit dem, in dem beide Teile positiv sind. Der Quadrant ist wichtiger, als er aussieht. Kapitel 6 zeigt, dass die übliche Formel für den Winkel nur in einem der vier Quadranten direkt stimmt, ohne in den anderen zu warnen.</div>
+
+en: on an axis
+de: auf einer Achse
+
+en: Drag <b>a</b> and <b>b</b> and watch four things at once: the point, the arrow, its length⎵
+de: Zieh an <b>a</b> und <b>b</b> und beobachte vier Größen: den Punkt, den Pfeil, seine Länge⎵
+
+en: ⎵and its angle⎵
+de: ⎵und seinen Winkel⎵
+
+en: . Start in the first quadrant. Then move the point anticlockwise through all four and watch the angle φ among the numbers of the figure: it runs from 0 up towards 2π. Now set <b>b = 0</b>. The arrow collapses onto the horizontal axis, and you are back to an ordinary real number. This is what “the reals sit inside ℂ” means in the picture (ℂ is the set of all complex numbers).
+de: . Beginne im ersten Quadranten. Führe den Punkt dann gegen den Uhrzeigersinn durch alle vier und beobachte den Winkel φ bei den Zahlen zur Abbildung: Er wächst von 0 bis gegen 2π. Setze jetzt <b>b = 0</b>. Der Pfeil fällt auf die waagerechte Achse, und du hast wieder eine gewöhnliche reelle Zahl. Das bedeutet im Bild der Satz „die reellen Zahlen liegen in ℂ“ (ℂ ist die Menge aller komplexen Zahlen).
+
+en: Quadrant I  (Re > 0, Im > 0)
+de: Quadrant I  (Re > 0, Im > 0)
+
+en: Quadrant II  (Re < 0, Im > 0)
+de: Quadrant II  (Re < 0, Im > 0)
+
+en: Quadrant III  (Re < 0, Im < 0)
+de: Quadrant III  (Re < 0, Im < 0)
+
+en: Quadrant IV  (Re > 0, Im < 0)
+de: Quadrant IV  (Re > 0, Im < 0)
+
+en: on one of the axes
+de: auf einer der Achsen
+
+en: Correct: Re(z) = %g and Im(z) = %g, so z sits in %s.
+de: Richtig: Re(z) = %g und Im(z) = %g, also liegt z in %s.
+
+en: <b>Which quadrant does your number sit in?</b>
+de: <b>In welchem Quadranten liegt deine Zahl?</b>
+
+en: <div>Your personal number is <b>z =⎵
+de: <div>Deine persönliche Zahl ist <b>z =⎵
+
+en: </b>. Use the visualisation above if it helps: set the sliders to these values and look at where the arrow points.</div>
+de: </b>. Nutze die Visualisierung oben, wenn es hilft: Stell die Schieberegler auf diese Werte und sieh, wohin der Pfeil zeigt.</div>
+
+en: Write <code>quadrant(a, b)</code> that says in which quadrant of the complex plane z = a + ib lies. It takes the real part a and the imaginary part b and returns 1, 2, 3 or 4 (counted anticlockwise, starting top right), or 0 if z lies on an axis. Example: <code>quadrant(-3, 2)</code> → <code>2</code>.
+de: Schreib <code>quadrant(a, b)</code>, das angibt, in welchem Quadranten der komplexen Ebene z = a + ib liegt. Die Funktion nimmt den Realteil a und den Imaginärteil b und gibt 1, 2, 3 oder 4 zurück (gegen den Uhrzeigersinn gezählt, oben rechts beginnend) oder 0, wenn z auf einer Achse liegt. Beispiel: <code>quadrant(-3, 2)</code> → <code>2</code>.
+
+en: Only two signs decide the quadrant. Is the real part positive or negative, that is, right or left of the vertical axis? Is the imaginary part positive or negative, that is, above or below the horizontal axis? The size of the parts does not matter.
+de: Nur zwei Vorzeichen entscheiden über den Quadranten. Ist der Realteil positiv oder negativ, liegt der Punkt also rechts oder links der senkrechten Achse? Ist der Imaginärteil positiv oder negativ, liegt er also über oder unter der waagerechten Achse? Wie groß die Teile sind, spielt keine Rolle.
+
+en: Your z has Re(z) = %s and Im(z) = %s. Write down the two signs as a pair (sign of Re, sign of Im). The quadrants are counted anticlockwise, starting where both are positive: (+, +) is I, (−, +) is II, (−, −) is III, (+, −) is IV. A part that is exactly zero would put z on an axis.
+de: Dein z hat Re(z) = %s und Im(z) = %s. Schreib die beiden Vorzeichen als Paar auf (Vorzeichen von Re, Vorzeichen von Im). Die Quadranten werden gegen den Uhrzeigersinn gezählt, beginnend dort, wo beide positiv sind: (+, +) ist I, (−, +) ist II, (−, −) ist III, (+, −) ist IV. Ein Teil, der genau null ist, würde z auf eine Achse legen.
+
+en: Define a function called quadrant(a, b).
+de: Definiere eine Funktion namens quadrant(a, b).
+
+en: Correct: all four quadrants and the axis cases are handled.
+de: Richtig: Alle vier Quadranten und die Fälle auf den Achsen sind abgedeckt.
+
+en: Once a complex number is a point, every operation on it becomes a <b>movement</b> in the plane. This is the most useful idea in this notebook. Addition will turn out to be a shift, and conjugation (changing the sign of the imaginary part) a mirror image. Multiplication will be a rotation combined with a stretch. These three pictures are far easier to remember than three formulas.
+de: Sobald eine komplexe Zahl ein Punkt ist, wird jede Rechenoperation mit ihr zu einer <b>Bewegung</b> in der Ebene. Das ist der nützlichste Gedanke in diesem Notebook. Die Addition wird sich als Verschiebung herausstellen und die Konjugation (das Umdrehen des Vorzeichens des Imaginärteils) als Spiegelung. Die Multiplikation wird eine Drehung mit einer Streckung sein. Diese drei Bilder kann man sich viel leichter merken als drei Formeln.
+
+en: The complex plane
+de: Die komplexe Ebene
+
+en: Point, length and angle
+de: Punkt, Länge und Winkel
+
+# c03.py
+en: Addition and subtraction need nothing new. Real parts go with real parts, imaginary parts with imaginary parts, and the two never mix
+de: Addition und Subtraktion brauchen nichts Neues. Realteile gehen zu Realteilen, Imaginärteile zu Imaginärteilen, und die beiden mischen sich nie
+
+en: . The reason: here i is treated as an ordinary factor, and no⎵
+de: . Der Grund: Hier wird i wie ein gewöhnlicher Faktor behandelt, und es taucht nie ein⎵
+
+en: ⎵ever appears. So the defining rule of i is not even needed yet. In the picture this is plain vector addition (adding arrows tip to tail). That is why the figure below shows a parallelogram and nothing exotic.
+de: ⎵auf. Die definierende Regel von i wird also noch gar nicht gebraucht. Im Bild ist das gewöhnliche Vektoraddition (Pfeile werden Spitze an Ende aneinandergelegt). Deshalb zeigt die Abbildung unten ein Parallelogramm und nichts Exotisches.
+
+en: first number
+de: erste Zahl
+
+en: second number
+de: zweite Zahl
+
+en: real part of the result
+de: Realteil des Ergebnisses
+
+en: imaginary part of the result
+de: Imaginärteil des Ergebnisses
+
+en: Switch between <b>z₁ + z₂</b> and <b>z₁ − z₂</b> and watch how the construction changes. For the sum, the dashed lines close a parallelogram: move z₂ so that it starts at the tip of z₁, and it ends exactly on the result. For the difference, z₂ is first flipped through the origin, and then the same construction is used. Subtracting means adding the reversed arrow. The numbers of the figure show the two component sums separately. You will notice that they never influence each other.
+de: Wechsle zwischen <b>z₁ + z₂</b> und <b>z₁ − z₂</b> und beobachte, wie sich die Konstruktion ändert. Bei der Summe schließen die gestrichelten Linien ein Parallelogramm: Verschiebe z₂ so, dass es an der Spitze von z₁ beginnt, dann endet es genau auf dem Ergebnis. Bei der Differenz wird z₂ zuerst am Ursprung gespiegelt, danach folgt dieselbe Konstruktion. Subtrahieren heißt, den umgedrehten Pfeil zu addieren. Die Zahlen zur Abbildung zeigen die beiden Komponentensummen getrennt. Du wirst merken, dass sie einander nie beeinflussen.
+
+en: Both correct. Note that the two components never influenced each other.
+de: Beides richtig. Die beiden Komponenten haben einander nicht beeinflusst.
+
+en: <b>Compute the sum and the difference of your two numbers.</b>
+de: <b>Berechne die Summe und die Differenz deiner beiden Zahlen.</b>
+
+en: <div>Your personal pair is <b>z₁ =⎵
+de: <div>Dein persönliches Paar ist <b>z₁ =⎵
+
+en: </b> and <b>z₂ =⎵
+de: </b> und <b>z₂ =⎵
+
+en: </b>. Combine real parts with real parts and imaginary parts with imaginary parts. You need no calculator. Type the four numbers below.</div>
+de: </b>. Fass Realteile mit Realteilen und Imaginärteile mit Imaginärteilen zusammen. Du brauchst keinen Taschenrechner. Gib die vier Zahlen unten ein.</div>
+
+en: Adding complex numbers means adding arrows, and an arrow has two independent components. Real parts go with real parts, imaginary parts with imaginary parts. Treat i like a unit, as in 3 m + 2 m: the two kinds never mix. For the difference, subtract z₂ as a whole, so both of its parts change sign.
+de: Komplexe Zahlen addieren heißt Pfeile addieren, und ein Pfeil hat zwei unabhängige Komponenten. Realteile gehen zu Realteilen, Imaginärteile zu Imaginärteilen. Behandle i wie eine Einheit, wie bei 3 m + 2 m: Die beiden Sorten mischen sich nie. Für die Differenz ziehst du z₂ als Ganzes ab, beide Teile wechseln also ihr Vorzeichen.
+
+en: Sum: real part %s + %s, imaginary part %s + %s. Difference: real part %s − %s, imaginary part %s − %s. Where a minus meets a negative number, the two minus signs make a plus.
+de: Summe: Realteil %s + %s, Imaginärteil %s + %s. Differenz: Realteil %s − %s, Imaginärteil %s − %s. Wo ein Minus auf eine negative Zahl trifft, ergeben die beiden Minuszeichen ein Plus.
+
+en: Write <code>add_sub(a1, b1, a2, b2)</code> that adds and subtracts z₁ = a1 + i·b1 and z₂ = a2 + i·b2. It takes the four real components and returns the tuple (z₁ + z₂, z₁ − z₂) as two complex numbers. Example: <code>add_sub(2, 4, 1, 3)</code> → <code>((3+7j), (1+1j))</code>.
+de: Schreib <code>add_sub(a1, b1, a2, b2)</code>, das z₁ = a1 + i·b1 und z₂ = a2 + i·b2 addiert und subtrahiert. Die Funktion nimmt die vier reellen Komponenten und gibt das Tupel (z₁ + z₂, z₁ − z₂) als zwei komplexe Zahlen zurück. Beispiel: <code>add_sub(2, 4, 1, 3)</code> → <code>((3+7j), (1+1j))</code>.
+
+en: Define a function called add_sub(a1, b1, a2, b2).
+de: Definiere eine Funktion namens add_sub(a1, b1, a2, b2).
+
+en: add_sub raised %r.
+de: add_sub hat %r ausgelöst.
+
+en: Sum and difference are the other way round.
+de: Summe und Differenz sind vertauscht.
+
+en: Correct: both operations, with every component sign right.
+de: Richtig: beide Rechenarten, jedes Vorzeichen der Komponenten stimmt.
+
+en: Addition keeps the two components strictly apart. That is why it is <b>vector addition</b>: here ℂ behaves exactly like ℝ², the ordinary plane of vectors. Everything really new about complex numbers is hidden in the <i>multiplication</i>. That is where we go next.
+de: Die Addition hält die beiden Komponenten streng getrennt. Deshalb ist sie <b>Vektoraddition</b>: Hier verhält sich ℂ genau wie ℝ², die gewöhnliche Ebene der Vektoren. Alles wirklich Neue an den komplexen Zahlen steckt in der <i>Multiplikation</i>. Dorthin geht es als Nächstes.
+
+en: Addition and subtraction
+de: Addition und Subtraktion
+
+en: Parallelogram rule
+de: Parallelogrammregel
+
+# c04.py
+en: With multiplication, a complex number becomes more than two separate columns of numbers. Multiply out⎵
+de: Mit der Multiplikation wird eine komplexe Zahl mehr als zwei getrennte Zahlenspalten. Multipliziere⎵
+
+en: ⎵as usual. One term then contains⎵
+de: ⎵wie gewohnt aus. Ein Term enthält dann⎵
+
+en: , which by definition equals⎵
+de: , und das ist nach Definition gleich⎵
+
+en: . This one sign change mixes the two components and gives ℂ its own arithmetic
+de: . Dieser eine Vorzeichenwechsel mischt die beiden Komponenten und gibt ℂ seine eigene Arithmetik
+
+en: . The chapter also introduces the <b>conjugate</b>⎵
+de: . Neu ist in diesem Kapitel auch die <b>konjugierte Zahl</b>⎵
+
+en: . It is the mirror image of z across the real axis, and you will use it constantly in the next chapter.
+de: . Sie ist das Spiegelbild von z an der reellen Achse, und du wirst sie im nächsten Kapitel ständig brauchen.
+
+en: real part; the minus sign comes from i² = −1
+de: Realteil; das Minuszeichen kommt von i² = −1
+
+en: imaginary part: the two cross terms
+de: Imaginärteil: die beiden gemischten Terme
+
+en: the conjugate: same real part, opposite imaginary part
+de: die konjugierte Zahl: gleicher Realteil, entgegengesetzter Imaginärteil
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>The minus sign in the real part is the most common mistake in this topic. If a result looks wrong, check this sign first.</div>
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Das Minuszeichen im Realteil ist der häufigste Fehler bei diesem Thema. Wenn ein Ergebnis falsch aussieht, prüfe zuerst dieses Vorzeichen.</div>
+
+en: start on the real axis at 1
+de: Start auf der reellen Achse bei 1
+
+en: one factor of i: a quarter turn anticlockwise
+de: ein Faktor i: eine Vierteldrehung gegen den Uhrzeigersinn
+
+en: two factors: half a turn. This <i>is</i> the definition
+de: zwei Faktoren: eine halbe Drehung. Das <i>ist</i> die Definition
+
+en: three factors: three quarters of a turn
+de: drei Faktoren: drei Viertel einer Drehung
+
+en: full circle, back to 1. The powers of i repeat with period 4
+de: voller Kreis, zurück bei 1. Die Potenzen von i wiederholen sich mit der Periode 4
+
+en: <b>Top:</b> step through the powers of i. Each factor of i turns the arrow by a quarter circle, so after four steps you are back at the start. This repetition makes i² = −1 look natural rather than arbitrary.<br><br><b>Bottom:</b> drag z and watch its conjugate z̄, the mirror image across the horizontal axis. Watch the number z·z̄ of the figure: the product⎵
+de: <b>Oben:</b> Geh die Potenzen von i schrittweise durch. Jeder Faktor i dreht den Pfeil um einen Viertelkreis, nach vier Schritten bist du also wieder am Anfang. Diese Wiederholung lässt i² = −1 natürlich statt willkürlich wirken.<br><br><b>Unten:</b> Zieh an z und beobachte die konjugierte Zahl z̄, das Spiegelbild an der waagerechten Achse. Achte auf die Zahl z·z̄ zur Abbildung: Das Produkt⎵
+
+en: ⎵stays real and non-negative wherever you put z, because the imaginary parts cancel exactly. The absolute value in the next chapter rests on this fact.
+de: ⎵bleibt reell und nicht negativ, wo immer du z hinlegst, weil sich die Imaginärteile genau aufheben. Der Betrag im nächsten Kapitel beruht auf dieser Tatsache.
+
+en: power of i
+de: Potenz von i
+
+en: Correct: %s · %s = %s. The minus sign in the real part comes from i².
+de: Richtig: %s · %s = %s. Das Minuszeichen im Realteil kommt von i².
+
+en: <b>Multiply your two numbers.</b>
+de: <b>Multipliziere deine beiden Zahlen.</b>
+
+en: <div>Your pair is <b>z₁ =⎵
+de: <div>Dein Paar ist <b>z₁ =⎵
+
+en: </b>. You need two products for the real part and two for the imaginary part. One minus sign decides whether the answer is right.</div>
+de: </b>. Du brauchst zwei Produkte für den Realteil und zwei für den Imaginärteil. Ein einziges Minuszeichen entscheidet, ob die Antwort stimmt.</div>
+
+en: Multiply out the brackets as in school algebra: (a₁ + ib₁)(a₂ + ib₂) gives four products. Three of them are straightforward. One contains i·i, and i·i is −1. So that product loses its i and moves into the real part with its sign flipped. Then sort the terms: everything without i is the real part, everything with one i is the imaginary part.
+de: Multipliziere die Klammern aus wie in der Schulalgebra: (a₁ + ib₁)(a₂ + ib₂) ergibt vier Produkte. Drei davon sind einfach. Eines enthält i·i, und i·i ist −1. Dieses Produkt enthält also kein i mehr und gehört mit umgekehrtem Vorzeichen zum Realteil. Dann sortierst du die Terme: Alles ohne i ist der Realteil, alles mit einem i ist der Imaginärteil.
+
+en: With your numbers the four products are %s·%s, %s·%s, %s·%s and %s·%s. The last one is %s·%s·i²; replace i² by −1. <b>Real part:</b> the first product plus the last one after that replacement. <b>Imaginary part:</b> the two middle products, added.
+de: Mit deinen Zahlen sind die vier Produkte %s·%s, %s·%s, %s·%s und %s·%s. Das letzte ist %s·%s·i²; ersetze i² durch −1. <b>Realteil:</b> das erste Produkt plus das letzte nach dieser Ersetzung. <b>Imaginärteil:</b> die beiden mittleren Produkte, addiert.
+
+en: Write <code>mul(a1, b1, a2, b2)</code> that multiplies z₁ = a1 + i·b1 by z₂ = a2 + i·b2, working with the four components. It returns the product as one complex number. Mind the minus sign that i·i = −1 puts into the real part. Example: <code>mul(0, 1, 0, 1)</code> → <code>(-1+0j)</code>.
+de: Schreib <code>mul(a1, b1, a2, b2)</code>, das z₁ = a1 + i·b1 mit z₂ = a2 + i·b2 multipliziert und dabei mit den vier Komponenten arbeitet. Die Funktion gibt das Produkt als eine komplexe Zahl zurück. Achte auf das Minuszeichen, das i·i = −1 in den Realteil bringt. Beispiel: <code>mul(0, 1, 0, 1)</code> → <code>(-1+0j)</code>.
+
+en: Define a function called mul(a1, b1, a2, b2).
+de: Definiere eine Funktion namens mul(a1, b1, a2, b2).
+
+en: mul raised %r.
+de: mul hat %r ausgelöst.
+
+en: Sign error: the real part must be a₁a₂ <b>−</b> b₁b₂, because i·i = −1.
+de: Vorzeichenfehler: Der Realteil muss a₁a₂ <b>−</b> b₁b₂ sein, weil i·i = −1.
+
+en: Correct, including the sign from i·i = −1.
+de: Richtig, einschließlich des Vorzeichens aus i·i = −1.
+
+en: Multiplication mixes the components, but not at random: the powers of i show that it is a <b>rotation</b>. Multiplying by i turns an arrow by 90°; multiplying by i² = −1 turns it by 180°. Chapter 6 extends this to any angle. After that, you will rarely need to write out the component formula above.
+de: Die Multiplikation mischt die Komponenten, aber nicht willkürlich: Die Potenzen von i zeigen, dass sie eine <b>Drehung</b> ist. Mit i multiplizieren dreht einen Pfeil um 90°; mit i² = −1 multiplizieren dreht ihn um 180°. Kapitel 6 erweitert das auf jeden Winkel. Danach wirst du die Komponentenformel oben nur noch selten ausschreiben müssen.
+
+en: Multiplication and conjugation
+de: Multiplikation und Konjugation
+
+en: Powers of i, conjugate
+de: Potenzen von i, konjugierte Zahl
+
+# c05.py
+en: The conjugate now proves useful in two ways. First,⎵
+de: Die konjugierte Zahl erweist sich jetzt auf zwei Arten als nützlich. Erstens ist⎵
+
+en: ⎵is always a real, non-negative number. Its square root therefore gives the <b>length</b> of z, called the absolute value⎵
+de: ⎵immer eine reelle, nicht negative Zahl. Ihre Wurzel liefert deshalb die <b>Länge</b> von z, den sogenannten Betrag⎵
+
+en: . Second, the same product makes division possible: multiply numerator and denominator by⎵
+de: . Zweitens macht dasselbe Produkt die Division möglich: Erweitere Zähler und Nenner mit⎵
+
+en: , and the denominator becomes real. You already know how to divide by a real number
+de: , dann wird der Nenner reell. Durch eine reelle Zahl zu teilen, kannst du schon
+
+en: modulus (absolute value): the distance from the origin to z
+de: Betrag: der Abstand vom Ursprung zu z
+
+en: conjugate of the denominator
+de: konjugierte Zahl des Nenners
+
+en: the real denominator you are left with, equal to |z₂|²
+de: der reelle Nenner, der übrig bleibt, gleich |z₂|²
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Written out in components, the quotient is⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>In Komponenten ausgeschrieben lautet der Quotient⎵
+
+en: . You do not need to memorise this expression. The two-step recipe is easier: <b>conjugate the denominator, then divide by a real number</b>.
+de: . Diesen Ausdruck musst du nicht auswendig lernen. Das Rezept in zwei Schritten ist einfacher: <b>Nenner konjugieren, dann durch eine reelle Zahl teilen</b>.
+
+en: off frame
+de: außerhalb des Bildes
+
+en: undefined: z₂ is zero
+de: nicht definiert: z₂ ist null
+
+en: On the left, each number sits on a circle whose radius is its modulus. Move a slider, and the circle grows or shrinks with the arrow. On the right is the quotient. Compare the numbers |z₁/z₂| and |z₁|/|z₂|: the modulus of the quotient always equals the quotient of the moduli, however you move the points. This is a first glimpse of a rule that chapter 7 makes exact: under multiplication and division, <b>lengths and angles behave separately</b>.
+de: Links liegt jede Zahl auf einem Kreis, dessen Radius ihr Betrag ist. Bewege einen Schieberegler, und der Kreis wächst oder schrumpft mit dem Pfeil. Rechts steht der Quotient. Vergleiche die Zahlen |z₁/z₂| und |z₁|/|z₂|: Der Betrag des Quotienten ist immer gleich dem Quotienten der Beträge, wie auch immer du die Punkte bewegst. Das ist ein erster Blick auf eine Regel, die Kapitel 7 genau macht: Bei Multiplikation und Division <b>verhalten sich Längen und Winkel getrennt</b>.
+
+en: Correct: (%s)/(%s) = %s. The conjugate turned the denominator into the real number %d.
+de: Richtig: (%s)/(%s) = %s. Die konjugierte Zahl hat den Nenner in die reelle Zahl %d verwandelt.
+
+en: <b>Divide, using the conjugate of the denominator.</b>
+de: <b>Dividiere mithilfe der konjugierten Zahl des Nenners.</b>
+
+en: </b>. Conjugate the denominator and multiply out the numerator with the rule from chapter 4. Then divide both components by the real number⎵
+de: </b>. Konjugiere den Nenner und multipliziere den Zähler mit der Regel aus Kapitel 4 aus. Teile dann beide Komponenten durch die reelle Zahl⎵
+
+en: . The numbers work out neatly, so you do not need a calculator.</div>
+de: . Die Zahlen gehen glatt auf, du brauchst also keinen Taschenrechner.</div>
+
+en: Dividing by a complex number is hard; dividing by a <i>real</i> number is easy. Which number can you multiply your z₂,⎵
+de: Durch eine komplexe Zahl zu teilen ist schwer; durch eine <i>reelle</i> Zahl zu teilen ist leicht. Mit welcher Zahl kannst du dein z₂,⎵
+
+en: , by so that the product is real? Chapter 4 has the answer: z · z̄ gives |z|². Multiply the top <i>and</i> the bottom of the fraction by that number. This changes nothing, because it is a multiplication by 1.
+de: , multiplizieren, damit das Produkt reell wird? Kapitel 4 hat die Antwort: z · z̄ ergibt |z|². Multipliziere Zähler <i>und</i> Nenner des Bruchs mit dieser Zahl. Das ändert nichts, denn es ist eine Multiplikation mit 1.
+
+en: The bottom: (%s)(%s) gives %s² + %s², a real number. The top: expand (%s)(%s) term by term and replace i² by −1. Collect the real and the imaginary part, then divide <b>each</b> of them by the bottom.
+de: Der Nenner: (%s)(%s) ergibt %s² + %s², eine reelle Zahl. Der Zähler: Multipliziere (%s)(%s) Term für Term aus und ersetze i² durch −1. Sammle Real- und Imaginärteil und teile dann <b>jeden</b> davon durch den Nenner.
+
+en: Write <code>divide(a1, b1, a2, b2)</code> that returns z₁ / z₂ for z₁ = a1 + i·b1 and z₂ = a2 + i·b2, by multiplying top and bottom by the conjugate of z₂. It returns one complex number and raises <code>ZeroDivisionError</code> if z₂ = 0. Example: <code>divide(1, 0, 0, 1)</code> → <code>-1j</code>.
+de: Schreib <code>divide(a1, b1, a2, b2)</code>, das z₁ / z₂ für z₁ = a1 + i·b1 und z₂ = a2 + i·b2 zurückgibt, indem es Zähler und Nenner mit der konjugierten Zahl von z₂ erweitert. Die Funktion gibt eine komplexe Zahl zurück und löst <code>ZeroDivisionError</code> aus, wenn z₂ = 0 ist. Beispiel: <code>divide(1, 0, 0, 1)</code> → <code>-1j</code>.
+
+en: Define a function called divide(a1, b1, a2, b2).
+de: Definiere eine Funktion namens divide(a1, b1, a2, b2).
+
+en: divide raised %r.
+de: divide hat %r ausgelöst.
+
+en: You divided the other way round.
+de: Du hast andersherum geteilt.
+
+en: That is the conjugate. Check the sign of a₂b₁ − a₁b₂.
+de: Das ist die konjugierte Zahl. Prüfe das Vorzeichen von a₂b₁ − a₁b₂.
+
+en: Dividing by zero should raise ZeroDivisionError.
+de: Eine Division durch null sollte ZeroDivisionError auslösen.
+
+en: Dividing by zero raised %r; expected ZeroDivisionError.
+de: Die Division durch null hat %r ausgelöst; erwartet war ZeroDivisionError.
+
+en: Correct on all pairs, and the zero denominator is handled.
+de: Richtig für alle Paare, und der Nenner null ist abgefangen.
+
+en: Both results of this chapter come from one idea: <b>the conjugate removes the imaginary part of a product</b>. It gives a length, and it turns any denominator into a real number. Notice also what |z| does <i>not</i> give you: an order. You cannot call one complex number “smaller” or “larger” than another. Only their moduli can be compared, and those are ordinary real numbers
+de: Beide Ergebnisse dieses Kapitels kommen aus einer Idee: <b>Die konjugierte Zahl beseitigt den Imaginärteil eines Produkts</b>. Sie liefert eine Länge, und sie macht jeden Nenner reell. Beachte auch, was |z| dir <i>nicht</i> liefert: eine Ordnung. Du kannst eine komplexe Zahl nicht „kleiner“ oder „größer“ als eine andere nennen. Vergleichen lassen sich nur ihre Beträge, und das sind gewöhnliche reelle Zahlen
+
+en: <b>There is no order on ℂ that fits its arithmetic.</b> For two complex numbers,⎵
+de: <b>Auf ℂ gibt es keine Ordnung, die zum Rechnen passt.</b> Für zwei komplexe Zahlen ist⎵
+
+en: ⎵is not just unknown; it is undefined
+de: ⎵nicht nur unbekannt, sondern nicht definiert
+
+en: . You can compare only the moduli, and those are real numbers. Code that sorts complex numbers really sorts something else, usually |z| or Re(z), and should say so.
+de: . Vergleichen kannst du nur die Beträge, und das sind reelle Zahlen. Code, der komplexe Zahlen sortiert, sortiert in Wahrheit etwas anderes, meist |z| oder Re(z), und sollte das sagen.
+
+en: Absolute value and division
+de: Betrag und Division
+
+en: Moduli of a quotient
+de: Beträge eines Quotienten
+
+# c06.py
+en: You can describe a point in the plane by its coordinates or by its <b>distance and direction</b>. For complex numbers the second description is the natural one. With⎵
+de: Einen Punkt der Ebene kannst du durch seine Koordinaten beschreiben oder durch <b>Abstand und Richtung</b>. Für komplexe Zahlen ist die zweite Beschreibung die natürliche. Mit⎵
+
+en: ⎵we get⎵
+de: ⎵erhalten wir⎵
+
+en: . The bracket is exactly the series expansion of⎵
+de: . Die Klammer ist genau die Reihenentwicklung von⎵
+
+en: . This identity is the key to the whole topic. At⎵
+de: . Diese Identität ist der Schlüssel zum ganzen Thema. Bei⎵
+
+en: ⎵it reads⎵
+de: ⎵lautet sie⎵
+
+en: modulus: the distance from the origin
+de: Betrag: der Abstand vom Ursprung
+
+en: argument: the angle measured from the positive real axis, in radians (not degrees)
+de: Argument: der Winkel, gemessen von der positiven reellen Achse, im Bogenmaß (nicht in Grad)
+
+en: = π/180°, the conversion between the two
+de: = π/180°, die Umrechnung zwischen beiden
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>The angle is defined on⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Der Winkel ist definiert auf⎵
+
+en: . The obvious formula⎵
+de: . Die naheliegende Formel⎵
+
+en: ⎵only works for⎵
+de: ⎵funktioniert nur für⎵
+
+en: , that is, in quadrant I. For⎵
+de: , also im Quadranten I. Für⎵
+
+en: ⎵you must add π. In quadrant IV (a > 0, b < 0) arctan gives a negative angle; there you add 2π. For a = 0 the angle is π/2 (b > 0) or 3π/2 (b < 0). The second visualisation below shows this trap.
+de: ⎵musst du π addieren. Im Quadranten IV (a > 0, b < 0) liefert arctan einen negativen Winkel; dort addierst du 2π. Bei a = 0 ist der Winkel π/2 (b > 0) oder 3π/2 (b < 0). Die zweite Visualisierung unten zeigt diesen Fehler.
+
+en: &nbsp;&nbsp;<b class='nbaccent'>half a turn: e<sup>iπ</sup> = −1</b>: Euler's relation, read straight off the picture
+de: &nbsp;&nbsp;<b class='nbaccent'>eine halbe Drehung: e<sup>iπ</sup> = −1</b>: die Eulersche Formel, direkt am Bild abgelesen
+
+en: &nbsp;&nbsp;<b class='nbaccent'>a quarter turn: e<sup>iπ/2</sup> = i</b>
+de: &nbsp;&nbsp;<b class='nbaccent'>eine Vierteldrehung: e<sup>iπ/2</sup> = i</b>
+
+en: <span class='nbwarn'>arctan gives a negative angle: add 2π</span>
+de: <span class='nbwarn'>arctan liefert einen negativen Winkel: 2π addieren</span>
+
+en: <span class='nbok'>arctan is correct here</span>
+de: <span class='nbok'>arctan stimmt hier</span>
+
+en: <span class='nbwarn'>arctan is off by π: add π</span>
+de: <span class='nbwarn'>arctan liegt um π daneben: π addieren</span>
+
+en: true φ
+de: wahres φ
+
+en: <b>Top: the unfolding.</b> Step φ from 0 to 2π. The arrow rides around the unit circle (the circle of radius one). Its shadow on the horizontal axis traces cos φ (blue), its shadow on the vertical axis traces sin φ (green). Stop at step 13: the arrow points at −1. That is Euler's relation, with nothing left to prove. The frames are pre-rendered, so stepping is instant.<br><br><b>Bottom: the trap.</b> The red arrow is the true z. The dashed orange arrow is what the plain formula⎵
+de: <b>Oben: das Abwickeln.</b> Lass φ schrittweise von 0 bis 2π laufen. Der Pfeil fährt um den Einheitskreis (den Kreis mit Radius eins). Sein Schatten auf der waagerechten Achse zeichnet cos φ (blau), sein Schatten auf der senkrechten Achse zeichnet sin φ (grün). Halte bei Schritt 13 an: Der Pfeil zeigt auf −1. Das ist die Eulersche Formel für φ = π.<br><br><b>Unten: der Fehler beim arctan.</b> Der rote Pfeil ist das wahre z. Der gestrichelte orange Pfeil ist das, was die einfache Formel⎵
+
+en: ⎵gives you. Keep <b>a</b> positive and the two coincide. Make <b>a</b> negative (quadrant II or III) and they differ by exactly π. The reason: arctan only returns values between −π/2 and +π/2, so it cannot tell those quadrants apart. In quadrant IV the two arrows coincide as well, but arctan gives a negative angle: add 2π.
+de: ⎵dir liefert. Halte <b>a</b> positiv, dann fallen beide zusammen. Mach <b>a</b> negativ (Quadrant II oder III), dann unterscheiden sie sich um genau π. Der Grund: arctan liefert nur Werte zwischen −π/2 und +π/2 und kann diese Quadranten deshalb nicht unterscheiden. Auch in Quadrant IV fallen beide Pfeile zusammen, arctan liefert aber einen negativen Winkel: 2π addieren.
+
+en: φ step
+de: φ-Schritt
+
+en: Correct: |z| = %.4f and φ = %.4f rad = %.1f°. Your z is in the third quadrant, so the + π was needed.
+de: Richtig: |z| = %.4f und φ = %.4f rad = %.1f°. Dein z liegt im dritten Quadranten, deshalb war das + π nötig.
+
+en: <b>Write your number in polar form.</b>
+de: <b>Schreib deine Zahl in Polarform.</b>
+
+en: </b>. Give the modulus and the angle <b>in radians</b>, on the interval⎵
+de: </b>. Gib den Betrag und den Winkel <b>im Bogenmaß</b> an, auf dem Intervall⎵
+
+en: Here b/a = 1, so⎵
+de: Hier ist b/a = 1, also folgt⎵
+
+en: ⎵follows without a calculator
+de: ⎵ohne Taschenrechner
+
+en: Here |z| is a whole number. For the angle, use your calculator's arctan (in radians)
+de: Hier ist |z| eine ganze Zahl. Für den Winkel nimmst du den arctan deines Taschenrechners (im Bogenmaß)
+
+en: . But check the sign of the real part before you trust the result. The second visualisation above shows what goes wrong otherwise. Enter decimals (
+de: . Prüfe aber das Vorzeichen des Realteils, bevor du dem Ergebnis traust. Die zweite Visualisierung oben zeigt, was sonst schiefgeht. Gib Dezimalzahlen ein (
+
+en: Two boxes, two questions. <b>|z|</b> is the length of the arrow from 0 to z; you get it with Pythagoras from the two components. <b>φ</b> is the angle measured anticlockwise from the positive real axis. Before you compute anything, sketch z =⎵
+de: Zwei Felder, zwei Fragen. <b>|z|</b> ist die Länge des Pfeils von 0 bis z; du erhältst sie mit Pythagoras aus den beiden Komponenten. <b>φ</b> ist der Winkel, gegen den Uhrzeigersinn von der positiven reellen Achse aus gemessen. Bevor du etwas rechnest, skizziere z =⎵
+
+en: . Which quadrant is it in? The quadrant fixes the range for φ (I: 0 to π/2, II: π/2 to π, III: π to 3π/2, IV: 3π/2 to 2π).
+de: . In welchem Quadranten liegt es? Der Quadrant legt den Bereich für φ fest (I: 0 bis π/2, II: π/2 bis π, III: π bis 3π/2, IV: 3π/2 bis 2π).
+
+en: |z| is √(a² + b²), with a and b both %s. For the angle, start from arctan(b/a). Here b/a is 1, and arctan 1 is π/4. But that angle belongs to an arrow pointing to the <i>right</i>. Your a is negative, so your arrow points to the left: add π. Check that the result lies between π and 3π/2, and enter it in radians.
+de: |z| ist √(a² + b²), wobei a und b beide %s sind. Für den Winkel fängst du mit arctan(b/a) an. Hier ist b/a gleich 1, und arctan 1 ist π/4. Dieser Winkel gehört aber zu einem Pfeil, der nach <i>rechts</i> zeigt. Dein a ist negativ, dein Pfeil zeigt also nach links: Addiere π. Prüfe, dass das Ergebnis zwischen π und 3π/2 liegt, und gib es im Bogenmaß ein.
+
+en: |z| is √(a² + b²) with a = %s and b = %s. Square both, add them and take the root; the result is a whole number. For the angle, type arctan(b/a) into a calculator set to radians. It returns an angle between −π/2 and π/2, which belongs to an arrow pointing to the <i>right</i>. Your a is negative, so your arrow points to the left: add π. Check that the result lies between π and 3π/2.
+de: |z| ist √(a² + b²) mit a = %s und b = %s. Quadriere beide, addiere sie und zieh die Wurzel; das Ergebnis ist eine ganze Zahl. Für den Winkel tippst du arctan(b/a) in einen Taschenrechner, der auf Bogenmaß steht. Er liefert einen Winkel zwischen −π/2 und π/2, und der gehört zu einem Pfeil, der nach <i>rechts</i> zeigt. Dein a ist negativ, dein Pfeil zeigt also nach links: Addiere π. Prüfe, dass das Ergebnis zwischen π und 3π/2 liegt.
+
+en: Write a function <code>to_polar(a, b)</code> that converts z = a + ib into polar form. It returns the tuple (r, phi): the modulus r = |z| and the angle phi in radians. The angle must be correct in all four quadrants and lie in [0, 2π). Example: <code>to_polar(-3, 4)</code> → <code>(5.0, 2.214…)</code>.
+de: Schreib eine Funktion <code>to_polar(a, b)</code>, die z = a + ib in Polarform umrechnet. Sie gibt das Tupel (r, phi) zurück: den Betrag r = |z| und den Winkel phi im Bogenmaß. Der Winkel muss in allen vier Quadranten stimmen und in [0, 2π) liegen. Beispiel: <code>to_polar(-3, 4)</code> → <code>(5.0, 2.214…)</code>.
+
+en: Define a function called to_polar(a, b).
+de: Definiere eine Funktion namens to_polar(a, b).
+
+en: to_polar raised %r.
+de: to_polar hat %r ausgelöst.
+
+en: Off by exactly π for z = %s. For a < 0 the angle needs + π (or use np.arctan2).
+de: Genau um π daneben für z = %s. Für a < 0 braucht der Winkel + π (oder nimm np.arctan2).
+
+en: Correct in all four quadrants.
+de: Richtig in allen vier Quadranten.
+
+en: Polar form does not add information. It <b>re-sorts</b> it: the same number is now described by a length and a direction. The next chapter shows why this pays off. In polar form, multiplying is almost no work at all. The price is the caveat above: the angle needs a quadrant check that the textbook formula quietly leaves out.
+de: Die Polarform fügt keine Information hinzu. Sie <b>sortiert sie um</b>: Dieselbe Zahl wird jetzt durch eine Länge und eine Richtung beschrieben. Das nächste Kapitel zeigt den Vorteil: In Polarform ist das Multiplizieren besonders einfach. Dafür muss beim Winkel der Quadrant geprüft werden; die Lehrbuchformel allein genügt nicht.
+
+en: <b>The angle is only defined up to 2π</b>, and a number on the negative real axis sits exactly at the seam. Libraries choose different intervals: <b>np.angle</b> returns (−π, π], while this notebook wraps to [0, 2π). Neither is more correct, but mixing them unnoticed is a reliable source of sign errors.
+de: <b>Der Winkel ist nur bis auf 2π festgelegt</b>, und eine Zahl auf der negativen reellen Achse sitzt genau an der Nahtstelle. Bibliotheken wählen verschiedene Intervalle: <b>np.angle</b> liefert (−π, π], dieses Notebook dagegen [0, 2π). Keines davon ist richtiger, aber wer beide unbemerkt mischt, bekommt zuverlässig Vorzeichenfehler.
+
+en: Polar form and Euler's relation
+de: Polarform und Eulersche Formel
+
+en: Euler and the arctan trap
+de: Euler und die arctan-Falle
+
+# c07.py
+en: Write both factors in polar form and multiply:⎵
+de: Schreib beide Faktoren in Polarform und multipliziere:⎵
+
+en: . The exponents add, so <b>the moduli (the lengths) multiply and the angles add</b>
+de: . Die Exponenten addieren sich, also <b>multiplizieren sich die Beträge (die Längen), und die Winkel addieren sich</b>
+
+en: . Division reverses both. This one line replaces the component formula of chapter 4. It turns every complex multiplication into a picture: a rotation combined with a stretch.
+de: . Die Division kehrt beides um. Diese eine Zeile ersetzt die Komponentenformel aus Kapitel 4. Sie macht aus jeder komplexen Multiplikation ein Bild: eine Drehung mit einer Streckung.
+
+en: the product stretches by the second modulus
+de: das Produkt wird um den zweiten Betrag gestreckt
+
+en: the product rotates by the second angle
+de: das Produkt wird um den zweiten Winkel gedreht
+
+en: the quotient shrinks by the second modulus
+de: der Quotient wird um den zweiten Betrag gestaucht
+
+en: the quotient rotates backwards
+de: der Quotient wird rückwärts gedreht
+
+en: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>An important special case: if⎵
+de: <div style='max-width:800px;margin:14px auto 0;text-align:justify;line-height:1.6'>Ein wichtiger Sonderfall: Wenn⎵
+
+en: , nothing is stretched, and the product is a <b>pure rotation</b> by φ₂. Multiplying by⎵
+de: , wird nichts gestreckt, und das Produkt ist eine <b>reine Drehung</b> um φ₂. Multiplizieren mit⎵
+
+en: ⎵is therefore the quarter turn you already met in chapter 4.
+de: ⎵ist deshalb die Vierteldrehung, die du schon aus Kapitel 4 kennst.
+
+en: Here you steer the two numbers directly in polar form, each by a length and an angle. Switch between product and quotient and look at the numbers of the figure: the lines for the moduli and the angles are the whole rule. Try two experiments. First set <b>|z₂| = 1</b> and sweep <b>φ₂</b>. The result keeps the length of z₁ and only turns: a pure rotation. Then set <b>φ₂ = 0</b> and sweep <b>|z₂|</b>. Now the direction stays fixed and only the length changes. Every complex multiplication is a mixture of these two motions.
+de: Hier steuerst du die beiden Zahlen direkt in Polarform, jede über eine Länge und einen Winkel. Wechsle zwischen Produkt und Quotient und sieh auf die Zahlen zur Abbildung: Die Zeilen für die Beträge und die Winkel sind die ganze Regel. Probier zwei Versuche. Setze zuerst <b>|z₂| = 1</b> und fahr <b>φ₂</b> durch. Das Ergebnis behält die Länge von z₁ und dreht sich nur: eine reine Drehung. Setze dann <b>φ₂ = 0</b> und fahr <b>|z₂|</b> durch. Jetzt bleibt die Richtung fest, und nur die Länge ändert sich. Jede komplexe Multiplikation ist eine Mischung aus diesen beiden Bewegungen.
+
+en: <span class='nbok'>on target</span>
+de: <span class='nbok'>im Ziel</span>
+
+en: <span class='nbwarn'>distance to target: %.2f</span>
+de: <span class='nbwarn'>Abstand zum Ziel: %.2f</span>
+
+en: length %s &nbsp;·&nbsp; angle %s
+de: Länge %s &nbsp;·&nbsp; Winkel %s
+
+en: <b class='nbok'>right</b>
+de: <b class='nbok'>stimmt</b>
+
+en: 2.00 × %.2f = %.2f  (target %.2f)
+de: 2,00 × %.2f = %.2f  (Ziel %.2f)
+
+en: 0.60 + %.2f = %.2f  (target %.2f)
+de: 0,60 + %.2f = %.2f  (Ziel %.2f)
+
+en: On target. You needed |z₂| = %.2f, so that 2·|z₂| = %.1f, and φ₂ = %.2f, so that 0.60 + φ₂ reaches %.2f. Length and angle can be set independently.
+de: Im Ziel. Du brauchtest |z₂| = %.2f, damit 2·|z₂| = %.1f wird, und φ₂ = %.2f, damit 0,60 + φ₂ den Wert %.2f erreicht. Länge und Winkel lassen sich unabhängig einstellen.
+
+en: <b>Steer the product onto the target.</b>
+de: <b>Steuere das Produkt ins Ziel.</b>
+
+en: <div><b>z₁ is fixed</b> at⎵
+de: <div><b>z₁ ist fest</b> bei⎵
+
+en: Write a function <code>rotate(a, b, phi)</code> that turns z = a + ib anticlockwise about the origin by the angle phi (in radians). The length |z| must stay the same. The function returns the rotated number z·e^(iφ) as a single complex number. Example: <code>rotate(1, 0, np.pi/2)</code> → about <code>1j</code>.
+de: Schreib eine Funktion <code>rotate(a, b, phi)</code>, die z = a + ib um den Ursprung gegen den Uhrzeigersinn um den Winkel phi (im Bogenmaß) dreht. Die Länge |z| muss gleich bleiben. Die Funktion gibt die gedrehte Zahl z·e^(iφ) als eine komplexe Zahl zurück. Beispiel: <code>rotate(1, 0, np.pi/2)</code> → ungefähr <code>1j</code>.
+
+en: Define a function called rotate(a, b, phi).
+de: Definiere eine Funktion namens rotate(a, b, phi).
+
+en: rotate raised %r.
+de: rotate hat %r ausgelöst.
+
+en: A rotation must not change the length: |z| = %.4f, but your result has |w| = %.4f.
+de: Eine Drehung darf die Länge nicht ändern: |z| = %.4f, dein Ergebnis hat aber |w| = %.4f.
+
+en: You are rotating clockwise. Check the sign of the sine terms.
+de: Du drehst im Uhrzeigersinn. Prüfe das Vorzeichen der Sinusterme.
+
+en: Length preserved, direction correct, and the quarter turn lands on i.
+de: Länge erhalten, Richtung richtig, und die Vierteldrehung landet auf i.
+
+en: This is the payoff of the whole notebook. Complex multiplication is not an odd bookkeeping rule. It is a <b>rotation with a stretch</b>. That is why complex numbers appear wherever something oscillates or turns: alternating currents, waves, the Fourier transform of section 1.9 of the script, and the impedance of a cell membrane in chapter 8
+de: Die komplexe Multiplikation hat eine geometrische Bedeutung: Sie ist eine <b>Drehung mit Streckung</b>. Deshalb tauchen komplexe Zahlen überall dort auf, wo etwas schwingt oder sich dreht: bei Wechselströmen, Wellen, der Fourier-Transformation aus Abschnitt 1.9 des Skripts und bei der Impedanz einer Zellmembran in Kapitel 8
+
+en: . A single number carries an amplitude (a size) and a phase (an angle) at the same time.
+de: . Eine einzige Zahl trägt zugleich eine Amplitude (eine Größe) und eine Phase (einen Winkel).
+
+en: The geometry of multiplication
+de: Die Geometrie der Multiplikation
+
+en: Rotate and stretch
+de: Drehen und strecken
+
+# conclusion.py (E21.13, vorher summary.py)
+en: the one definition that everything else follows from
+de: die eine Definition, aus der alles andere folgt
+
+en: a pair of real numbers: Re(z) = a and Im(z) = b, so Im(z) is real too
+de: ein Paar reeller Zahlen: Re(z) = a und Im(z) = b, also ist auch Im(z) reell
+
+en: point / arrow
+de: Punkt / Pfeil
+
+en: Re horizontal, Im vertical: algebra becomes geometry
+de: Re waagerecht, Im senkrecht: Aus Algebra wird Geometrie
+
+en: component by component, like adding vectors; real and imaginary parts never mix
+de: Komponente für Komponente, wie bei Vektoren; Real- und Imaginärteil mischen sich nie
+
+en: (a₁a₂ − b₁b₂) + i(a₁b₂ + a₂b₁); the minus sign comes from i²
+de: (a₁a₂ − b₁b₂) + i(a₁b₂ + a₂b₁); das Minuszeichen kommt von i²
+
+en: the mirror image across the real axis; z·z̄ = |z|² is real
+de: das Spiegelbild an der reellen Achse; z·z̄ = |z|² ist reell
+
+en: the length of the arrow; the only quantity in ℂ you can order
+de: die Länge des Pfeils; die einzige Größe in ℂ, die sich ordnen lässt
+
+en: multiply by the conjugate of the denominator, then divide by a real number
+de: mit der konjugierten Zahl des Nenners erweitern, dann durch eine reelle Zahl teilen
+
+en: polar form (length and angle); e<sup>iπ</sup> = −1
+de: Polarform (Länge und Winkel); e<sup>iπ</sup> = −1
+
+en: valid for a > 0 and b ≥ 0; add π when a < 0, add 2π when a > 0 and b < 0
+de: gilt für a > 0 und b ≥ 0; π addieren, wenn a < 0, 2π, wenn a > 0 und b < 0
+
+en: z₁z₂ polar
+de: z₁z₂ polar
+
+en: moduli multiply, angles add: rotation plus stretch
+de: Beträge multiplizieren sich, Winkel addieren sich: Drehung plus Streckung
+
+en: Conclusion
+de: Fazit
+
+en: Everything on one screen:
+de: Alles auf einem Bildschirm:
+
+en: <b>The locks in this notebook set your pace; they are not an assessment.</b> The checks travel with the notebook, and the <b>Skip</b> button is there on purpose. Treat the skipped exercises as a note to yourself about what to revisit.
+de: <b>Die Sperren in diesem Notebook geben dein Tempo vor; sie sind keine Bewertung.</b> Die Prüfungen reisen mit dem Notebook, und der Knopf <b>Überspringen</b> ist mit Absicht da. Nimm die übersprungenen Aufgaben als Notiz an dich selbst, was du dir noch einmal ansehen willst.
+
+# conclusion.py (E21.13, vorher glossary.py)
+en: imaginary unit i
+de: imaginäre Einheit i
+
+en: the number with i² = −1
+de: die Zahl mit i² = −1
+
+en: complex number
+de: komplexe Zahl
+
+en: z = a + ib with a, b ∈ ℝ
+de: z = a + ib mit a, b ∈ ℝ
+
+en: real part Re(z)
+de: Realteil Re(z)
+
+en: a, a real number
+de: a, eine reelle Zahl
+
+en: imaginary part Im(z)
+de: Imaginärteil Im(z)
+
+en: b, also a real number: the factor in front of i
+de: b, ebenfalls eine reelle Zahl: der Faktor vor i
+
+en: the plane with Re on the horizontal axis and Im on the vertical axis; z is a point in it
+de: die Ebene mit Re auf der waagerechten und Im auf der senkrechten Achse; z ist ein Punkt darin
+
+en: conjugate z̄
+de: konjugierte Zahl z̄
+
+en: a − ib; the mirror image of z across the real axis
+de: a − ib; das Spiegelbild von z an der reellen Achse
+
+en: modulus |z|
+de: Betrag |z|
+
+en: √(a²+b²) = √(z z̄); the distance from the origin
+de: √(a²+b²) = √(z z̄); der Abstand vom Ursprung
+
+en: argument φ
+de: Argument φ
+
+en: the angle of z, measured from the positive real axis, in radians
+de: der Winkel von z, gemessen von der positiven reellen Achse, im Bogenmaß
+
+en: e<sup>iπ</sup> = −1, the case φ = π of the polar form
+de: e<sup>iπ</sup> = −1, der Fall φ = π der Polarform
+
+en: quadrant correction
+de: Quadrantenkorrektur
+
+en: what arctan(b/a) needs outside quadrant I: + π when Re(z) < 0, + 2π when Re(z) > 0 and Im(z) < 0
+de: was arctan(b/a) außerhalb von Quadrant I braucht: + π, wenn Re(z) < 0, und + 2π, wenn Re(z) > 0 und Im(z) < 0
+
+en: <b>Glossary</b>
+de: <b>Glossar</b>
+
+# refs.py
+en: References and licence
+de: Quellen und Lizenz
+
+# quiz.py
+en: <div style='text-align:center'>Quiz unavailable: %r</div>
+de: <div style='text-align:center'>Quiz nicht verfügbar: %r</div>
+
+en: Multiple choice quiz
+de: Multiple-Choice-Quiz
+
+en: I have worked through the quiz
+de: Ich habe das Quiz durchgearbeitet
+
+# byod.py
+en: Here is why a biophysicist cares. To a first approximation, a patch of cell membrane behaves like a resistor and a capacitor in parallel. Ions leak through channels (the resistance⎵
+de: Hier zeigt sich, warum das eine Biophysikerin interessiert. In erster Näherung verhält sich ein Stück Zellmembran wie ein Widerstand und ein Kondensator in Parallelschaltung. Ionen sickern durch Kanäle (der Widerstand⎵
+
+en: ), and the lipid bilayer stores charge (the capacitance⎵
+de: ), und die Lipiddoppelschicht speichert Ladung (die Kapazität⎵
+
+en: ). Hodgkin and Huxley built their description of the axon on exactly this circuit
+de: ). Hodgkin und Huxley haben ihre Beschreibung des Axons genau auf diese Schaltung gebaut
+
+en: . The specific membrane capacitance (capacitance per area) has since been measured directly; it is close to⎵
+de: . Die spezifische Membrankapazität (Kapazität pro Fläche) ist inzwischen direkt gemessen worden; sie liegt nahe bei⎵
+
+en: .<br><br>Drive such a membrane with a sinusoidal current of angular frequency⎵
+de: .<br><br>Treibt man eine solche Membran mit einem sinusförmigen Strom der Kreisfrequenz⎵
+
+en: , and the voltage response lags behind the current. Describing this with two real numbers, an amplitude and a phase shift, is awkward. With <b>one complex number</b>, the impedance Z, it is easy:<div style='text-align:center;margin:10px 0'>
+de: an, hinkt die Spannungsantwort dem Strom hinterher. Das mit zwei reellen Zahlen zu beschreiben, einer Amplitude und einer Phasenverschiebung, ist umständlich. Mit <b>einer komplexen Zahl</b>, der Impedanz Z, ist es leicht:<div style='text-align:center;margin:10px 0'>
+
+en: </div>The modulus⎵
+de: </div>Der Betrag⎵
+
+en: ⎵is the amplitude ratio, and the argument⎵
+de: ⎵ist das Amplitudenverhältnis, und das Argument⎵
+
+en: ⎵is the phase shift. One object carries both. Every rule from this notebook now does real work: the conjugate trick splits Z into real and imaginary parts, the modulus gives the amplitude, and the quadrant-aware angle gives the phase.<br><br><b>The values below are simulated.</b> They lie in a physiologically plausible range for a small cell, but they are not measurements. Replace <b>R_m</b> and <b>C_m</b> with your own values and run again.
+de: ⎵ist die Phasenverschiebung. Ein Objekt trägt beides. Jede Regel aus diesem Notebook leistet jetzt echte Arbeit: Der Trick mit der konjugierten Zahl zerlegt Z in Real- und Imaginärteil, der Betrag liefert die Amplitude, und der quadrantenrichtige Winkel liefert die Phase.<br><br><b>Die Werte unten sind simuliert.</b> Sie liegen in einem physiologisch plausiblen Bereich für eine kleine Zelle, sind aber keine Messwerte. Ersetze <b>R_m</b> und <b>C_m</b> durch deine eigenen Werte und führe die Zelle erneut aus.
+
+en: Bring your own data: membrane impedance
+de: Eigene Daten: Membranimpedanz
+
+en: Run ▶
+de: Ausführen ▶
+
+en: <b>Things to try.</b> At low frequency the capacitor is effectively an open circuit, so⎵
+de: <b>Zum Ausprobieren.</b> Bei niedriger Frequenz ist der Kondensator praktisch eine Unterbrechung, deshalb gilt⎵
+
+en: ⎵with almost no phase shift: the membrane looks purely resistive. At high frequency the capacitor shorts out the resistance.⎵
+de: ⎵fast ohne Phasenverschiebung: Die Membran wirkt rein ohmsch. Bei hoher Frequenz schließt der Kondensator den Widerstand kurz.⎵
+
+en: ⎵falls off and the phase approaches −90°; the response is now almost purely capacitive. At the corner frequency⎵
+de: ⎵fällt ab, und die Phase nähert sich −90°; die Antwort ist jetzt fast rein kapazitiv. Bei der Grenzfrequenz⎵
+
+en: ⎵the phase passes exactly −45°. This is the dotted line in the right-hand plot. Change⎵
+de: ⎵geht die Phase genau durch −45°. Das ist die gepunktete Linie im rechten Diagramm. Ändere⎵
+
+en: ⎵by a factor of ten and watch the whole picture shift by a decade. This is why membrane capacitance is worth measuring carefully
+de: ⎵um den Faktor zehn und sieh, wie sich das ganze Bild um eine Dekade verschiebt. Deshalb lohnt es sich, die Membrankapazität sorgfältig zu messen
+
+en: I have run this with my own values
+de: Ich habe das mit eigenen Werten ausgeführt
+
+# E23.1 (2026-10-06) — the ⚙ language row: in a German run only German
+en: Language · Sprache:
+de: Sprache:
+
+en: ▶  Rebuild now · Jetzt neu aufbauen
+de: ▶  Jetzt neu aufbauen
+
+en: Saved: %s from the next run.
+de: Gespeichert: ab dem nächsten Lauf %s.
+
+en: Could not save this choice here.
+de: Diese Wahl ließ sich hier nicht speichern.
+
+en: <b>%+.2f too long</b>
+de: <b>%+.2f zu lang</b>
+
+en: <b>%+.2f too short</b>
+de: <b>%+.2f zu kurz</b>
+
+# R9 (24.11.2026, Dirigent): Code-Vorlagen der Programmieraufgaben mit deutschen Kommentaren
+# c01.py (R9: Kommentar der Code-Vorlage)
+en: import numpy as np\n\ndef roots_of(q):\n    # the two solutions of\n    # z**2 + q = 0 for q > 0\n    r = ...\n    return (..., ...)\n
+de: import numpy as np\n\ndef roots_of(q):\n    # die zwei Lösungen von\n    # z**2 + q = 0 für q > 0\n    r = ...\n    return (..., ...)\n
+
+# c02.py (R9: Kommentar der Code-Vorlage)
+en: def quadrant(a, b):\n    # 1: a>0, b>0   2: a<0, b>0\n    # 3: a<0, b<0   4: a>0, b<0\n    # 0: on an axis\n    ...\n
+de: def quadrant(a, b):\n    # 1: a>0, b>0   2: a<0, b>0\n    # 3: a<0, b<0   4: a>0, b<0\n    # 0: auf einer Achse\n    ...\n
+
+# c04.py (R9: Kommentar der Code-Vorlage)
+en: def mul(a1, b1, a2, b2):\n    # watch the minus sign\n    re = ...\n    im = ...\n    return complex(re, im)\n
+de: def mul(a1, b1, a2, b2):\n    # achte auf das Minuszeichen\n    re = ...\n    im = ...\n    return complex(re, im)\n
+
+# c05.py (R9: Kommentar der Code-Vorlage)
+en: def divide(a1, b1, a2, b2):\n    # n: a real number,\n    # a2**2 + b2**2\n    n = ...\n    if n == 0:\n        raise ZeroDivisionError\n    re = ...\n    im = ...\n    return complex(re/n, im/n)\n
+de: def divide(a1, b1, a2, b2):\n    # n: eine reelle Zahl,\n    # a2**2 + b2**2\n    n = ...\n    if n == 0:\n        raise ZeroDivisionError\n    re = ...\n    im = ...\n    return complex(re/n, im/n)\n
+
+# c06.py (R9: Kommentar der Code-Vorlage)
+en: import numpy as np\n\ndef to_polar(a, b):\n    r = ...\n    # phi: in all quadrants\n    # between 0 and 2*pi\n    phi = ...\n    return (r, phi)\n
+de: import numpy as np\n\ndef to_polar(a, b):\n    r = ...\n    # phi: in allen Quadranten\n    # richtig, von 0 bis 2*pi\n    phi = ...\n    return (r, phi)\n
+
+# c07.py (R9: Kommentar der Code-Vorlage)
+en: import numpy as np\n\ndef rotate(a, b, phi):\n    # turn z = a + ib by phi,\n    # |z| stays the same\n    ...\n
+de: import numpy as np\n\ndef rotate(a, b, phi):\n    # drehe z = a + ib um phi,\n    # |z| bleibt gleich\n    ...\n
+
+# Rückmeldungen auf erwartete falsche Antworten (T, 27.12.2026): je Satz eine Ursache, nie das Ergebnis
+
+en: That number belongs into the other box. The root is a real number times i, so it has no real part.
+de: Diese Zahl gehört in das andere Feld. Die Nullstelle ist eine reelle Zahl mal i, sie hat also keinen Realteil.
+
+en: That is q. The root is a real number times i, so it has no real part.
+de: Das ist q. Die Nullstelle ist eine reelle Zahl mal i, sie hat also keinen Realteil.
+
+en: That is −q, the value of z². The root itself is a real number times i, so it has no real part.
+de: Das ist −q, der Wert von z². Die Nullstelle selbst ist eine reelle Zahl mal i, sie hat also keinen Realteil.
+
+en: You entered q itself. The imaginary part is the square root of q.
+de: Du hast q selbst eingegeben. Der Imaginärteil ist die Wurzel aus q.
+
+en: That is the other root. Enter the one with the positive imaginary part.
+de: Das ist die andere Nullstelle. Gib die mit dem positiven Imaginärteil ein.
+
+en: You halved q. The square root is the number that gives q when multiplied by itself.
+de: Du hast q halbiert. Die Wurzel ist die Zahl, die mit sich selbst multipliziert q ergibt.
+
+en: Without an imaginary part z would be a real number, and no real number has a negative square.
+de: Ohne Imaginärteil wäre z eine reelle Zahl, und keine reelle Zahl hat ein negatives Quadrat.
+
+en: Both roots are purely imaginary: a real number times i.
+de: Beide Nullstellen sind rein imaginär: eine reelle Zahl mal i.
+
+en: Take the square root of q and put an i behind it. The square root is your imaginary part.
+de: Zieh die Wurzel aus q und setz ein i dahinter. Die Wurzel ist dein Imaginärteil.
+
+en: first root
+de: erste Nullstelle
+
+en: second root
+de: zweite Nullstelle
+
+en: Your result is nan: np.sqrt cannot take the root of a negative number. Take the root of q and multiply it by 1j.
+de: Dein Ergebnis ist nan: np.sqrt kann aus einer negativen Zahl keine Wurzel ziehen. Zieh die Wurzel aus q und multipliziere sie mit 1j.
+
+en: The i is missing. In Python i is written 1j: multiply the square root by it.
+de: Das i fehlt. In Python schreibt man i als 1j: Multipliziere die Wurzel damit.
+
+en: You use q itself. The imaginary part is the square root of q.
+de: Du nimmst q selbst. Der Imaginärteil ist die Wurzel aus q.
+
+en: You return the same root twice. The second one has the opposite sign.
+de: Du gibst zweimal dieselbe Nullstelle zurück. Die zweite hat das andere Vorzeichen.
+
+en: For q = %g your values are not roots. Square one of them: it has to give −q.
+de: Für q = %g sind deine Werte keine Nullstellen. Quadriere einen davon: Es muss −q herauskommen.
+
+en: Neither part of your number is zero, so it does not lie on an axis.
+de: Kein Teil deiner Zahl ist null, sie liegt also auf keiner Achse.
+
+en: Both signs are the other way round there. Read the sign of Re(z) and the sign of Im(z) one after the other.
+de: Dort sind beide Vorzeichen andersherum. Lies das Vorzeichen von Re(z) und das von Im(z) nacheinander ab.
+
+en: Above or below is right, left or right is not. Look at the sign of Re(z): negative means left of the imaginary axis.
+de: Oben oder unten stimmt, links oder rechts nicht. Schau auf das Vorzeichen von Re(z): Negativ heißt links der imaginären Achse.
+
+en: Left or right is right, above or below is not. Look at the sign of Im(z): negative means below the real axis.
+de: Links oder rechts stimmt, oben oder unten nicht. Schau auf das Vorzeichen von Im(z): Negativ heißt unter der reellen Achse.
+
+en: Read off the two signs. Quadrants are counted anticlockwise from the one where both are positive.
+de: Lies die zwei Vorzeichen ab. Quadranten zählt man gegen den Uhrzeigersinn, beginnend mit dem, in dem beide positiv sind.
+
+en: For a = %g, b = %g your function returns nothing. Every branch needs a return.
+de: Für a = %g, b = %g gibt deine Funktion nichts zurück. Jeder Zweig braucht ein return.
+
+en: Return the number itself, without quotation marks: 2, not '2'.
+de: Gib die Zahl selbst zurück, ohne Anführungszeichen: 2, nicht '2'.
+
+en: You count clockwise. Quadrants are counted anticlockwise: from top right to top left.
+de: Du zählst im Uhrzeigersinn. Quadranten zählt man gegen den Uhrzeigersinn: von rechts oben nach links oben.
+
+en: The four quadrants are right, the axes are not: for a = %g, b = %g the point lies on an axis.
+de: Die vier Quadranten stimmen, die Achsen nicht: Für a = %g, b = %g liegt der Punkt auf einer Achse.
+
+en: Your function is off for a = %g, b = %g. Only the signs count, not the size of the numbers.
+de: Für a = %g, b = %g liegt deine Funktion daneben. Es zählen nur die Vorzeichen, nicht die Größe der Zahlen.
+
+en: Quadrants are numbered from 1 to 4. The 0 stands for a point on an axis.
+de: Quadranten sind von 1 bis 4 nummeriert. Die 0 steht für einen Punkt auf einer Achse.
+
+en: For a = %g, b = %g you return %r. Sketch the point and count anticlockwise from the top right.
+de: Für a = %g, b = %g gibst du %r zurück. Skizziere den Punkt und zähl von rechts oben gegen den Uhrzeigersinn.
+
+en: That is the difference. The first two boxes are for the sum.
+de: Das ist die Differenz. Die ersten zwei Felder sind für die Summe.
+
+en: You added the two parts of one number. Take the real parts of both numbers.
+de: Du hast die zwei Teile einer Zahl addiert. Nimm die Realteile beider Zahlen.
+
+en: You multiplied. For the sum the two real parts are added.
+de: Du hast multipliziert. Für die Summe werden die zwei Realteile addiert.
+
+en: You multiplied. For the sum the two imaginary parts are added.
+de: Du hast multipliziert. Für die Summe werden die zwei Imaginärteile addiert.
+
+en: That is the sum. The last two boxes are for the difference z₁ − z₂.
+de: Das ist die Summe. Die letzten zwei Felder sind für die Differenz z₁ − z₂.
+
+en: You took z₂ − z₁. The first number comes first.
+de: Du hast z₂ − z₁ gerechnet. Die erste Zahl steht vorn.
+
+en: You added the imaginary parts. In the difference they are subtracted too, and minus a negative number is plus.
+de: Du hast die Imaginärteile addiert. In der Differenz werden auch sie abgezogen, und minus eine negative Zahl ist plus.
+
+en: The sum is not right yet: add the real parts and the imaginary parts separately.
+de: Die Summe stimmt noch nicht: Addiere die Realteile und die Imaginärteile getrennt.
+
+en: The sum is right, the difference is not. Subtract part by part and watch the signs.
+de: Die Summe stimmt, die Differenz nicht. Zieh Teil für Teil ab und achte auf die Vorzeichen.
+
+en: difference
+de: Differenz
+
+en: You add the two parts of one number. Real parts belong together, and imaginary parts belong together.
+de: Du addierst die zwei Teile einer Zahl. Realteile gehören zusammen, und Imaginärteile gehören zusammen.
+
+en: The imaginary part of the sum is missing. complex(re, im) takes both parts.
+de: Der Imaginärteil der Summe fehlt. complex(re, im) nimmt beide Teile.
+
+en: The sum is not right for z₁ = %s and z₂ = %s. Add real part to real part and imaginary part to imaginary part.
+de: Die Summe stimmt für z₁ = %s und z₂ = %s nicht. Addiere Realteil zu Realteil und Imaginärteil zu Imaginärteil.
+
+en: Your difference is z₂ − z₁. The first number comes first.
+de: Deine Differenz ist z₂ − z₁. Die erste Zahl steht vorn.
+
+en: In the difference the imaginary parts are subtracted too, not added.
+de: In der Differenz werden auch die Imaginärteile abgezogen, nicht addiert.
+
+en: The sum is right, the difference is not for z₁ = %s and z₂ = %s. Subtract part by part.
+de: Die Summe stimmt, die Differenz für z₁ = %s und z₂ = %s nicht. Zieh Teil für Teil ab.
+
+en: Sign error: the product of the two imaginary parts is subtracted, because i·i = −1.
+de: Vorzeichenfehler: Das Produkt der zwei Imaginärteile wird abgezogen, denn i·i = −1.
+
+en: You multiplied only the real parts. The product of the two imaginary parts belongs into the real part too, because i·i = −1.
+de: Du hast nur die Realteile multipliziert. Auch das Produkt der zwei Imaginärteile gehört in den Realteil, denn i·i = −1.
+
+en: That is the imaginary part. The two boxes are swapped.
+de: Das ist der Imaginärteil. Die zwei Felder sind vertauscht.
+
+en: You multiplied only the imaginary parts. The imaginary part comes from the mixed products: real times imaginary, both ways round.
+de: Du hast nur die Imaginärteile multipliziert. Der Imaginärteil kommt aus den gemischten Produkten: Realteil mal Imaginärteil, in beiden Richtungen.
+
+en: The two mixed products are added. The minus sign belongs into the real part.
+de: Die zwei gemischten Produkte werden addiert. Das Minuszeichen gehört in den Realteil.
+
+en: One mixed product is missing. There are two of them: a₁ with b₂ and a₂ with b₁.
+de: Ein gemischtes Produkt fehlt. Es gibt zwei: a₁ mit b₂ und a₂ mit b₁.
+
+en: That is the real part. The two boxes are swapped.
+de: Das ist der Realteil. Die zwei Felder sind vertauscht.
+
+en: Not yet. Real part: a₁a₂ − b₁b₂. Imaginary part: a₁b₂ + a₂b₁.
+de: Noch nicht. Realteil: a₁a₂ − b₁b₂. Imaginärteil: a₁b₂ + a₂b₁.
+
+en: Return one complex number: complex(re, im).
+de: Gib eine komplexe Zahl zurück: complex(re, im).
+
+en: You multiply part by part. Every part of the first number meets every part of the second: four products.
+de: Du multiplizierst Teil für Teil. Jeder Teil der ersten Zahl trifft auf jeden der zweiten: vier Produkte.
+
+en: Real and imaginary part are swapped. complex(re, im) takes the real part first.
+de: Real- und Imaginärteil sind vertauscht. complex(re, im) nimmt zuerst den Realteil.
+
+en: The real part is right, the imaginary part is not for z₁ = %s and z₂ = %s. Add the two mixed products.
+de: Der Realteil stimmt, der Imaginärteil für z₁ = %s und z₂ = %s nicht. Addiere die zwei gemischten Produkte.
+
+en: The real part is not right for z₁ = %s and z₂ = %s. It is made of a₁a₂ and b₁b₂.
+de: Der Realteil stimmt für z₁ = %s und z₂ = %s nicht. Er besteht aus a₁a₂ und b₁b₂.
+
+en: That is the numerator. Divide it by a₂² + b₂².
+de: Das ist der Zähler. Teile ihn durch a₂² + b₂².
+
+en: You multiplied by z₂ itself. Use its conjugate: the sign of the imaginary part changes.
+de: Du hast mit z₂ selbst multipliziert. Nimm die konjugierte Zahl: Das Vorzeichen des Imaginärteils wechselt.
+
+en: You divided the other way round. It is z₁ / z₂.
+de: Du hast andersherum geteilt. Es heißt z₁ / z₂.
+
+en: You divided real part by real part. A complex division needs the conjugate of the denominator.
+de: Du hast Realteil durch Realteil geteilt. Eine komplexe Division braucht die konjugierte Zahl des Nenners.
+
+en: The sign is wrong. In the numerator the imaginary part is a₂b₁ − a₁b₂.
+de: Das Vorzeichen stimmt nicht. Im Zähler ist der Imaginärteil a₂b₁ − a₁b₂.
+
+en: You divided imaginary part by imaginary part. A complex division needs the conjugate of the denominator.
+de: Du hast Imaginärteil durch Imaginärteil geteilt. Eine komplexe Division braucht die konjugierte Zahl des Nenners.
+
+en: Not yet. Multiply top and bottom by z̄₂. The denominator becomes the real number a₂² + b₂². Then divide both components by it.
+de: Noch nicht. Multipliziere oben und unten mit z̄₂. Der Nenner wird zur reellen Zahl a₂² + b₂². Dann teile beide Teile durch ihn.
+
+en: That is only the numerator. Divide both parts by a₂² + b₂².
+de: Das ist nur der Zähler. Teile beide Teile durch a₂² + b₂².
+
+en: You multiply by z₂ itself. Use its conjugate: the sign of b₂ changes.
+de: Du multiplizierst mit z₂ selbst. Nimm die konjugierte Zahl: Das Vorzeichen von b₂ wechselt.
+
+en: You divide by |z₂|. The denominator is |z₂|² = a₂² + b₂², without a root.
+de: Du teilst durch |z₂|. Der Nenner ist |z₂|² = a₂² + b₂², ohne Wurzel.
+
+en: The quotient is not right for z₁ = %s, z₂ = %s. Test it: your result times z₂ has to give z₁.
+de: Der Quotient stimmt für z₁ = %s, z₂ = %s nicht. Mach die Probe: Dein Ergebnis mal z₂ muss z₁ ergeben.
+
+en: That is |z|². The square root is still missing.
+de: Das ist |z|². Die Wurzel fehlt noch.
+
+en: You added the two parts. The length is the hypotenuse: square both, add, take the root.
+de: Du hast die zwei Teile addiert. Die Länge ist die Hypotenuse: beide quadrieren, addieren, Wurzel ziehen.
+
+en: You subtracted the squares. A negative part squared is positive, so both squares are added.
+de: Du hast die Quadrate voneinander abgezogen. Ein negativer Teil wird quadriert positiv, also werden beide Quadrate addiert.
+
+en: Off by exactly π. The real part is negative, so the plain arctan lands in the wrong half of the plane.
+de: Genau um π daneben. Der Realteil ist negativ, der reine arctan landet deshalb in der falschen Halbebene.
+
+en: That is in degrees. Enter the angle in radians: 180° are π.
+de: Das ist in Grad. Gib den Winkel im Bogenmaß ein: 180° sind π.
+
+en: That is in degrees, and it lies in the wrong half of the plane. Use radians and look at the sign of the real part.
+de: Das ist in Grad und liegt in der falschen Halbebene. Rechne im Bogenmaß und schau auf das Vorzeichen des Realteils.
+
+en: The fraction is upside down: imaginary part over real part. And look at the sign of the real part.
+de: Der Bruch steht auf dem Kopf: Imaginärteil durch Realteil. Und schau auf das Vorzeichen des Realteils.
+
+en: The fraction is upside down. The arctan takes imaginary part over real part.
+de: Der Bruch steht auf dem Kopf. In den arctan gehört Imaginärteil durch Realteil.
+
+en: The modulus is not right: |z| = √(a² + b²).
+de: Der Betrag stimmt nicht: |z| = √(a² + b²).
+
+en: The modulus is right, but the angle is not. Start from arctan(b/a). Then check the sign of Re(z): it decides whether you have to add π.
+de: Der Betrag stimmt, der Winkel aber nicht. Fang mit arctan(b/a) an. Dann prüf das Vorzeichen von Re(z): Es entscheidet, ob du π addieren musst.
+
+en: For a = 0 you divide by zero. np.arctan2(b, a) takes the two parts separately and has no such trouble.
+de: Für a = 0 teilst du durch null. np.arctan2(b, a) nimmt die zwei Teile getrennt und hat das Problem nicht.
+
+en: The two values are in the wrong order: first the modulus, then the angle.
+de: Die zwei Werte stehen in der falschen Reihenfolge: erst der Betrag, dann der Winkel.
+
+en: Your modulus is |z|². The square root is missing.
+de: Dein Betrag ist |z|². Die Wurzel fehlt.
+
+en: You add the two parts. The length is the hypotenuse: square both, add, take the root.
+de: Du addierst die zwei Teile. Die Länge ist die Hypotenuse: beide quadrieren, addieren, Wurzel ziehen.
+
+en: The modulus is not right for z = %s. Think of Pythagoras.
+de: Der Betrag stimmt für z = %s nicht. Denk an Pythagoras.
+
+en: Your angle is in degrees. numpy works in radians, so leave it as it is.
+de: Dein Winkel ist in Grad. numpy rechnet im Bogenmaß, lass ihn also, wie er ist.
+
+en: The two parts are swapped. arctan2 takes the imaginary part first: np.arctan2(b, a).
+de: Die zwei Teile sind vertauscht. arctan2 nimmt zuerst den Imaginärteil: np.arctan2(b, a).
+
+en: The angle is not right for z = %s. Sketch the arrow and estimate the angle from the positive real axis.
+de: Der Winkel stimmt für z = %s nicht. Skizziere den Pfeil und schätze den Winkel ab der positiven reellen Achse.
+
+en: The angle is right but outside [0, 2π). In Python % (2*np.pi) brings it there.
+de: Der Winkel stimmt, liegt aber außerhalb von [0, 2π). In Python bringt ihn % (2*np.pi) dorthin.
+
+en: The length is off. Remember that the moduli <i>multiply</i>, and |z₁| is fixed at 2.
+de: Die Länge stimmt nicht. Denk daran: Die Beträge <i>multiplizieren</i> sich, und |z₁| ist fest 2.
+
+en: The length is right, the direction is not. The angles <i>add</i>, and φ₁ is fixed at 0.60.
+de: Die Länge stimmt, die Richtung nicht. Die Winkel <i>addieren</i> sich, und φ₁ ist fest 0,60.
+
+en: That is the length of the target itself. z₁ already brings the length 2, and the lengths multiply.
+de: Das ist die Länge des Ziels selbst. z₁ bringt schon die Länge 2 mit, und die Längen multiplizieren sich.
+
+en: You subtracted the 2. Lengths multiply, so divide the length of the target by the 2.
+de: Du hast die 2 abgezogen. Längen multiplizieren sich, teile die Länge des Ziels also durch die 2.
+
+en: You multiplied by the 2. The product has to have the length of the target, so divide by it.
+de: Du hast mit der 2 multipliziert. Das Produkt soll die Länge des Ziels haben, also teile durch sie.
+
+en: That is the angle of the target itself. z₁ already brings 0.60, and the angles add.
+de: Das ist der Winkel des Ziels selbst. z₁ bringt schon 0,60 mit, und die Winkel addieren sich.
+
+en: You added the 0.60. It is already there from z₁, so subtract it.
+de: Du hast die 0,60 addiert. Sie ist durch z₁ schon da, zieh sie also ab.
+
+en: Your number does not move. Multiply it by e^(iφ), in Python np.exp(1j*phi).
+de: Deine Zahl bewegt sich nicht. Multipliziere sie mit e^(iφ), in Python np.exp(1j*phi).
+
+en: That is only the turning factor e^(iφ). Multiply z by it.
+de: Das ist nur der Drehfaktor e^(iφ). Multipliziere z damit.
+
+en: You convert phi from degrees. It already comes in radians.
+de: Du rechnest phi aus Grad um. Es kommt schon im Bogenmaß.
+
+en: You add the turning factor. To turn a number, multiply.
+de: Du addierst den Drehfaktor. Zum Drehen einer Zahl wird multipliziert.
+
+en: The length is right, the angle is not for z = %s and φ = %.3f rad. Multiply z by e^(iφ).
+de: Die Länge stimmt, der Winkel für z = %s und φ = %.3f rad nicht. Multipliziere z mit e^(iφ).
+
+en: Two numbers, two separate questions. Take them one after the other. Multiplying <i>multiplies the lengths</i> and <i>adds the angles</i>. So the length of the product depends only on |z₂|, and its direction only on φ₂. Find the length first, then the angle.
+de: Zwei Zahlen, zwei getrennte Fragen. Nimm sie nacheinander. Multiplizieren <i>multipliziert die Längen</i> und <i>addiert die Winkel</i>. Die Länge des Produkts hängt also nur von |z₂| ab, seine Richtung nur von φ₂. Such zuerst die Länge, dann den Winkel.
+
+en: Start with the length. The product is 2·|z₂| long, because |z₁| is 2. The exercise names the target's length: divide it by 2, that is |z₂|. Then the angle. The product points at 0.60 + φ₂. The exercise names the target's angle too: subtract 0.60, that is φ₂.
+de: Fang mit der Länge an. Das Produkt ist 2·|z₂| lang, weil |z₁| gleich 2 ist. Die Länge des Ziels steht in der Aufgabe: Teile sie durch 2, das ist |z₂|. Dann der Winkel. Das Produkt zeigt auf 0,60 + φ₂. Auch der Winkel des Ziels steht in der Aufgabe: Zieh 0,60 ab, das ist φ₂.
+
+en: . The orange circle is the target. It lies at the <b>length %.2f</b> and the <b>angle %.2f rad</b>. Which <b>|z₂|</b> and which <b>φ₂</b> bring the green product arrow there? The figure shows the start with |z₂| = 1 and φ₂ = 0. Two decimals are enough. The rule leads you straight there: the moduli multiply, the angles add.</div>
+de: . Der orange Kreis ist das Ziel. Er liegt bei der <b>Länge %.2f</b> und dem <b>Winkel %.2f rad</b>. Welches <b>|z₂|</b> und welches <b>φ₂</b> bringen den grünen Produktpfeil dorthin? Die Abbildung zeigt den Anfang mit |z₂| = 1 und φ₂ = 0. Zwei Nachkommastellen reichen. Die Regel führt dich direkt hin: Die Beträge multiplizieren sich, die Winkel addieren sich.</div>
+
+# solutions of the coding exercises (T, 28.12.2026): only the comments differ, tests/regress/german_solutions.py
+
+en: import numpy as np\n\ndef roots_of(q):\n    r = np.sqrt(q)          # real square root of q\n    return (1j*r, -1j*r)    # ± i·sqrt(q)\n
+de: import numpy as np\n\ndef roots_of(q):\n    r = np.sqrt(q)          # reelle Wurzel aus q\n    return (1j*r, -1j*r)    # ± i·sqrt(q)\n
+
+en: def mul(a1, b1, a2, b2):\n    re = a1*a2 - b1*b2      # i² = −1 produces this minus\n    im = a1*b2 + a2*b1\n    return complex(re, im)\n
+de: def mul(a1, b1, a2, b2):\n    re = a1*a2 - b1*b2      # das Minus kommt von i² = −1\n    im = a1*b2 + a2*b1\n    return complex(re, im)\n
+
+en: def divide(a1, b1, a2, b2):\n    n = a2**2 + b2**2            # = |z2|**2, real\n    if n == 0:\n        raise ZeroDivisionError('z2 is zero')\n    re = a1*a2 + b1*b2             # numerator of z1 * conj(z2)\n    im = a2*b1 - a1*b2\n    return complex(re/n, im/n)\n
+de: def divide(a1, b1, a2, b2):\n    n = a2**2 + b2**2            # = |z2|**2, reell\n    if n == 0:\n        raise ZeroDivisionError('z2 is zero')\n    re = a1*a2 + b1*b2             # Zähler von z1 * conj(z2)\n    im = a2*b1 - a1*b2\n    return complex(re/n, im/n)\n
+
+en: import numpy as np\n\ndef to_polar(a, b):\n    r = np.hypot(a, b)                  # = sqrt(a**2 + b**2)\n    phi = np.arctan2(b, a) % (2*np.pi)  # arctan2 picks the right quadrant\n    return (r, phi)\n
+de: import numpy as np\n\ndef to_polar(a, b):\n    r = np.hypot(a, b)                  # = sqrt(a**2 + b**2)\n    phi = np.arctan2(b, a) % (2*np.pi)  # arctan2 trifft den richtigen Quadranten\n    return (r, phi)\n
+
+# c08.py (n2, 28.12.2026): Membranimpedanz
+en: The real part is not right. Multiply numerator and denominator by 1 − i.
+de: Der Realteil stimmt nicht. Erweitere Zähler und Nenner mit 1 − i.
+
+en: The real part is right, the imaginary part is not. Check its size and its sign.
+de: Der Realteil stimmt, der Imaginärteil nicht. Prüfe seine Größe und sein Vorzeichen.
+
+en: Z is right, the angle is not. In which quadrant does Z lie?
+de: Z stimmt, der Winkel nicht. In welchem Quadranten liegt Z?
+
+en: Correct. At the corner frequency the voltage lags behind the current by 45°.
+de: Richtig. Bei der Grenzfrequenz läuft die Spannung dem Strom um 45° nach.
+
+en: That is R itself. Dividing by 1 + i changes the real part too: multiply numerator and denominator by 1 − i.
+de: Das ist R selbst. Das Teilen durch 1 + i ändert auch den Realteil: Erweitere Zähler und Nenner mit 1 − i.
+
+en: That is the modulus |Z|. The question here is the real part.
+de: Das ist der Betrag |Z|. Gefragt ist hier der Realteil.
+
+en: You multiplied by 2. (1 + i)(1 − i) = 2 is in the denominator.
+de: Du hast mit 2 multipliziert. (1 + i)(1 − i) = 2 steht im Nenner.
+
+en: The sign is wrong. You multiply by the conjugate 1 − i, so the imaginary part becomes negative.
+de: Das Vorzeichen ist falsch. Du erweiterst mit der konjugierten Zahl 1 − i, deshalb wird der Imaginärteil negativ.
+
+en: The 2 is missing. (1 + i)(1 − i) = 2 divides both parts.
+de: Die 2 fehlt. (1 + i)(1 − i) = 2 teilt beide Teile.
+
+en: The 2 in the denominator is missing, and the sign is wrong: the conjugate is 1 − i.
+de: Die 2 im Nenner fehlt, und das Vorzeichen ist falsch: Die konjugierte Zahl ist 1 − i.
+
+en: The size is right, the sign is not. Z lies below the real axis.
+de: Die Größe stimmt, das Vorzeichen nicht. Z liegt unter der reellen Achse.
+
+en: That is in radians. Here the angle is given in degrees: π are 180°.
+de: Das ist im Bogenmaß. Hier wird der Winkel in Grad angegeben: π sind 180°.
+
+en: The real part of Z is positive. No π is added here.
+de: Der Realteil von Z ist positiv. Hier wird kein π addiert.
+
+en: This is a division as in chapter 5. The denominator is 1 + i, so its conjugate is 1 − i. Multiply numerator and denominator by it: the denominator becomes a real number.
+de: Das ist eine Division wie in Kapitel 5. Der Nenner ist 1 + i, seine konjugierte Zahl also 1 − i. Erweitere Zähler und Nenner damit: Der Nenner wird eine reelle Zahl.
+
+en: The numerator becomes %d·(1 − i), the denominator (1 + i)(1 − i) = 1 + 1 = 2. Divide both parts by it. For the angle, compare the two parts: they have the same size, the real part is positive and the imaginary part is negative.
+de: Der Zähler wird %d·(1 − i), der Nenner (1 + i)(1 − i) = 1 + 1 = 2. Teile beide Teile dadurch. Für den Winkel vergleichst du die beiden Teile: Sie sind gleich groß, der Realteil ist positiv und der Imaginärteil negativ.
+
+en: import numpy as np\n\ndef impedance(f, R, C):\n    # f in Hz, R in ohm*cm**2,\n    # C in F/cm**2\n    ...\n
+de: import numpy as np\n\ndef impedance(f, R, C):\n    # f in Hz, R in Ohm*cm**2,\n    # C in F/cm**2\n    ...\n
+
+en: Write a function <code>impedance(f, R, C)</code> that returns the impedance of a resistor and a capacitor in parallel as one complex number. f is the frequency in Hz, not the angular frequency. Example: <code>impedance(0, 500, 1e-6)</code> → <code>(500+0j)</code>.
+de: Schreib eine Funktion <code>impedance(f, R, C)</code>, die die Impedanz eines Widerstands und eines Kondensators in Parallelschaltung als eine komplexe Zahl zurückgibt. f ist die Frequenz in Hz, nicht die Kreisfrequenz. Beispiel: <code>impedance(0, 500, 1e-6)</code> → <code>(500+0j)</code>.
+
+en: Define a function called impedance(f, R, C).
+de: Definiere eine Funktion namens impedance(f, R, C).
+
+en: impedance raised %r.
+de: impedance hat %r ausgelöst.
+
+en: You use f as the angular frequency. The formula needs ω = 2πf.
+de: Du setzt f als Kreisfrequenz ein. Die Formel braucht ω = 2πf.
+
+en: The size is right, the sign of the imaginary part is not. The denominator is 1 + iωRC.
+de: Die Größe stimmt, das Vorzeichen des Imaginärteils nicht. Der Nenner ist 1 + iωRC.
+
+en: That is only the modulus |Z|. Return the complex number itself.
+de: Das ist nur der Betrag |Z|. Gib die komplexe Zahl selbst zurück.
+
+en: That is 1/Z. Form the reciprocal.
+de: Das ist 1/Z. Bilde den Kehrwert.
+
+en: You connected R and C in series. In a parallel circuit the reciprocals add.
+de: Du hast R und C in Reihe geschaltet. In der Parallelschaltung addieren sich die Kehrwerte.
+
+en: The i is missing in the denominator.
+de: Im Nenner fehlt das i.
+
+en: Not yet for f = %g Hz, R = %g and C = %g. Work out ω first, then the denominator 1 + iωRC.
+de: Noch nicht für f = %g Hz, R = %g und C = %g. Berechne zuerst ω, dann den Nenner 1 + iωRC.
+
+en: For f = 0 the result has to be R.
+de: Für f = 0 muss das Ergebnis R sein.
+
+en: For f = 0 you divide by zero. Use the form R / (1 + iωRC).
+de: Für f = 0 teilst du durch null. Nimm die Form R / (1 + iωRC).
+
+en: Correct: one complex number for each frequency, and at f = 0 only R remains.
+de: Richtig: eine komplexe Zahl für jede Frequenz, und bei f = 0 bleibt nur R übrig.

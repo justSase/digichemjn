@@ -113,8 +113,16 @@ def apply(src, table, fn="_nbL"):
     """`src` with every literal the table knows wrapped in fn(english, german).
     Returns (new_src, used_keys)."""
     used, pieces, last = set(), [], 0
-    for s0, e0, v in groups(src):
-        if v in table:
+    # A word used as a NAME is no text: g.get("absorbance"), PAL["sum"], and the key {"sum": …} of a dict that is looked up
+    # like that. Translated, the German run would look for g.get("Absorbanz") or PAL["Summe"] and break.
+    found = [x for x in groups(src) if x[2] in table]
+    def lookup(s0, e0):
+        before, after = src[:s0].rstrip(), src[e0:].lstrip()
+        return before.endswith(".get(") or (after.startswith("]") and bool(re.search(r"[\w\])]\[$", before)))
+    names = {v for s0, e0, v in found if lookup(s0, e0)}
+    for s0, e0, v in found:
+        key = v in names and src[e0:].lstrip().startswith(":") and src[:s0].rstrip()[-1:] in ("{", ",")
+        if not lookup(s0, e0) and not key:
             used.add(v)
             pieces.append(src[last:s0])
             pieces.append("%s(%s, %r)" % (fn, src[s0:e0], table[v]))

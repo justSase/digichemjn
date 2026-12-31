@@ -6,9 +6,9 @@ Zählt im Bau die Spuren der Stile (Skins). Ohne Browser, ohne Kernel.
       (die vier letzten waren Ersatz für verlorene D3-Quellen); jede Marke /*@include …*/ hat ihre Datei (assemble.py baut)
   K2  Quellen (toolkit/**, <notebook>/chapters/**, Bauskripte): 0 Treffer für nbskin, skin-controls, data-nbrw-skin,
       __nbApplySkin, 07-skins, 09-skin — Kommentare eingeschlossen (keine toten Verweise)
-  K3  Gebaute Vorlage (assemble.template(), mit Lab-Stylesheet) und das Lab-Stylesheet selbst (inject_style): 0 Treffer
+  K3  Gebaute Vorlage (assemble.template()): 0 Treffer; das Lab-Stylesheet (inject_style) ist weg (Lab-Dokument entfällt, Sase 24.12.)
   K4  Gebaute Notebooks (<notebook>/*.ipynb: Paketzelle entpackt) und dist/ (Hülle, Inhalt): 0 Treffer
-  K5  Lab-Bau (--lab, DIGICHEM_LAB=1): jede .ipynb, Ladung und Paket entpackt: 0 Treffer; der Stil heißt .nbstil, hell an body, dunkel an body.nbdark
+  K5  Bau mit Ladung (--lab, DIGICHEM_LAB=1): jede .ipynb, Ladung und Paket entpackt: 0 Treffer
 Gegenprobe: v1.89 (Hülle 2026-11-28a, mit den Ersatzdateien) ist rot in K1–K5. exit 0 = KEIN SKIN MEHR."""
 import sys, os, re, glob, json
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +20,8 @@ LAB = opt("--lab")
 TK = os.path.join(ROOT, "toolkit")
 MUSTER = re.compile(r"nbskin|skin-controls|data-nbrw-skin|__nbApplySkin|07-skins|09-skin")
 ALT = ("07-skins.css", "09-skin-controls.css", "00-digi.css", "07-grund.css", "09-controls.css", "16-digi.css")
-NBS = ("start", "complex", "sets", "ml", "modeling", "vorlage")
+NBS = ("notebooks/start-here", "notebooks/complex-numbers", "notebooks/sets", "notebooks/ml-llm-ai", "notebooks/intro-modeling",
+       "notebooks/vorlage")
 erg = []
 def zeile(k, ok, text):
     erg.append(ok); print("  %s  %s  %s" % (k, "OK  " if ok else "ROT ", text), flush=True)
@@ -42,9 +43,9 @@ zeile("K1", not da and bau is None, "alte Stil-Dateien im Toolkit: %s; assemble.
 
 # K2
 quellen = []
-for pat in ("toolkit/**/*", "*/chapters/**/*", "*/build_*.py", "build_all.sh"):
+for pat in ("toolkit/**/*", "notebooks/*/chapters/**/*", "notebooks/*/notebook.toml", "build_all.sh"):
     quellen += [f for f in glob.glob(os.path.join(ROOT, pat), recursive=True)
-                if os.path.isfile(f) and re.search(r"\.(py|css|js|txt|html|in|sh|json)$", f) and "__pycache__" not in f]
+                if os.path.isfile(f) and re.search(r"\.(py|css|js|txt|html|in|sh|json|toml)$", f) and "__pycache__" not in f]
 hits = []
 for f in sorted(set(quellen)):
     t = open(f, encoding="utf-8", errors="replace").read()
@@ -57,7 +58,7 @@ lab_css = ""
 m = re.search(r'css = """\n(<style.*?</style>)""" % DESIGN', tpl, re.S)
 if m: lab_css = m.group(1)
 t3 = treffer(tpl)
-zeile("K3", bool(tpl) and not t3 and bool(lab_css) and not treffer(lab_css),
+zeile("K3", bool(tpl) and not t3 and not lab_css and "def inject_style" not in tpl,
       "Vorlage %d Zeichen, Lab-Stylesheet %d Zeichen, Treffer %d%s" % (len(tpl), len(lab_css), len(t3), (": …%s…" % zeig(tpl, t3[0])) if t3 else ""))
 
 # K4
@@ -89,10 +90,8 @@ if LAB:
         t += "\n".join(zlib.decompress(base64.b64decode(z)).decode("utf-8", "replace")
                        for z in re.findall(r'b64decode\("([A-Za-z0-9+/=]{200,})"\)', t))
         if treffer(t): h5.append("%s (%d×)" % (os.path.relpath(f, LAB), len(treffer(t))))
-        stil += ("nbstil" in t and "body.nbdark{--grund:#101318" in t and "--nbs-surf:var(--flaeche)" in t)
-    zeile("K5", bool(labs) and not h5 and stil == len(labs),
-          "%d Lab-Notebooks, mit Stil .nbstil + Tokens hell/dunkel: %d, Treffer in %d%s"
-          % (len(labs), stil, len(h5), (": " + ", ".join(h5[:6])) if h5 else ""))
+    zeile("K5", bool(labs) and not h5,
+          "%d Notebooks mit Ladung, Treffer in %d%s" % (len(labs), len(h5), (": " + ", ".join(h5[:6])) if h5 else ""))
 ok = all(erg)
 print("KEIN SKIN MEHR:", "OK" if ok else "ROT (%d von %d)" % (erg.count(False), len(erg)))
 sys.exit(0 if ok else 1)

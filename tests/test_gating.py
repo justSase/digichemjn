@@ -20,6 +20,58 @@ if not [k for k in T["order"] if k not in T["noanswer"]]:
     print("no written exercise (%d coding-only): %d locks, %d closed" % (len(T["order"]), len(L), len(_bad)))
     print("GATING OK (no written exercise: every chapter open)" if not L else "GATING FAILED: locks without written exercises")
     sys.exit(1 if L else 0)
+# T (29.12.2026): coding exercises WITHOUT a written one beside them (ML t1 … t6, "noanswer"), plus a written exercise in
+# another chapter (ML t7). The chain below starts at a written t1 and stopped here with KeyError 't1' (T["pacc"] holds t7
+# only). The introduction is a tour (set_metadata(tour=True)) and has no t1 at all. The rule for both: nothing waits for
+# anything, whatever the reader does, and every route still counts. Which notebooks these are is read from what they
+# declare, never from the missing locks: another notebook that lost its locks must stay red in the chain below.
+_alone = [k for k in T["order"] if T["has_code"].get(k)]
+if _alone and (T["order"][0] in T["noanswer"] or G["META"].get("tour")):
+    fails, _written = [], [k for k in T["order"] if k not in T["noanswer"]]
+    def _shut(): return [k for k, e in L.items() if not e.get("open", True)] + [k for k in T["order"] if G["_is_locked"](k)]
+    def _want(tag, green, purple):
+        d, t, c, ct = G["_prog_counts"]()
+        print("%-34s green %d/%d  purple %d/%d  shut %s" % (tag, d, t, c, ct, _shut()))
+        if (d, t, c, ct) != (green, len(_written), purple, len(_alone)):
+            fails.append("%s: counts %s, want %s" % (tag, (d, t, c, ct), (green, len(_written), purple, len(_alone))))
+        if _shut(): fails.append("%s: shut %s — nothing may wait here" % (tag, _shut()))
+    def _all(w):
+        yield w
+        for c in getattr(w, "children", ()) or (): yield from _all(c)
+    def _skips(w): return [x for x in _all(w) if "nbskipnow" in getattr(x, "_dom_classes", ())]
+    if L or any(T["cguard"].get(k) for k in _alone): fails.append("locks registered: %s, guards %s" % (list(L), T["cguard"]))
+    _want("start", 0, 0)
+    for k in _alone:                                     # each fold opens by itself, on a fresh state
+        G["reset_progress"](); T["cacc"][k].selected_index = 0
+        if T["cacc"][k].selected_index != 0: fails.append("coding %s does not unfold on a fresh state" % k)
+        T["cacc"][k].selected_index = None
+        if len(_skips(T["cacc"][k])) != 1: fails.append("coding %s: %d 'Skip for now', want 1" % (k, len(_skips(T["cacc"][k]))))
+    for k in _written:
+        if len(_skips(T["pacc"][k])) != 1: fails.append("exercise %s: %d 'Skip for now', want 1" % (k, len(_skips(T["pacc"][k]))))
+    G["reset_progress"](); a, b, c = (_alone + [None, None])[:3]; n, _q = 1, G["_GOTO"]["seq"]; _drawn = [(a, "done")]
+    G["task_code_solved"](a); _want("coding %s solved" % a, 0, 1)
+    if T["code"][a] != "done" or T["state"][a] != "open": fails.append("coding %s solved: %s/%s" % (a, T["code"][a], T["state"][a]))
+    if G["_GOTO"]["seq"] != _q + 1 or G["_GOTO"]["key"] != a: fails.append("coding %s solved did not move on: %s" % (a, G["_GOTO"]))
+    if b:
+        [w for w in _all(_skips(T["cacc"][b])[0]) if hasattr(w, "click")][0].click(); _want("coding %s skipped (button)" % b, 0, 1)
+        if T["code"][b] != "skip": fails.append("the skip button of coding %s set %s" % (b, T["code"][b]))
+        _drawn.append((b, "skip"))
+    if c:
+        _q = G["_GOTO"]["seq"]; G["task_wrong"](c, "code"); _want("coding %s wrong" % c, 0, 1)
+        if T["code"][c] != "fail" or G["_GOTO"]["seq"] != _q: fails.append("coding %s wrong: %s, moved %d" % (c, T["code"][c], G["_GOTO"]["seq"] - _q))
+        G["task_code_solved"](c); n = 2; _want("coding %s right after that" % c, 0, 2)
+        _drawn.append((c, "done"))
+    for i, k in enumerate(_written):
+        G["task_wrong"](k); _want("exercise %s wrong" % k, i, n)
+        G["task_solved"](k); _want("exercise %s solved" % k, i + 1, n)
+    _h = G["_prog_html"]()
+    for k, st in _drawn:
+        if not re.search(r'nbmap-node codetask[^>]*data-task="%s"[^>]*data-cstate="%s"|nbmap-node codetask[^>]*data-cstate="%s"[^>]*data-task="%s"' % (k, st, st, k), _h):
+            fails.append("the rail does not draw coding %s as %s" % (k, st))
+    _code = G["progress_code"](); G["reset_progress"](); _want("reset", 0, 0)
+    G["apply_progress_code"](_code); _want("progress code read back", len(_written), n)
+    print("GATING OK (no chain declared: nothing waits, every route counts)" if not fails else "FAILURES:\n- " + "\n- ".join(fails))
+    sys.exit(1 if fails else 0)
 # E28 (2026-10-12) — the late block below used Complex's t5/t6/t7 by name; the
 # template has five exercises: there it is the last two (no third one to stay locked)
 L5, L6, L7 = ("t5", "t6", "t7") if len(T["order"]) >= 7 else (T["order"][-2], T["order"][-1], None)

@@ -18,7 +18,7 @@ def row(n, ok, det):
     if not ok: fails.append(n)
 src = open(os.path.join(ROOT, 'toolkit', 'chapter_template.py'), encoding='utf-8').read()
 meta_ok = '"licence": "CC BY-SA 4.0"' in src and '"licence_url": "%s"' % URL in src
-nbs = sorted(glob.glob(os.path.join(ROOT, '*', '*_v*.ipynb')))
+nbs = sorted(glob.glob(os.path.join(ROOT, 'notebooks', '*', '*_v*.ipynb')))
 bad = []
 for f in nbs:
     m = json.load(open(f, encoding='utf-8'))['metadata'].get('license') or {}
@@ -41,7 +41,7 @@ with sync_playwright() as P:
     for nb in sorted(x for x in os.listdir(os.path.join(DIST, 'inhalt')) if os.path.isdir(os.path.join(DIST, 'inhalt', x))):
         v = json.load(open(os.path.join(DIST, 'inhalt', nb, 'aktuell.json')))['v']
         for lang in ('de', 'en'):
-            pg = b.new_page(); pg.goto('http://127.0.0.1:%d/huelle/%s/lesen.html?nb=%s&v=%s&lang=%s' % (PA, TV, nb, v, lang))
+            pg = b.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.goto('http://127.0.0.1:%d/huelle/%s/lesen.html?nb=%s&v=%s&lang=%s' % (PA, TV, nb, v, lang))
             pg.wait_for_selector('.l-app[data-bereit]', state='attached', timeout=60000); pg.wait_for_timeout(500)
             pg.evaluate("() => __nbReader.geh('quellen')"); pg.wait_for_timeout(300)
             erg['%s/%s' % (nb, lang)] = pg.evaluate("""(u) => { const S = document.querySelector('section.l-seite[data-seite=quellen]');

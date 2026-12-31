@@ -1,5 +1,5 @@
 """E40 P2 (2026-10-27, Python) — IM LESER STEHT, WAS IM LESER GEHT: Code-Aufgaben ohne Kernel-Anleitung.
-    python3 tests/regress/py_e40_p2.py [--dist dist] [--nb vorlage] [--ipynb <Download.ipynb>] [--no-lab] [--shot bild.png]
+    python3 tests/regress/py_e40_p2.py [--dist dist] [--nb sets] [--ipynb <Download.ipynb>] [--no-lab] [--shot bild.png]
 
 Auftrag E40 P2: Im Leser stand die Kernel-Anleitung („Copy into a new cell … pruefe() checks it in the kernel“). Im Leser gilt:
 „▶ Im Fenster ausführen prüft deine Lösung und zählt im Fortschritt.“ Die Kernel-Anleitung nur als Rückfall, wenn Python im
@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 a = sys.argv[1:]
 DIST = os.path.abspath(a[a.index("--dist") + 1] if "--dist" in a else os.path.join(HERE, "..", "..", "dist"))
-NB = a[a.index("--nb") + 1] if "--nb" in a else "vorlage"
+NB = a[a.index("--nb") + 1] if "--nb" in a else "sets"      # n2 (27.12.2026): vorher vorlage; ihr Satz nennt seit 1.94 keinen Fortschritt
 IPYNB = a[a.index("--ipynb") + 1] if "--ipynb" in a else next((x for x in a if x.endswith(".ipynb")), None)
 IPYNB = os.path.abspath(IPYNB) if IPYNB else None
 SHOT = a[a.index("--shot") + 1] if "--shot" in a else None
@@ -98,13 +98,14 @@ def check_reader(fr, lang, where, line_word):
 def fallback(fr, lang, where):
     fr.click(".nbrw-copy[data-task=t1] .nbrw-run")
     t = None
-    for _ in range(60):
+    t0 = time.time()      # the reader tries three times more (after 2, 5 and 12 s, reader_python_loading.py), then it says so; 28.12.2026: 15 s were too short
+    for _ in range(300):
         time.sleep(0.25)
         t = fr.evaluate(FB) or ""
         if "pruefe(" in t:
             break
     ok = "pruefe(\"t1\"" in t and FALL[lang] in t
-    row("%s %s Rückfall" % (where, lang), ok, "Pyodide gesperrt → %r" % (t or "—")[:150])
+    row("%s %s Rückfall" % (where, lang), ok, "Pyodide gesperrt, nach %.0f s → %r" % (time.time() - t0, (t or "—")[:150]))
 
 
 def w2_w3(v):

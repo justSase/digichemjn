@@ -1,0 +1,10 @@
+# The notebook's build settings (toolkit/build/notebook.py). Chapter files are looked up in
+# chapters/ first, then in toolkit/chapters/ (parts shared by several notebooks). Not set here:
+# foundational, appendix, progress and setup take the builder's defaults (see Notebook).
+id = "vorlage"
+file = "Vorlage"  # <file>_v<NB_VERSION>.ipynb
+title = "Notebook title"
+series = "Series &mdash; Section (placeholder)"
+lead = "One sentence on what this is about (placeholder)"
+address = "Sie"  # German form of address in the start line: "Sie" or "du"
+content = ["k01.py", "k02.py", "k03.py", "k04.py", "k05.py"]

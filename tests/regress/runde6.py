@@ -59,7 +59,7 @@ err = []
 # P1 — ohne Browser
 if 'P' in NUR:
     gross = {}
-    for f in glob.glob(os.path.join(ROOT, '*', '*.ipynb')):
+    for f in glob.glob(os.path.join(ROOT, 'notebooks', '*', '*.ipynb')):
         gross[os.path.basename(f)] = os.path.getsize(f)
     zu = {k: v for k, v in gross.items() if v > 780000}
     from fontTools.ttLib import TTFont
@@ -82,7 +82,7 @@ with sync_playwright() as P:
                        ('handy', dict(P.devices['iPhone 13']))):
             s = {'getrennt': 0, 'abgeschnitten': 0, 'seiten': 0}
             for nb in NBS:
-                c = br.new_context(color_scheme='light', **kw); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)[:160]))
+                c = br.new_context(color_scheme='light', **kw); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on('pageerror', lambda e: err.append(str(e)[:160]))
                 pg.goto(B + pfad(nb)); pg.wait_for_selector('.l-app[data-bereit]', state='attached', timeout=60000); pg.wait_for_timeout(700)
                 for se in pg.evaluate("() => [...document.querySelectorAll('section.l-seite')].map(s => s.getAttribute('data-seite'))"):
                     pg.evaluate('(s) => __nbReader.geh(s)', se); pg.wait_for_timeout(200)
@@ -101,7 +101,7 @@ with sync_playwright() as P:
         ok = all(v['getrennt'] == 0 and v['abgeschnitten'] == 0 for v in summe.values())
         row('T1', ok, '%s; Beispiele %s' % (json.dumps(summe), beisp[:4]))
     def rahmen(seite, vp):
-        c = br.new_context(viewport=vp); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)[:160]))
+        c = br.new_context(viewport=vp); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on('pageerror', lambda e: err.append(str(e)[:160]))
         pg.goto(B + '/' + seite); f = None
         for _ in range(150):
             f = pg.frames[1] if len(pg.frames) > 1 else None

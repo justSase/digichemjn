@@ -1,0 +1,14 @@
+# Die Karten der Vorschau auf Deutsch. n2 (27.12.2026): die kurzen Kapitel der Führung.
+sub_what_you_will_be_able_to_do: Die Lernziele dieses Notebooks in einer Tabelle.
+ch1: Was die Absorbanz ist und wovon sie abhängt, mit der Formel von Lambert und Beer.
+ch2: Eine Küvette, ein Lichtstrahl und ein Regler für die Konzentration.
+fig2: Links das Licht durch die Küvette, rechts die Absorbanz über der Konzentration.
+ch3: Du berechnest die Absorbanz aus drei Werten.
+t3: Du multiplizierst drei Werte und prüfst deine Antwort.
+ch4: Du bestimmst aus einer gemessenen Absorbanz die Konzentration.
+t4: Du stellst die Formel um. Zwei Hinweise und die Lösung helfen dir.
+ch5: Du schreibst die Formel als kurze Python-Funktion.
+t5: Du entscheidest, was mit der Absorbanz passiert, wenn du zwei Werte verdoppelst.
+code_t5: Du schreibst eine Funktion, die die Absorbanz zurückgibt.
+sub_conclusion: Die Kapitel in wenigen Sätzen, mit Glossar.
+sub_references_and_licence: Die Quelle der Formel und die Lizenz dieses Notebooks.

@@ -24,7 +24,8 @@ if len(sys.argv) > 2:                                  # child: one mode
     with contextlib.redirect_stdout(io.StringIO()):
         exec(compile(src, "m", "exec"), g)
     print(json.dumps({"mode": g["MODE"]["value"], "tasks": g["_TASKS"]["order"],
-                      "locks": len(g["_LOCKS"]), "code": sorted(g["_TASKS"]["has_code"]),
+                      "locks": len(g["_LOCKS"]), "nocode": [k for k in g["_TASKS"]["order"] if k not in g["_TASKS"]["has_code"]],
+                      "chain": not (g["META"].get("tour") or g["_TASKS"]["order"] and g["_TASKS"]["order"][0] in g["_TASKS"]["noanswer"]), "code": sorted(g["_TASKS"]["has_code"]),
                       "kinds": [r[0] for r in g["card_timeline"]()],
                       "rows": [list(r[:3]) for r in g["card_timeline"]()],
                       "chapters": [r[1] for r in g["card_timeline"]() if r[0] == "chapter"],
@@ -55,8 +56,10 @@ need(p["kinds"].count("figure") == b["kinds"].count("figure"), "plain: figures l
 need(("Text und Abbildungen" if __import__("os").environ.get("DIGICHEM_LANG") == "de"
       else "text and figures") in p["time"], "plain: time line %r" % p["time"])
 need("coding" not in R["calc"]["kinds"], "calc: coding marks")
-need("task" not in R["code"]["kinds"], "code: written exercise marks")
-need(b["kinds"].count("task") >= 1 and b["kinds"].count("coding") >= 1 and b["locks"] > 0, "both: lost its exercises")
+# T (29.12.2026): a written exercise that has no coding beside it stays in "code" (ML t7, the introduction t3 and t4);
+# locks belong to the chain t1, t2, … — the introduction (a tour) and ML (coding on its own) declare none, see test_gating
+need(R["code"]["kinds"].count("task") == len(b["nocode"]), "code: %d written exercise marks, want %d" % (R["code"]["kinds"].count("task"), len(b["nocode"])))
+need(b["kinds"].count("task") >= 1 and b["kinds"].count("coding") >= 1 and (b["locks"] > 0) == b["chain"], "both: lost its exercises")
 for m in R:
     print("%-5s exercises %2d · locks %2d · coding %2d · marks %2d · %s"
           % (m, len(R[m]["tasks"]), R[m]["locks"], len(R[m]["code"]), len(R[m]["kinds"]), R[m]["time"]))

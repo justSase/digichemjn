@@ -50,8 +50,12 @@ if z1 and z1["knopf"] is not None:
 st = G["_TASKS"]["state"].get(k)
 row("L2", bool(z1) and z1["knopf"] is not None and st == "skip", (z1 and bool(z1["knopf"]), st))
 G2 = lauf(); z2 = zeile(G2, k)
-row("L3", bool(z2) and z2["knopf"] is not None, ("Datei", os.listdir(os.path.join(HEIM, ".digichemjn")) if os.path.isdir(os.path.join(HEIM, ".digichemjn")) else None))
+# T (29.12.2026): a notebook without tracked progress (template, introduction) keeps nothing, so the hints start afresh
+_kept = G2["META"].get("fortschritt") is not False
+row("L3", bool(z2) and (z2["knopf"] is not None) == _kept,  ("Datei", os.listdir(os.path.join(HEIM, ".digichemjn")) if os.path.isdir(os.path.join(HEIM, ".digichemjn")) else None))
 k2 = ks[1] if len(ks) > 1 else None
+if k2 is None:      # one written exercise only (ML): L4 on a fresh state of the same one
+    __import__("shutil").rmtree(os.path.join(HEIM, ".digichemjn"), ignore_errors=True); G2, k2 = lauf(), k
 z3a = zeile(G2, k2); G2["task_solved"](k2); z3 = zeile(G2, k2)
 row("L4", bool(z3a) and z3a["knopf"] is None and z3["knopf"] is not None, (k2, bool(z3a and z3a["knopf"]), bool(z3["knopf"])))
 w = G2["_loesung_zeile"]("ohne-hinweise", lambda: "x = 1"); z5 = zeile(G2, "ohne-hinweise")

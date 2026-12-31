@@ -27,7 +27,7 @@ ST = """() => { const ts = __nbReader.tasks(); const keys = Object.keys(localSto
           entwurf: Object.keys(localStorage).filter(k => k.startsWith('digichemjn.' + __nbReader.id + '.reader.src.')).length}; }"""
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b = p.chromium.launch(); c = b.new_context(viewport={"width": 1366, "height": 900}); pg = c.new_page()
+    b = p.chromium.launch(); c = b.new_context(viewport={"width": 1366, "height": 900}); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}")
     def auf(nb):
         pg.goto("http://127.0.0.1:%d/huelle/%s/lesen.html?nb=%s&lang=de" % (PORT, TK, nb))
         pg.wait_for_selector(".l-app[data-bereit]", state="attached", timeout=30000); pg.wait_for_timeout(500)

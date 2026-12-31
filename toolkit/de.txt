@@ -333,6 +333,12 @@ de: ≈ %d min · %d Aufgabe
 en: ≈ %d min · %d exercises
 de: ≈ %d min · %d Aufgaben
 
+en: ⎵· 1 coding
+de: ⎵· 1 Programmieraufgabe
+
+en: ⎵· 1 coding (+%d min)
+de: ⎵· 1 Programmieraufgabe (+%d min)
+
 en: ⎵· %d coding
 de: ⎵· %d Programmieraufgaben
 

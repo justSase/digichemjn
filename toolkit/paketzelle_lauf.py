@@ -150,7 +150,7 @@ def _nbp_say(ok, txt, key=None):
     msg = "%s %s" % (mark, txt)
     st = {True: "solved", False: "wrong"}.get(ok)
     js = ("<script>try{localStorage.setItem('digichemjn.%s.reader.code.%s','%s')}catch(e){}</script>"
-          % (re.sub(r"[^\w.-]", "", str(_NBP_DATA.get("id") or "nb")), re.sub(r"\W", "", str(key)), st)) if st and key else ""
+          % (re.sub(r"[^\w.-]", "", str(_NBP_DATA.get("id") or "nb")), re.sub(r"\W", "", str(key)), st)) if st and key and (_NBP_DATA.get("daten") or {}).get("fortschritt") is not False else ""      # n2
     cls = {True: "nbok", False: "nbwarn"}.get(ok, "nbink")
     try:
         display({"text/plain": msg, "text/html": "<div class='%s' style='font-weight:600'>%s</div>%s"

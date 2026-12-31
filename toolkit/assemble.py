@@ -2,28 +2,36 @@ r"""Ladeteil — puts toolkit/chapter_template.py back together at BUILD time.
 
 2026-09-28 (S · Aufteilung, Hauptwerkstatt). The toolkit used to be one file of
 ~13 000 lines, so three workshops could not work on it at once. The CSS and the
-two big page scripts now live in their own files:
+page scripts now live in their own files:
 
-    toolkit/css/NN-*.css   the stylesheet of inject_style()   (Werkstatt CSS)
-    toolkit/js/01-jump.js  the page script of inject_jump()    (Werkstatt JS)
-    toolkit/js/1N-rail-*.js the panel script of nbrail_js()    (Werkstatt JS)
+    toolkit/reader/css/*.css          the reader's stylesheet (_NBREAD_CSS, the hull's leser.css)
+    toolkit/reader/css/hull/          lesen.css, the page of lesen.html (paket.write_huelle)
+    toolkit/reader/js/plans/*.js      live figures: the board (draws a figure in the browser) and one plan per figure
+    toolkit/reader/js/reader/*.js     the reader (_nbread_js, the hull's reader.js): selection for suggestions,
+                                      the reader window in 17 pieces, the margin column
+    toolkit/reader/js/hull/           lader.js and lesen.html.in of dist/huelle/<toolkit>/ (paket.write_huelle)
+
+T7 package 2 (24.12.2026, Werkstatt T): the scripts moved from toolkit/js/NN-*.js to toolkit/reader/js/ —
+21-tafel → plans/01-board, 22-plaene → plans/02-plans, 23-auswahl → reader/00-selection, 20-reader →
+reader/01-start … 17-page-end (cut at its section lines, verbatim), 24-rand → reader/18-margin,
+10–19-rail-* → rail/01-host … 10-title-sync, 01-jump and 02-loading → lab/, huelle/ → hull/.
+Then the Lab document's page chrome went (Sase 24.12.2026): css/01–14, rail/, lab/ and with them the minifier
+(the reader is shipped as written); css/huelle/lesen.css → reader/css/hull/lesen.css.
 
 chapter_template.py keeps a marker line where each file goes:
-    /*@include css/01-base.css*/      //@include js/10-rail-host.js
+    /*@include reader/css/reader-base.css*/      //@include reader/js/reader/01-start.js
 template() replaces every marker line by the file's text, verbatim, and returns
 the ONE text that is embedded in the notebook — exactly what chapter_template.py
 was before the split (proved: Complex v1.16 byte-identical, sha 015c3df5…).
 The notebook stays ONE file that runs everywhere; nothing is read at run time.
 
 RULES FOR THE PIECES (they are cut out of Python string literals, verbatim):
-  * css/*.css is the body of a NORMAL string formatted with `% DESIGN`:
-    write %% for a literal percent sign, %(name)s takes a value from DESIGN,
-    and a backslash is a Python escape (write \\ for one backslash).
-  * js/*.js is the body of a RAW string: verbatim, but never three double
-    quotes in a row. __JUMPV__ / __NBRAILV__ become TOOLKIT_VERSION.
+  * reader/css/*.css is the body of a plain string (not formatted, not minified).
+  * the .js files are the body of a RAW string: verbatim, but never three double
+    quotes in a row. __NBREADV__ / __NBREADID__ are filled in by _nbread_js or by lader.js.
   * The ORDER is the order of the markers (the cascade and the script depend on
     it). The numbers in the names only sort the folder. A piece is not a whole
-    unit on its own: the rail pieces are one function body cut in ten.
+    unit on its own: the reader pieces are one function body cut in 17.
   * A new file must get a marker line, a removed file must lose it — template()
     refuses a file without a marker, a marker without a file, and a piece that
     does not end in a newline.
@@ -39,7 +47,27 @@ def _read(rel):
         return f.read()
 
 
-def template(minify=True):
+# Folders whose every file must have a marker line (hull/ is read by paket.write_huelle, not by template()).
+PIECE_DIRS = (("reader/css", ".css"), ("reader/js/plans", ".js"), ("reader/js/reader", ".js"))
+READER_JS = re.compile(r"^//@include (reader/js/(?:plans|reader)/[\w.-]+\.js)\n", re.M)
+
+
+def source_files():
+    """Every CSS/JS piece, relative to toolkit/ (each must be named by exactly one marker line)."""
+    return ["%s/%s" % (d, f) for d, ext in PIECE_DIRS for f in os.listdir(os.path.join(HERE, d)) if f.endswith(ext)]
+
+
+def reader_js_files():
+    """The pieces of the reader script in hull order (the markers of _nbread_js), relative to toolkit/."""
+    return READER_JS.findall(_read("chapter_template.py"))
+
+
+def reader_js_source():
+    """The reader script as the pieces give it (before __NBREADV__/__NBREADID__ are filled in), for tests."""
+    return "".join(_read(rel) for rel in reader_js_files())
+
+
+def template():
     src = _read("chapter_template.py")
     used = []
 
@@ -52,80 +80,12 @@ def template(minify=True):
         return text
 
     out = _MARK.sub(put, src)
-    # 29.11.2026 (Werkstatt N, ein Stil): css/07-stil.css trägt die Zeile /*@labfonts*/ — dort stehen die Schriften des
-    # Lesers (paket.FONTS: Newsreader, Instrument Sans, JetBrains Mono) als data:-URLs im Lab-Stylesheet. Nur dort:
-    # die ausgelieferte .ipynb trägt kein Lab-Stylesheet (E40 P1), Downloads und Leser bleiben gleich.
-    if out.count("/*@labfonts*/\n") > 1:
-        raise SystemExit("assemble: /*@labfonts*/ more than once")
-    if "/*@labfonts*/\n" in out:
-        sys.path.insert(0, HERE)
-        import paket
-        out = out.replace("/*@labfonts*/\n", paket.fonts_css_data().replace("%", "%%") + "\n")
     if re.search(r"^[ \t]*(?:/\*|//)[ \t]*@include", out, re.M):
         raise SystemExit("assemble: a marker line was not understood (indented? typo?)")
-    have = sorted("%s/%s" % (d, f) for d in ("css", "js")
-                  for f in os.listdir(os.path.join(HERE, d))
-                  if f.endswith("." + d))
+    have = sorted(source_files())
     if sorted(used) != have or len(used) != len(set(used)):
         raise SystemExit("assemble: markers %s do not match the files %s"
                          % (sorted(used), have))
-    return _minify(out) if minify else out
-
-
-# 2026-09-29 (Paket 21c, Applikation) — THE NOTEBOOK CARRIES MINIFIED CSS AND
-# JS; THE SOURCES STAY AS THEY ARE. Measured on v1.29 (rcssmin/rjsmin): CSS
-# 399 → 225 KB, JS 371 → 152 KB. Only the built text is minified, here, after
-# the pieces are put in — toolkit/css and toolkit/js are what people read and
-# patch. Each block is minified as a whole (the ten rail pieces are one
-# function body, not ten scripts).
-#   * CSS is the body of a Python string formatted with `% DESIGN`, so the
-#     Python layer is taken off first (%(name)s, %%, \\), the CSS is
-#     minified, and the layer is put back. Any other `%` or backslash escape
-#     stops the build instead of being guessed at.
-#   * JS is the body of a raw string: verbatim JS, minified as it is.
-# rcssmin/rjsmin are regex tokenizers (no parser): comments and blank space go,
-# strings, regex and template literals stay, and a line break stays where JS's
-# automatic semicolons need it.
-_CSS_BLOCK = re.compile(r'(css = """\n<style[^>]*>)((?:(?!""").)*?)(</style>""" % DESIGN)', re.S)
-_JS_BLOCK = re.compile(r'(r"""\n)((?:(?!""").)*?)(\n\s*"""\.replace\("__(?:JUMPV|NBLOADV|NBRAILV)__")', re.S)
-
-
-def _min_css(body):
-    import rcssmin
-    ph = {}
-    def keep(m):
-        ph["NBPH%dHPBN" % len(ph)] = m.group(0)
-        return "NBPH%dHPBN" % (len(ph) - 1)
-    t = re.sub(r"%\(\w+\)s", keep, body).replace("%%", "\x00")
-    if "%" in t or "\x00".join(re.split(r"\\\\", t)).count("\\"):
-        raise SystemExit("assemble: CSS has a % or a backslash escape the minifier does not know")
-    t = t.replace("\\\\", "\\").replace("\x00", "%")
-    t = rcssmin.cssmin(t)
-    t = t.replace("\\", "\\\\").replace("%", "%%")
-    for k, v in ph.items():
-        t = t.replace(k, v)
-    return t
-
-
-def _min_js(body):
-    import rjsmin
-    return rjsmin.jsmin(body)
-
-
-def _minify(src):
-    n = [0, 0]
-    def css(m):
-        n[0] += 1
-        return m.group(1) + _min_css(m.group(2)) + m.group(3)
-    def js(m):
-        n[1] += 1
-        return m.group(1) + _min_js(m.group(2)) + m.group(3)
-    out = _JS_BLOCK.sub(js, _CSS_BLOCK.sub(css, src))
-    if n != [1, 3]:
-        raise SystemExit("assemble: expected 1 CSS and 3 JS blocks to minify, found %s" % n)
-    for m in list(_CSS_BLOCK.finditer(out)) + list(_JS_BLOCK.finditer(out)):
-        if '"""' in m.group(2) or m.group(2).endswith("\\"):
-            raise SystemExit("assemble: a minified block would end its Python string")
     return out
 
 

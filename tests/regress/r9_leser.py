@@ -67,7 +67,7 @@ with sync_playwright() as P:
     def ctx(handy=False, se=False):
         kw = dict(P.devices['iPhone SE' if se else 'iPhone 13']) if handy else {'viewport': {'width': 1366, 'height': 900}}
         c = b.new_context(**kw); c._req = []; c.on('request', lambda r: c._req.append(r.url))
-        pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e))); return c, pg
+        pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on('pageerror', lambda e: err.append(str(e))); return c, pg
     if 'A' in NUR:
         r1 = []
         for handy in (False, True):

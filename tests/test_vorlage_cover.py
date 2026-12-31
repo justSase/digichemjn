@@ -3,10 +3,10 @@
 
 Dauerregel (Nutzer 12.10.): developed, built and gated is the TEMPLATE; what the
 template does not contain counts as untested. So this suite is red when a
-public building block of the toolkit is missing from vorlage/ — and it finds a
+public building block of the toolkit is missing from notebooks/vorlage/ — and it finds a
 new one by itself: every public top-level function (no leading _) of the code
 that goes into the notebook cell (toolkit/chapter_template.py,
-toolkit/profiles.py) must stand in exactly ONE table of vorlage/ANLEITUNG.md:
+toolkit/profiles.py) must stand in exactly ONE table of notebooks/vorlage/ANLEITUNG.md:
 
   ## Bausteine …               an author places it in a chapter
   ## Setup und Fundament …     it sits in _setup.py, controls.py, refs.py, … or the build
@@ -16,10 +16,10 @@ toolkit/profiles.py) must stand in exactly ONE table of vorlage/ANLEITUNG.md:
 Rows (exit 1 = red, each with its reason):
   T1  every public function is in one table, none in two, no table row names
       a function the toolkit does not have (a stale row)
-  T2  Bausteine + Setup/Fundament: called in vorlage/ (comments do not count),
-      in the file the row names first (`k03.py`, `build_vorlage.py` …)
+  T2  Bausteine + Setup/Fundament: called in notebooks/vorlage/ (comments do not count),
+      in the file the row names first (`k03.py`, `notebook.py` = toolkit/build/notebook.py …)
   T3  honesty: Infrastruktur/Ruhend is called by NO built file of Complex or
-      Modeling (build script, setup, the chapters the build lists) — what a
+      Modeling (builder, setup, the chapters notebook.toml lists) — what a
       real notebook uses is a block, and a block must be in the template
   T4  the features the order names (STOP E28): slider_plot with 1, 2 and 3
       sliders and with a menu (Dropdown) · numeric_answer with an angle
@@ -32,7 +32,7 @@ Owner: Python. exit 0 = VORLAGE COVER OK."""
 import ast, io, os, re, sys, tokenize
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOR = os.path.join(ROOT, "vorlage")
+VOR = os.path.join(ROOT, "notebooks", "vorlage")
 CELL_CODE = ("toolkit/chapter_template.py", "toolkit/profiles.py")
 TABLES = (("bau", "## Bausteine"), ("fund", "## Setup und Fundament"),
           ("infra", "## Infrastruktur"), ("ruht", "## Ruhend"))
@@ -63,20 +63,18 @@ def nocomment(s):
 def calls(src, name):
     return len(re.findall(r"(?<![\w.])%s\(" % re.escape(name), src))
 
-def built_files(d, build):
-    """build script + setup + every chapter file the build lists"""
-    b = read("%s/%s" % (d, build))
-    files = set()
-    for v in ("FOUNDATIONAL", "CONTENT", "APPENDIX"):
-        m = re.search(v + r"\s*=\s*\[([^\]]*)\]", b)
-        files |= set(re.findall(r'"([^"]+\.py)"', m.group(1))) if m else set()
-    for pat in (r'PROGRESS\s*=\s*"([^"]+)"', r'SETUP\s*=\s*open\("chapters/([^"]+)"'):
-        m = re.search(pat, b)
-        if m:
-            files.add(m.group(1))
-    out = {build: nocomment(b)}
+sys.path.insert(0, os.path.join(ROOT, "toolkit", "build"))
+sys.dont_write_bytecode = True
+from notebook import Notebook   # toolkit/build/notebook.py: the one builder and notebooks/<id>/notebook.toml
+
+def built_files(nb_id):
+    """the builder + setup + every chapter file the notebook's build lists (own or shared)"""
+    nb = Notebook.load(os.path.join(ROOT, "notebooks", nb_id))
+    files = set(nb.foundational) | set(nb.content) | set(nb.appendix) | {nb.progress, nb.setup}
+    out = {"notebook.py": nocomment(read("toolkit/build/notebook.py"))}
     for f in sorted(files):
-        out[f] = nocomment(read("%s/chapters/%s" % (d, f)))
+        path = os.path.join(nb.folder, "chapters", nb.setup) if f == nb.setup else nb.chapter_path(f)
+        out[f] = nocomment(open(path, encoding="utf-8").read())
     return out, files
 
 # the public functions of the cell code
@@ -87,7 +85,7 @@ for f in CELL_CODE:
 pub_set = set(pub)
 
 # the tables of ANLEITUNG.md
-anl = read("vorlage/ANLEITUNG.md") if os.path.exists(os.path.join(VOR, "ANLEITUNG.md")) else ""
+anl = read("notebooks/vorlage/ANLEITUNG.md") if os.path.exists(os.path.join(VOR, "ANLEITUNG.md")) else ""
 tab, where = {}, {}
 for key, head in TABLES:
     i = anl.find("\n" + head)
@@ -107,7 +105,7 @@ row("T1", not dup and not missing and not stale and all(tab.values()),
     % (len(pub), {k: len(v) for k, v in tab.items()}, missing[:12] or "none", dup or "none", stale or "none"))
 
 # T2 — in the template, in the named file
-V, vfiles = built_files("vorlage", "build_vorlage.py")
+V, vfiles = built_files("vorlage")
 vsrc = "\n".join(V.values())
 absent, wrong_place = [], []
 for key in ("bau", "fund"):
@@ -125,8 +123,8 @@ row("T2", not absent and not wrong_place,
 
 # T3 — what Complex/Modeling use is in the template
 used = {}
-for d, b in (("complex", "build_complex.py"), ("modeling", "build_modeling.py")):
-    src, _ = built_files(d, b)
+for d in ("complex-numbers", "intro-modeling"):
+    src, _ = built_files(d)
     for f, s in src.items():
         for n in tab["infra"] + tab["ruht"] + missing:
             if n in pub_set and calls(s, n):
@@ -158,7 +156,7 @@ for f, s in V.items():
         if fn == "code_fold" and "locked_by" in kw:
             gate_code = True
 setup = V.get("_setup.py", "")
-b = V["build_vorlage.py"]
+b = V["notebook.py"]
 feats = {"slider_plot 1/2/3": sorted(sliders), "menu": menu, "angle period": period,
          "locked_by chapter/code": (gate_ch, gate_code),
          "cite + BIB": bool(calls(vsrc, "cite")) and bool(re.search(r"^BIB\s*=\s*\{\s*\n\s*1:", setup, re.M)),

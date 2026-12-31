@@ -15,7 +15,7 @@ sind bei jedem Bau gleich → das Paket ist byte-gleich reproduzierbar) und schr
                                    (15-reader.css & Co., die Ornament-Regeln aus dem Dokument)
       reader.<sha8>.js             _NBRW_REHYD + 20-reader.js, Platzhalter __NBREADV__/__NBREADID__ (der Lader setzt
                                    data-nbrw-v/-id; claude/VERTRAG-E36.md)
-      lader.<sha8>.js, lesen.html  aus toolkit/js/huelle/lader.js und lesen.html.in (JS J1, __LADER__ ersetzt), falls da
+      lader.<sha8>.js, lesen.html  aus toolkit/reader/js/hull/lader.js und lesen.html.in (JS J1, __LADER__ ersetzt), falls da
       schriften.<sha8>.css         E38 P1: @font-face der Schriften von digi, ERSTE in manifest.css
       <schrift>.<sha8>.woff2, ofl-<familie>.<sha8>.txt   aus toolkit/fonts/ (manifest.fonts)
       manifest.json                {toolkit, css: [...], js: {lader, reader}, fonts, pyodide} + Bytes/gzip/sha256
@@ -72,8 +72,8 @@ print("@@E36@@" + _j36.dumps({
 
 
 # Notebooks v1.90 (21.12.2026): eine Rechenaufgabe ohne answer= fehlt still in der Lesefassung (Modellierung t1–t4, t6, t8).
-# Der Bau bricht deshalb ab. Ausnahme bis zum Inhalt im Januar: diese Liste ergibt nur eine WARNUNG (nichts darüber hinaus).
-NUR_WARNUNG = {"intro-modeling": ("t1", "t2", "t3", "t4", "t6", "t8")}
+# Der Bau bricht deshalb ab. NUR_WARNUNG nimmt einzelne Aufgaben aus (seit 27.12.2026 leer: auch die Modellierung hat alle Antworten).
+NUR_WARNUNG = {}
 
 
 def antworten_pruefen(nb_id, ohne, log=print):
@@ -238,7 +238,23 @@ def _fig0(doc, at):
     return doc[i:j] if j > 0 else ""
 
 
-def live(f0, k):
+def code_patch(a, b):
+    """[[first line, number of lines, text], …]: the lines of program a that differ in b (from the end to the start)."""
+    import difflib
+    x, y = a.split("\n"), b.split("\n")
+    return [[i1, i2 - i1, "\n".join(y[j1:j2]) if j2 > j1 else None]
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes() if tag != "equal"][::-1]
+
+
+def code_apply(a, patch):
+    """The inverse, as the reader does it (06-figures.js programOf)."""
+    x = a.split("\n")
+    for i, n, t in patch:
+        x[i:i + n] = [] if t is None else t.split("\n")
+    return "\n".join(x)
+
+
+def live(f0, k, k_other=None):
     """E38 P4 (2026-10-27, Python) — das Render-Programm des Reglers (toolkit `_nbrw_live`), zugeordnet über sein
     Startbild (sha8 = erstes Bild in data-z). {code, fn, html, params, pkgs, dpi, spec, start} — code ist eigenständiges
     Python (numpy + matplotlib), `_nbrw_render(**werte)` (= html) → das Bild als HTML; `fn`/`params`/`_nbrw_svg` für den
@@ -246,9 +262,19 @@ def live(f0, k):
     Der Lauf des Baus gibt dieselben Bilder wie data-z (tests/regress/py_e38_p4.py). None = nicht gefunden,
     {"fehlt": [...]} = ein Name kann nicht reisen (dann bleibt das Fenster bei der Vorschaustufe)."""
     s8 = _sha(f0.encode("utf-8"))[:8] if f0 else None
-    for p in k.get("p4") or []:
+    for i, p in enumerate(k.get("p4") or []):
         if p.get("f0_sha8") == s8:
-            return {x: y for x, y in p.items() if x != "f0_sha8"}
+            out = {x: y for x, y in p.items() if x != "f0_sha8"}
+            # 27.12.2026: the program of the German run as its difference to this one ("de"); before, a figure of the
+            # German reader turned English as soon as Python drew it
+            q = ((k_other or {}).get("p4") or [])[i:i + 1]
+            if p.get("code") and q and q[0].get("code"):
+                if [s["name"] for s in p["spec"]] != [s["name"] for s in q[0]["spec"]]:
+                    raise RuntimeError("live program %d: the two runs have other controls" % i)
+                out["de"] = code_patch(p["code"], q[0]["code"])
+                if code_apply(p["code"], out["de"]) != q[0]["code"]:
+                    raise RuntimeError("live program %d: the German difference does not give the German program" % i)
+            return out
     fehlt = [p for p in k.get("p4") or [] if "fehlt" in p]
     return fehlt[0] if fehlt and len(fehlt) == len(k.get("p4") or []) else None
 
@@ -265,7 +291,7 @@ def handy(doc, reg):
             pass
     for z in re.findall(r"data-tafel='([^']*)'", doc):     # Stufe 3: Rahmen der Tafel je Wert (z. B. Σ/Π) haben eigene Handy-Fassungen
         try:
-            ks.update(re.findall(r'data-hk="([0-9a-f]{10})"', "".join(x.get("h", "") for x in (_b64json(z, z=True).get("f") or {}).values())))
+            ks.update(re.findall(r'data-hk="([0-9a-f]{10})"', "".join(x.get("h", "") for x in (_b64json(z, z=False).get("f") or {}).values())))
         except Exception:
             pass
     m = {k: reg[k] for k in sorted(ks) if k in reg}
@@ -273,6 +299,11 @@ def handy(doc, reg):
         return None
     z = base64.b64encode(zlib.compress(json.dumps(m, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9)).decode("ascii")
     return json.dumps({"format": "digichemjn-handy/1", "anzahl": len(m), "z": z}, separators=(",", ":")).encode("utf-8")
+
+
+def untracked(k):
+    """{"fortschritt": False} for a notebook without tracked progress (n2), else {} — the other packages stay as they are."""
+    return {"fortschritt": False} if (k.get("meta") or {}).get("fortschritt") is False else {}
 
 
 def daten(doc, k, k_other=None):
@@ -296,9 +327,10 @@ def daten(doc, k, k_other=None):
         sliders.append({"nr": i, "steuerung": d["c"], "bilder": len(d["f"]) or 1,
                         "z_bytes": len(z), "z_sha8": _sha(z.encode())[:8] if z else "",
                         "in": "lesefassung (data-z)" if z else "lesefassung (nur Startbild)",
-                        "live": live(d["f"][0] if d["f"] else _fig0(doc, m.end()), k)})
+                        "live": live(d["f"][0] if d["f"] else _fig0(doc, m.end()), k, k_other)})
     titles = k.get("titles") or {}
     p2 = aufgaben_regeln(calc, code, k, k_other)
+    p2.update(untracked(k))
     return {"format": "digichemjn-daten/1", "id": k["id"], "version": k["nb_version"], "toolkit": k["toolkit"],
             "seed": k["seed"], "modus": k["mode"], "sprache_des_laufs": k["lang"],
             "kapitel": k["gate"]["chap"], "kapitel_titel": {l: titles.get(l) or [] for l in LANGS}, "gating": {x: y for x, y in k["gate"].items() if x != "chap"}, "aufgaben": calc, "code": code, "regler": sliders,
@@ -331,6 +363,9 @@ def aufgaben_regeln(calc, code, k, k_other=None):
         key = t["task"]
         t["hinweise"] = by(lambda r: (r.get("hinweise") or {}).get(key) or [])
         t["loesung"] = loesung(by(lambda r: ((r.get("loesungen") or {}).get("answer") or {}).get(key)))
+        falsch = by(lambda r: (r.get("falsch") or {}).get(key) or [])      # expected wrong answers: [field, value, sentence]
+        if any(falsch.values()):
+            t["falsch"] = falsch
         t["ueberspringen"] = key in ((en.get("ueberspringen") or {}).get("answer") or [])
         # claude/VERTRAG-E38-js.md J2: je Stufe die Toleranz je Feld (Zahlen, in der Reihenfolge der Felder von data-a);
         # welches Feld der Stufe folgt („stufe“) und welches seine eigene hat („eigen“): toleranz_felder
@@ -365,7 +400,7 @@ def meta(k, md, files, huelle_rel):
                       "de": m.get("katalog_titel_de") or m.get("katalog_titel") or (md or {}).get("title_de") or k.get("title")},
             "huelle": huelle_rel, "seed": k["seed"], "modus": k["mode"], "oer": oer, "dateien": files,
             # E39a K2 — Katalog (Felder ergänzt, claude/VERTRAG-E36.md): aus dem Lauf, gleich der .ipynb
-            "thema": m.get("thema"), "kurse": m.get("kurse") or []}
+            "thema": m.get("thema"), "kurse": m.get("kurse") or [], **untracked(k)}
 
 
 # ---------------------------------------------------------------------------
@@ -476,7 +511,7 @@ def fonts_css_data(src=None):
 
 def write_huelle(root, tkv, css, js, lesen_html=None, lader_js=None):
     """claude/VERTRAG-E36.md: manifest {toolkit, css: [Lade-Reihenfolge], js: {lader, reader}, fonts, pyodide};
-    lesen.html = toolkit/js/huelle/lesen.html.in mit __LADER__ → js.lader (einziger Name ohne Prüfsumme)."""
+    lesen.html = toolkit/reader/js/hull/lesen.html.in mit __LADER__ → js.lader (einziger Name ohne Prüfsumme)."""
     d = os.path.join(root, "huelle", tkv)
     if os.path.isdir(d):
         shutil.rmtree(d)
@@ -489,8 +524,8 @@ def write_huelle(root, tkv, css, js, lesen_html=None, lader_js=None):
         man["dateien"][fn] = _size(b)
         return fn
     # E36 Zusammenführen (Hauptwerkstatt, claude/VERTRAG-E36.md „geändert von CSS“): als LETZTE die Seite von lesen.html
-    # (toolkit/css/huelle/lesen.css, CSS C1: html/body Rand 0, Grund der Seite = Grund des Fensters; nicht in der .ipynb)
-    _s = os.path.join(os.path.dirname(os.path.abspath(__file__)), "css", "huelle", "lesen.css")
+    # (toolkit/reader/css/hull/lesen.css, CSS C1: html/body Rand 0, Grund der Seite = Grund des Fensters; nicht in der .ipynb)
+    _s = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reader", "css", "hull", "lesen.css")
     css = list(css) + ([open(_s, encoding="utf-8").read()] if os.path.exists(_s) else [])
     # E38 P1: die Schriften zuerst (woff2 + OFL mit sha8 im Namen, @font-face in schriften.<sha8>.css)
     faces, lics = [], {}
@@ -517,8 +552,37 @@ def write_huelle(root, tkv, css, js, lesen_html=None, lader_js=None):
     return d, man
 
 
-def ausgaenge(nb_path, md, dist="../dist", lesen_html="../toolkit/js/huelle/lesen.html.in",
-              lader_js="../toolkit/js/huelle/lader.js", log=print):
+PUBLISHED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "published.json")
+
+
+def inhalt_md5(folder):
+    """One md5 over every file of a content folder (name and bytes, sorted by name)."""
+    h = hashlib.md5()
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name), "rb") as f:
+            h.update(name.encode("utf-8") + b"\0" + f.read() + b"\0")
+    return h.hexdigest()
+
+
+def inhalt_pruefen(nb_id, nbv, folder, published=PUBLISHED):
+    """T7 package 4 (27.12.2026): the server sends dist/inhalt/<id>/<v>/ as immutable (a year, digi/reader/entrance.py).
+    A version that has left the build (toolkit/published.json, written by toolkit/tools/record_published.py when a
+    package goes to the PC) must never change under the same number: the build stops and asks for a new NB_VERSION."""
+    got = inhalt_md5(folder)
+    try:
+        with open(published, encoding="utf-8") as f:
+            known = json.load(f).get("inhalt", {})
+    except FileNotFoundError:
+        known = {}
+    want = known.get("%s/%s" % (nb_id, nbv))
+    if want and want != got:
+        raise RuntimeError("inhalt/%s/%s is published with other content (%s, now %s): browsers keep the old one for a "
+                           "year. Raise NB_VERSION in toolkit/chapter_template.py." % (nb_id, nbv, want[:8], got[:8]))
+    return got
+
+
+def ausgaenge(nb_path, md, dist="../dist", lesen_html="../toolkit/reader/js/hull/lesen.html.in",
+              lader_js="../toolkit/reader/js/hull/lader.js", log=print):
     """Ausgang A neben der .ipynb: Hülle + Inhaltspaket. `md` = nb.metadata.digichemjn."""
     if not wanted():
         log("dist: übersprungen (%s=0)" % DIST_ENV)
@@ -561,6 +625,7 @@ def ausgaenge(nb_path, md, dist="../dist", lesen_html="../toolkit/js/huelle/lese
     b = json.dumps(meta(k_en, md, files, rel), ensure_ascii=False, indent=1).encode("utf-8")
     _write(os.path.join(out, "meta.json"), b)
     files["meta.json"] = _size(b)
+    inhalt_pruefen(nb_id, nbv, out)        # T7 package 4: same number, same content (immutable on the server)
     import katalog                         # E39a K2: dist/kurse.json aus ALLEN Quellen (auch ohne eigenes Paket)
     katalog.write_kurse(dist)
     pk = sum(f["bytes"] for f in files.values()), sum(f["gzip"] for f in files.values())

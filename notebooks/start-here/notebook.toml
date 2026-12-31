@@ -1,0 +1,11 @@
+# The notebook's build settings (toolkit/build/notebook.py). Chapter files are looked up in
+# chapters/ first, then in toolkit/chapters/ (parts shared by several notebooks). Not set here:
+# appendix, progress and setup take the builder's defaults (see Notebook).
+id = "start-here"
+file = "Start_Here_How_These_Notebooks_Work"  # <file>_v<NB_VERSION>.ipynb
+title = "Introduction to digi Notebooks"
+series = "DigiChemJN &mdash; notebook 0 of the catalogue"
+lead = "A short tour: try every part of a notebook once"
+address = "du"  # German form of address in the start line: "Sie" or "du"
+foundational = ["controls.py", "teaches.py"]
+content = ["c01.py", "c02.py", "c03.py", "c04.py", "c05.py"]

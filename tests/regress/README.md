@@ -7,7 +7,7 @@
 **Pflicht ab E21:** jede Werkstatt vor dem Abliefern, die Hauptwerkstatt nach **jedem** Zusammenführen und vor **jedem**
 Zurückschreiben. Ein roter Test = kein Zurückschreiben, der Patch geht an die Werkstatt zurück.
 
-    python3 tests/regress/run.py complex/Complex_Numbers_Step_by_Step_v<X>.ipynb modeling/Introduction_to_Modeling_v<X>.ipynb
+    python3 tests/regress/run.py notebooks/complex-numbers/Complex_Numbers_Step_by_Step_v<X>.ipynb notebooks/intro-modeling/Introduction_to_Modeling_v<X>.ipynb
     #   --quick                minimal · hell · frisch (zum Entwickeln, nicht als Tor)
     #   --only "B1"            nur Tests, deren Name das enthält
     #   --lite-url URL         Lite-Zeilen gegen eine gebaute Lite-Seite (sonst NOT RUN = rot)

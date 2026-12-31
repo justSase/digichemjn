@@ -11,7 +11,7 @@ import sys, os, json, glob, threading, functools, http.server, socketserver
 A = sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 DIST = os.path.abspath(A[A.index("--dist") + 1] if "--dist" in A else os.path.join(ROOT, "dist"))
-NB = "start-here"
+NB = "sets"      # n2 (27.12.2026): vorher start-here; die Einführung hat seit 1.94 keinen Fortschritt und eigene Sätze (untracked_progress.py)
 fails = []
 def row(n, ok, det):
     print("%-4s %s  %s" % (n, "ok  " if ok else "RED ", det)); sys.stdout.flush()
@@ -36,7 +36,7 @@ def main():
         b = P.chromium.launch(args=["--host-resolver-rules=MAP leser.test 127.0.0.1"])
         def seite(u, vor=None):
             ctx = b.new_context(viewport={"width": 1366, "height": 900})
-            pg = ctx.new_page(); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
+            pg = ctx.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
             if vor: pg.add_init_script(vor)
             pg.goto(u, wait_until="load"); pg.wait_for_timeout(2500); return ctx, pg
         for lang in ("de", "en"):
@@ -54,7 +54,7 @@ def main():
         ctx = b.new_context(viewport={"width": 1366, "height": 900}); base = "http://127.0.0.1:%d" % port
         body = APP % (url("127.0.0.1"), json.dumps({"rechnen": True, "code": True, "thema": "dark", "sprache": "de", "vorschlag": False, "konto": False}))
         ctx.route(base + "/_app.html", lambda r, *_a, body=body: r.fulfill(status=200, content_type="text/html", body=body))
-        pg = ctx.new_page(); pg.on("pageerror", lambda e: fehler.append(str(e)[:150])); pg.goto(base + "/_app.html"); pg.wait_for_timeout(3000)
+        pg = ctx.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:150])); pg.goto(base + "/_app.html"); pg.wait_for_timeout(3000)
         fr = pg.frames[1]; fr.evaluate("() => __nbReader.geh('einf')"); pg.wait_for_timeout(400); g3["webseite-gast"] = fr.evaluate(SO2); ctx.close()
         b.close()
     row("G1", all(x[0] for x in g1), " · ".join(x[1] for x in g1))

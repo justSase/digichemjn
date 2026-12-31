@@ -1,6 +1,6 @@
 """Notebooks v1.90 (21.12.2026, Werkstatt N) — die Wahl der Genauigkeit fällt auch im Jupyter-Lab weg (VORMERKEN, Sase 21.12.).
     python3 tests/regress/nb_lab_genau.py --nb <Lab-Fassung.ipynb>
-Die Lab-Fassung der Einführung (cd start && DIGICHEM_LAB=1 DIGICHEM_DIST=0 python3 build_start.py) wird wie in test_answers
+Die Lab-Fassung der Einführung (DIGICHEM_LAB=1 DIGICHEM_DIST=0 python3 toolkit/build/notebook.py start-here) wird wie in test_answers
 ausgepackt und ausgeführt; danach fragt der Test den Stand ab.
   L1  set_difficulty("strict") und ("gentle") ändern nichts: die Stufe bleibt „standard“, tol() bleibt 5e-3
   L2  das Lab hat keine Auswahl „Difficulty“ mehr (kein _diff-Widget, das Zahnrad heißt „Content“/„Inhalt“)
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 if "--nb" in A:
     NB = os.path.abspath(A[A.index("--nb") + 1])
 else:
-    k = sorted(glob.glob(os.path.join(ROOT, "start", "Start_Here_*_v*.ipynb")))
+    k = sorted(glob.glob(os.path.join(ROOT, "notebooks", "start-here", "Start_Here_*_v*.ipynb")))
     NB = k[-1] if k else ""
 fails = []
 def row(n, ok, det):

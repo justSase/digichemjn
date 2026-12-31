@@ -1,6 +1,6 @@
 """E24.0 — KALTSTART: the file on a stranger's machine, the first time it is opened.
 
-    python3 tests/regress/cold.py complex/Complex_Numbers_Step_by_Step_v<X>.ipynb
+    python3 tests/regress/cold.py notebooks/complex-numbers/Complex_Numbers_Step_by_Step_v<X>.ipynb
         [--scenario bare,hub] [--lite-url URL] [--json out.json] [--shots DIR]
 
 Every gate before E24 ran in OUR environment: numpy, matplotlib, ipywidgets,

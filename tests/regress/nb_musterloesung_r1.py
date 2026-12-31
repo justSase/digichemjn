@@ -42,7 +42,7 @@ def main():
             if not os.path.exists(akt): continue
             v = json.load(open(akt))["v"]
             for lang in ("de", "en"):
-                pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
+                pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
                 pg.goto("http://leser.test:%d/huelle/%s/lesen.html?nb=%s&v=%s&lang=%s" % (port, tv, nid, v, lang)); pg.wait_for_timeout(2500)
                 liste = pg.evaluate(AUFG)
                 for t in liste:

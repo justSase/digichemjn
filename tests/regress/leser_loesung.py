@@ -1,5 +1,5 @@
 """Runde 7 (10.12.2026, Werkstatt N; Sase: „Lösung zeigen erst nach dem letzten Hinweis“ — „ja klingt nice“) — DIE LÖSUNG HINTER
-DEN HINWEISEN IM LESER. Ein Test je Punkt, die Vorlage aus dist/ in einer kleinen Ersatz-App (gleiche Herkunft, nur im Test):
+DEN HINWEISEN IM LESER. Ein Test je Punkt, „sets“ aus dist/ (n2, 27.12.2026: vorher die Vorlage; sie merkt sich seit 1.94 keinen Fortschritt, R3 prüft aber das Merken) in einer kleinen Ersatz-App (gleiche Herkunft, nur im Test):
     python3 tests/regress/leser_loesung.py [--dist dist]
   R1 Aufgabe mit Hinweisen: „Lösung zeigen“ ist NICHT in der Seite (nicht nur versteckt); an seiner Stelle steht „Erst die Hinweise ansehen.“
   R2 vorher kein Knopf; nach dem letzten Hinweis ist er da, der Satz weg; ein Klick zeigt die Lösung
@@ -32,7 +32,7 @@ ZUST = r"""k => { const t = document.querySelector('.nbrw-task[data-task=' + k +
           loesung: (() => { const s = t.querySelector('.l-loesung'); return s && !s.hidden ? s.innerText.trim().slice(0, 40) : null })(),
           st: t.getAttribute('data-st')} }"""
 def main():
-    nid = "vorlage"; v = json.load(open(os.path.join(DIST, "inhalt", nid, "aktuell.json")))["v"]
+    nid = "sets"; v = json.load(open(os.path.join(DIST, "inhalt", nid, "aktuell.json")))["v"]
     tv = os.path.basename(os.path.dirname(sorted(glob.glob(os.path.join(DIST, "huelle", "*", "lesen.html")))[-1]))
     srv = serve(); base = "http://127.0.0.1:%d" % srv.server_address[1]
     lesen = "%s/huelle/%s/lesen.html?nb=%s&v=%s&lang=de" % (base, tv, nid, v)

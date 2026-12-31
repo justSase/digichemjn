@@ -1,0 +1,5 @@
+build_chapter(None, "The route through this notebook", icon="🗺️", chapter_open=False,
+    info=note_box(
+      "This is the first section of the mathematical basics. <b>A set is a collection of elements</b>; the other sections use this notation. Chapter 1 defines sets and distinguishes finite, countable and uncountable sets. Chapter 2 introduces the four operations ∩, ∪, \\ and the complement. Chapter 3 determines the number of elements of a set and of a Cartesian product. Chapter 4 collects the rules for the operations, including those of De Morgan.<br><br>"
+      "Chapter 5 covers the number sets <b>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</b> and intervals. Chapter 6 introduces the short notations Σ, Π and n!. Chapter 7 uses the binomial coefficient to determine the number of selections without regard to order; it occurs in the lottery, in (a+b)ⁿ and in statistics.<br><br>"
+      "The next notebook in the series, <b>Complex Numbers</b> (section 1.2), follows on from chapter 5: it begins with an equation that has no solution in ℝ.", grey=True))

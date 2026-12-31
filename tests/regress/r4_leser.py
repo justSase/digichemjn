@@ -4,7 +4,7 @@
 Konzept werkstatt/r3-notebook/ABGABE/KONZEPT.md (Sase: „sieht unfassbar gut aus, bitte baue das“). Desktop 1600×1000 und iPhone 13.
   L1  öffnet direkt im Text: Kapitel 1, Überschrift sichtbar, kein Deckblatt, keine Modus-Wahl, kein Start-Knopf
   L2  öffnet an der letzten Stelle (Kapitel + Abschnitt) nach Neuladen
-  L3  Kopf: Suchen, Aa (Desktop, Inhalt links); Handy: Leiste unten Inhalt · Suchen · Aa, jede Tippfläche ≥ 44 px
+  L3  Kopf: Suchen, Einstellungen (Desktop, Inhalt links); Handy: Leiste unten Inhalt · Suchen · Einstellungen, jede Tippfläche ≥ 44 px
   L4  Inhaltsverzeichnis: alle Kapitel, Abschnitte des offenen Kapitels, gesperrte mit Schloss (kein Ziel ohne Grund), Fortschritt
   L5  Rechenaufgabe: Rückmeldung je Feld („Stimmt“/„Stimmt noch nicht“) + Satz zum Fehler; richtig → gelöst, nächstes Kapitel offen
   L6  Hinweise in Stufen: „Hinweis 1 von n“ → „Hinweis 2 von n“, gemerkt (hint.<t>)
@@ -16,7 +16,7 @@ Konzept werkstatt/r3-notebook/ABGABE/KONZEPT.md (Sase: „sieht unfassbar gut au
   L12 Suche: Treffer beim Tippen, mit Kapitel und Stelle; ein Treffer führt hin
   L13 Tastatur: / öffnet die Suche, Esc schließt, → nächstes (offenes) Kapitel
   L14 Abbildung: große Zahlen mit Wort, Regler ändert Bild und Zahlen; am Handy jede Beschriftung ≥ 14 px auf dem Bildschirm
-  L15 Aa: 4 Schriftstufen wirken; Dunkel/Hell; ohne App: Üben-Schalter blenden die Karten aus, Sprache, Genauigkeit
+  L15 Einstellungen: keine Schriftstufen, kein Hell/Dunkel, keine Genauigkeit (Stufen 7, 9i); Üben-Schalter blendet die Karten aus, Sprache
   L16 Fortschrittscode: zeigen → in einem frischen Browser einfügen → derselbe Stand
   L17 Bewegung nur als Antwort: prefers-reduced-motion → keine Animation, kein weiches Rollen
   L18 Screenreader: Rückmeldung role=status, Felder mit <label>, aria-current im Inhalt, Blätter role=dialog, Fokus im Blatt
@@ -32,8 +32,11 @@ DIST = os.path.abspath(opt('--dist', os.path.join(ROOT, 'dist'))); NB = opt('--n
 PYO = opt('--pyodide', os.environ.get('DIGICHEM_PYODIDE_DIR', '/root/.cache/digichemjn/pyodide-0.27.7/package'))
 PA, PB = [int(x) for x in opt('--ports', '20160,20161').split(',')]
 OHNECODE = '--ohne-code' in A
+# 27.12.2026 (T Paket 4): die Programmieraufgaben laden numpy; ohne Pyodide mit Paketen läuft L8/L21 nicht (NOT RUN, nicht grün)
+import glob as _glob
+OHNE_PAKETE = not _glob.glob(os.path.join(PYO, 'numpy*.whl'))
 # R5 (23.11.2026): ein Suchwort je Notebook, das mindestens dreimal im deutschen Text steht (behauptete bisher: „Betrag“, nur Complex)
-WORT = opt('--wort', {'vorlage': 'Platzhalter', 'intro-modeling': 'Modell', 'sets': 'Menge', 'start-here': 'Fenster',
+WORT = opt('--wort', {'vorlage': 'Platzhalter', 'intro-modeling': 'Modell', 'sets': 'Menge', 'start-here': 'Küvette',
                       'ml-llm-ai': 'Verlust'}.get(NB, 'Betrag'))
 from playwright.sync_api import sync_playwright
 rows, fails = [], []
@@ -70,7 +73,7 @@ def neu(b, P, dev='desktop', motion=None):
     kw = dict(P.devices['iPhone 13']) if dev == 'iphone' else {'viewport': {'width': 1600, 'height': 1000}}
     kw['color_scheme'] = 'dark'
     if motion: kw['reduced_motion'] = motion
-    c = b.new_context(**kw); pg = c.new_page(); pg.__fe = []; pg.on('pageerror', lambda e: pg.__fe.append(str(e)))
+    c = b.new_context(**kw); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.__fe = []; pg.on('pageerror', lambda e: pg.__fe.append(str(e)))
     return c, pg
 def auf(pg, url=URL):
     pg.goto(url)
@@ -101,7 +104,7 @@ with sync_playwright() as P:
     row('L4', t['k'] >= 7 and len(t['sub']) >= 4 and t['zu'] >= 1 and bool(t['zuT']) and 'Kapiteln fertig' in (t['fort'] or '') and t['cur'], t)
     # L3 Kopf Desktop
     k = pg.evaluate("() => [...document.querySelectorAll('.l-kopf button')].filter(b => b.offsetParent).map(b => b.innerText.trim() || b.getAttribute('aria-label'))")
-    row('L3a', 'Suchen' in ' '.join(k) and 'Aa' in ' '.join(k), k)
+    row('L3a', 'Suchen' in ' '.join(k) and 'Einstellungen' in ' '.join(k), k)      # Runde 12: Einstellungen statt Aa
     # L5 Rechenaufgabe: falsch → je Feld + Satz
     a = pg.evaluate(ANTW, 't1')
     if 'f' in a:
@@ -179,13 +182,9 @@ with sync_playwright() as P:
         pg.fill('.l-blatt-aa .l-eingabe', code); pg.click('.l-blatt-aa .l-knopf >> text=Aus Code wiederherstellen'); pg.wait_for_timeout(600)
     stand2 = [pg.evaluate(K, 'task.t1'), pg.evaluate(K, 'task.t2'), pg.evaluate(K, 'task.t3')]
     row('L16', bool(code) and stand == stand2 and stand[0] == 'skipped', [code and code[:20], stand, stand2])
-    # L15 Aa: Schrift, Thema, Üben, Sprache, Genauigkeit
-    fs = []
-    for _ in range(4):
-        fs.append(pg.evaluate("() => parseFloat(getComputedStyle(document.querySelector('.l-seite:not([hidden]) p.l-lt:not(.l-erst)')).fontSize)"))
-        pg.click('.l-blatt-aa .l-gross'); pg.wait_for_timeout(150)
-    pg.click('.l-blatt-aa .l-klein'); pg.click('.l-blatt-aa .l-klein'); pg.click('.l-blatt-aa .l-klein'); pg.click('.l-blatt-aa .l-klein'); pg.wait_for_timeout(150)
-    fs.append(pg.evaluate("() => parseFloat(getComputedStyle(document.querySelector('.l-seite:not([hidden]) p.l-lt:not(.l-erst)')).fontSize)"))
+    # L15 Einstellungen (27.12.2026, T Paket 4: Stufe 7 ohne Schriftgröße, Stufe 9i ohne Genauigkeit, Runde 4 ohne hell/dunkel):
+    # keine Schriftstufen, kein Schalter hell/dunkel, „Üben“ blendet die Rechenkarten aus, Sprache wählbar
+    fs = pg.evaluate("() => document.querySelectorAll('.l-blatt-aa .l-gross, .l-blatt-aa .l-klein').length")
     # 29.11.2026 (Runde 4, Sase 04:48): behauptete bisher „Aa schaltet hell/dunkel und schreibt digi.thema“. Jetzt: es gibt
     # im Aa-Fenster keinen Schalter hell/dunkel mehr (die Umgebung bzw. die App bestimmt)
     th = pg.evaluate("() => document.querySelector('.l-app').getAttribute('data-nbrw-theme')")
@@ -193,12 +192,10 @@ with sync_playwright() as P:
     pg.click('.l-blatt-aa .l-schalter >> nth=0'); pg.wait_for_timeout(200)
     ueb = pg.evaluate("() => getComputedStyle(document.querySelector('.l-seite:not([hidden]) [data-nur=rechnen]')).display")
     pg.click('.l-blatt-aa .l-schalter >> nth=0'); pg.wait_for_timeout(200)
-    pg.click('.l-blatt-aa [data-v=strict]'); pg.wait_for_timeout(200)
-    gen = [pg.evaluate(K, 'diff'), pg.evaluate("() => document.querySelector('.nbrw-task[data-task=t2] .nbrw-hintbtn').hidden")]
-    pg.click('.l-blatt-aa [data-v=standard]'); pg.wait_for_timeout(200)
+    gen = pg.evaluate("() => document.querySelectorAll('.l-blatt-aa [data-v=strict], .l-blatt-aa [data-v=gentle]').length")
     sp = pg.evaluate("() => !!document.querySelector('.l-blatt-aa [data-v=en]')")
-    row('L15', fs[0] < fs[1] < fs[2] and fs[3] == fs[2] or (fs[0] < fs[1] < fs[2] < fs[3]), {'schrift': fs, 'thema': [th] + th2, 'rechnen_aus': ueb, 'streng': gen, 'sprache': sp})
-    if not (th2[0] == 0 and th in ('dark', 'light') and ueb == 'none' and gen == ['strict', True] and sp): fails.append('L15'); print('L15  RED  Thema/Üben/Genauigkeit/Sprache', th2, ueb, gen, sp)
+    row('L15', fs == 0 and th2[0] == 0 and th in ('dark', 'light') and ueb == 'none' and gen == 0 and sp,
+        {'schriftstufen': fs, 'thema': [th] + th2, 'rechnen_aus': ueb, 'genauigkeit': gen, 'sprache': sp})
     pg.keyboard.press('Escape')
     # L18 Screenreader-Grundlagen
     a18 = pg.evaluate("""() => ({lab: [...document.querySelectorAll('.l-seite:not([hidden]) input.nbrw-input')].every(i => i.labels && i.labels.length),
@@ -216,7 +213,7 @@ with sync_playwright() as P:
     c, pg = neu(b, P, 'iphone'); auf(pg)
     u = pg.evaluate("() => [...document.querySelectorAll('.l-unten button')].map(b => [b.innerText.replace(/\\n/g, ' '), Math.round(b.getBoundingClientRect().height), Math.round(b.getBoundingClientRect().width)])")
     kl = pg.evaluate("() => [...document.querySelectorAll('.l-app button, .l-app input, .l-app a')].filter(b => b.offsetParent && b.getBoundingClientRect().width > 0).filter(b => { const r = b.getBoundingClientRect(); return r.height < 44 && !b.closest('.l-lt,.l-mt,dd,dt,.l-hinweise,.l-abb-fuss .l-link') && b.type !== 'range'; }).map(b => b.className + ':' + Math.round(b.getBoundingClientRect().height)).slice(0, 8)")
-    row('L3b', len(u) == 3 and all(x[1] >= 44 for x in u) and [x[0].replace('Aa ', '') for x in u] == ['Inhalt', 'Suchen', 'Darstellung'] and not kl, {'unten': u, 'zu_klein': kl})
+    row('L3b', len(u) == 3 and all(x[1] >= 44 for x in u) and [x[0] for x in u] == ['Inhalt', 'Suchen', 'Einstellungen'] and not kl, {'unten': u, 'zu_klein': kl})
     pg.evaluate("() => __nbReader.geh('k1', 'abbildung')"); pg.wait_for_timeout(600)
     z0 = pg.evaluate("() => [document.querySelector('.l-seite:not([hidden]) .l-ablesen').innerText, document.querySelector('.l-seite:not([hidden]) .l-abb-bild').innerHTML.length]")
     pg.evaluate("() => { const r = document.querySelector('.l-seite:not([hidden]) .l-range'); r.value = String(+r.min); r.dispatchEvent(new Event('input', {bubbles: true})); }"); pg.wait_for_timeout(500)
@@ -232,9 +229,11 @@ with sync_playwright() as P:
     row('L17', an == 0, '%d Elemente mit Animation/Übergang' % an)
     fe_alle += pg.__fe; c.close()
     # L8 Programmieraufgabe (Pyodide lokal)
-    if not OHNECODE:
-        # die Vorlage: ihre Programmieraufgabe braucht kein numpy (der lokale Pyodide-Ordner trägt nur den Kern, ohne Netz kein jsDelivr)
-        c, pg = neu(b, P); auf(pg, URL.replace('nb=' + NB, 'nb=vorlage').replace('v=' + V, 'v=' + json.load(open(os.path.join(DIST, 'inhalt', 'vorlage', 'aktuell.json')))['v']))
+    if not OHNECODE and OHNE_PAKETE:
+        row('L8', False, 'NOT RUN: keine Pyodide mit Paketen (numpy*.whl) in %s' % PYO)
+    if not OHNECODE and not OHNE_PAKETE:
+        # 27.12.2026: sets statt Vorlage; die Vorlage merkt sich seit 1.94 (n2) keinen Fortschritt und zeigt keine Marke „Noch nicht gelöst“
+        c, pg = neu(b, P); auf(pg, URL.replace('nb=' + NB, 'nb=sets').replace('v=' + V, 'v=' + json.load(open(os.path.join(DIST, 'inhalt', 'sets', 'aktuell.json')))['v']))
         pg.evaluate("() => __nbReader.geh('k1', 'code')"); pg.wait_for_timeout(300)
         nrs = pg.evaluate("() => document.querySelector('.l-seite:not([hidden]) .l-code .l-nrs').textContent.split('\\n').length")
         pg.click('.l-seite:not([hidden]) .nbrw-run')
@@ -253,7 +252,7 @@ with sync_playwright() as P:
         row('L8', nrs >= 3 and a1['li'] >= 2 and 'Prüfungen' in a1['t'] and a2['st'] == 'solved' and a2['ok'] >= 2 and '/pyodide/' in (a2['py'] or ''), {'zeilennummern': nrs, 'erst': a1, 'loesung': a2})
         fe_alle += pg.__fe; c.close()
     # L19 App ↔ Leser (Stand-in der App: Elternseite gleicher Herkunft; fremde Herkunft = anderer Port, anderer Host)
-    c = b.new_context(viewport={'width': 1440, 'height': 960}); pg = c.new_page(); pg.__fe = []; pg.on('pageerror', lambda e: pg.__fe.append(str(e)))
+    c = b.new_context(viewport={'width': 1440, 'height': 960}); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.__fe = []; pg.on('pageerror', lambda e: pg.__fe.append(str(e)))
     pg.goto('http://127.0.0.1:%d/app.html' % PA)
     f = None
     for _ in range(150):
@@ -262,15 +261,35 @@ with sync_playwright() as P:
         time.sleep(0.2)
     pg.wait_for_timeout(800)
     got = pg.evaluate('got'); ks = [g['k'] for g in got]
-    pg.evaluate("() => document.getElementById('f').contentWindow.postMessage({digiLernen: {rechnen: true, code: false, genauigkeit: 'gentle', schrift: 4, thema: 'light', sprache: 'de'}}, location.origin)"); pg.wait_for_timeout(500)
+    # Vertrag seit Stufe 9e/7 (umgestellt 27.12.2026, Dirigent): vor {digiLernen} kein {digiFortschritt}; konto:true → der ganze
+    # Stand (voll); konto:false → nie einer (eigener Kontext unten); eine geschickte Schriftgröße bleibt ohne Feld und Wirkung
+    fs0 = f.evaluate("() => getComputedStyle(document.querySelector('.l-seite:not([hidden]) p.l-lt')).fontSize")
+    pg.evaluate("() => document.getElementById('f').contentWindow.postMessage({digiLernen: {rechnen: true, code: false, genauigkeit: 'gentle', schrift: 4, thema: 'light', sprache: 'de', konto: true}}, location.origin)"); pg.wait_for_timeout(1200)
+    voll = [g['d']['digiFortschritt'] for g in pg.evaluate('got') if g['k'] == 'digiFortschritt']
+    fs1 = f.evaluate("() => getComputedStyle(document.querySelector('.l-seite:not([hidden]) p.l-lt')).fontSize")
     l = f.evaluate("() => ({st: __nbReader.einstellungen(), zur: !!document.querySelector('.l-zurueck'), aa: !document.querySelector('.l-blatt') })")
     pg.evaluate("() => document.getElementById('f').contentWindow.postMessage({digiSprung: {kapitel: 1, abschnitt: 'uebung'}}, location.origin)"); pg.wait_for_timeout(1500)
     sp = f.evaluate("() => __nbReader.seite()")
     got = pg.evaluate('got'); orte = [g['d']['digiOrt'] for g in got if g['k'] == 'digiOrt']
     f.click('.l-zurueck'); pg.wait_for_timeout(300); zur = any(g['k'] == 'digiZurueck' for g in pg.evaluate('got'))
-    ok19 = 'digiBereit' in ks and 'digiFortschritt' in ks and l['st']['code'] is False and l['st']['schrift'] == 4 and l['st']['app'] and l['zur'] and sp == 'k1' and any(o.get('abschnitt') == 'uebung' and o.get('kapitel') == 1 for o in orte) and zur
+    v19 = {'vorher': ks.count('digiFortschritt'), 'voll': [bool(x.get('voll')) and x.get('nb') == NB and isinstance(x.get('stand'), dict) for x in voll], 'schrift': [fs0, fs1]}
+    ok19 = 'digiBereit' in ks and 'digiFortschritt' not in ks and any(v19['voll']) and 'schrift' not in l['st'] and fs0 == fs1 and l['st']['code'] is False and l['st']['app'] and l['zur'] and sp == 'k1' and any(o.get('abschnitt') == 'uebung' and o.get('kapitel') == 1 for o in orte) and zur
     c.close()
-    c = b.new_context(viewport={'width': 1440, 'height': 960}); pg = c.new_page()
+    # konto:false: auch nach einer Eingabe geht kein Stand an die App
+    c = b.new_context(viewport={'width': 1440, 'height': 960}); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}")
+    pg.goto('http://127.0.0.1:%d/app.html' % PA)
+    for _ in range(150):
+        f = pg.frames[1] if len(pg.frames) > 1 else None
+        if f and f.query_selector(BEREIT): break
+        time.sleep(0.2)
+    pg.wait_for_timeout(800)
+    pg.evaluate("() => document.getElementById('f').contentWindow.postMessage({digiLernen: {rechnen: true, code: true, thema: 'dark', sprache: 'de', konto: false}}, location.origin)"); pg.wait_for_timeout(500)
+    f.evaluate("() => __nbReader.geh('k1', 'uebung')"); pg.wait_for_timeout(300)
+    f.evaluate("() => { const t = document.querySelector('.nbrw-task[data-task=t1]'); t.querySelectorAll('input.nbrw-input').forEach(i => { i.value = '77'; i.dispatchEvent(new Event('input', {bubbles: true})); }); t.querySelector('.nbrw-check').click(); }"); pg.wait_for_timeout(1500)
+    v19['gast'] = sum(g['k'] == 'digiFortschritt' for g in pg.evaluate('got')); v19['gast_geprueft'] = f.evaluate("() => (document.querySelector('.nbrw-task[data-task=t1]') || {getAttribute: () => ''}).getAttribute('data-st')")
+    ok19 = ok19 and v19['gast'] == 0 and v19['gast_geprueft'] == 'wrong'
+    c.close()
+    c = b.new_context(viewport={'width': 1440, 'height': 960}); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}")
     pg.goto('http://localhost:%d/fremd.html' % PB)
     for _ in range(150):
         f = pg.frames[1] if len(pg.frames) > 1 else None
@@ -279,7 +298,7 @@ with sync_playwright() as P:
     pg.wait_for_timeout(600)
     pg.evaluate("() => document.getElementById('f').contentWindow.postMessage({digiLernen: {rechnen: false, code: false, schrift: 1}, digiSprung: {kapitel: 7}}, '*')"); pg.wait_for_timeout(400)
     fremd = f.evaluate("() => ({st: __nbReader.einstellungen(), seite: __nbReader.seite()})"); gotF = pg.evaluate('got')
-    row('L19', ok19 and fremd['st']['app'] is False and fremd['st']['rechnen'] and fremd['seite'] != 'k7' and not gotF, {'gemeldet': sorted(set(ks)), 'lernen': l, 'sprung': sp, 'ort': orte[-1:], 'zurueck': zur, 'fremd': fremd, 'an_fremd': len(gotF)})
+    row('L19', ok19 and fremd['st']['app'] is False and fremd['st']['rechnen'] and fremd['seite'] != 'k7' and not gotF, {'gemeldet': sorted(set(ks)), 'stand': v19, 'lernen': l, 'sprung': sp, 'ort': orte[-1:], 'zurueck': zur, 'fremd': fremd, 'an_fremd': len(gotF)})
     c.close(); b.close()
 sa.shutdown(); sb.shutdown()
 if fe_alle: print('Seitenfehler:', fe_alle[:3]); fails.append('Seitenfehler')

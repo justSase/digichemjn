@@ -1,0 +1,28 @@
+{
+ "inhalt": {
+  "complex-numbers/1.92": "cf086ac041a503e33830b390e1e9b476",
+  "complex-numbers/1.93": "d6df484f0bf975316c43e020439b1555",
+  "complex-numbers/1.94": "588a43aa3afaedd209492e658deddb22",
+  "complex-numbers/1.95": "65f41e1d3d94b581327c649213bbf45e",
+  "intro-modeling/1.92": "ff76d478ae08a96308075d875f61e63c",
+  "intro-modeling/1.93": "9db0b855e4094aec006aff0400d3ca14",
+  "intro-modeling/1.94": "e7f58edbd5c07c1c5873ded58fd48f9a",
+  "intro-modeling/1.95": "4376ec3f06e00d39501015778452ccd7",
+  "ml-llm-ai/1.92": "ec04a193b3c40620c4b8fe7b9102c32e",
+  "ml-llm-ai/1.93": "469b1faca66db83162e2865cb294bbff",
+  "ml-llm-ai/1.94": "dc8793bcbd292400b7d25082653e1120",
+  "ml-llm-ai/1.95": "dcbcb85636f36095572149025948934f",
+  "sets/1.92": "2dbf4a7353abc7ca044b1b4e20bdcaef",
+  "sets/1.93": "e06b8005db726ab7ef257b2cc9c50d71",
+  "sets/1.94": "9f4403c054a84c1c6361681de0db499c",
+  "sets/1.95": "0564ac5d628e77a461193921617d8263",
+  "start-here/1.92": "a9e24a51888d6fe2f22030230f57bdf0",
+  "start-here/1.93": "7bbb493c3d07d70dc5573302a3839c55",
+  "start-here/1.94": "41d43c16d0052e071471c96aa0bda8e0",
+  "start-here/1.95": "6218622b0c2d27c373e09505576b33be",
+  "vorlage/1.92": "c3b3da54fdc3e1ca9c115cb180e6d146",
+  "vorlage/1.93": "ce6b57b27dcea4ed73718226af23ed0d",
+  "vorlage/1.94": "b6e6d422134ee83f98fd1dc19d502130",
+  "vorlage/1.95": "ef918bf4500a869a4c449348b1c46031"
+ }
+}

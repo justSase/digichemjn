@@ -5,7 +5,7 @@
 
 > **Neu in R9 (Sase, Punkt 9):** Schlüssel `lesen.k<n>` („Kapitel n gelesen“) in `digiFortschritt` und `digiFortschrittSetzen`, eine gemeinsame Regel für „Kapitel fertig“ (unten) und die Handy-Fassung der Abbildungen (`handy.<sprache>.json`, nur Lader ↔ Leser).
 
-Der Leser (`lesen.html` der Hülle, `toolkit/js/20-reader.js`) steht in der App im Rahmen `iframe.lesen`. Er ruft **keine
+Der Leser (`lesen.html` der Hülle, `toolkit/reader/js/reader/`) steht in der App im Rahmen `iframe.lesen`. Er ruft **keine
 Server-API** auf. Alles, was zwischen App und Leser geht, geht per `postMessage`. Dieses Blatt ist für die App-Werkstatt: was der
 Leser schickt, was er annimmt, und was die App dafür bauen muss.
 
@@ -70,7 +70,7 @@ gelöste Aufgabe liegt mit `versuche` auf dem Server; `digiLernen`, `digiSprung`
 Ein Kapitel ist **fertig**, wenn **alle seine Aufgaben der Einstellung** gelöst oder übersprungen sind: die Rechenaufgabe (wenn „Rechnen“ an ist)
 und die Programmieraufgaben (wenn „Programmieren“ an ist). Ein Kapitel **ohne** solche Aufgabe (auch: beides aus = nur lesen) ist fertig, wenn es
 **gelesen** ist (`lesen.k<n>`). Eine falsche Antwort macht ein Kapitel nicht fertig und **öffnet das nächste nicht** (Stufe 3, 28.11.2026; vorher öffnete sie es). Offen wird es mit gelöst oder übersprungen (auch: Lösung angesehen). Nur im Leser; im Lab bleibt es, wie es ist. Programmieraufgaben wie bisher.
-- Leser: `20-reader.js` `kapFertig()`. App: `app.html` `kapStand()` mit den Aufgaben je Kapitel aus der Startseite des Servers
+- Leser: `toolkit/reader/js/reader/11-gating.js` `kapFertig()`. App: `app.html` `kapStand()` mit den Aufgaben je Kapitel aus der Startseite des Servers
   (`/api/lesen?start=1` → `start.kapitel[i].rechnen` = Schlüssel der Rechenaufgabe oder `""`, `.code` = Liste der Programmieraufgaben).
 - Server: `/api/fortschritt` nimmt `lesen.k<n>` nur mit `{"status": "gelesen"}` oder `null` (sonst 400) und zählt es nirgends als Aufgabe
   (Übersicht, Kurs-Statistik, Zahlen). Ohne Konto bleibt „gelesen“ im Browser.

@@ -2,7 +2,7 @@
 Ersatz-App (gleiche Herkunft, nur im Test, mit {digiKopfApp} wie in der App 3x):
     python3 tests/regress/leser_r10.py [--dist dist] [--nb vorlage] [--root .]
   T1  Fließtext mittig in der Breite der Kästen: Mitte jedes Absatzes = Mitte der breiten Blöcke (≤ 1 px), bei 1366, 1920, 2560
-  T3  Englischer Titel „Introduction to digi Notebooks“ in den Quellen (de.txt-Schlüssel, _setup_00.py, card_facts.py, build_*.py)
+  T3  Englischer Titel „Introduction to digi Notebooks“ in den Quellen (de.txt-Schlüssel, _setup.py, card_facts.py, toolkit/build/notebook.py)
   T5  Repositorium https://github.com/justSase/digichemjn in den fünf Fach-Notebooks
   T6  Vorlage: Autor:in und Zitat als Platzhalter (Quelle); im Leser stehen Autor:innen und Zitieren als grau „noch offen“
   T8a „Quellen und Lizenz“: kein Wert im Kasten ragt über seine Zelle hinaus, auch bei 761, 1000 px und größter Schrift; der Kasten
@@ -45,12 +45,12 @@ MITTE = r"""breit => { const s = [...document.querySelectorAll('.l-seite')].find
   return t.length ? Math.round(Math.max(...t.map(r => Math.abs((r.left + r.right) / 2 - m0)))) : null }"""
 def quelltext():
     lies = lambda f: open(os.path.join(ROOT, f), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, f)) else ""
-    t3 = {"de.txt": "en: %s\nde: Einführung in digi Notebooks\n" % EN in lies("start/chapters/de.txt"),
-          "_setup_00": 'title="%s"' % EN in lies("start/chapters/_setup_00.py"), "card_facts": '"name": ["%s"' % EN in lies("toolkit/card_facts.py"),
-          "build": all(("('>%s</li>'" % EN) in t for t in (open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "*", "build_*.py"))) if "('>Sets</li>', '>Mengen</li>')" in t)}
-    fach = ["complex/chapters/_setup_cx.py", "ml/chapters/_setup_extra.py", "modeling/chapters/_setup_mod.py", "sets/chapters/_setup_sets.py", "start/chapters/_setup_00.py"]
+    t3 = {"de.txt": "en: %s\nde: Einführung in digi Notebooks\n" % EN in lies("notebooks/start-here/chapters/de.txt"),
+          "_setup": 'title="%s"' % EN in lies("notebooks/start-here/chapters/_setup.py"), "card_facts": '"name": ["%s"' % EN in lies("toolkit/card_facts.py"),
+          "build": ("('>%s</li>'" % EN) in lies("toolkit/build/notebook.py") and "('>Sets</li>', '>Mengen</li>')" in lies("toolkit/build/notebook.py")}
+    fach = ["notebooks/%s/chapters/_setup.py" % n for n in ("complex-numbers", "ml-llm-ai", "intro-modeling", "sets", "start-here")]
     t5 = [f for f in fach if 'repo="%s"' % REPO not in lies(f)]
-    vl = lies("vorlage/chapters/_setup.py"); t6 = 'authors=["… enter the authors …"]' in vl and "Samuel Wiese" not in vl
+    vl = lies("notebooks/vorlage/chapters/_setup.py"); t6 = 'authors=["… enter the authors …"]' in vl and "Samuel Wiese" not in vl
     return t3, t5, t6
 def main():
     v = json.load(open(os.path.join(DIST, "inhalt", NB, "aktuell.json")))["v"]
@@ -73,7 +73,7 @@ def main():
                 if u.startswith(base + "/") or u.startswith(("data:", "blob:")): return route.continue_()
                 return route.abort()
             ctx.route("**/*", gate)
-            pg = ctx.new_page(); pg.on("pageerror", lambda e: fehler.append(str(e)[:160])); pg.goto(base + "/_app.html"); f = None
+            pg = ctx.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:160])); pg.goto(base + "/_app.html"); f = None
             for _ in range(120):
                 f = next((x for x in pg.frames if "lesen.html" in x.url), None)
                 if f and f.evaluate("() => !!document.querySelector('.l-app[data-bereit]')"): break

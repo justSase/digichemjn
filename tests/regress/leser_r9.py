@@ -47,13 +47,13 @@ GEO = r"""([breit, fliess]) => { const s = [...document.querySelectorAll('.l-sei
           rand: rand.length ? Math.round(Math.max(...rand.map(x => x.right)) - Math.min(...rand.map(x => x.left))) : 0} }"""
 def quelltext():
     bad, good = [], []
-    for f in ["start/chapters/de.txt", "toolkit/card_facts.py"] + sorted(glob.glob(os.path.join(ROOT, "*", "build_*.py"))):
+    for f in ["notebooks/start-here/chapters/de.txt", "toolkit/card_facts.py", "toolkit/build/notebook.py"]:
         p = f if os.path.isabs(f) else os.path.join(ROOT, f)
         if not os.path.exists(p): continue
         t = open(p, encoding="utf-8").read()
         if "Hier beginnen" in t: bad.append(os.path.relpath(p, ROOT))
         if "Einführung in digi Notebooks" in t: good.append(os.path.relpath(p, ROOT))
-    de = open(os.path.join(ROOT, "start/chapters/de.txt"), encoding="utf-8").read()
+    de = open(os.path.join(ROOT, "notebooks/start-here/chapters/de.txt"), encoding="utf-8").read()
     return bad, good, bool(re.search(r"en: (Start here|Introduction to digi Notebooks)\nde: Einführung in digi Notebooks\n", de))
 def main():
     v = json.load(open(os.path.join(DIST, "inhalt", NB, "aktuell.json")))["v"]
@@ -71,7 +71,7 @@ def main():
             return route.abort()
         def oeffnen(w, h, lernen=None):
             ctx = b.new_context(viewport={"width": w, "height": h}, locale="de-DE", color_scheme="dark"); ctx.route("**/*", gate)
-            pg = ctx.new_page(); pg.on("pageerror", lambda e: fehler.append(str(e)[:160])); pg.goto(base + "/_app.html"); f = None
+            pg = ctx.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:160])); pg.goto(base + "/_app.html"); f = None
             for _ in range(120):
                 f = next((x for x in pg.frames if "lesen.html" in x.url), None)
                 if f and f.evaluate("() => !!document.querySelector('.l-app[data-bereit]')"): break
@@ -129,7 +129,7 @@ def main():
     bad, good, de_ok = quelltext()
     row("S5", not bad and de_ok and len(good) >= 3, {"noch alt": bad, "neu": len(good), "de.txt": de_ok})
     row("S6", not fehler, fehler[:3])
-    quellen = [q for q in sorted(glob.glob(os.path.join(ROOT, "*", "chapters", "_setup*.py"))) if not q.replace(os.sep, "/").endswith("vorlage/chapters/_setup.py")]
+    quellen = [q for q in sorted(glob.glob(os.path.join(ROOT, "notebooks", "*", "chapters", "_setup*.py"))) if not q.replace(os.sep, "/").endswith("vorlage/chapters/_setup.py")]
     ohne = [os.path.relpath(q, ROOT) for q in quellen if 'authors=["Samuel Wiese"]' not in open(q, encoding="utf-8").read()]
     zit = re.fullmatch(r"Wiese, S\. \(20\d\d\)\. .+\. digiChemJN, .+\. Version \d+\.\d+\. CC BY-SA 4\.0\. DOI folgt\.", s7["zitat"] or "")
     leser = NB == "vorlage" or (s7["autor"] == "Samuel Wiese" and bool(zit))

@@ -1,0 +1,10 @@
+# The notebook's build settings (toolkit/build/notebook.py). Chapter files are looked up in
+# chapters/ first, then in toolkit/chapters/ (parts shared by several notebooks). Not set here:
+# foundational, appendix, progress and setup take the builder's defaults (see Notebook).
+id = "ml-llm-ai"
+file = "Machine_Learning_LLMs_AI_Step_by_Step"  # <file>_v<NB_VERSION>.ipynb
+title = "Machine Learning, LLMs &amp; AI"
+series = "Explained step by step"
+lead = "From a single line to attention, building the intuition by editing code yourself"
+address = "du"  # German form of address in the start line: "Sie" or "du"
+content = ["ch02.py", "ch03.py", "ch04.py", "ch05.py", "ch07.py", "ch08.py", "ch09.py", "ch10.py", "ch11.py", "ch12.py", "ch13.py", "ch14.py", "ch15.py"]

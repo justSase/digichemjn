@@ -19,7 +19,7 @@ NBV = re.search(r'^NB_VERSION = "([^"]+)"', open(os.path.join(ROOT, "toolkit", "
 def lies(root):
     """{ordner: {id, titel, version, thema, kurse}} aus chapters/_setup*.py (Literale + NB_VERSION)."""
     out = {}
-    for b in sorted(glob.glob(os.path.join(root, "*", "build_*.py"))):
+    for b in sorted(glob.glob(os.path.join(root, "notebooks", "*", "notebook.toml"))):
         d = os.path.dirname(b)
         for f in sorted(glob.glob(os.path.join(d, "chapters", "_setup*.py"))):
             rec, md = {}, {}
@@ -83,9 +83,9 @@ def main():
         tmp = tempfile.mkdtemp(prefix="e39a-")
         try:
             for nm, s in (("a", 'set_notebook("a", "A")\nset_metadata(thema="x.a")\n'), ("b", src)):
-                os.makedirs(os.path.join(tmp, nm, "chapters"))
-                open(os.path.join(tmp, nm, "build_%s.py" % nm), "w").write("")
-                open(os.path.join(tmp, nm, "chapters", "_setup.py"), "w").write(s)
+                os.makedirs(os.path.join(tmp, "notebooks", nm, "chapters"))
+                open(os.path.join(tmp, "notebooks", nm, "notebook.toml"), "w").write("")
+                open(os.path.join(tmp, "notebooks", nm, "chapters", "_setup.py"), "w").write(s)
             mine = bool(t1(lies(tmp)))
             try:
                 katalog.alle(tmp); kat = False
@@ -102,7 +102,7 @@ def main():
     row("T2", o == ["1.2", "1.10", "2"], "natürliche Ordnung: %s" % (o,))
     # K1 .ipynb
     n = 0
-    for p in sorted(glob.glob(os.path.join(ROOT, "*", "*.ipynb"))):
+    for p in sorted(glob.glob(os.path.join(ROOT, "notebooks", "*", "*.ipynb"))):
         d = os.path.basename(os.path.dirname(p))
         md = json.load(open(p, encoding="utf-8")).get("metadata", {}).get("digichemjn")
         if d not in q or md is None:

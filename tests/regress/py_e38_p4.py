@@ -9,7 +9,7 @@ daten.json regler[].live = {code, fn, html, params, pkgs, dpi, spec, start} (too
       L1s: `_nbrw_svg(fn, kw)` (der Weg des Lesers, VERTRAG-E38-js J3) gibt das <svg> desselben Bildes
   L2  je Regler: spec nennt jede Steuerung mit vollem Bereich (float/int: min, max, step, value; menu: Optionen), und ein
       Wert ZWISCHEN den Stufen (sowie min und max) zeichnet ein Bild, das keines der vorgezeichneten ist
-  L3  in Chromium mit Pyodide (PYV aus 20-reader.js, lokale Kopie unter /pyodide/<PYV>/ wie manifest.pyodide): Pakete laden
+  L3  in Chromium mit Pyodide (PYV aus toolkit/reader/js/reader/, lokale Kopie unter /pyodide/<PYV>/ wie manifest.pyodide): Pakete laden
       (pkgs), Programm ausführen, Startwerte + Zwischenwert zeichnen → <svg> gleicher Größe wie data-z; Zeit bis zum
       ersten Bild (INFO), Pixelabstand Start-Bild Pyodide ↔ data-z (INFO: Pyodide hat matplotlib 3.8, der Bau 3.10)
       — ohne lokale Pyodide-Kopie: NOT RUN = rot
@@ -24,7 +24,7 @@ PYD = a[a.index("--pyodide") + 1] if "--pyodide" in a else os.environ.get("DIGIC
 #   curl -L -o p.tar.bz2 https://github.com/pyodide/pyodide/releases/download/<PYV>/pyodide-<PYV>.tar.bz2; tar xjf p.tar.bz2
 SHOT = a[a.index("--shot") + 1] if "--shot" in a else None
 CHROME = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
-PYV = re.search(r"var PYV = '([^']+)'", open(os.path.join(ROOT, "toolkit", "js", "20-reader.js"), encoding="utf-8").read()).group(1)
+PYV = re.search(r"var PYV = '([^']+)'", "".join(open(os.path.join(ROOT, "toolkit", "reader", "js", "reader", f), encoding="utf-8").read() for f in sorted(os.listdir(os.path.join(ROOT, "toolkit", "reader", "js", "reader"))))).group(1)
 
 RUNNER = r'''
 import json, sys
@@ -61,9 +61,9 @@ def values(live, ctl):
             if s["art"] == "menu":
                 v = next(o[1] for o in s["options"] if o[0] == lab)
             elif s["art"] == "int":
-                v = int(lab)
+                v = int(lab.replace('−', '-'))
             else:
-                v = float(lab)
+                v = float(lab.replace('−', '-'))
             out[fi] = dict(start, **{s["name"]: v})
     return out
 
@@ -155,6 +155,10 @@ def main():
     jobs = []
     for r in regler:
         nr, live, z = r["nr"], r.get("live"), fr[r["nr"]] if r["nr"] < len(fr) else None
+        names = [c.get("u") or "" for c in r["steuerung"]]
+        if live is None and len(names) == 1 and re.match(r" (of|von) \d+$", names[0]):      # a sequence of pictures (_nbrw_frames): drawn at build time
+            row("L1 Regler %d" % nr, True, "Bildfolge ohne Rechnung: braucht kein live-Programm")
+            continue
         if not isinstance(live, dict) or "code" not in live:
             row("L1 Regler %d" % nr, False, "kein live-Programm (%r)" % (live if not isinstance(live, dict) else live.get("fehlt")))
             row("L2 Regler %d" % nr, False, "kein live-Programm")

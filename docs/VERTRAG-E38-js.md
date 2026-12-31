@@ -1,4 +1,4 @@
-# VERTRAG E38 — was der Leser (20-reader.js) aus `daten.json` liest (angelegt: Werkstatt JS, 27.10. ~02:40 UTC; Python ergänzt/widerspricht hier)
+# VERTRAG E38 — was der Leser (`toolkit/reader/js/reader/`, früher 20-reader.js) aus `daten.json` liest (angelegt: Werkstatt JS, 27.10. ~02:40 UTC; Python ergänzt/widerspricht hier)
 
 Quelle im Leser: `window.DIGICHEMJN.daten` (lesen.html, Lader) **oder** `<script type="application/json" data-nbrw-daten>` in der Lesefassung
 (Ausgabe ohne Lader, z. B. P3/IDE). Fehlt ein Feld, fehlt nur der Knopf — nie ein leerer. Alle Felder optional, nur ergänzt (VERTRAG-E36 bleibt).

@@ -5,13 +5,14 @@ mehr.“; Werkstatt N, Runde 4) — KEIN SCHALTER MEHR.
   T1  Quellen (toolkit/js, css, chapter_template.py, de.txt): kein Knopf ◐ (.nbtheme), keine Taste D „light / dark“, keine
       Einstellung/kein Favorit hell/dunkel, keine gespeicherte Wahl (digichemjn.theme.v1, themepick, setThemePref), kein
       apply-theme an JupyterLab; im Leser keine Zeile „Erscheinung“, kein thSet, kein {digiThema} an die App
-  T2  Die Erkennung nbUmgebung() steht gleich (Zeilen ohne Einrückung) in 02-loading.js, 15-rail-theme.js und 20-reader.js
+  T2  Die Erkennung nbUmgebung() steht im Leser (reader/14-appearance.js); die Kopien in 02-loading.js und 15-rail-theme.js
+      gingen mit dem Lab-Dokument (Sase 24.12.)
   T3  nbUmgebung() an nachgebauten Seiten (Chromium, je Datei): JupyterLab/Lite/Notebook 7 (body[data-jp-theme-light]),
       Elternseite eines iframes (JupyterLab-Ausgabe), VS Code (Klassen und --vscode-editor-background), Colab (html[theme],
       --colab-primary-surface-color), System (prefers-color-scheme hell/dunkel), Vorrang (Jupyter vor VS Code vor Colab
       vor System) — 2 × 17 Fälle je Datei, das System jeweils gegenteilig gestellt
   T4  Gebaute Notebooks (Paket entpackt) und dist/ (reader.*.js, lesen.html): kein Knopf, keine Zeile „Erscheinung“, kein thSet
-  T5  Lab-Bau (--lab, Ladung entpackt): kein Knopf ◐, keine Taste D; nbUmgebung ist drin
+  T5  Bau mit Ladung (--lab, Ladung entpackt): kein Knopf ◐, keine Taste D
 Gegenprobe: der Stand von heute Nacht (v1.89 „ein Stil“, bau/v189s) ist rot in T1, T2, T3, T4, T5. exit 0 = KEIN SCHALTER MEHR."""
 import sys, os, re, glob, json, zlib, base64
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +39,7 @@ def treffer(text, muster):
 
 # T1
 t1 = []
-for rel in sorted(glob.glob(os.path.join(TK, "js", "*.js")) + glob.glob(os.path.join(TK, "css", "*.css"))
+for rel in sorted(glob.glob(os.path.join(TK, "reader", "js", "*", "*.js")) + glob.glob(os.path.join(TK, "css", "*.css"))
                   + [os.path.join(TK, "chapter_template.py"), os.path.join(TK, "de.txt")]):
     t = open(rel, encoding="utf-8").read()
     t = "\n".join(l for l in t.split("\n") if not re.match(r"\s*(//|#|/\*|\*)", l))     # Kommentarzeilen zählen nicht
@@ -50,10 +51,9 @@ zeile("T1", not t1, "Quellen mit Schalter: %d%s" % (len(t1), (" — " + " | ".jo
 def schnipsel(text):
     m = re.search(r"// >>> umgebung.*?// <<< umgebung", text, re.S)
     return "\n".join(l.strip() for l in m.group(0).split("\n")) if m else None
-S = {f: schnipsel(lies("js/" + f)) for f in ("02-loading.js", "15-rail-theme.js", "20-reader.js")}
+S = {f: schnipsel(lies("reader/js/" + f)) for f in ("reader/14-appearance.js",)}
 fehlt = [f for f, s in S.items() if not s]
-gleich = not fehlt and len(set(S.values())) == 1
-zeile("T2", gleich, "nbUmgebung in 3 Dateien: fehlt in %s, gleich: %s" % (fehlt or "keiner", gleich))
+zeile("T2", not fehlt, "nbUmgebung im Leser: %s" % ("fehlt" if fehlt else "da"))
 
 # T3
 FAELLE = [  # (name, body-Attribute, body-Klasse, html-Attribute, html-style, erwartet; None = System)
@@ -84,7 +84,7 @@ try:
             if not s: t3_fehler.append("%s: keine Erkennung" % f); continue
             code = "window.__nbU = (function(){\n%s\nreturn nbUmgebung; })(); 0" % s   # „; 0“: sonst ruft Playwright die Funktion auf
             for sys_ in ("light", "dark"):
-                ctx = br.new_context(color_scheme=sys_); pg = ctx.new_page()
+                ctx = br.new_context(color_scheme=sys_); pg = ctx.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}")
                 for name, battr, bcls, hattr, hstyle, soll in FAELLE:
                     if battr in ("IFRAME", "IFRAME-HELL"):
                         wert = "false" if battr == "IFRAME" else "true"
@@ -107,13 +107,14 @@ try:
         br.close()
 except Exception as e:
     t3_fehler.append("Browser: %r" % (e,))
-zeile("T3", t3_n > 0 and not t3_fehler, "%d Fälle (3 Dateien × 2 Systeme × %d), falsch %d%s"
-      % (t3_n, len(FAELLE), len(t3_fehler), (" — " + " | ".join(t3_fehler[:4])) if t3_fehler else ""))
+zeile("T3", t3_n > 0 and not t3_fehler, "%d Fälle (%d Datei × 2 Systeme × %d), falsch %d%s"
+      % (t3_n, len(S), len(FAELLE), len(t3_fehler), (" — " + " | ".join(t3_fehler[:4])) if t3_fehler else ""))
 
 # T4
 import paketzelle
 h4, nbs = [], 0
-for nb in ("start", "complex", "sets", "ml", "modeling", "vorlage"):
+for nb in ("notebooks/start-here", "notebooks/complex-numbers", "notebooks/sets", "notebooks/ml-llm-ai", "notebooks/intro-modeling",
+           "notebooks/vorlage"):
     for f in glob.glob(os.path.join(ROOT, nb, "*.ipynb")):
         nbs += 1
         cell = "".join(json.load(open(f, encoding="utf-8"))["cells"][1]["source"])
@@ -141,7 +142,7 @@ if LAB:
         h = treffer(t, [r'class="nbbtn nbtheme"', r"'light / dark'", r"apply-theme", r"digichemjn\.theme\.v1"])
         if h: h5.append("%s: %s" % (os.path.relpath(f, LAB), ", ".join(h)))
         mit += "nbUmgebung" in t
-    zeile("T5", bool(labs) and not h5 and mit == len(labs), "%d Lab-Notebooks, mit nbUmgebung %d, Treffer in %d%s"
+    zeile("T5", bool(labs) and not h5, "%d Notebooks mit Ladung (nbUmgebung in %d), Treffer in %d%s"
           % (len(labs), mit, len(h5), (" — " + " | ".join(h5[:4])) if h5 else ""))
 ok = all(erg)
 print("KEIN SCHALTER MEHR:", "OK" if ok else "ROT (%d von %d)" % (erg.count(False), len(erg)))

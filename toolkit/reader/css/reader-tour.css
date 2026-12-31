@@ -1,0 +1,70 @@
+/* n2 (27.12.2026, Sase): the guided tour in the reader (js/reader/19-intro.js + 20-tour.js), only in notebooks with tour=True.
+   Same look as the introduction of the website (digi-app/web/website/app/intro.css and its layers s7, s7b, s9b), put together here;
+   new: the task line with its circle, the light stays usable, on the phone the bubble stands on a solid plate above the bar. */
+.nbrw.l-app .dei{position:fixed;inset:0;z-index:90;pointer-events:none;hyphens:none;-webkit-hyphens:none}
+.nbrw.l-app .dei.dei-kiste{position:sticky;inset:auto;top:0;overflow:hidden;transform:translateZ(0)}
+.nbrw.l-app .dei-dunkel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nbrw.l-app .dei-dunkel path{fill:rgba(6,8,12,.7);pointer-events:auto}
+.nbrw.l-app .dei-dunkel .dei-linie{display:none}
+.nbrw.l-app .dei-ring{position:absolute;border-radius:10px;box-shadow:0 0 0 2px var(--dv-gold,#e2b53c),0 0 0 6px color-mix(in srgb,var(--dv-gold,#e2b53c) 22%,transparent);pointer-events:none;transition:left .18s,top .18s,width .18s,height .18s}
+.nbrw.l-app .dei-ring[hidden]{display:none}
+.nbrw.l-app .dei-kasten{position:absolute;box-sizing:border-box;width:clamp(248px,16vw,360px);padding:18px 22px;border-radius:16px;background:var(--flaeche-2);color:var(--ink);
+  border:1px solid var(--linie-stark);box-shadow:0 18px 48px rgba(0,0,0,.5);pointer-events:auto;font:400 17.5px/1.5 var(--f-text);text-align:left}
+.nbrw.l-app .dei-kasten .dei-nr{display:block;margin:0 0 4px;padding-right:34px;font:600 14px/1.2 var(--f-text);color:var(--dv-gold,#e2b53c)}
+.nbrw.l-app .dei-kasten h3{margin:2px 0 8px;padding-right:34px;font:600 21px/1.3 var(--f-text);color:var(--ink)}
+.nbrw.l-app .dei-kasten p{margin:0;font:inherit;color:var(--ink-2);text-wrap:pretty}
+.nbrw.l-app .dei-kasten .dei-tu{margin:12px 0 0;padding:9px 0 0;border-top:1px solid var(--linie-stark);font-weight:600;color:var(--ink)}
+.nbrw.l-app .dei-kasten .dei-tu[hidden]{display:none}
+.nbrw.l-app .dei-kasten .dei-tu::before{content:"";display:inline-block;width:13px;height:13px;margin:0 9px -2px 0;border:2px solid var(--ink-3);border-radius:50%;box-sizing:border-box}
+.nbrw.l-app .dei.dei-getan .dei-tu::before{border-color:#3f9d63;background:#3f9d63}
+.nbrw.l-app .dei-pfeil{position:absolute;width:12px;height:12px;background:inherit;border:inherit;transform:rotate(45deg)}
+.nbrw.l-app .dei-kasten[data-seite=rechts] .dei-pfeil{border-top:0;border-right:0}
+.nbrw.l-app .dei-kasten[data-seite=links] .dei-pfeil{border-bottom:0;border-left:0}
+.nbrw.l-app .dei-kasten[data-seite=unten] .dei-pfeil{border-right:0;border-bottom:0}
+.nbrw.l-app .dei-kasten[data-seite=oben] .dei-pfeil{border-left:0;border-top:0}
+.nbrw.l-app .dei-kasten[data-seite=frei] .dei-pfeil{display:none}
+.nbrw.l-app .dei-zu,.nbrw.l-app .dei-nav button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.nbrw.l-app :is(.dei-zu,.dei-nav button):focus-visible{outline:2px solid var(--fokus,#7aa7ff);outline-offset:2px}
+.nbrw.l-app .dei .dei-zu{position:absolute;top:8px;right:8px;width:36px;height:36px;color:var(--ink-3)}
+.nbrw.l-app .dei .dei-zu:hover{background:var(--flaeche);color:var(--ink)}
+.nbrw.l-app .dei .dei-zu svg{width:16px;height:16px}
+.nbrw.l-app .dei-nav{position:fixed;z-index:91;display:flex;align-items:center;gap:10px;height:52px;box-sizing:border-box;padding:6px 8px;border-radius:999px;background:var(--flaeche);
+  border:1px solid var(--linie-stark);box-shadow:0 10px 32px rgba(0,0,0,.35);pointer-events:auto;left:50%;bottom:20px;transform:translateX(-50%)}
+.nbrw.l-app .dei .dei-nav button{width:40px;height:40px;border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--ink-2)}
+.nbrw.l-app .dei .dei-nav button:hover:not(:disabled){background:var(--flaeche-2);color:var(--ink)}
+.nbrw.l-app .dei .dei-nav button:disabled{opacity:.3;cursor:default}
+.nbrw.l-app .dei.dei-getan .dei-nav .dei-wei{background:var(--ink);color:var(--grund);border-color:var(--ink)}
+.nbrw.l-app .dei-nav svg{width:20px;height:20px}
+.nbrw.l-app .dei-punkte{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;min-width:6.5rem}
+.nbrw.l-app .dei-punkte i{width:7px;height:7px;border-radius:50%;background:var(--linie-stark)}
+.nbrw.l-app .dei-punkte i.fertig{background:var(--ink-3)}
+.nbrw.l-app .dei-punkte i.hier{width:18px;border-radius:4px;background:var(--dv-gold,#e2b53c)}
+/* the button under the contents that starts it again */
+.nbrw.l-app .l-tour-start{margin:18px 8px 8px;align-self:flex-start}
+@media (min-width:2300px){.nbrw.l-app .dei-kasten{font-size:19px}.nbrw.l-app .dei-kasten h3{font-size:26px}.nbrw.l-app .dei-kasten .dei-nr{font-size:17px}}
+@media (max-width:760px){
+  .nbrw.l-app .dei::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--dei-h,0);background:var(--grund)}
+  .nbrw.l-app .dei-kasten{width:calc(100% - 24px);font-size:16.5px;padding:14px 18px}
+  .nbrw.l-app .dei-kasten h3{font-size:19.5px;margin-bottom:4px}
+  .nbrw.l-app .dei-kasten .dei-tu{margin-top:8px;padding-top:8px}
+  .nbrw.l-app .dei-nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;justify-content:center}
+  .nbrw.l-app .dei-punkte{flex:1;min-width:0;padding:0 2px;gap:4px}
+  .nbrw.l-app .dei-punkte i{width:6px;height:6px}
+  .nbrw.l-app .dei-punkte i.hier{width:12px}
+  /* while the tour runs: the reader's own bar and handle are away, a page can scroll its end above the bubble, sheets end above it */
+  .nbrw.l-app[data-l-tour] :is(.l-kopf,.l-unten,.l-inhalt-griff){display:none}
+  .nbrw.l-app[data-l-tour] .l-lesen{padding-bottom:calc(var(--dei-h,240px) + 24px)}
+  .nbrw.l-app[data-l-tour] :is(.l-blatt,.l-inhalt){bottom:var(--dei-h,0px)}
+  .nbrw.l-app[data-l-tour] .l-blatt{max-height:calc(var(--l-vh) - var(--dei-h,0px) - 24px)}
+}
+.nbrw.l-app[data-l-tour] .l-blatt{-webkit-mask-image:none;mask-image:none}
+@media (min-width:761px){.nbrw.l-app[data-l-tour] .l-lesen{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){.nbrw.l-app .dei-ring{transition:none}}
+@media print{.nbrw.l-app .dei{display:none}}
+/* cell output (Jupyter, VS Code): search, contents and settings open inside the reader's box, not at the edge of the window (they stood above
+   the reader). The holder sticks to the lower edge of the box, the sheets count from there. Phone widths keep the sheet from below. */
+@media (min-width:761px){
+  .nbrw.l-app[data-host=ausgabe] .l-schwebe{position:sticky;bottom:0;height:0;z-index:50}
+  .nbrw.l-app[data-host=ausgabe] .l-blatt{position:absolute;top:calc(var(--kopf) + 8px - var(--nbrw-h,720px))}
+  .nbrw.l-app[data-host=ausgabe] .l-schleier{position:absolute;inset:auto 0 0;height:var(--nbrw-h,720px)}
+}

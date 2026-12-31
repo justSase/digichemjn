@@ -51,7 +51,7 @@ with sync_playwright() as P:
     b = P.chromium.launch()
     def ctx(handy=False):
         c = b.new_context(**(P.devices['iPhone 13'] if handy else {'viewport': {'width': 1366, 'height': 900}}))
-        pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e))); return c, pg
+        pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on('pageerror', lambda e: err.append(str(e))); return c, pg
     if 'A' in NUR:
         r1 = []
         for handy in (False, True):
@@ -107,7 +107,7 @@ with sync_playwright() as P:
         ges = {'ueber': 0, 'spr': 0, 'n': 0, 'seiten': 0, 'minH': 1e9}; schlimm = []
         for nb in ('vorlage', 'complex-numbers', 'intro-modeling', 'sets', 'start-here', 'ml-llm-ai'):
             for breite in (390, 320):
-                c = b.new_context(**dict(P.devices['iPhone 13'], viewport={'width': breite, 'height': 760})); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
+                c = b.new_context(**dict(P.devices['iPhone 13'], viewport={'width': breite, 'height': 760})); pg = c.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on('pageerror', lambda e: err.append(str(e)))
                 offen(pg, nb); tk = pg.evaluate("() => __nbReader.tasks()")
                 setze(pg, {('code.' if t['kind'] == 'code' else 'task.') + t['key']: 'skipped' for t in tk}); pg.reload()
                 pg.wait_for_selector('.l-app[data-bereit]', state='attached'); pg.wait_for_timeout(500)

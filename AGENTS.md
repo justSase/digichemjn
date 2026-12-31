@@ -25,7 +25,7 @@ vollständigen Sätzen.
 - Server geändert: `tests/sicher_test.py` und `rollen_test.py` müssen grün
   sein, immer gegen eine Kopie mit Testdaten (`DIGI_TESTKOPIE=1`).
 - Notebooks: mit dem Toolkit bauen, an der Vorlage prüfen
-  (`cd vorlage && python3 build_vorlage.py`, dann die Tests in `tests/`).
+  (`python3 toolkit/build/notebook.py vorlage`, dann die Tests in `tests/`).
 
 ## Vorschaubilder
 - Aus der echten Oberfläche (Testserver), nicht gezeichnet.

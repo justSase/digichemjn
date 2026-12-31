@@ -1,6 +1,6 @@
 """Notebooks v1.92 (22.12.2026, Werkstatt N) — DIE STRENGE PRÜFUNG AUCH IM JUPYTER-LAB (gleiche Regel wie im Leser).
     python3 tests/regress/nb_lab_streng_r1.py --nb <Lab-Fassung.ipynb>
-Die Lab-Fassung der Einführung (cd start && DIGICHEM_LAB=1 DIGICHEM_DIST=0 python3 build_start.py) wird wie in test_answers
+Die Lab-Fassung der Einführung (DIGICHEM_LAB=1 DIGICHEM_DIST=0 python3 toolkit/build/notebook.py start-here) wird wie in test_answers
 ausgepackt und ausgeführt; dann bekommt numeric_answer/choice_answer eine Probe-Aufgabe (Soll 42,857142857, Toleranz ±0,006,
 eine nachsichtige check()-Funktion wie in vielen Kapiteln) und wird per Klick geprüft.
   L1  richtig gerundet zählt, sonst nicht: 42.86 · 42,857 · 42.8571 zählen; 42.87 · 42.858 · 42.9 · 43 nicht

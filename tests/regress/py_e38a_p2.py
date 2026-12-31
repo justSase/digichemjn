@@ -4,7 +4,7 @@
 claude/VERTRAG-E36.md: manifest.json {…, "pyodide": "<url>"|null}. Until v1.82 always null (the reader then
 loads Pyodide from jsDelivr). AUFTRAG E38a P2: default relative to the site root, "/pyodide/<version>/"; another
 address via DIGICHEM_PYODIDE_URL; null only when switched off on purpose.
-  M1  the built manifest(s) in dist/huelle/*/: pyodide == "/pyodide/<PYV>/", PYV = `var PYV` in toolkit/js/20-reader.js
+  M1  the built manifest(s) in dist/huelle/*/: pyodide == "/pyodide/<PYV>/", PYV = `var PYV` in the reader (toolkit/reader/js/reader/)
       (the version the reader is written for) — and the same version in the shipped reader.<sha8>.js
   M2  paket.write_huelle into a scratch folder with DIGICHEM_PYODIDE_URL = https://example.org/py/{v} → that address
       with the version and a final / ; = "off" → null; = "" → the default; the hull files are the same in all three
@@ -20,7 +20,8 @@ def main():
     import paket
     global ENVN; ENVN = getattr(paket, "PYODIDE_ENV", "DIGICHEM_PYODIDE_URL")
     rows, fails = [], []
-    pyv = re.search(r"var PYV = '([^']+)'", open(os.path.join(ROOT, "toolkit", "js", "20-reader.js"), encoding="utf-8").read()).group(1)
+    import assemble
+    pyv = re.search(r"var PYV = '([^']+)'", assemble.reader_js_source()).group(1)
     want = "/pyodide/%s/" % pyv
     mans = sorted(glob.glob(os.path.join(DIST, "huelle", "*", "manifest.json")))
     if not mans:
@@ -32,7 +33,7 @@ def main():
         rows.append("M1 %s: pyodide %r (want %r) · reader PYV %s · %s" % (os.path.basename(d), man.get("pyodide"), want,
                     "same" if ("var PYV = '%s'" % pyv) in rj else "OTHER", "OK" if ok else "RED"))
         if not ok: fails.append("M1 %s" % os.path.basename(d))
-    js = [open(os.path.join(ROOT, "toolkit", "js", "20-reader.js"), encoding="utf-8").read()]
+    js = [assemble.reader_js_source()]
     got, files = {}, {}
     for tag, val in (("url", "https://example.org/py/{v}"), ("off", "off"), ("leer", "")):
         tmp = tempfile.mkdtemp(prefix="e38a-p2-"); old = os.environ.get(ENVN)

@@ -7,9 +7,9 @@ Ersatz-App (gleiche Herkunft, nur im Test; der Rahmen liegt wie in der App unter
       Schleife). Handy: keine Formel ragt über den Rand (Mengen k1, Komplexe Zahlen k4)
   R3  „Aa“ ganz weg: im Leser allein (ohne App) kein „Aa“ im Kopf und unten am Handy; die Einstellungen ohne Zeile Schriftgröße;
       in der App kein Einstellungs-Knopf; ein früher gemerkter Wert digi.lesen.schrift = 4 gilt nicht mehr (Stufe 7: kein data-schrift)
-  R4  Mengen Kapitel 1: die Formel ist auf Deutsch („die Elemente von M“, „oder“), auf Englisch wie bisher (Quelle sets/chapters/c01.py)
+  R4  Mengen Kapitel 1: die Formel ist auf Deutsch („die Elemente von M“, „oder“), auf Englisch wie bisher (Quelle notebooks/sets/chapters/c01.py)
   R5  Vorlage: eigenes Feld Katalog-Titel (set_metadata katalog_titel/_de); meta.json „title“ und metadata.digichemjn katalog_titel*
-      kommen daraus, das Deckblatt behält „Notebook title“ (Quellen: toolkit/katalog.py, paket.py, chapter_template.py, build_vorlage.py)
+      kommen daraus, das Deckblatt behält „Notebook title“ (Quellen: toolkit/katalog.py, paket.py, chapter_template.py, toolkit/build/notebook.py)
   R6  Ruhiges Seitenende (Sprung in Firefox, Handy):
       a  am Ende nach 1 s Ruhe in 3 s: 0 Rollbewegungen, 0 Höhenänderungen, 0 Nachrichten an die App — PC (Mausrad) und Handy (Wischen),
          auch bei Zoom 80 % (Bruchteil-Pixel)
@@ -47,11 +47,13 @@ ANKER = r"""() => { const s = document.querySelector('.l-seite:not([hidden])'); 
   return e ? {t: e.getBoundingClientRect().top, y: scrollY, max: document.documentElement.scrollHeight - document.documentElement.clientHeight} : null }"""
 def main():
     # ---------------------------------------------------------------- R4, R5: Quellen (ohne Browser)
-    src = open(os.path.join(ROOT, "sets", "chapters", "c01.py"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "notebooks", "sets", "chapters", "c01.py"), encoding="utf-8").read()
     tree = ast.parse(src); de = en = None
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "concept_box" and len(n.args) > 1:
             a = n.args[1]
+            if isinstance(a, ast.List):      # n2 (27.12.2026): two formulas, each on its own line
+                en, de = (" ".join(ast.literal_eval(x.args[k]) for x in a.elts) for k in (0, 1)); continue
             if isinstance(a, ast.Call) and getattr(a.func, "id", "") == "_nbL": en, de = ast.literal_eval(a.args[0]), ast.literal_eval(a.args[1])
             elif isinstance(a, ast.Constant): en = de = a.value
     ok4 = bool(de) and "Elemente von" in de and "oder" in de and "elements" not in de and "the elements of" in (en or "")
@@ -65,12 +67,12 @@ def main():
     sys.path.insert(0, os.path.join(ROOT, "toolkit"))
     try:
         import importlib, katalog; importlib.reload(katalog)
-        q = katalog.quelle(os.path.join(ROOT, "vorlage", "chapters", "_setup.py"))
+        q = katalog.quelle(os.path.join(ROOT, "notebooks", "vorlage", "chapters", "_setup.py"))
     except Exception as e: q = {"fehler": str(e)[:80]}
     tpl = open(os.path.join(ROOT, "toolkit", "chapter_template.py"), encoding="utf-8").read()
     pk = open(os.path.join(ROOT, "toolkit", "paket.py"), encoding="utf-8").read()
-    bv = open(os.path.join(ROOT, "vorlage", "build_vorlage.py"), encoding="utf-8").read()
-    setup = open(os.path.join(ROOT, "vorlage", "chapters", "_setup.py"), encoding="utf-8").read()
+    bv = open(os.path.join(ROOT, "toolkit", "build", "notebook.py"), encoding="utf-8").read()
+    setup = open(os.path.join(ROOT, "notebooks", "vorlage", "chapters", "_setup.py"), encoding="utf-8").read()
     try:
         import paket; importlib.reload(paket)
         mt = paket.meta({"id": "vorlage", "nb_version": "1", "toolkit": "t", "seed": {}, "mode": "both", "title": "Notebook title",
@@ -79,7 +81,7 @@ def main():
         mtitel, moer = mt["title"], mt["oer"].get("title")
     except Exception as e: mtitel, moer = str(e)[:80], None
     ok5 = (isinstance(q, dict) and q.get("titel") == "Template for your own notebooks" and q.get("katalog_titel_de") == "Vorlage für eigene Notebooks"
-           and '"katalog_titel": ""' in tpl and 'set_notebook("vorlage", "Notebook title")' in setup and "katalog_titel=_KAT" in bv
+           and '"katalog_titel": ""' in tpl and 'set_notebook("vorlage", "Notebook title")' in setup and 'katalog_titel=entry["katalog_titel"]' in bv
            and mtitel == {"en": "Template for your own notebooks", "de": "Vorlage für eigene Notebooks"} and moer == "Notebook title")
     row("R5", ok5, {"Katalog (katalog.py)": isinstance(q, dict) and q.get("titel"), "meta.json title": mtitel, "Deckblatt (oer.title)": moer})
 

@@ -74,7 +74,7 @@ def main():
         md = json.load(open(NB, encoding="utf-8"))["metadata"]["digichemjn"]
         nid, v, tv = md["id"], md["version"], md["toolkit"]
     else:
-        nid = "vorlage"
+        nid = "sets"      # n2 (27.12.2026): the template keeps no progress since 1.94
         v = json.load(open(os.path.join(DIST, "inhalt", nid, "aktuell.json")))["v"]
         tv = os.path.basename(os.path.dirname(sorted(glob.glob(os.path.join(DIST, "huelle", "*", "lesen.html")))[-1]))
     pyo = pyo_dir()
@@ -97,7 +97,7 @@ def main():
                     return route.continue_()
                 foreign.append(u); return route.abort()
             ctx.route("**/*", gate)
-            pg = ctx.new_page()
+            pg = ctx.new_page(); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}")
             url = "http://127.0.0.1:%d/huelle/%s/lesen.html?nb=%s&v=%s&lang=%s" % (port, tv, nid, v, lang)
             pg.goto(url); pg.wait_for_selector("html[data-nbl=bereit]", timeout=30000)
             pg.wait_for_selector(".l-app[data-bereit]", state="attached", timeout=30000); pg.wait_for_timeout(600)

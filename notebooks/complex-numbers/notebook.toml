@@ -1,0 +1,10 @@
+# The notebook's build settings (toolkit/build/notebook.py). Chapter files are looked up in
+# chapters/ first, then in toolkit/chapters/ (parts shared by several notebooks). Not set here:
+# foundational, appendix, progress and setup take the builder's defaults (see Notebook).
+id = "complex-numbers"
+file = "Complex_Numbers_Step_by_Step"  # <file>_v<NB_VERSION>.ipynb
+title = "Complex Numbers"
+series = "Principles of Biophysics &amp; Computational methods &mdash; section 1.2"
+lead = "From one impossible equation to rotation in the plane, built up by editing code yourself"
+address = "du"  # German form of address in the start line: "Sie" or "du"
+content = ["c01.py", "c02.py", "c03.py", "c04.py", "c05.py", "c06.py", "c07.py", "c08.py"]

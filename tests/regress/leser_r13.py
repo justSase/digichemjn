@@ -1,7 +1,7 @@
 """Stufe 7 (13.12.2026, Werkstatt N) — stufe7-leser. Ein Prüfpunkt je Punkt. Der Leser aus dist/ allein (lesen.html) und in einer kleinen
 Ersatz-App (gleiche Herkunft, nur im Test):
     python3 tests/regress/leser_r13.py [--dist dist]
-  E1  Englisch vollständig: (a) die Wörterbücher des Lesers (20-reader.js WT, 24-rand.js T, 23-auswahl.js BAUSTEINE) haben jeden
+  E1  Englisch vollständig: (a) die Wörterbücher des Lesers (reader/02-words.js WT, reader/18-margin.js T, reader/00-selection.js BAUSTEINE) haben jeden
       Schlüssel in beiden Sprachen; (b) auf Englisch steht nirgends sichtbarer deutscher Text — Seiten, Inhalt (Panel am Handy),
       Suche (mit und ohne Treffer), Einstellungen, Fortschritts-Code, falsche Antwort, Hinweise, Überspringen, Lösung, Notiz,
       Quellen-Kasten, Protokoll (localStorage digi.lesen.protokoll = 1); allein und in der App, 1366 und Handy. Eigennamen
@@ -35,7 +35,7 @@ APP = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="wid
 # Deutsch auf der englischen Seite: Umlaute/ß oder häufige deutsche Wörter; Eigennamen erlaubt
 SCAN = r"""(mode) => { const DE = /[äöüÄÖÜß]|\b(und|der|das|den|dem|nicht|noch|ist|mit|für|zum|zur|eine|einen|du|dein|deine|dich|dir|Kapitel|Übung|Aufgabe|Aufgaben|offen|gelöst|Seite|Inhalt|Suchen|Schreibtisch|Einstellungen|Quellen|Lizenz|weiter|zurück|schließen|öffnen|Notiz|Notizen|Lösung|Hinweis|Fortschritt|Titel|Rollen|Höhe|Fenster|Halter|gehalten|dicht|rollt)\b/;
  const NAME = /digi[ -]?App\b|digiStudies|Zentrale|in der App|\bthe app\b|digi app|digi-Konto|digi account/i;
- const ERLAUBT = /Albert-Ludwigs-Universität|Fakultät für Chemie und Pharmazie|Vertiefende Methoden|Günther|Universität Freiburg|Univ\. Freiburg/;
+ const ERLAUBT = /Albert-Ludwigs-Universität|Fakultät für Chemie und Pharmazie|Vertiefende Methoden|Günther|Sjöberg et al|Universität Freiburg|Univ\. Freiburg/;
  const re = mode === 'name' ? NAME : DE;
  const out = new Set(); const sicht = e => { if (!e) return false; if (!e.getClientRects().length) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.opacity !== '0' };
  const w = document.createTreeWalker(document.body, 4); let n;
@@ -54,19 +54,19 @@ const vgl = (name, de, en) => { const p = [];
     else if (Array.isArray(de[k]) && (!Array.isArray(en[k]) || en[k].length !== de[k].length)) p.push(name + '.' + k + ': Liste ungleich');
     else if (de[k] && typeof de[k] === 'object' && !Array.isArray(de[k])) p.push(...vgl(name + '.' + k, de[k], en[k] || {})) }
   for (const k in en) if (!(k in de)) p.push(name + '.' + k + ': kein de'); return p };
-let s = fs.readFileSync(P + '/20-reader.js', 'utf8'); const WT = obj(s, s.indexOf('var WT = {')); out['20-reader.js'] = vgl('WT', WT.de, WT.en);
-s = fs.readFileSync(P + '/24-rand.js', 'utf8'); const T = obj(s, s.indexOf('var T = {')); out['24-rand.js'] = vgl('T', T.de, T.en);
-s = fs.readFileSync(P + '/23-auswahl.js', 'utf8'); const B = obj(s, s.indexOf('var BAUSTEINE = {')); out['23-auswahl.js'] = [];
-for (const k in B) { if (!B[k].en) out['23-auswahl.js'].push(k + ': kein en'); if (B[k].aus && !B[k].aus.en) out['23-auswahl.js'].push(k + '.aus: kein en') }
+let s = fs.readFileSync(P + '/02-words.js', 'utf8'); const WT = obj(s, s.indexOf('var WORDS = {')); out['02-words.js'] = vgl('WORDS', WT.de, WT.en);
+s = fs.readFileSync(P + '/18-margin.js', 'utf8'); const T = obj(s, s.indexOf('var T = {')); out['18-margin.js'] = vgl('T', T.de, T.en);
+s = fs.readFileSync(P + '/00-selection.js', 'utf8'); const B = obj(s, s.indexOf('var ELEMENTS = {')); out['00-selection.js'] = [];
+for (const k in B) { if (!B[k].en) out['00-selection.js'].push(k + ': kein en'); if (B[k].aus && !B[k].aus.en) out['00-selection.js'].push(k + '.aus: kein en') }
 out.texte = Object.entries(WT.de).concat(Object.entries(WT.en)).map(([k, v]) => [k, JSON.stringify(v)]);
 console.log(JSON.stringify(out));"""
-    r = subprocess.run(["node", "-e", js, os.path.join(ROOT, "toolkit", "js")], capture_output=True, text=True)
+    r = subprocess.run(["node", "-e", js, os.path.join(ROOT, "toolkit", "reader", "js", "reader")], capture_output=True, text=True)
     if r.returncode: return {"fehler": [r.stderr[-300:]]}, []
     d = json.loads(r.stdout); return {k: v for k, v in d.items() if k != "texte"}, d["texte"]
 
 def main():
     wb, texte = woerterbuecher()
-    js = open(os.path.join(ROOT, "toolkit", "js", "20-reader.js"), encoding="utf-8").read()
+    js = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(ROOT, "toolkit", "reader", "js", "reader", "*.js"))))
     css = "".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(ROOT, "toolkit", "css", "*.css")))
     tv = os.path.basename(os.path.dirname(sorted(glob.glob(os.path.join(DIST, "huelle", "*", "lesen.html")))[-1]))
     srv = serve(); base = "http://127.0.0.1:%d" % srv.server_address[1]

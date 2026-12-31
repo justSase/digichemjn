@@ -31,7 +31,7 @@ def main():
         for nb in nbs:
             v = json.load(open(os.path.join(DIST, "inhalt", nb, "aktuell.json")))["v"]
             for lang in ("de", "en"):
-                pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
+                pg = b.new_page(viewport={"width": 1366, "height": 900}); pg.add_init_script("try{localStorage.setItem('digichemjn.start-here.reader.tour','1')}catch(e){}"); pg.on("pageerror", lambda e: fehler.append(str(e)[:150]))
                 pg.goto("http://leser.test:%d/huelle/%s/lesen.html?nb=%s&v=%s&lang=%s#einf" % (port, tv, nb, v, lang)); pg.wait_for_timeout(2500)
                 pg.evaluate("() => __nbReader.geh('einf')"); pg.wait_for_timeout(400)
                 t = pg.evaluate("() => [...document.querySelectorAll('.l-seite')].find(e => e.getClientRects().length).innerText")

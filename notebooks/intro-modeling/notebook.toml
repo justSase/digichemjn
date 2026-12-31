@@ -1,0 +1,10 @@
+# The notebook's build settings (toolkit/build/notebook.py). Chapter files are looked up in
+# chapters/ first, then in toolkit/chapters/ (parts shared by several notebooks). Not set here:
+# foundational, appendix, progress and setup take the builder's defaults (see Notebook).
+id = "intro-modeling"
+file = "Introduction_to_Modeling"  # <file>_v<NB_VERSION>.ipynb
+title = "Introduction to Modeling"
+series = "Vertiefende Methoden der Bioinformatik"
+lead = "From observation to fitting, testing and probing a pharmacokinetic model"
+address = "du"  # German form of address in the start line: "Sie" or "du"
+content = ["m01.py", "m02.py", "m03.py", "m04.py", "m05.py", "m06.py", "m07.py", "m08.py", "m09.py"]

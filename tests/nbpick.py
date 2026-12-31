@@ -9,13 +9,15 @@ No build there → SystemExit with the build command: a gate that cannot find
 its notebook must stop red, never test something else."""
 import os, re, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NBS = {"vorlage":  ("vorlage",  "Vorlage_v*.ipynb",                    "cd vorlage && python3 build_vorlage.py"),
-       "complex":  ("complex",  "Complex_Numbers_Step_by_Step_v*.ipynb", "cd complex && python3 build_complex.py"),
-       "modeling": ("modeling", "Introduction_to_Modeling_v*.ipynb",     "cd modeling && python3 build_modeling.py"),
-       # R5 (22.11.2026): die drei nachgezogenen Notebooks
-       "sets":     ("sets",     "Sets_Step_by_Step_v*.ipynb",            "cd sets && python3 build_sets.py"),
-       "start":    ("start",    "Start_Here_How_These_Notebooks_Work_v*.ipynb", "cd start && python3 build_start.py"),
-       "ml":       ("ml",       "Machine_Learning_LLMs_AI_Step_by_Step_v*.ipynb", "cd ml && python3 build_main.py")}
+# short name -> (folder under notebooks/, file pattern, build command); the notebook ids work too
+_BUILD = "python3 toolkit/build/notebook.py %s"
+NBS = {"vorlage":  ("notebooks/vorlage",         "Vorlage_v*.ipynb",                    _BUILD % "vorlage"),
+       "complex":  ("notebooks/complex-numbers", "Complex_Numbers_Step_by_Step_v*.ipynb", _BUILD % "complex-numbers"),
+       "modeling": ("notebooks/intro-modeling",  "Introduction_to_Modeling_v*.ipynb",     _BUILD % "intro-modeling"),
+       "sets":     ("notebooks/sets",            "Sets_Step_by_Step_v*.ipynb",            _BUILD % "sets"),
+       "start":    ("notebooks/start-here",      "Start_Here_How_These_Notebooks_Work_v*.ipynb", _BUILD % "start-here"),
+       "ml":       ("notebooks/ml-llm-ai",       "Machine_Learning_LLMs_AI_Step_by_Step_v*.ipynb", _BUILD % "ml-llm-ai")}
+NBS.update({v[0].split("/")[1]: v for v in list(NBS.values())})
 DEFAULT = "vorlage"
 
 def _ver(p):
